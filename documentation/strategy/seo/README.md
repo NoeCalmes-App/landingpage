@@ -85,6 +85,38 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## Lundi 30/11/2026 : relevé, titre de l'article délai
+
+Contexte : le 27/11, une autre session a passé tout le site à l'offre du Drive
+(un seul prix « autour de 10 000 € », « 1 à 2 mois », maquette « vue avant de
+payer », appel de 30 minutes, nouvel accueil avec Cal.com). Les trois pages
+d'offre ont été réécrites dans ce sens, sans leurs paliers. La commande
+`seo-lundi` porte désormais cette règle.
+
+Relevé Search Console, 28 jours au 28/11 (105 requêtes, 30 pages) :
+- **Les trois pages d'offre sont indexées** (vérifié par une recherche
+  `site:noecalmes.fr`), mais n'ont pas encore d'impressions : « application
+  mobile sur mesure » (18, position 42) et « devis application mobile » (9, 28)
+  sont encore servies par des articles. Normal à deux semaines ; à revoir le 14/12.
+- **La page Claude baisse** : 463 → 352 → 184 impressions en trois relevés,
+  position 8,9, 3 clics. À surveiller : si elle continue, regarder qui est passé
+  devant sur « créer une application avec Claude ».
+- **Les requêtes « refonte » tiennent** (refonte application 12 impressions,
+  position 74 ; quand refondre une application 12, 80 ; refonte applicative 10,
+  83 ; refonte application web 1) : l'article évolution fait 60 impressions,
+  la page d'offre refonte doit prendre le relais.
+- **Le délai** : `combien-de-temps-creer-application-mobile` fait 177
+  impressions en position 11,9 pour 1 clic ; « combien de temps pour créer une
+  application » 34 impressions en position 12,4 ; « délai développement
+  application web » 11 en position 16,5. Page en première page sans clic.
+
+Action de la semaine : le titre Google de l'article délai porte le chiffre,
+« Combien de temps pour créer une application mobile ? 2 mois » (sans la
+signature, pour tenir en 65). La première phrase répondait déjà web et mobile
+depuis le 27/11. **À mesurer le 28/12** : CTR de cette page. La page d'offre
+« créer son application » (point 5 de la file) n'est plus nécessaire : le nouvel
+accueil du 27/11 est cette page.
+
 ## Lundi 23/11/2026 : relevé et page d'offre « refonte ou reprise »
 
 Relevé Search Console, 28 jours au 21/11 : 12 clics (9 la semaine d'avant),

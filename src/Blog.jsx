@@ -701,7 +701,7 @@ export const BLOG_ARTICLES = [
   {
     slug: 'combien-de-temps-creer-application-mobile',
     title: "Combien de temps faut-il pour créer une application mobile ?",
-    metaTitle: "Créer une application mobile : combien de temps ? | Noé Calmes",
+    metaTitle: "Combien de temps pour créer une application mobile ? 2 mois",
     description: "Environ 2 mois sur mobile, 1 mois sur le web. Mais ce n'est pas le délai avant ton premier euro : ce qui allonge, et ce qui se prépare en parallèle.",
     date: '2026-09-21',
     readTime: '8 min',

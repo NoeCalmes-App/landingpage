@@ -574,8 +574,12 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
    l'article évolution, positions 22 à 86 ; aucune requête « reprendre »).
    Bouton WhatsApp seul. **À mesurer le 21/12.**
 4. ~~faire évoluer ou refondre~~ : fusionné dans le point 3.
-5. `à écrire` : créer son application, la page du cas numéro un, qui renvoie
-   vers mobile ou web selon l'usage.
+5. ~~créer son application~~ : plus nécessaire depuis le 27/11/2026, le nouvel
+   accueil (`src/Accueil.jsx`, offre du Drive, Cal.com) est cette page.
+
+> **27/11/2026, à retenir pour toute page d'offre** : un seul prix, « autour de
+> 10 000 € », jamais de fourchette ni de paliers (les tableaux des points 1 à 3
+> ont été retirés ce jour-là), « 1 à 2 mois », maquette « vue avant de payer ».
 
 ## Idées à ne PAS écrire
 
