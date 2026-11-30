@@ -359,7 +359,8 @@ export const BLOG_ARTICLES = [
     metaTitle: "Application mobile pour entreprise : utile ou pas ? | Noé Calmes",
     description: "On t'a dit « il te faut une appli » ? Souvent, ce n'est pas du mobile qu'il te faut. Les quatre cas où il se justifie vraiment, et quoi faire sinon.",
     date: '2026-10-11',
-    readTime: '9 min',
+    dateMaj: '2026-11-30',
+    readTime: '10 min',
     finalCta: 'audit',
     categorie: "Ton activité",
     accroche: "La question n'est pas « application ou pas ». C'est « pour qui, et où ».",
@@ -387,11 +388,12 @@ export const BLOG_ARTICLES = [
       { q: "Mes salariés ou mes clients doivent-ils installer quelque chose ?", a: "Ça dépend du support, et c'est un vrai critère. Une application web s'ouvre dans le navigateur : tu envoies une adresse et un identifiant, c'est tout, sur n'importe quel ordinateur ou téléphone. Une application mobile s'installe depuis l'App Store ou Google Play, ce qui est un avantage quand tu veux être sur l'écran d'accueil de tes clients, et une friction quand tu veux juste équiper une équipe." },
       { q: "Une application pour mon équipe, ça peut être rentable ?", a: "Oui, mais le calcul n'est pas le même que pour une application grand public. Ici personne ne paie un abonnement : ce qui rapporte, c'est le temps que tu arrêtes de perdre, les erreurs que tu n'as plus, les clients que tu ne rates plus. Compte ce que te coûtent aujourd'hui les tâches que l'outil remplacerait, en heures par semaine, et multiplie par ce que vaut une heure chez toi. C'est souvent plus parlant qu'un chiffre d'affaires." },
       { q: "Peut-on commencer en web et passer sur mobile ensuite ?", a: "Oui, et c'est souvent la bonne séquence. Ce qui coûte cher dans une application, ce n'est pas l'écran, c'est ce qu'il y a derrière : les comptes, les droits, les données, les paiements. Cette partie se réutilise d'un support à l'autre. Si tu commences par le web pour ton équipe et que tes clients réclament ensuite une application sur leur téléphone, tu ne repars pas de zéro." },
+      { q: "Mon logiciel actuel ne me convient plus : faut-il tout refaire ?", a: "Pas forcément. Si le logiciel existe et que son code est lisible, on le reprend et on le fait évoluer. S'il est vieux, bricolé, ou si plus personne ne peut y toucher, on le refait, en gardant tes données et les comptes de ton équipe. C'est un audit court qui tranche, pas une impression. Le détail est sur la page refonte ou reprise d'une application existante." },
       { q: "Et une fois en ligne, qu'est-ce que ça coûte chaque année ?", a: "Peu de choses, mais pas zéro. Si l'application est sur les stores : le compte développeur Apple à 99 $ par an, le compte Google Play à 25 $ une seule fois, et la maintenance liée aux mises à jour d'iOS et d'Android, parce qu'une application mobile laissée sans mise à jour finit par être retirée. Dans tous les cas : l'hébergement, qui suit l'usage réel et reste faible au départ, et un nom de domaine pour une application web. Ces frais sont petits rapportés à ce que l'outil te fait gagner, mais ils existent, et je te les donne avant le devis." },
     ],
     content: `
       <p>Quand une entreprise m'appelle pour « une application mobile », dans la majorité des cas ce n'est pas d'une application mobile qu'elle a besoin. C'est d'un outil. Et la différence entre les deux décide de ton budget, de ton délai et de ce que tu auras vraiment entre les mains.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications. Voici une réponse franche à la question, avec les quatre cas où le mobile se justifie, et ce qu'il faut faire sinon.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Voici une réponse franche à la question, avec les quatre cas où le mobile se justifie, et ce qu'il faut faire sinon.</p>
 
       <h2>La bonne question : qui va s'en servir, et où</h2>
       <p>Personne ne te la pose, et c'est pourtant elle qui tranche. Pas ton budget, pas la mode, pas ce que fait ton concurrent.</p>
@@ -430,6 +432,14 @@ export const BLOG_ARTICLES = [
         <p>Si en décrivant ton projet tu dis « mes clients » et « mon équipe » dans la même phrase, tu as probablement deux supports devant toi. <strong>La question devient : lequel en premier.</strong></p>
       </div>
 
+      <h2>Le calcul : ce que l'outil te fait gagner, en euros</h2>
+      <p>Pour une application d'entreprise, personne ne paie d'abonnement : ce qui rapporte, c'est ce que tu arrêtes de perdre. Le calcul tient en une ligne, et tu peux le faire ce soir.</p>
+      <p>Prends une tâche que l'outil remplacerait, et compte-la en heures par semaine, pour toute l'équipe. Multiplie par ce que vaut une heure chez toi, salaire chargé ou prix de vente. Exemple, à titre d'illustration : une assistante qui ressaisit les devis et relance les clients à la main, 2 heures par jour, 10 heures par semaine, à 35 € de l'heure chargés, c'est 350 € par semaine, environ 1 500 € par mois. Une application autour de 10 000 € est remboursée en sept mois, et ensuite c'est 1 500 € par mois qui restent chez toi. Ajoute ce que tu ne comptes jamais : les devis partis en retard, les rendez-vous oubliés, les erreurs de double saisie.</p>
+      <div class="encadre astuce">
+        <span class="encadre-titre">Le chiffre qui décide</span>
+        <p>Si le temps perdu chaque mois, en euros, dépasse le dixième du prix de l'application, l'outil se rembourse en moins d'un an. En dessous, ce n'est peut-être pas une application qu'il te faut, et je te le dirai à l'appel.</p>
+      </div>
+
       <h2>Ce que ça coûte, et en combien de temps</h2>
       <p>Une application se situe autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €. Ton prix fixe est écrit dans ton devis, avant que tu signes.</p>
       <p>Ce qui fait monter le prix : les paiements, un espace d'administration, davantage d'écrans et de fonctions, et surtout deux profils distincts, par exemple tes clients et ton équipe. Une plateforme plus lourde, pour toute une organisation, se chiffre après le cadrage.</p>
@@ -438,6 +448,9 @@ export const BLOG_ARTICLES = [
         <span class="chiffre-texte">pour qu'une application soit en ligne : environ 1 mois sur le web, 2 mois sur mobile. Une plateforme plus lourde se compte en mois, et son délai est fixé dans le devis.</span>
       </div>
       <p>Le détail de ce qui fait monter ou descendre un devis est dans <a href="/blog/combien-coute-application-mobile/">le prix d'une application mobile</a>, et il vaut pour une application web.</p>
+
+      <h2>Ce que tu vois avant de payer</h2>
+      <p>Tu n'as pas besoin de cahier des charges ni de vocabulaire technique. On s'appelle 30 minutes, je te dis sur quel support ton outil doit vivre, et tu vois les écrans de ton application avant de payer quoi que ce soit : tu ne paies rien avant d'avoir vu ton application et signé ton devis. Comment ça se passe, selon le support : <a href="/application-web-sur-mesure/">l'application web sur mesure</a> pour un outil que ton équipe ou tes clients utilisent sur ordinateur, <a href="/application-mobile-sur-mesure/">l'application mobile sur mesure</a> quand un des quatre cas s'applique. Et si tu as déjà un logiciel qui ne te convient plus, <a href="/refonte-application-mobile/">la reprise ou la refonte d'une application existante</a> commence par un audit court.</p>
 
       <h2>Par où commencer</h2>
       <p>Trois étapes, aucune ne demande d'engager un budget.</p>

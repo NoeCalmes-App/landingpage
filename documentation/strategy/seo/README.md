@@ -110,6 +110,14 @@ Relevé Search Console, 28 jours au 28/11 (105 requêtes, 30 pages) :
   application » 34 impressions en position 12,4 ; « délai développement
   application web » 11 en position 16,5. Page en première page sans clic.
 
+Deuxième action (Noé veut une page de contenu chaque lundi) : l'article
+`application-mobile-pour-entreprise` (141 → 76 impressions en quinze jours,
+position 42, la cible du Drive) enrichi avec `dateMaj` : le calcul en euros du
+temps perdu (règle du dixième du prix), « ce que tu vois avant de payer » avec
+les liens vers les trois pages d'offre (qui n'avaient aucun lien depuis un
+article), la preuve au million, une FAQ « mon logiciel ne me convient plus ».
+**À mesurer le 28/12** : impressions sur « application mobile entreprise ».
+
 Action de la semaine : le titre Google de l'article délai porte le chiffre,
 « Combien de temps pour créer une application mobile ? 2 mois » (sans la
 signature, pour tenir en 65). La première phrase répondait déjà web et mobile
