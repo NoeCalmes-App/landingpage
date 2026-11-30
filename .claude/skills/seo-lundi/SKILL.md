@@ -19,7 +19,7 @@ Lire dans cet ordre, sans en sauter :
 2. `documentation/strategy/seo/idees-articles.md` : la file, les chantiers ouverts, les briefs abandonnés et pourquoi.
 3. `documentation/strategy/seo/publier-un-article.md` : le runbook, phases 0 à 8. Il s'applique aussi à une page d'offre (phase 0 anti-doublon, garde-fous du build, vérification en ligne, ligne d'indexation).
 4. `documentation/context/vocabulaire-mobile-web.md` : avant d'écrire une ligne.
-5. `documentation/context/positionnement.md` : la cible, les fourchettes de prix du moment (section « Ma promesse client »), les trois cas d'usage.
+5. `documentation/context/positionnement.md` : la cible, le prix du moment (encadré du 27/11/2026 en tête : l'offre du Drive), les trois cas d'usage.
 
 ## Étape 1 : le relevé Search Console (15 minutes)
 
@@ -94,7 +94,8 @@ Barre finale comprise, sans renvoyer le sitemap, jamais une URL déjà indexée.
 ## Règles absolues
 
 - Tout en français, tutoiement, pas de tiret cadratin.
-- Jamais « site » pour une application web, jamais « SaaS » seul, jamais « le web coûte moins cher » (le périmètre fait le prix ; les moyennes du positionnement se présentent comme des moyennes).
+- Jamais « site » pour une application web, jamais « SaaS » seul, jamais « le web coûte moins cher » (le périmètre fait le prix).
+- **Le prix, depuis le 27/11/2026 (offre du Drive)** : un seul chiffre, « autour de 10 000 € », agence « autour de 30 000 € ». Jamais « à partir de », jamais une fourchette, jamais un palier, jamais un prix par support. Délai « 1 à 2 mois », plus jamais « 45 jours ». La maquette se « voit avant de payer », elle n'est jamais « gratuite ». L'appel dure 30 minutes. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
 - Aucun chiffre qui n'est pas déjà sur le site ou dans `positionnement.md`.
 - Jamais le nom de l'application confidentielle (voir la mémoire du 09/11).
 - Ne pas renommer un slug indexé. Ne pas créer de page par ville.
