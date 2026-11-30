@@ -50,7 +50,24 @@ Ce qu'on cherche, dans l'ordre :
 On ignore : les gros mots-clés génériques en position 30 et plus (« création
 application mobile »), les requêtes de pairs (paywall, churn, MRR), les villes.
 
-## Étape 2 : choisir UNE action
+## Étape 2 : traiter tout ce que le relevé justifie (Noé, 30/11/2026)
+
+Le lundi, on fait **toutes** les actions que les chiffres montrent, dans cet
+ordre de valeur, et aucune par principe : un lundi peut en demander une, un
+autre quatre.
+
+1. Les pages en première page sans clic (position 5 à 12, CTR nul) : titre
+   avec le chiffre, réponse exacte en première phrase.
+2. Les articles qui perdent des impressions sur une requête d'acheteur :
+   enrichir (`dateMaj`), et y relier les pages d'offre.
+3. Une page nouvelle, seulement si une requête d'acheteur n'a aucune page pour
+   y répondre (phase 0 du runbook obligatoire).
+4. Les liens internes vers les pages d'offre depuis les articles qui ont des
+   impressions.
+
+Jamais une page pour faire du volume : elle divise la requête et les liens au
+lieu de les gagner. Et toujours terminer par la liste des liens entrants à
+obtenir côté Noé (`liens-entrants.md`), sa partie du lundi.
 
 | Constat | Action |
 |---|---|
@@ -58,10 +75,6 @@ application mobile »), les requêtes de pairs (paywall, churn, MRR), les villes
 | Angle informationnel non couvert, tapé par un acheteur | Article, runbook complet |
 | Un H2 couvre l'angle, mal | Enrichir l'article (`dateMaj`), pas un second article |
 | Page en première page sans clic | Titre et première phrase |
-
-Pas deux actions. Si la page d'offre de la semaine est faite en une heure, la
-deuxième heure va à un lien entrant (relance JDN, crédit sur un site client,
-annuaire de qualité), jamais à un second article.
 
 ## Étape 3 : publier de bout en bout
 
