@@ -16,9 +16,8 @@
 //   - la fiche du prospect dans Nowork à chaque réservation : par le WEBHOOK de Cal.com (gratuit), côté Nowork.
 //     Le site n'envoie rien lui-même.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, CalendarCheck } from 'lucide-react'
+import { CalendarCheck } from 'lucide-react'
 import './reserver-appel.css'
-import { lienInterne } from './seo.js'
 import { CAL_ESPACE, CAL_LIEN, CAL_ORIGINE, CAL_SCRIPT, UI_CAL, configCal } from './reserverAppel.js'
 import { trackBookingStep, trackCallBooked } from './metaTracking.js'
 
@@ -31,7 +30,8 @@ function preparerCal() {
 
 export default function ReserverAppel() {
   // false tant que rien n'est réservé ; puis { visio } : le lien Google Meet que Cal.com renvoie quand il a choisi la
-  // visio (`videoCallUrl` de `bookingSuccessfulV2`), vide pour un appel au téléphone (1er décembre 2026).
+  // visio (`videoCallUrl` de `bookingSuccessfulV2`), vide pour un appel au téléphone (1er décembre 2026). Il ne sert qu'à
+  // choisir la phrase : pas de bouton « Rejoindre », la visio est plus tard (Noé) ; le lien est dans l'e-mail et l'agenda.
   const [reserve, setReserve] = useState(false)
   const carte = useRef(null)
 
@@ -96,14 +96,10 @@ export default function ReserverAppel() {
           <span className="ra-reserve-icone" aria-hidden="true"><CalendarCheck size={20} strokeWidth={2.2} /></span>
           <p>
             {reserve.visio ? (
-              <>
-                <b>C&apos;est réservé.</b> On se voit en visio sur Google Meet. Le lien est aussi dans l&apos;e-mail que tu viens de recevoir, avec de quoi décaler ou annuler.
-                <a href={reserve.visio} target="_blank" rel="noopener noreferrer">Rejoindre la visio<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
-              </>
+              <><b>C&apos;est réservé.</b> On se voit en visio sur Google Meet. Le lien est dans l&apos;e-mail que tu viens de recevoir et dans l&apos;invitation à ajouter à ton agenda, avec de quoi décaler ou annuler.</>
             ) : (
               <><b>C&apos;est réservé.</b> Je t&apos;appelle à l&apos;heure choisie, au numéro que tu m&apos;as donné. Tu as reçu un e-mail pour décaler ou annuler si besoin.</>
             )}
-            <a href={lienInterne('/projets')}>Voir ce que j&apos;ai déjà construit<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
           </p>
         </div>
       )}
