@@ -16,7 +16,7 @@ export const FAQ_ITEMS = [
   // qui attirait des personnes hors cible). La regle est ecrite dans src/Accueil.jsx, au-dessus de « Comment ca marche ».
   {
     q: "Combien coûte une application ?",
-    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis : stratégie, design, développement et mise en ligne compris, sans compteur qui tourne. Et tu vois ton application avant de payer.",
+    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet, payés en trois fois. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis : stratégie, design, développement et mise en ligne compris, sans compteur qui tourne. Et tu vois ton application avant de payer.",
   },
   {
     q: "Combien de temps faut-il pour avoir une application ?",

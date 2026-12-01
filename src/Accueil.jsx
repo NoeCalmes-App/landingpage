@@ -193,7 +193,7 @@ const ENGAGEMENTS = [
 const QUESTIONS = [
   {
     q: 'Combien coûte une application ?',
-    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis.",
+    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet, payés en trois fois. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis.",
   },
   {
     q: "Mon idée n'a pas de rapport avec mon métier, c'est possible ?",
