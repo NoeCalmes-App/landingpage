@@ -92,7 +92,7 @@ export default function ReserverAppel() {
         <div className="ra-reserve" role="status">
           <span className="ra-reserve-icone" aria-hidden="true"><CalendarCheck size={20} strokeWidth={2.2} /></span>
           <p>
-            <b>C&apos;est réservé.</b> Je t&apos;appelle à l&apos;heure choisie, au numéro que tu m&apos;as donné. La confirmation arrive par e-mail.
+            <b>C&apos;est réservé.</b> La confirmation arrive par e-mail, avec le lien Google Meet si tu as choisi la visio.
             <a href={lienInterne('/projets')}>Voir ce que j&apos;ai déjà construit<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
           </p>
         </div>

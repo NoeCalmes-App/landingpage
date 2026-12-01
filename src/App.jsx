@@ -81,7 +81,7 @@ const SECTION_ROUTES = {
     id: 'contact',
     // Depuis le nouvel accueil (27/11/2026), #contact est le calendrier de réservation, plus un bouton WhatsApp.
     title: 'Réserver un appel avec Noé | Noé Calmes',
-    description: "30 minutes au téléphone avec Noé, pas un commercial : tu racontes ton idée d'application, tu repars avec ses conseils et une fourchette de prix.",
+    description: "30 minutes au téléphone ou en visio avec Noé, pas un commercial : tu racontes ton idée d'application, tu repars avec ses conseils et une fourchette de prix.",
   },
 }
 

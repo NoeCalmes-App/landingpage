@@ -1,7 +1,8 @@
 // LA PRISE DE RENDEZ-VOUS DU SITE : le calendrier Cal.com, directement (sur l'accueil depuis le 27/11/2026, construit sur la page test le 26/11/2026).
 //
 // CAL.COM ET NON CALENDLY (Noé, 26/11/2026, le soir). L'événement : « Appel stratégique »,
-// cal.com/noecalmes-app/appel, appel téléphonique où Noé appelle le numéro du participant (son numéro à lui n'est
+// cal.com/noecalmes-app/appel. Depuis le 1er décembre 2026, deux lieux : « Par téléphone (je t'appelle) », coché par
+// défaut, ou Google Meet (lien envoyé par Cal.com) ; le numéro est demandé à tout le monde (son numéro à Noé n'est
 // jamais affiché). Les questions sont posées PAR CAL.COM, après le choix du créneau, avec des identifiants fixes
 // (activite, idee, lancement, budget, source, confidentialite) : ce sont eux que Nowork lira dans le webhook.
 // Aucun tri par le budget : tout le monde peut réserver.

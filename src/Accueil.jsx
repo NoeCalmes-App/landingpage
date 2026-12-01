@@ -823,7 +823,7 @@ export default function Accueil() {
             Une idée d'application&nbsp;?
           </h2>
           <p className="reveal text-grey text-[0.95rem] md:text-[1.05rem] leading-relaxed max-w-140 mx-auto mt-3 md:mt-4 text-balance">
-            30&nbsp;minutes au téléphone. Je te donne mes conseils et une fourchette de prix.
+            30&nbsp;minutes au téléphone ou en visio. Je te donne mes conseils et une fourchette de prix.
           </p>
           <div className="reveal flex justify-center mt-8 md:mt-10">
             <a href="#contact" onClick={allerAuContact} className="btn-reflet group inline-flex items-center gap-2 min-[360px]:gap-2.5 whitespace-nowrap bg-brand text-surface font-semibold text-[0.95rem] md:text-base px-5 min-[360px]:px-8 py-3.5 md:px-10 md:py-4 rounded-full cursor-pointer">
