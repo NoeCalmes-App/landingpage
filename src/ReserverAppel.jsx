@@ -97,7 +97,7 @@ export default function ReserverAppel() {
           <p>
             {reserve.visio ? (
               <>
-                <b>C&apos;est réservé.</b> On se voit sur Google Meet. Le lien est aussi dans l&apos;e-mail que tu viens de recevoir, avec de quoi décaler ou annuler.
+                <b>C&apos;est réservé.</b> On se voit en visio sur Google Meet. Le lien est aussi dans l&apos;e-mail que tu viens de recevoir, avec de quoi décaler ou annuler.
                 <a href={reserve.visio} target="_blank" rel="noopener noreferrer">Rejoindre la visio<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
               </>
             ) : (
