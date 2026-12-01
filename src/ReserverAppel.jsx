@@ -5,18 +5,19 @@
 // Réglages et couleur : `reserverAppel.js`.
 //
 // LE WIDGET est le code d'intégration officiel de Cal.com (`embed.js`), chargé quand ce bloc s'affiche. Il règle
-// lui-même sa hauteur. La page écoute la réservation faite (`bookingSuccessfulV2`) pour afficher « C'est réservé ».
+// lui-même sa hauteur. La page écoute la réservation faite (`bookingSuccessfulV2`) pour la mesure et pour remonter au cadre.
 //
-// APRÈS LA RÉSERVATION, le visiteur RESTE SUR LA PAGE : Cal.com affiche sa confirmation dans le cadre (date, lien pour
-// déplacer ou annuler), et la page ajoute « C'est réservé ». Pas de page de remerciement : la redirection de Cal.com
-// est payante, et la mesure n'en a pas besoin.
+// APRÈS LA RÉSERVATION, le visiteur RESTE SUR LA PAGE : Cal.com affiche « Le rendez-vous est planifié » dans le cadre
+// (quoi, quand, où, les boutons « Ajouter au calendrier », décaler ou annuler) et la page remonte en haut du cadre.
+// PAS DE BANDEAU EN PLUS (Noé, 1er décembre 2026) : un bandeau vert « C'est réservé » au-dessus prenait le regard au
+// moment où il doit cliquer « Ajouter au calendrier ». Pas de page de remerciement : la redirection de Cal.com est
+// payante, et la mesure n'en a pas besoin.
 // LA MESURE META : `trackCallBooked` envoie l'événement « Schedule » à la confirmation (metaTracking.js).
 //
 // ⚠️ CE QUI MANQUE AVANT LA MISE EN LIGNE :
 //   - la fiche du prospect dans Nowork à chaque réservation : par le WEBHOOK de Cal.com (gratuit), côté Nowork.
 //     Le site n'envoie rien lui-même.
-import { useEffect, useRef, useState } from 'react'
-import { CalendarCheck } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import './reserver-appel.css'
 import { CAL_ESPACE, CAL_LIEN, CAL_ORIGINE, CAL_SCRIPT, UI_CAL, configCal } from './reserverAppel.js'
 import { trackBookingStep, trackCallBooked } from './metaTracking.js'
@@ -29,10 +30,6 @@ function preparerCal() {
 }
 
 export default function ReserverAppel() {
-  // false tant que rien n'est réservé ; puis { visio } : le lien Google Meet que Cal.com renvoie quand il a choisi la
-  // visio (`videoCallUrl` de `bookingSuccessfulV2`), vide pour un appel au téléphone (1er décembre 2026). Il ne sert qu'à
-  // choisir la phrase : pas de bouton « Rejoindre », la visio est plus tard (Noé) ; le lien est dans l'e-mail et l'agenda.
-  const [reserve, setReserve] = useState(false)
   const carte = useRef(null)
 
   useEffect(() => {
@@ -49,10 +46,8 @@ export default function ReserverAppel() {
     Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', 'accueil') })
     Cal.ns[CAL_ESPACE]('on', {
       action: 'bookingSuccessfulV2',
-      callback: (e) => {
+      callback: () => {
         trackCallBooked('accueil')
-        const lien = e?.detail?.data?.videoCallUrl
-        setReserve({ visio: typeof lien === 'string' && /^https:\/\//.test(lien) ? lien : '' })
         carte.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       },
     })
@@ -91,18 +86,6 @@ export default function ReserverAppel() {
 
   return (
     <div ref={carte} className="ra-bloc" id="reserver">
-      {reserve && (
-        <div className="ra-reserve" role="status">
-          <span className="ra-reserve-icone" aria-hidden="true"><CalendarCheck size={20} strokeWidth={2.2} /></span>
-          <p>
-            {reserve.visio ? (
-              <><b>C&apos;est réservé.</b> On se voit en visio sur Google Meet. Le lien est dans l&apos;e-mail que tu viens de recevoir et dans l&apos;invitation à ajouter à ton agenda, avec de quoi décaler ou annuler.</>
-            ) : (
-              <><b>C&apos;est réservé.</b> Je t&apos;appelle à l&apos;heure choisie, au numéro que tu m&apos;as donné. Tu as reçu un e-mail pour décaler ou annuler si besoin.</>
-            )}
-          </p>
-        </div>
-      )}
       <div id="ra-cal" className="ra-widget" />
     </div>
   )

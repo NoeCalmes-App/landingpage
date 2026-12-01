@@ -22,9 +22,3 @@
 }
 
 /* ===== Réservé ===== */
-.ra-reserve { display: flex; align-items: flex-start; gap: 12px; margin: 0 auto 14px; max-width: 640px; padding: 14px 16px; border-radius: 16px; background: #eefaf3; border: 1px solid #c6ebd6; }
-.ra-reserve p { margin: 0; font-size: .92rem; line-height: 1.5; color: #14532d; }
-.ra-reserve b { color: #0f3d22; }
-.ra-reserve a { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-weight: 600; color: #15803d; }
-.ra-reserve a:hover { text-decoration: underline; }
-.ra-reserve-icone { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 12px; background: #d7f3e3; color: #15803d; }
