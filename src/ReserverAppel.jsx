@@ -30,6 +30,8 @@ function preparerCal() {
 }
 
 export default function ReserverAppel() {
+  // false tant que rien n'est réservé ; puis { visio } : le lien Google Meet que Cal.com renvoie quand il a choisi la
+  // visio (`videoCallUrl` de `bookingSuccessfulV2`), vide pour un appel au téléphone (1er décembre 2026).
   const [reserve, setReserve] = useState(false)
   const carte = useRef(null)
 
@@ -47,9 +49,10 @@ export default function ReserverAppel() {
     Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', 'accueil') })
     Cal.ns[CAL_ESPACE]('on', {
       action: 'bookingSuccessfulV2',
-      callback: () => {
+      callback: (e) => {
         trackCallBooked('accueil')
-        setReserve(true)
+        const lien = e?.detail?.data?.videoCallUrl
+        setReserve({ visio: typeof lien === 'string' && /^https:\/\//.test(lien) ? lien : '' })
         carte.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       },
     })
@@ -92,7 +95,14 @@ export default function ReserverAppel() {
         <div className="ra-reserve" role="status">
           <span className="ra-reserve-icone" aria-hidden="true"><CalendarCheck size={20} strokeWidth={2.2} /></span>
           <p>
-            <b>C&apos;est réservé.</b> La confirmation arrive par e-mail, avec le lien Google Meet si tu as choisi la visio.
+            {reserve.visio ? (
+              <>
+                <b>C&apos;est réservé.</b> On se voit sur Google Meet. Le lien est aussi dans l&apos;e-mail que tu viens de recevoir, avec de quoi décaler ou annuler.
+                <a href={reserve.visio} target="_blank" rel="noopener noreferrer">Rejoindre la visio<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
+              </>
+            ) : (
+              <><b>C&apos;est réservé.</b> Je t&apos;appelle à l&apos;heure choisie, au numéro que tu m&apos;as donné. Tu as reçu un e-mail pour décaler ou annuler si besoin.</>
+            )}
             <a href={lienInterne('/projets')}>Voir ce que j&apos;ai déjà construit<ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" /></a>
           </p>
         </div>
