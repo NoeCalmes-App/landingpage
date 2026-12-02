@@ -111,6 +111,7 @@ export default function HeroVideo({ unSeulPassage = false }) {
   const [enLecture, setEnLecture] = useState(false)
   const [image, setImage] = useState(false)          // la vidéo montre déjà une image : l'affiche s'efface
   const [bloquee, setBloquee] = useState(sansLectureAuto)   // lecture auto refusée ou non souhaitée
+  const [pauseVoulue, setPauseVoulue] = useState(false)   // la personne a mis en pause elle-même : gros bouton au centre
   const [muette, setMuette] = useState(true)
   const [temps, setTemps] = useState(0)
   const [duree, setDuree] = useState(DUREE_PAR_DEFAUT)
@@ -307,8 +308,11 @@ export default function HeroVideo({ unSeulPassage = false }) {
       if (bloquee || !dejaPartie.current) { regarderAvecSon(); return }
       veutJouer.current = true
       jouer()
-    } else { veutJouer.current = false; v.pause() }
+    } else { veutJouer.current = false; v.pause(); setPauseVoulue(true) }
   }, [bloquee, regarderAvecSon, jouer])
+
+  // Dès que le film rejoue (par n'importe quel bouton), le gros bouton de reprise disparaît.
+  useEffect(() => { if (enLecture) setPauseVoulue(false) }, [enLecture])
 
   const basculerSon = useCallback(() => {
     const v = video.current
@@ -430,6 +434,16 @@ export default function HeroVideo({ unSeulPassage = false }) {
           <button type="button" className="hv-lancer" onClick={regarderAvecSon} aria-label="Lancer la vidéo avec le son">
             <span className="hv-lancer-rond"><IcoLecture /></span>
             <span className="hv-lancer-txt">Lancer la vidéo <em>· {horloge(duree)}</em></span>
+          </button>
+        )}
+
+        {/* Mise en pause par la personne (Noé, 02/12/2026 : « le bouton au centre, comme une VSL, pour inciter à
+            redémarrer ») : le même gros bouton rond, au centre, qui reprend là où elle s'est arrêtée. Pas quand le
+            film s'arrête seul parce qu'il sort de l'écran. */}
+        {pauseVoulue && !enLecture && !bloquee && !terminee && (
+          <button type="button" className="hv-lancer" onClick={basculerLecture} aria-label="Reprendre la vidéo">
+            <span className="hv-lancer-rond"><IcoLecture /></span>
+            <span className="hv-lancer-txt">Reprendre la vidéo</span>
           </button>
         )}
 
