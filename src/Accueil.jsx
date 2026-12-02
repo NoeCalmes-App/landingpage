@@ -181,9 +181,12 @@ const ENGAGEMENTS = [
 //   - ce que les engagements disent déjà n'est pas redit ici (« tu la vois avant de t'engager », le paiement en
 //     trois fois, « elle est à toi »). La maquette offerte ne s'annonce pas sur le site.
 //   - jamais un prix par support ; « site » ne désigne jamais une application web.
-//   - « Application mobile ou application web ? » : les deux mots sont DITS (Noé, 25/11/2026 : il veut qu'on lise
-//     « mobile » et « web ») et expliqués dans la même réponse par « téléphone » et « ordinateur », les mots que sa
-//     cible comprend (règle 10 de documentation/context/vocabulaire-mobile-web.md).
+//   - « Application à télécharger, ou sur internet ? » (Noé, 02/12/2026, remplace « Application mobile ou
+//     application web ? » du 25/11) : sa cible comprend « téléchargeable sur iPhone et Android » et « sur internet,
+//     comme Amazon », pas « mobile / web » ni « sur téléphone ou sur ordinateur ». Les deux ensemble sont présentés
+//     comme le mieux (un seul compte partout), et « commencer par l'une des deux » reste écrit : sa cible a environ
+//     10 000 € de budget. AUCUN prix dans cette réponse (le web ne doit pas passer pour l'option moins chère) ;
+//     les deux ensemble (autour de 15 000 €) se disent à l'oral, dans la fourchette du premier appel, jamais sur le site.
 //   - « Je conçois la tienne comme si c'était la mienne » : ses mots (« et je le mets dans la tienne », refusé).
 //   - le prix : UN chiffre (« autour de 10 000 € ») et la comparaison à une agence (« autour de 30 000 € »).
 //   - LA PREUVE DU MILLION (réponse sur le développeur moins cher, voulue par Noé) s'écrit comme en haut de page :
@@ -204,8 +207,8 @@ const QUESTIONS = [
     a: "1 à 2 mois, selon la complexité et l'envergure de ton projet. Ton délai est écrit dans ton devis, à côté du prix.",
   },
   {
-    q: 'Application mobile ou application web ?',
-    a: "Une application mobile se télécharge sur téléphone. Une application web s'ouvre sur internet, sur ordinateur comme sur téléphone. Je te dis laquelle choisir dès le premier appel, selon tes futurs utilisateurs.",
+    q: 'Application à télécharger, ou sur internet ?',
+    a: "Les deux, c'est le mieux : une seule application, à télécharger sur iPhone et Android, et ouverte sur internet, comme Amazon. Tes utilisateurs gardent le même compte partout : ils s'inscrivent sur leur téléphone et retrouvent tout sur leur ordinateur. Tu peux aussi commencer par l'une des deux, et ajouter l'autre ensuite. Je te dis quoi choisir dès le premier appel, selon tes futurs utilisateurs.",
   },
   {
     q: "Je n'y connais rien en technique, c'est un problème ?",
