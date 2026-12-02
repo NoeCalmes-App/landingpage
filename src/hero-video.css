@@ -104,7 +104,8 @@
   transition: transform 0.2s ease;
 }
 .hv-lancer:hover .hv-lancer-rond { transform: scale(1.06); }
-.hv-lancer-rond svg { width: 26px; height: 26px; margin-left: 3px; }
+/* le triangle est déjà décalé vers la droite dans son dessin : 1 px suffit pour que son poids tombe au centre du rond */
+.hv-lancer-rond svg { display: block; width: 26px; height: 26px; margin-left: 1px; }
 /* le texte sur une pastille sombre : lisible sur toutes les images de l'affiche */
 .hv-lancer-txt {
   font-weight: 700; font-size: 0.85rem; line-height: 1; padding: 8px 14px; border-radius: 999px;
