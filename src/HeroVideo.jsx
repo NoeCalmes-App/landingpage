@@ -38,9 +38,10 @@ const SOURCES = {
   sd: '/assets/videos/hero-v12-720.mp4',
 }
 // L'affiche est une vraie image (et pas l'attribut `poster`) : le navigateur choisit la bonne taille et la
-// charge en priorité. Elle couvre la vidéo jusqu'à sa première image. Depuis le film v12 (02/12/2026), c'est une
-// image du film lui-même, à 2 secondes : « Si tu es là, tu as une idée d'application. », sur le fond du film.
-const AFFICHE = { petite: '/assets/videos/hero-v12-miniature-960.webp', grande: '/assets/videos/hero-v12-miniature.webp' }
+// charge en priorité. Elle couvre la vidéo jusqu'à sa première image. C'est la miniature dessinée pour le film
+// d'avant : « Ton application va décoller. » et une courbe qui monte jusqu'à un point violet. Noé l'a gardée pour
+// le film v12 (02/12/2026, « remets l'image de l'ancienne vidéo » ; une image tirée du film a été en ligne 20 minutes).
+const AFFICHE = { petite: '/assets/videos/hero-v10-miniature-960.webp', grande: '/assets/videos/hero-v10-miniature.webp' }
 const TAILLES_AFFICHE = '(min-width: 1172px) 1100px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 24px)'
 const DUREE_PAR_DEFAUT = 59
 // Premier départ : il faut avoir fait défiler la page (un vrai geste, pas un rebond) et voir au moins la

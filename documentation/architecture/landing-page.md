@@ -184,7 +184,7 @@ La phrase « Regarde la vidéo avant de réserver ton appel. », entre la vidéo
 (Noé) : le film amène lui-même au bouton. Sur ordinateur le bouton reste au-dessus de la vidéo.
 Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
 Fichiers : `public/assets/videos/hero-v12-1080.mp4` (ordinateur), `hero-v12-720.mp4` (mobile,
-connexion lente, économiseur de données) et la miniature `hero-v12-miniature.webp` (et `-960`), une image du film.
+connexion lente, économiseur de données) et la miniature `hero-v10-miniature.webp` (et `-960`), celle du film d'avant (« Ton application va décoller. »), gardée par Noé.
 Les sources (textes, scènes, repères de la voix, sons, fabrication) sont dans `content/video-hero/v12/`.
 La voix : ElevenLabs « Victor », modèle Eleven v3 (suivi dans le Projet Claude « landing-page »).
 Pour publier un nouveau montage, changer le numéro dans les noms de fichiers (v13…) : le navigateur ne ressert pas l'ancien film en cache.
