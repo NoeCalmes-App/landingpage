@@ -518,15 +518,17 @@
 .at-resultat-carte { -webkit-user-select: none; user-select: none; pointer-events: none; cursor: default; -webkit-touch-callout: none; }
 
 
-/* LE BAS DU HAUT DE PAGE : bouton et film. Sur téléphone, le film d'abord, puis le bouton ; à partir de 768 px, le
-   bouton reste au-dessus du film. (La phrase « Regarde la vidéo avant de réserver ton appel. » qui se tenait entre
-   les deux est retirée le 02/12/2026.) */
+/* LE BAS DU HAUT DE PAGE : le film, puis le bouton, sur tous les écrans (Noé, 02/12/2026). Le film v12 finit sur
+   « Réserve ton appel gratuit, juste en dessous » : le bouton doit donc être sous lui, sur ordinateur aussi (il y
+   était au-dessus depuis le 26/11). La phrase « Regarde la vidéo avant de réserver ton appel. » est retirée le même jour. */
 .at-hero-bas { display: flex; flex-direction: column; }
 .at-hero-film { order: 1; }
-.at-hero-bouton { order: 3; }
+.at-hero-bouton { order: 2; }
+/* Sur ordinateur, la vidéo remonte à la place du bouton : sans cela il restait un grand vide sous la phrase. */
 @media (min-width: 768px) {
-  .at-hero-bouton { order: 1; }
-  .at-hero-film { order: 2; }
+  .at-hero-bouton { margin-top: 34px; }
+  .at-hero .at-hero-sous { margin-bottom: 0; }
+  .at-hero .hv-zone { margin-top: 2.6rem; }
 }
 
 /* LE HAUT DE PAGE SUR TÉLÉPHONE (Noé, 26/11/2026). Deux demandes : « trop de marge » et bouton coupé sur le plus
@@ -558,7 +560,8 @@
   .at-hero-bouton { margin-top: max(26px, 14svh - 60px); }
   /* Le bouton GROSSIT avec l'écran (Noé : « plus petit sur un iPhone Pro Max », « grossir », pas l'élargir) : texte
      et marges intérieures montent ensemble, comme le titre. Il garde la largeur de son texte. */
-  .at-hero-bouton a { font-size: clamp(.95rem, 4.4vw, 1.2rem); padding: clamp(.875rem, 3.9vw, 1.08rem) clamp(1.25rem, 8.6vw, 2.4rem); }
+  /* Un peu plus petit depuis le 02/12/2026 (Noé : « léger plus petit sur mobile ») : environ 9 % de moins. */
+  .at-hero-bouton a { font-size: clamp(.88rem, 4vw, 1.08rem); padding: clamp(.8rem, 3.5vw, .96rem) clamp(1.15rem, 7.6vw, 2.1rem); }
 }
 
 /* TRÈS PETITS ÉCRANS (moins de 360 px de large, vérification du 26/11/2026) : dans la barre, l'icône WhatsApp
