@@ -518,17 +518,17 @@
 .at-resultat-carte { -webkit-user-select: none; user-select: none; pointer-events: none; cursor: default; -webkit-touch-callout: none; }
 
 
-/* LE BAS DU HAUT DE PAGE : le film, puis le bouton, sur tous les écrans (Noé, 02/12/2026). Le film v12 finit sur
-   « Réserve ton appel gratuit, juste en dessous » : le bouton doit donc être sous lui, sur ordinateur aussi (il y
-   était au-dessus depuis le 26/11). La phrase « Regarde la vidéo avant de réserver ton appel. » est retirée le même jour. */
+/* LE BAS DU HAUT DE PAGE : bouton et film. Sur téléphone, le film d'abord, puis le bouton ; à partir de 768 px, le
+   bouton est au-dessus du film, comme chez Ikovaline (Noé, 26/11/2026, confirmé le 02/12/2026 après un essai de
+   vingt minutes avec le bouton dessous). La phrase « Regarde la vidéo avant de réserver ton appel. » qui se tenait
+   entre les deux est retirée le 02/12/2026. Sur ordinateur, le bouton n'a pas de flèche (Noé, même jour). */
 .at-hero-bas { display: flex; flex-direction: column; }
 .at-hero-film { order: 1; }
-.at-hero-bouton { order: 2; }
-/* Sur ordinateur, la vidéo remonte à la place du bouton : sans cela il restait un grand vide sous la phrase. */
+.at-hero-bouton { order: 3; }
 @media (min-width: 768px) {
-  .at-hero-bouton { margin-top: 34px; }
-  .at-hero .at-hero-sous { margin-bottom: 0; }
-  .at-hero .hv-zone { margin-top: 2.6rem; }
+  .at-hero-bouton { order: 1; }
+  .at-hero-film { order: 2; }
+  .at-hero-bouton a > svg { display: none; }
 }
 
 /* LE HAUT DE PAGE SUR TÉLÉPHONE (Noé, 26/11/2026). Deux demandes : « trop de marge » et bouton coupé sur le plus

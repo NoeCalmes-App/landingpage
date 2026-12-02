@@ -435,8 +435,8 @@ export default function Accueil() {
             Tu connais ton métier. <span className="at-hero-sous-suite">On en fait une nouvelle source de revenus.</span>
           </p>
 
-          {/* LA VIDÉO PUIS LE BOUTON, sur tous les écrans (Noé, 02/12/2026 ; sur ordinateur le bouton était au-dessus
-              depuis le 26/11). L'ordre est posé dans accueil.css. La phrase « Regarde la vidéo avant de réserver ton
+          {/* L'ORDRE DÉPEND DE L'ÉCRAN (Noé, 26/11/2026, confirmé le 02/12/2026) : sur téléphone, la vidéo puis le
+              bouton ; sur ordinateur, le bouton au-dessus de la vidéo, sans flèche. L'ordre est posé dans accueil.css. La phrase « Regarde la vidéo avant de réserver ton
               appel. » est retirée le 02/12/2026 (Noé : « enlève-la ») : le film v12 finit lui-même sur « Réserve ton
               appel gratuit, juste en dessous », et la phrase se lisait comme une condition avant le bouton.
               LE BOUTON dit « Réserver mon appel gratuit » : « audit » ne parle pas à tout le monde (Noé), et
