@@ -208,7 +208,7 @@ const QUESTIONS = [
   },
   {
     q: 'Application à télécharger, ou sur internet ?',
-    a: "Les deux, c'est le mieux : une seule application, à télécharger sur iPhone et Android, et ouverte sur internet, comme Amazon. Tes utilisateurs gardent le même compte partout : ils s'inscrivent sur leur téléphone et retrouvent tout sur leur ordinateur. Tu peux aussi commencer par l'une des deux, et ajouter l'autre ensuite. Je te dis quoi choisir dès le premier appel, selon tes futurs utilisateurs.",
+    a: "Les deux, c'est le mieux : une seule application, à télécharger sur iPhone et Android, et ouverte sur internet comme Amazon, avec le même compte. Tu peux aussi commencer par l'une des deux. Je te dis quoi choisir dès le premier appel, selon tes futurs utilisateurs.",
   },
   {
     q: "Je n'y connais rien en technique, c'est un problème ?",

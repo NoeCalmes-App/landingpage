@@ -104,12 +104,13 @@ export default function Footer({ allerVers, onLegal }) {
         Noé Calmes.
       </p>
 
-      {/* Nav links */}
+      {/* Nav links. Noé, 02/12/2026 : « Teste ton idée » (/audit-app) retiré, la seule porte d'entrée est l'appel ;
+          « Devis » renommé « Application mobile », à côté d'« Application web ». */}
       <div className="flex flex-row flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-8">
         {[
           { href: '/expertise', label: 'Expertise' },
           { href: '/creation-application-mobile', label: 'Méthode' },
-          { href: '/application-mobile-sur-mesure', label: 'Devis' },
+          { href: '/application-mobile-sur-mesure', label: 'Application mobile' },
           { href: '/application-web-sur-mesure', label: 'Application web' },
           { href: '/refonte-application-mobile', label: 'Refonte' },
           { href: '/projets', label: 'Projets' },
@@ -117,7 +118,6 @@ export default function Footer({ allerVers, onLegal }) {
           { href: '/blog', label: 'Blog' },
           { href: '/faq', label: 'FAQ' },
           { href: '/a-propos', label: 'À propos' },
-          { href: '/audit-app', label: 'Teste ton idée' },
         ].map(({ href, label }) => (
           <a
             key={href}
