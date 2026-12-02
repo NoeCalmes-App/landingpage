@@ -371,7 +371,7 @@ function App() {
     // de 10 secondes (une minute avant : la personne était déjà loin), deux messages alternent toutes les 3 secondes
     // pour que l'onglet bouge, et l'icône porte un point rouge, comme une messagerie. Pas de faux « (1) » dans le
     // titre : on n'annonce pas un message qui n'existe pas. Pas de « app » ni « appli » (règle des textes).
-    const MESSAGES = ['Ton idée t’attend', '30 min offertes avec Noé']
+    const MESSAGES = ['Ton idée t’attend', '30 min offertes']
     const DELAI = 10000
     const CADENCE = 3000
     let vraiTitre = document.title

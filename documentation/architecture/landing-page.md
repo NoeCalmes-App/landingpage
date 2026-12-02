@@ -119,7 +119,7 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
 - **`/rendez-vous`** (noindex) s'appelle « Réserver un appel avec Noé » et descend au calendrier.
 - **L'onglet qui appelle au retour** (`src/App.jsx`, pages de vente seulement) : depuis le 02/12/2026, 10 secondes après
   que la personne a changé d'onglet, le titre alterne toutes les 3 secondes entre « Ton idée t'attend » et « 30 min
-  offertes avec Noé », et l'icône porte un point rouge ; tout revient dès qu'elle revient. Pas de faux « (1) », pas de
+  offertes », et l'icône porte un point rouge ; tout revient dès qu'elle revient. Pas de faux « (1) », pas de
   « app ». Avant : « Parlons de ton idée d'app » au bout d'une minute (et « Maquette offerte pour ton app » jusqu'au 27/11).
 - **Ni bouton WhatsApp flottant ni chatbot** sur l'accueil : WhatsApp passe par l'icône de la barre du haut.
 - **« Pas encore prêt à écrire ? »** (le lien vers le test de l'idée, en bas de page) est **masqué** depuis le
