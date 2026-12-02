@@ -351,8 +351,8 @@ function App() {
   }, [page])
 
   // L'ONGLET QUI APPELLE AU RETOUR. Quand le visiteur part sur un autre
-  // onglet, le titre alterne entre deux messages au bout de quelques
-  // minutes ; il revient au vrai titre dès que l'onglet est rouvert.
+  // onglet, le titre alterne entre deux messages au bout de dix
+  // secondes et l'icône porte un point rouge ; il revient au vrai titre dès que l'onglet est rouvert.
   //
   // ⚠️ SEULEMENT SUR LES PAGES DE VENTE. Un client qui consulte son espace,
   // une maquette ou un guide ne doit pas lire « Ton idée t'attend » : il a
@@ -367,16 +367,53 @@ function App() {
 
     // « Maquette offerte pour ton app » retiré le 27/11/2026 : la maquette ne s'annonce plus comme un cadeau, elle se
     // propose à l'appel (plan de la nouvelle page d'accueil, validé par Noé).
-    const MESSAGES = ['Parlons de ton idée d’app']
+    // 02/12/2026 (Noé : « s'il est sur ordi il a plusieurs onglets, que ça l'interpelle ») : le titre change au bout
+    // de 10 secondes (une minute avant : la personne était déjà loin), deux messages alternent toutes les 3 secondes
+    // pour que l'onglet bouge, et l'icône porte un point rouge, comme une messagerie. Pas de faux « (1) » dans le
+    // titre : on n'annonce pas un message qui n'existe pas. Pas de « app » ni « appli » (règle des textes).
+    const MESSAGES = ['Ton idée t’attend', '30 min offertes avec Noé']
+    const DELAI = 10000
+    const CADENCE = 3000
     let vraiTitre = document.title
     let depart = null
     let alternance = null
+
+    // L'icône avec son point rouge est dessinée une fois, à partir de la vraie icône ; si le dessin échoue
+    // (image pas chargée, navigateur qui refuse), l'icône reste telle quelle et seul le titre change.
+    const lienIcone = document.querySelector('link[rel="icon"]')
+    const vraieIcone = lienIcone ? lienIcone.getAttribute('href') : null
+    let iconePoint = null
+    if (lienIcone && vraieIcone) {
+      const img = new Image()
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas')
+          c.width = 64
+          c.height = 64
+          const g = c.getContext('2d')
+          g.drawImage(img, 0, 0, 64, 64)
+          g.beginPath()
+          g.arc(51, 13, 13, 0, Math.PI * 2)
+          g.fillStyle = '#ffffff'
+          g.fill()
+          g.beginPath()
+          g.arc(51, 13, 10, 0, Math.PI * 2)
+          g.fillStyle = '#ff3b30'
+          g.fill()
+          iconePoint = c.toDataURL('image/png')
+          if (alternance) lienIcone.setAttribute('href', iconePoint)
+        } catch { /* l'icône reste la vraie */ }
+      }
+      img.src = vraieIcone
+    }
+    const poserIcone = (href) => { if (lienIcone && href) lienIcone.setAttribute('href', href) }
 
     const arreter = () => {
       clearTimeout(depart)
       clearInterval(alternance)
       depart = null
       alternance = null
+      poserIcone(vraieIcone)
     }
 
     const auChangement = () => {
@@ -385,11 +422,12 @@ function App() {
         depart = setTimeout(() => {
           let i = 0
           document.title = MESSAGES[i]
+          poserIcone(iconePoint)
           alternance = setInterval(() => {
             i = (i + 1) % MESSAGES.length
             document.title = MESSAGES[i]
-          }, 60000)
-        }, 60000)
+          }, CADENCE)
+        }, DELAI)
       } else {
         arreter()
         document.title = vraiTitre
