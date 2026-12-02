@@ -180,6 +180,8 @@ Pas encore aligné :
 En haut de l'accueil, un film de 59 secondes en motion design (voix off à la troisième personne et bruitages,
 pas de musique : Noé a écouté deux essais avec un fond musical le 02/12/2026 et a gardé la version sans). C'est le
 film v12, en ligne depuis le 2 décembre 2026 ; il finit sur « Réserve ton appel gratuit, juste en dessous. ».
+La phrase « Regarde la vidéo avant de réserver ton appel. », entre la vidéo et le bouton, est retirée le 02/12/2026
+(Noé) : le film amène lui-même au bouton. Sur ordinateur le bouton reste au-dessus de la vidéo.
 Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
 Fichiers : `public/assets/videos/hero-v12-1080.mp4` (ordinateur), `hero-v12-720.mp4` (mobile,
 connexion lente, économiseur de données) et la miniature `hero-v12-miniature.webp` (et `-960`), une image du film.

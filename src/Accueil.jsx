@@ -435,10 +435,10 @@ export default function Accueil() {
             Tu connais ton métier. <span className="at-hero-sous-suite">On en fait une nouvelle source de revenus.</span>
           </p>
 
-          {/* L'ORDRE DÉPEND DE L'ÉCRAN (Noé, 26/11/2026, en vue de la vidéo où il parle face caméra) : sur téléphone,
-              la vidéo, puis « Regarde la vidéo avant de réserver ton appel. », puis le bouton, pour qu'on regarde
-              avant de réserver ; sur ordinateur, le bouton reste au-dessus de la vidéo (« laissé ici »), la phrase
-              sous la vidéo. Le bouton n'est jamais bloqué tant que la vidéo n'est pas vue.
+          {/* L'ORDRE DÉPEND DE L'ÉCRAN (Noé, 26/11/2026) : sur téléphone, la vidéo puis le bouton ; sur ordinateur, le
+              bouton reste au-dessus de la vidéo (« laissé ici »). La phrase « Regarde la vidéo avant de réserver ton
+              appel. » est retirée le 02/12/2026 (Noé : « enlève-la ») : le film v12 finit lui-même sur « Réserve ton
+              appel gratuit, juste en dessous », et la phrase se lisait comme une condition avant le bouton.
               LE BOUTON dit « Réserver mon appel gratuit » : « audit » ne parle pas à tout le monde (Noé), et
               « appel gratuit » dit ce qu'il réserve et ce que ça coûte. Avant : « J'ai une idée d'application ». */}
           <div className="at-hero-bas">
@@ -451,7 +451,6 @@ export default function Accueil() {
                 reste léger ; le million est sous « Mes réalisations », à côté de « +20 applications ». */}
           </div>
 
-          <p className="at-hero-avant text-grey text-[0.9rem] md:text-[0.95rem]">Regarde la vidéo avant de réserver ton appel.</p>
           <div className="at-hero-film"><HeroVideo unSeulPassage /></div>
           </div>
         </div>
