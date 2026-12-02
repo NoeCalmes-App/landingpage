@@ -135,7 +135,9 @@ const ETAPES = [
   },
   {
     titre: 'Le lancement',
-    texte: "En ligne sur internet, ou sur l'App\u00a0Store et Google\u00a0Play. 30\u00a0jours de corrections compris.",
+    // Noé, 02/12/2026 : le téléchargement d'abord (c'est ce que sa cible a en tête), puis internet, puis les deux,
+    // comme la réponse « Application à télécharger, ou sur internet ? » de la FAQ.
+    texte: "Sur l'App\u00a0Store et Google\u00a0Play, sur internet, ou les deux. 30\u00a0jours de corrections compris.",
     schema: (
       <div className="at-sc">
         <div className="at-sc-lancement">
