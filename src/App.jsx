@@ -98,7 +98,9 @@ const META_HOME = {
   // clients, avec le délai de l'accueil. Même texte dans index.html (title, description, og, twitter).
   // Avant : « Application mobile & web qui génère des revenus » et « Je transforme ton idée en application qui
   // rapporte vraiment… ». Le titre du haut de page (Accueil.jsx) n'a pas changé : c'est l'accroche de Noé.
-  title: 'Ton application mobile ou web, vue avant de payer | Noé Calmes',
+  // 02/12/2026 (Noé : « mets Noé Calmes en premier, pour qu'on se souvienne de moi ») : le nom d'abord, puis ce qu'il
+  // fait, avec les mots que les gens tapent. Avant : « Ton application mobile ou web, vue avant de payer | Noé Calmes ».
+  title: "Noé Calmes | Création d'application mobile et web",
   description: "Tu as déjà ton activité et tes clients ? En 1 à 2 mois, ton application est en ligne, et tu la vois avant de payer. Réserve un appel gratuit de 30 minutes.",
 }
 
