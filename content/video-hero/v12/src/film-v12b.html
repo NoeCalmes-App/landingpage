@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Film v12, montage 2</title>
+<style>
+
+@font-face { font-family: 'PJS'; font-weight: 500; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 600; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 700; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 800; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'LBV'; font-style: italic; font-weight: 400 700; src: url('node_modules/@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-italic.woff2') format('woff2-variations'); }
+:root { --paper: #fffefc; --ink: #033475; --violet: #665dff; --grey: #4b4b4b; --muted: #5d6b86; --soft: #8a94ab; --hair: #eeedf8; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'PJS', sans-serif; font-weight: 800; }
+#stage * { box-sizing: border-box; }
+.grp { position: absolute; inset: 0; transform-origin: 960px 540px; }
+/* texte : mêmes réglages que le film v11 */
+.t { position: absolute; white-space: nowrap; letter-spacing: -0.045em; line-height: 1.08; }
+.t.s { font-weight: 700; letter-spacing: -0.025em; }
+.ctr { left: 0; width: 1920px; text-align: center; }
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.16em 0.05em 0.24em; margin: -0.16em -0.05em -0.24em; }
+.wi { display: inline-block; transform-origin: 0% 100%; }
+.sp { display: inline-block; width: 0.25em; }
+.ser { font-family: 'LBV', serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+.grad { background-image: linear-gradient(90deg, #6760ff, #7b73ef, #9e94ff); -webkit-background-clip: text; background-clip: text; color: transparent; background-repeat: no-repeat; }
+.gradl { background-image: linear-gradient(90deg, #a59fff, #ccd2ff); -webkit-background-clip: text; background-clip: text; color: transparent; background-repeat: no-repeat; }
+.ul { position: absolute; background: #3428cc; opacity: 0.9; border-radius: 0.12em; clip-path: inset(0 100% 0 0); }
+.nt .ul { background: #665dff; }
+#gW1 .ser, #gW2 .ser { color: var(--grey); }
+#gW1 .s, #gW2 .s { color: var(--muted); }
+#gV1, #gV2 { color: #fffefc; }
+#gV1 .s, #gV2 .s { color: rgba(255,254,252,.9); }
+#gN { color: #fffefc; }
+#gN .s { color: #ccd2ff; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* fonds */
+#bgP { position: absolute; inset: 0; background: var(--paper); }
+.blob { position: absolute; left: 0; top: 0; border-radius: 50%; }
+#bA { width: 1800px; height: 1150px; background: radial-gradient(closest-side, rgba(204,210,255,.5), rgba(236,234,254,0)); }
+#bB { width: 1400px; height: 950px; background: radial-gradient(closest-side, rgba(236,234,254,.95), rgba(236,234,254,0)); }
+#bgV { position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; background: radial-gradient(1300px 820px at 50% 42%, #7b73ff 0%, #665dff 52%, #5449e8 100%); }
+#vGlow { position: absolute; left: 0; top: 0; width: 1500px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+#bgN { position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; background: radial-gradient(1200px 780px at 50% 40%, #1b2675 0%, #0d1548 56%, #090f33 100%); }
+#irisP { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2.5px rgba(102,93,255,.5); }
+/* tuiles d'applications */
+.tile { position: absolute; left: 0; top: 0; width: 122px; height: 122px; margin: -61px 0 0 -61px; border-radius: 33px; transform-origin: 50% 50%; }
+.tile .f { position: absolute; inset: 0; border-radius: 33px; display: grid; place-items: center; }
+.tile .f svg { width: 60px; height: 60px; }
+.f.vi { background: linear-gradient(140deg, #8f88ff, #665dff); color: #fff; box-shadow: 0 18px 40px rgba(102,93,255,.30); }
+.f.wh { background: #fffefc; color: #665dff; box-shadow: 0 20px 44px rgba(26,14,130,.30); }
+.f.wl { background: #fff; color: #665dff; border: 3px solid #dcd9fb; box-shadow: 0 18px 40px rgba(3,52,117,.12); }
+.f.li { background: #e6e3ff; color: #7f76f5; }
+.f.gh { background: rgba(255,255,255,.15); color: rgba(255,255,255,.5); }
+.f.da { border: 5px dashed #b3adff; background: rgba(102,93,255,.06); color: #8f86ff; }
+.f.dw { border: 5px dashed rgba(255,255,255,.6); color: rgba(255,255,255,.7); }
+.shine { position: absolute; top: -30%; left: 0; width: 60px; height: 160%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+/* téléphone du film v11 */
+.phone { position: absolute; width: 312px; height: 652px; margin: -326px 0 0 -156px; border-radius: 52px; background: #0e1016; padding: 10px; box-shadow: 0 60px 110px rgba(3,20,60,.34), 0 12px 26px rgba(3,20,60,.2); transform-origin: 50% 50%; }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 42px; background: #fffefc; overflow: hidden; color: var(--ink); }
+.island { position: absolute; left: 100px; top: 11px; width: 92px; height: 26px; border-radius: 13px; background: #0e1016; z-index: 5; }
+.clock { position: absolute; left: 28px; top: 15px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; z-index: 5; color: #fff; }
+.layer { position: absolute; inset: 0; }
+.home { background: linear-gradient(170deg, #1f2a7c, #0d1548 60%, #141d5e); }
+.hicon { position: absolute; width: 54px; height: 54px; border-radius: 15px; }
+.hlabel { position: absolute; width: 70px; text-align: center; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.85); letter-spacing: 0; }
+.bland { background: #f4f5f7; color: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 400; transform-origin: 0 0; }
+.bland .hdr { position: absolute; left: 0; top: 0; width: 100%; height: 96px; background: #2f6fed; }
+.bland .hdr b { position: absolute; left: 20px; top: 56px; font-size: 19px; color: #fff; font-weight: 700; letter-spacing: 0; }
+.bland .rw { position: absolute; left: 16px; width: 260px; height: 54px; background: #fff; border: 1px solid #d8dbe0; }
+.bland .rw i { position: absolute; left: 12px; top: 13px; width: 26px; height: 26px; background: #c9ced6; }
+.bland .rw s { position: absolute; left: 50px; top: 15px; height: 9px; width: 150px; background: #c9ced6; }
+.bland .rw u { position: absolute; left: 50px; top: 31px; height: 7px; width: 96px; background: #e0e3e8; }
+.bland .btn { position: absolute; left: 16px; top: 520px; width: 260px; height: 46px; background: #2f6fed; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.sweep { position: absolute; left: -10px; width: calc(100% + 20px); height: 6px; border-radius: 3px; background: linear-gradient(90deg, #9e94ff, #665dff, #9e94ff); box-shadow: 0 0 28px 8px rgba(102,93,255,.55); z-index: 6; }
+.touch { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(255,255,255,.4); border: 4px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,.35); z-index: 9; }
+.dark { position: absolute; inset: 0; background: #05060a; z-index: 8; }
+/* coches */
+.ck { position: absolute; display: flex; align-items: center; gap: 26px; white-space: nowrap; font-weight: 800; letter-spacing: -0.035em; transform-origin: 0 50%; }
+.ck i { flex: none; border-radius: 50%; background: #fffefc; display: grid; place-items: center; box-shadow: 0 14px 30px rgba(26,14,130,.28); }
+.ck svg { fill: none; stroke: #665dff; stroke-linecap: round; stroke-linejoin: round; }
+/* jours et mois (monde bleu nuit) */
+.day { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: 0; }
+.mon { position: absolute; left: 0; top: 0; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 20px; display: grid; place-items: center; font-size: 28px; font-weight: 800; letter-spacing: 0; }
+.day .f, .mon .f { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; }
+.f.d0 { border: 3px solid rgba(204,210,255,.35); color: #8f97c9; }
+.f.d1 { background: #665dff; color: #fff; box-shadow: 0 0 0 7px rgba(102,93,255,.25), 0 12px 28px rgba(102,93,255,.45); }
+/* réseau */
+.node { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #fff; border: 3px solid #dcd9fb; display: grid; place-items: center; color: #8f86ff; box-shadow: 0 12px 28px rgba(3,52,117,.10); }
+.node svg { width: 40px; height: 40px; }
+/* photo de Noé */
+.av { position: absolute; left: 0; top: 0; width: 330px; height: 330px; margin: -165px 0 0 -165px; transform-origin: 50% 50%; }
+.av img { position: absolute; left: 22px; top: 22px; width: 286px; height: 286px; border-radius: 50%; display: block; }
+.av svg { position: absolute; inset: 0; overflow: visible; }
+.abs { position: absolute; left: 0; top: 0; }
+/* pastilles (film v11) */
+.pl { display: flex; align-items: center; gap: 24px; padding: 20px 50px 20px 22px; border-radius: 999px; background: #fff; border: 3px solid #e4e2f6; box-shadow: 0 18px 40px rgba(3,52,117,.12); font-size: 64px; letter-spacing: -0.035em; white-space: nowrap; transform-origin: 50% 50%; flex: none; }
+.pl i { width: 92px; height: 92px; border-radius: 50%; background: #eceafe; color: #665dff; display: grid; place-items: center; flex: none; }
+.pl i svg { width: 48px; height: 48px; stroke-width: 2.3; }
+.plv { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: 16px 38px 16px 18px; border-radius: 999px; white-space: nowrap; font-size: 46px; font-weight: 700; letter-spacing: -0.02em; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.3); color: #fffefc; transform-origin: 0 50%; }
+.plv i { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+.plv i svg { width: 34px; height: 34px; stroke-width: 2.4; }
+.plv b { display: inline-block; min-width: 1.25em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+#arr { display: grid; place-items: center; }
+
+/* ================= Montage 2 ================= */
+#silk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#grain { position: absolute; inset: 0; opacity: .045; mix-blend-mode: overlay; pointer-events: none; z-index: 50; }
+.act { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 46%; }
+.cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 960px 540px; }
+.o3 { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+#aP .ser { color: var(--grey); } #aP .s { color: var(--muted); } #aP2 .ser { color: var(--grey); } #aP2 .s { color: var(--muted); }
+#aV, #aV2, #aN { color: #fffefc; }
+#aV .s, #aV2 .s { color: rgba(255,254,252,.9); } #aN .s { color: #ccd2ff; }
+#aN .ul { background: #665dff; }
+/* tuile en relief : face brillante + tranche (ombre nette décalée) + ombre portée */
+.tile3 { position: absolute; left: 0; top: 0; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 42px; --ex: 0px; --ey: 0px; --edge: #a9a3f0; --edge2: #c4bff8; --sh: rgba(40,30,150,.26);
+  box-shadow: calc(var(--ex) * .5) calc(var(--ey) * .5) 0 0 var(--edge2), var(--ex) var(--ey) 0 0 var(--edge), calc(var(--ex) * 3) calc(var(--ey) * 2 + 30px) 46px var(--sh); }
+.t3f { position: absolute; inset: 0; border-radius: 42px; display: grid; place-items: center; overflow: hidden; }
+.t3f svg { width: 78px; height: 78px; stroke-width: 2; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.t3f .gloss { position: absolute; left: 0; top: 0; width: 100%; height: 54%; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0)); border-radius: 42px 42px 60% 60% / 42px 42px 24% 24%; pointer-events: none; }
+.t3f.vi { background: linear-gradient(150deg, #9a93ff 0%, #6c63ff 55%, #5146e6 100%); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.24); }
+.t3f.wh { background: linear-gradient(160deg, #ffffff 0%, #f1efff 100%); color: #665dff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.9); }
+.t3f.dk { background: linear-gradient(160deg, #5a50ea, #4a3fdc); color: rgba(255,255,255,.38); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
+.t3f.dk .gloss { opacity: .2; }
+.t3f.li { background: linear-gradient(160deg, #f4f2ff, #dedaff); color: #7a71f2; box-shadow: inset 0 0 0 2px #fff; }
+.t3f.da { background: rgba(102,93,255,.07); border: 5px dashed #a59fff; color: #8f86ff; } .t3f.da .gloss { display: none; }
+.t3f.dw { background: rgba(255,255,255,.08); border: 5px dashed rgba(255,255,255,.65); } .t3f.dw .gloss { display: none; }
+#aV .tile3, #aV2 .tile3 { --edge: #3a2fc4; --edge2: #cfcbfa; --sh: rgba(20,10,110,.40); }
+.tile3.flat { box-shadow: none; }
+/* téléphone : cadre titane fin, bord noir fin, dessiné à sa taille finale (le texte reste net) */
+.phone3 { position: absolute; left: 0; top: 0; width: 400px; height: 830px; margin: -415px 0 0 -200px; border-radius: 70px; --ex: 0px; --ey: 0px;
+  background: linear-gradient(135deg, #f1efea 0%, #b3b1ac 20%, #f6f4ef 46%, #9c9a95 74%, #dedcd7 100%);
+  box-shadow: calc(var(--ex) * .5) calc(var(--ey) * .5) 0 0 #cfcdc8, var(--ex) var(--ey) 0 0 #8a8883, calc(var(--ex) * 4) calc(var(--ey) * 3 + 60px) 110px rgba(16,10,90,.36), 0 14px 30px rgba(16,10,90,.16); }
+.phone3::before { content: ''; position: absolute; left: -4px; top: 178px; width: 5px; height: 34px; border-radius: 3px 0 0 3px; background: #a5a39e; box-shadow: 0 62px 0 #a5a39e, 0 124px 0 #a5a39e; }
+.phone3::after { content: ''; position: absolute; right: -4px; top: 250px; width: 5px; height: 100px; border-radius: 0 3px 3px 0; background: #a5a39e; }
+.p3b { position: absolute; inset: 5px; border-radius: 65px; background: #06070b; padding: 9px; box-shadow: inset 0 0 0 1.5px #23252d; }
+.p3s { position: relative; width: 100%; height: 100%; border-radius: 56px; background: #05060d; overflow: hidden; color: var(--ink); }
+.p3isl { position: absolute; left: 50%; top: 13px; width: 116px; height: 33px; margin-left: -58px; border-radius: 17px; background: #05060a; z-index: 9; }
+.p3gl { position: absolute; inset: 0; z-index: 10; background: linear-gradient(120deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 36%); pointer-events: none; }
+.p3dark { position: absolute; inset: 0; background: #05060a; z-index: 8; opacity: 0; }
+.scr3 { position: absolute; inset: 0; }
+.stb { position: absolute; left: 0; top: 0; width: 100%; height: 56px; z-index: 5; font-family: 'PJS', sans-serif; }
+.stb b { position: absolute; left: 38px; top: 18px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.stb .sg { position: absolute; right: 74px; top: 24px; width: 5px; height: 6px; border-radius: 1.5px; background: currentColor; box-shadow: 8px -3px 0 0 currentColor, 8px 0 0 0 currentColor, 16px -6px 0 0 currentColor, 16px 0 0 0 currentColor, 16px -3px 0 0 currentColor; }
+.stb .bt { position: absolute; right: 30px; top: 19px; width: 30px; height: 15px; border-radius: 5px; border: 2px solid currentColor; opacity: .9; }
+.stb .bt::after { content: ''; position: absolute; left: 2px; top: 2px; width: 17px; height: 7px; border-radius: 2px; background: currentColor; }
+/* écrans */
+.appS { background: #fbfbfe; color: var(--ink); transform-origin: 0 0; }
+.appS .aTi { position: absolute; left: 28px; top: 74px; font-size: 42px; letter-spacing: -0.04em; }
+.appS .aSe { position: absolute; left: 24px; top: 140px; width: 324px; height: 54px; border-radius: 18px; background: #f0effa; color: #9299b5; display: flex; align-items: center; gap: 12px; padding-left: 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.appS .aHe { position: absolute; left: 24px; top: 214px; width: 324px; height: 164px; border-radius: 28px; background: linear-gradient(135deg, #9a93ff, #5d53f0); box-shadow: 0 16px 30px rgba(93,83,240,.30); }
+.appS .aHe s { position: absolute; left: 24px; top: 30px; width: 170px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.95); }
+.appS .aHe u { position: absolute; left: 24px; top: 60px; width: 110px; height: 12px; border-radius: 6px; background: rgba(255,255,255,.55); }
+.appS .aHe b { position: absolute; left: 24px; top: 104px; width: 116px; height: 38px; border-radius: 19px; background: #fff; }
+.appS .aR { position: absolute; left: 24px; width: 324px; height: 86px; background: #fff; border: 1.5px solid #eeedf8; border-radius: 24px; box-shadow: 0 8px 18px rgba(60,50,160,.06); }
+.appS .aR i { position: absolute; left: 16px; top: 16px; width: 52px; height: 52px; background: #eceafe; color: #665dff; border-radius: 16px; display: grid; place-items: center; }
+.appS .aR s { position: absolute; left: 84px; top: 26px; height: 13px; background: #033475; opacity: .82; border-radius: 7px; }
+.appS .aR u { position: absolute; left: 84px; top: 50px; height: 10px; background: #c7cbe0; border-radius: 5px; }
+.appS .aT { position: absolute; left: 0; bottom: 0; width: 100%; height: 92px; background: #fff; border-top: 1.5px solid #eeedf8; display: flex; justify-content: space-around; align-items: flex-start; padding: 16px 26px 0; color: #b6bbd2; }
+.appS .aT i { display: grid; place-items: center; } .appS .aT i.on { color: #665dff; }
+.homeS { background: radial-gradient(circle at 28% 18%, #6e66ff 0%, #2b2fa8 42%, #0b0f45 100%); }
+.hI { position: absolute; width: 68px; height: 68px; border-radius: 19px; background: linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,.14)); }
+.hI.app { background: #fffefc; opacity: 1; display: grid; place-items: center; color: #665dff; box-shadow: 0 8px 18px rgba(0,0,30,.3); }
+.hI.app div { position: absolute; inset: 0; border-radius: 19px; background: #6c72a8; opacity: 0; }
+.hL { position: absolute; width: 84px; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: 0; }
+.hDock { position: absolute; left: 18px; bottom: 20px; width: 336px; height: 92px; border-radius: 30px; background: rgba(255,255,255,.18); display: flex; justify-content: space-around; align-items: center; padding: 0 8px; }
+.hDock i { width: 62px; height: 62px; border-radius: 17px; background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(255,255,255,.20)); }
+.touch3 { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(255,255,255,.42); border: 5px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,.35); z-index: 7; }
+.sweep3 { position: absolute; left: -10px; width: calc(100% + 20px); height: 8px; border-radius: 4px; background: linear-gradient(90deg, #9e94ff, #fff, #9e94ff); box-shadow: 0 0 34px 12px rgba(150,140,255,.7); z-index: 6; }
+.scr3 { position: absolute; inset: 0; }
+/* verre */
+.glassW { position: absolute; left: 0; top: 0; border-radius: 40px; background: rgba(255,255,255,.82); border: 2px solid #fff; box-shadow: 0 46px 100px rgba(70,58,190,.20), 0 10px 26px rgba(70,58,190,.10); }
+.glassV { position: absolute; left: 0; top: 0; border-radius: 40px; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.10)); border: 2px solid rgba(255,255,255,.38); box-shadow: 0 46px 100px rgba(20,10,110,.34); }
+.glassN { position: absolute; left: 0; top: 0; border-radius: 40px; background: linear-gradient(160deg, rgba(120,116,255,.20), rgba(120,116,255,.07)); border: 2px solid rgba(165,159,255,.38); box-shadow: 0 46px 100px rgba(0,0,20,.5); }
+/* reprise actes 4-6 */
+#aP2 .ser { color: var(--grey); } #aP2 .s { color: var(--muted); }
+.f.vi { background: linear-gradient(150deg, #9a93ff 0%, #6c63ff 55%, #5146e6 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.24), 0 22px 44px rgba(80,68,220,.34); }
+.f.li { background: linear-gradient(160deg, #f4f2ff, #dedaff); color: #7a71f2; box-shadow: inset 0 0 0 2px #fff, 0 12px 26px rgba(80,68,220,.12); }
+.f.wh { background: linear-gradient(160deg, #ffffff, #f1efff); box-shadow: inset 0 0 0 2px #fff, 0 22px 46px rgba(20,10,110,.34); }
+.node { box-shadow: 0 14px 30px rgba(80,68,220,.16); }
+.monL { position: absolute; left: 0; top: 0; width: 212px; height: 88px; margin: -44px 0 0 -106px; border-radius: 26px; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.monL .f { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; }
+#cta6 { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; padding: 20px 22px 20px 48px; border-radius: 999px; background: #fffefc; color: #5146e6; font-size: 64px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; box-shadow: 0 24px 54px rgba(26,14,130,.34); }
+#cta6 i { width: 88px; height: 88px; border-radius: 50%; background: #665dff; color: #fff; display: grid; place-items: center; overflow: hidden; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="build" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.5l-5.2 2.9L8 13.6l-4.4-4 5.9-.7z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  </defs>
+</svg>
+<div id="stage">
+  <canvas id="silk" width="320" height="180"></canvas>
+  <div class="act" id="aP"><div class="cam" id="cP"></div></div>
+  <div class="act" id="aV"><div class="cam" id="cV"></div></div>
+  <div class="act" id="aN"><div class="cam" id="cN"></div></div>
+  <div class="act" id="aP2"><div class="cam" id="cP2"></div></div>
+  <div class="act" id="aV2"><div class="cam" id="cV2"></div></div>
+</div>
+<script>window.__CUES = window.__CUES || {}; window.__VOIX = {"s": {"1": 0.2, "2": 2.56, "3": 3.8, "4": 5.365, "5": 6.42, "6": 10.79, "7": 12.76, "8": 14.29, "9": 17.7, "10": 20.52, "11": 23.455, "12": 26.22, "13": 27.085, "14": 30.93, "15": 32.2, "16": 33.245, "17": 34.94, "18": 37.46, "19": 40.805, "20": 43.475, "21": 44.815, "22": 46.53, "23": 47.36, "24": 48.7, "25": 50.79, "26": 53.41, "27": 54.905}, "e": {"1": 2.29, "2": 3.52, "3": 5.11, "4": 6.42, "5": 10.52, "6": 12.56, "7": 13.88, "8": 17.4, "9": 20.16, "10": 23.0, "11": 25.92, "12": 26.78, "13": 30.62, "14": 31.86, "15": 33.06, "16": 34.56, "17": 37.34, "18": 40.36, "19": 43.18, "20": 44.62, "21": 46.16, "22": 47.08, "23": 48.32, "24": 50.62, "25": 53.12, "26": 54.7, "27": 56.96}, "mots": {"1": [["si", 0.2, 0.375], ["tu", 0.395, 0.5], ["es", 0.5, 0.6], ["là", 0.6, 0.755], ["c", 0.98, 1.04], ["est", 1.04, 1.06], ["que", 1.06, 1.16], ["tu", 1.16, 1.26], ["as", 1.26, 1.38], ["une", 1.38, 1.52], ["idée", 1.52, 1.72], ["d", 1.72, 1.82], ["application", 1.82, 2.29]], "2": [["et", 2.56, 2.62], ["pour", 2.62, 2.8], ["toi", 2.8, 2.96], ["la", 3.22, 3.32], ["suite", 3.32, 3.52]], "3": [["c", 3.8, 3.86], ["est", 3.86, 3.9], ["de", 3.9, 3.98], ["trouver", 3.98, 4.2], ["un", 4.2, 4.36], ["bon", 4.36, 4.54], ["développeur", 4.54, 5.11]], "4": [["ce", 5.365, 5.5], ["qu", 5.5, 5.58], ["on", 5.58, 5.64], ["te", 5.645, 5.74], ["dit", 5.74, 5.84], ["pas", 5.84, 6.04], ["c", 6.22, 6.3], ["est", 6.3, 6.34], ["qu", 6.34, 6.42]], "5": [["une", 6.42, 6.48], ["application", 6.48, 6.82], ["sur", 6.82, 7.1], ["deux", 7.1, 7.32], ["un", 7.48, 7.6], ["an", 7.6, 7.72], ["après", 7.72, 7.9], ["sa", 7.9, 8.08], ["sortie", 8.08, 8.38], ["génère", 8.68, 8.92], ["moins", 8.92, 9.12], ["de", 9.12, 9.3], ["70", 9.3, 10.1], ["par", 10.1, 10.3], ["mois", 10.3, 10.52]], "6": [["pourtant", 10.79, 11.06], ["quasiment", 11.275, 11.54], ["toutes", 11.54, 11.76], ["sont", 11.76, 11.98], ["bien", 11.98, 12.14], ["développées", 12.14, 12.56]], "7": [["aucun", 12.76, 13.02], ["bug", 13.02, 13.2], ["tout", 13.56, 13.6], ["marche", 13.6, 13.88]], "8": [["le", 14.29, 14.42], ["problème", 14.42, 14.72], ["ce", 14.96, 15.1], ["n", 15.1, 15.18], ["est", 15.18, 15.2], ["pas", 15.2, 15.32], ["le", 15.32, 15.4], ["code", 15.46, 15.64], ["et", 15.94, 16.02], ["souvent", 16.02, 16.34], ["ce", 16.54, 16.68], ["n", 16.68, 16.76], ["est", 16.76, 16.78], ["même", 16.78, 16.92], ["pas", 16.92, 17.14], ["l", 17.14, 17.26], ["idée", 17.26, 17.4]], "9": [["c", 17.7, 17.78], ["est", 17.78, 17.82], ["que", 17.82, 17.9], ["les", 17.9, 18.04], ["gens", 18.04, 18.16], ["les", 18.16, 18.26], ["ouvrent", 18.26, 18.62], ["une", 18.62, 18.82], ["fois", 18.82, 19.1], ["et", 19.41, 19.56], ["plus", 19.56, 19.86], ["jamais", 19.86, 20.16]], "10": [["et", 20.52, 20.62], ["un", 20.62, 20.74], ["utilisateur", 20.74, 21.26], ["qui", 21.26, 21.46], ["ne", 21.46, 21.58], ["revient", 21.58, 21.84], ["pas", 21.84, 22.1], ["ne", 22.245, 22.36], ["paiera", 22.36, 22.6], ["jamais", 22.6, 23.0]], "11": [["un", 23.455, 23.54], ["développeur", 23.54, 24.1], ["tu", 24.23, 24.3], ["lui", 24.3, 24.38], ["demandes", 24.38, 24.66], ["une", 24.66, 24.78], ["application", 24.78, 25.12], ["il", 25.42, 25.5], ["te", 25.5, 25.58], ["la", 25.58, 25.72], ["code", 25.72, 25.92]], "12": [["c", 26.22, 26.3], ["est", 26.3, 26.32], ["son", 26.32, 26.46], ["métier", 26.46, 26.78]], "13": [["mais", 27.085, 27.2], ["des", 27.2, 27.34], ["utilisateurs", 27.34, 27.94], ["qui", 27.94, 28.14], ["reviennent", 28.14, 28.44], ["chaque", 28.44, 28.64], ["jour", 28.64, 28.92], ["et", 28.92, 29.1], ["qui", 29.1, 29.18], ["paient", 29.18, 29.32], ["chaque", 29.32, 29.56], ["mois", 29.56, 29.82], ["pendant", 29.82, 30.06], ["des", 30.06, 30.34], ["années", 30.34, 30.62]], "14": [["c", 30.93, 31.04], ["est", 31.04, 31.06], ["un", 31.06, 31.2], ["autre", 31.2, 31.48], ["métier", 31.48, 31.86]], "15": [["c", 32.2, 32.28], ["est", 32.28, 32.32], ["celui", 32.32, 32.5], ["de", 32.5, 32.74], ["noé", 32.74, 33.06]], "16": [["il", 33.245, 33.34], ["a", 33.34, 33.44], ["créé", 33.44, 33.66], ["plus", 33.66, 33.8], ["de", 33.8, 33.94], ["20", 33.94, 34.2], ["applications", 34.2, 34.56]], "17": [["l", 34.94, 35.04], ["une", 35.04, 35.12], ["d", 35.12, 35.26], ["elles", 35.26, 35.34], ["dépasse", 35.34, 35.66], ["aujourd", 35.66, 35.78], ["hui", 35.78, 36.04], ["un", 36.04, 36.22], ["million", 36.22, 36.52], ["de", 36.52, 36.7], ["téléchargements", 36.7, 37.34]], "18": [["et", 37.46, 37.54], ["rapporte", 37.54, 37.845], ["plus", 37.86, 38.08], ["de", 38.08, 38.2], ["40", 38.2, 38.52], ["000", 38.52, 38.82], ["euros", 38.82, 38.98], ["chaque", 38.98, 39.26], ["mois", 39.26, 39.58], ["à", 39.715, 39.8], ["son", 39.8, 39.92], ["fondateur", 39.92, 40.36]], "19": [["et", 40.805, 40.9], ["si", 40.9, 41.12], ["ton", 41.12, 41.26], ["idée", 41.26, 41.5], ["vient", 41.5, 41.74], ["de", 41.74, 41.84], ["ton", 41.84, 41.96], ["métier", 41.96, 42.3], ["c", 42.56, 42.64], ["est", 42.64, 42.67], ["encore", 42.72, 42.9], ["mieux", 42.9, 43.18]], "20": [["tu", 43.475, 43.54], ["as", 43.54, 43.66], ["sûrement", 43.66, 43.86], ["déjà", 43.86, 44.12], ["un", 44.12, 44.3], ["réseau", 44.3, 44.62]], "21": [["il", 44.815, 44.9], ["ne", 44.9, 45.035], ["te", 45.045, 45.12], ["manque", 45.12, 45.24], ["plus", 45.24, 45.52], ["que", 45.52, 45.64], ["l", 45.64, 45.74], ["application", 45.74, 46.16]], "22": [["tu", 46.53, 46.62], ["veux", 46.62, 46.72], ["son", 46.72, 46.88], ["avis", 46.88, 47.08]], "23": [["il", 47.36, 47.46], ["t", 47.46, 47.58], ["offre", 47.58, 47.76], ["30", 47.76, 48.08], ["minutes", 48.08, 48.32]], "24": [["tu", 48.7, 48.78], ["lui", 48.78, 48.88], ["expliques", 48.88, 49.22], ["ton", 49.22, 49.34], ["idée", 49.34, 49.52], ["d", 49.52, 49.64], ["application", 49.64, 50.08], ["avec", 50.08, 50.24], ["tes", 50.24, 50.48], ["mots", 50.48, 50.62]], "25": [["et", 50.79, 50.86], ["tu", 50.86, 51.0], ["repars", 51.0, 51.24], ["avec", 51.24, 51.42], ["ses", 51.42, 51.62], ["conseils", 51.62, 52.08], ["et", 52.21, 52.28], ["une", 52.28, 52.42], ["fourchette", 52.42, 52.72], ["de", 52.72, 52.92], ["prix", 52.925, 53.12]], "26": [["il", 53.41, 53.5], ["ne", 53.5, 53.64], ["prend", 53.64, 53.8], ["qu", 53.8, 53.96], ["un", 53.96, 54.06], ["projet", 54.06, 54.3], ["par", 54.3, 54.5], ["mois", 54.5, 54.7]], "27": [["réserve", 54.905, 55.28], ["ton", 55.28, 55.42], ["appel", 55.42, 55.62], ["gratuit", 55.62, 56.06], ["juste", 56.245, 56.48], ["en", 56.48, 56.64], ["dessous", 56.64, 56.96]]}, "fin": 56.96};</script>
+<script src="m2/engine.js"></script>
+<script src="m2/a1.js"></script>
+<script src="m2/a2.js"></script>
+<script src="m2/a3.js"></script>
+<script src="m2/a4.js"></script>
+<script src="m2/a5.js"></script>
+<script src="m2/a6.js"></script>
+<script src="m2/run.js"></script>
+</body></html>

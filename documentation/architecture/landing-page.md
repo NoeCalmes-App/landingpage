@@ -175,14 +175,15 @@ Pas encore aligné :
 
 ## Film du hero
 
-Sous le bouton « J'ai une idée d'application » du hero, un film de 26 secondes en motion design
-(voix off et bruitages, pas de musique). Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
-Fichiers : `public/assets/videos/hero-v11-1080.mp4` (ordinateur), `hero-v11-720.mp4` (mobile,
-connexion lente, économiseur de données) et la miniature `hero-v10-miniature.webp` (et `-960`).
-Les sources du film
-(textes, voix, réglages) sont dans `content/video-hero/v11/` (la v11 recale le début sur la voix : « En 2026, »
-quand la voix le dit, puis « un vrai pari. » et les dés ; base et voix dans `v10/`). Pour publier un nouveau montage,
-changer le numéro dans les noms de fichiers (v12…) : le navigateur ne ressert pas l'ancien film en cache.
+En haut de l'accueil, un film de 59 secondes en motion design (voix off à la troisième personne et bruitages,
+pas de musique : Noé a écouté deux essais avec un fond musical le 02/12/2026 et a gardé la version sans). C'est le
+film v12, en ligne depuis le 2 décembre 2026 ; il finit sur « Réserve ton appel gratuit, juste en dessous. ».
+Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
+Fichiers : `public/assets/videos/hero-v12-1080.mp4` (ordinateur), `hero-v12-720.mp4` (mobile,
+connexion lente, économiseur de données) et la miniature `hero-v12-miniature.webp` (et `-960`), une image du film.
+Les sources (textes, scènes, repères de la voix, sons, fabrication) sont dans `content/video-hero/v12/`.
+La voix : ElevenLabs « Victor », modèle Eleven v3 (suivi dans le Projet Claude « landing-page »).
+Pour publier un nouveau montage, changer le numéro dans les noms de fichiers (v13…) : le navigateur ne ressert pas l'ancien film en cache.
 
 Le lecteur reprend celui d'Ikovaline (ikovaline.com), à la demande de Noé :
 

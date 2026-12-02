@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Film v12, montage 2</title>
+<style>
+
+@font-face { font-family: 'PJS'; font-weight: 500; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 600; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 700; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 800; src: url('node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'LBV'; font-style: italic; font-weight: 400 700; src: url('node_modules/@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-italic.woff2') format('woff2-variations'); }
+:root { --paper: #fffefc; --ink: #033475; --violet: #665dff; --grey: #4b4b4b; --muted: #5d6b86; --soft: #8a94ab; --hair: #eeedf8; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'PJS', sans-serif; font-weight: 800; }
+#stage * { box-sizing: border-box; }
+.grp { position: absolute; inset: 0; transform-origin: 960px 540px; }
+/* texte : mêmes réglages que le film v11 */
+.t { position: absolute; white-space: nowrap; letter-spacing: -0.045em; line-height: 1.08; }
+.t.s { font-weight: 700; letter-spacing: -0.025em; }
+.ctr { left: 0; width: 1920px; text-align: center; }
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.16em 0.05em 0.24em; margin: -0.16em -0.05em -0.24em; }
+.wi { display: inline-block; transform-origin: 0% 100%; }
+.sp { display: inline-block; width: 0.25em; }
+.ser { font-family: 'LBV', serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+.grad { background-image: linear-gradient(90deg, #6760ff, #7b73ef, #9e94ff); -webkit-background-clip: text; background-clip: text; color: transparent; background-repeat: no-repeat; }
+.gradl { background-image: linear-gradient(90deg, #a59fff, #ccd2ff); -webkit-background-clip: text; background-clip: text; color: transparent; background-repeat: no-repeat; }
+.ul { position: absolute; background: #3428cc; opacity: 0.9; border-radius: 0.12em; clip-path: inset(0 100% 0 0); }
+.nt .ul { background: #665dff; }
+#gW1 .ser, #gW2 .ser { color: var(--grey); }
+#gW1 .s, #gW2 .s { color: var(--muted); }
+#gV1, #gV2 { color: #fffefc; }
+#gV1 .s, #gV2 .s { color: rgba(255,254,252,.9); }
+#gN { color: #fffefc; }
+#gN .s { color: #ccd2ff; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* fonds */
+#bgP { position: absolute; inset: 0; background: var(--paper); }
+.blob { position: absolute; left: 0; top: 0; border-radius: 50%; }
+#bA { width: 1800px; height: 1150px; background: radial-gradient(closest-side, rgba(204,210,255,.5), rgba(236,234,254,0)); }
+#bB { width: 1400px; height: 950px; background: radial-gradient(closest-side, rgba(236,234,254,.95), rgba(236,234,254,0)); }
+#bgV { position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; background: radial-gradient(1300px 820px at 50% 42%, #7b73ff 0%, #665dff 52%, #5449e8 100%); }
+#vGlow { position: absolute; left: 0; top: 0; width: 1500px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.16), rgba(255,255,255,0)); }
+#bgN { position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; background: radial-gradient(1200px 780px at 50% 40%, #1b2675 0%, #0d1548 56%, #090f33 100%); }
+#irisP { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2.5px rgba(102,93,255,.5); }
+/* tuiles d'applications */
+.tile { position: absolute; left: 0; top: 0; width: 122px; height: 122px; margin: -61px 0 0 -61px; border-radius: 33px; transform-origin: 50% 50%; }
+.tile .f { position: absolute; inset: 0; border-radius: 33px; display: grid; place-items: center; }
+.tile .f svg { width: 60px; height: 60px; }
+.f.vi { background: linear-gradient(140deg, #8f88ff, #665dff); color: #fff; box-shadow: 0 18px 40px rgba(102,93,255,.30); }
+.f.wh { background: #fffefc; color: #665dff; box-shadow: 0 20px 44px rgba(26,14,130,.30); }
+.f.wl { background: #fff; color: #665dff; border: 3px solid #dcd9fb; box-shadow: 0 18px 40px rgba(3,52,117,.12); }
+.f.li { background: #e6e3ff; color: #7f76f5; }
+.f.gh { background: rgba(255,255,255,.15); color: rgba(255,255,255,.5); }
+.f.da { border: 5px dashed #b3adff; background: rgba(102,93,255,.06); color: #8f86ff; }
+.f.dw { border: 5px dashed rgba(255,255,255,.6); color: rgba(255,255,255,.7); }
+.shine { position: absolute; top: -30%; left: 0; width: 60px; height: 160%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+/* téléphone du film v11 */
+.phone { position: absolute; width: 312px; height: 652px; margin: -326px 0 0 -156px; border-radius: 52px; background: #0e1016; padding: 10px; box-shadow: 0 60px 110px rgba(3,20,60,.34), 0 12px 26px rgba(3,20,60,.2); transform-origin: 50% 50%; }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 42px; background: #fffefc; overflow: hidden; color: var(--ink); }
+.island { position: absolute; left: 100px; top: 11px; width: 92px; height: 26px; border-radius: 13px; background: #0e1016; z-index: 5; }
+.clock { position: absolute; left: 28px; top: 15px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; z-index: 5; color: #fff; }
+.layer { position: absolute; inset: 0; }
+.home { background: linear-gradient(170deg, #1f2a7c, #0d1548 60%, #141d5e); }
+.hicon { position: absolute; width: 54px; height: 54px; border-radius: 15px; }
+.hlabel { position: absolute; width: 70px; text-align: center; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.85); letter-spacing: 0; }
+.bland { background: #f4f5f7; color: #222; font-family: Arial, Helvetica, sans-serif; font-weight: 400; transform-origin: 0 0; }
+.bland .hdr { position: absolute; left: 0; top: 0; width: 100%; height: 96px; background: #2f6fed; }
+.bland .hdr b { position: absolute; left: 20px; top: 56px; font-size: 19px; color: #fff; font-weight: 700; letter-spacing: 0; }
+.bland .rw { position: absolute; left: 16px; width: 260px; height: 54px; background: #fff; border: 1px solid #d8dbe0; }
+.bland .rw i { position: absolute; left: 12px; top: 13px; width: 26px; height: 26px; background: #c9ced6; }
+.bland .rw s { position: absolute; left: 50px; top: 15px; height: 9px; width: 150px; background: #c9ced6; }
+.bland .rw u { position: absolute; left: 50px; top: 31px; height: 7px; width: 96px; background: #e0e3e8; }
+.bland .btn { position: absolute; left: 16px; top: 520px; width: 260px; height: 46px; background: #2f6fed; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.sweep { position: absolute; left: -10px; width: calc(100% + 20px); height: 6px; border-radius: 3px; background: linear-gradient(90deg, #9e94ff, #665dff, #9e94ff); box-shadow: 0 0 28px 8px rgba(102,93,255,.55); z-index: 6; }
+.touch { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgba(255,255,255,.4); border: 4px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,.35); z-index: 9; }
+.dark { position: absolute; inset: 0; background: #05060a; z-index: 8; }
+/* coches */
+.ck { position: absolute; display: flex; align-items: center; gap: 26px; white-space: nowrap; font-weight: 800; letter-spacing: -0.035em; transform-origin: 0 50%; }
+.ck i { flex: none; border-radius: 50%; background: #fffefc; display: grid; place-items: center; box-shadow: 0 14px 30px rgba(26,14,130,.28); }
+.ck svg { fill: none; stroke: #665dff; stroke-linecap: round; stroke-linejoin: round; }
+/* jours et mois (monde bleu nuit) */
+.day { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: 0; }
+.mon { position: absolute; left: 0; top: 0; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 20px; display: grid; place-items: center; font-size: 28px; font-weight: 800; letter-spacing: 0; }
+.day .f, .mon .f { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; }
+.f.d0 { border: 3px solid rgba(204,210,255,.35); color: #8f97c9; }
+.f.d1 { background: #665dff; color: #fff; box-shadow: 0 0 0 7px rgba(102,93,255,.25), 0 12px 28px rgba(102,93,255,.45); }
+/* réseau */
+.node { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #fff; border: 3px solid #dcd9fb; display: grid; place-items: center; color: #8f86ff; box-shadow: 0 12px 28px rgba(3,52,117,.10); }
+.node svg { width: 40px; height: 40px; }
+/* photo de Noé */
+.av { position: absolute; left: 0; top: 0; width: 330px; height: 330px; margin: -165px 0 0 -165px; transform-origin: 50% 50%; }
+.av img { position: absolute; left: 22px; top: 22px; width: 286px; height: 286px; border-radius: 50%; display: block; }
+.av svg { position: absolute; inset: 0; overflow: visible; }
+.abs { position: absolute; left: 0; top: 0; }
+/* pastilles (film v11) */
+.pl { display: flex; align-items: center; gap: 24px; padding: 20px 50px 20px 22px; border-radius: 999px; background: #fff; border: 3px solid #e4e2f6; box-shadow: 0 18px 40px rgba(3,52,117,.12); font-size: 64px; letter-spacing: -0.035em; white-space: nowrap; transform-origin: 50% 50%; flex: none; }
+.pl i { width: 92px; height: 92px; border-radius: 50%; background: #eceafe; color: #665dff; display: grid; place-items: center; flex: none; }
+.pl i svg { width: 48px; height: 48px; stroke-width: 2.3; }
+.plv { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: 16px 38px 16px 18px; border-radius: 999px; white-space: nowrap; font-size: 46px; font-weight: 700; letter-spacing: -0.02em; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.3); color: #fffefc; transform-origin: 0 50%; }
+.plv i { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+.plv i svg { width: 34px; height: 34px; stroke-width: 2.4; }
+.plv b { display: inline-block; min-width: 1.25em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+#arr { display: grid; place-items: center; }
+
+/* ================= Montage 2 ================= */
+#silk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#grain { position: absolute; inset: 0; opacity: .045; mix-blend-mode: overlay; pointer-events: none; z-index: 50; }
+.act { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 46%; }
+.cam { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 960px 540px; }
+.o3 { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+#aP .ser { color: var(--grey); } #aP .s { color: var(--muted); } #aP2 .ser { color: var(--grey); } #aP2 .s { color: var(--muted); }
+#aV, #aV2, #aN { color: #fffefc; }
+#aV .s, #aV2 .s { color: rgba(255,254,252,.9); } #aN .s { color: #ccd2ff; }
+#aN .ul { background: #665dff; }
+/* tuile en relief : face brillante + tranche (ombre nette décalée) + ombre portée */
+.tile3 { position: absolute; left: 0; top: 0; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 42px; --ex: 0px; --ey: 0px; --edge: #a9a3f0; --edge2: #c4bff8; --sh: rgba(40,30,150,.26);
+  box-shadow: calc(var(--ex) * .5) calc(var(--ey) * .5) 0 0 var(--edge2), var(--ex) var(--ey) 0 0 var(--edge), calc(var(--ex) * 3) calc(var(--ey) * 2 + 30px) 46px var(--sh); }
+.t3f { position: absolute; inset: 0; border-radius: 42px; display: grid; place-items: center; overflow: hidden; }
+.t3f svg { width: 78px; height: 78px; stroke-width: 2; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.t3f .gloss { position: absolute; left: 0; top: 0; width: 100%; height: 54%; background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0)); border-radius: 42px 42px 60% 60% / 42px 42px 24% 24%; pointer-events: none; }
+.t3f.vi { background: linear-gradient(150deg, #9a93ff 0%, #6c63ff 55%, #5146e6 100%); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.24); }
+.t3f.wh { background: linear-gradient(160deg, #ffffff 0%, #f1efff 100%); color: #665dff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.9); }
+.t3f.dk { background: linear-gradient(160deg, #5a50ea, #4a3fdc); color: rgba(255,255,255,.38); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
+.t3f.dk .gloss { opacity: .2; }
+.t3f.li { background: linear-gradient(160deg, #f4f2ff, #dedaff); color: #7a71f2; box-shadow: inset 0 0 0 2px #fff; }
+.t3f.da { background: rgba(102,93,255,.07); border: 5px dashed #a59fff; color: #8f86ff; } .t3f.da .gloss { display: none; }
+.t3f.dw { background: rgba(255,255,255,.08); border: 5px dashed rgba(255,255,255,.65); } .t3f.dw .gloss { display: none; }
+#aV .tile3, #aV2 .tile3 { --edge: #3a2fc4; --edge2: #cfcbfa; --sh: rgba(20,10,110,.40); }
+.tile3.flat { box-shadow: none; }
+/* téléphone : cadre titane fin, bord noir fin, dessiné à sa taille finale (le texte reste net) */
+.phone3 { position: absolute; left: 0; top: 0; width: 400px; height: 830px; margin: -415px 0 0 -200px; border-radius: 70px; --ex: 0px; --ey: 0px;
+  background: linear-gradient(135deg, #f1efea 0%, #b3b1ac 20%, #f6f4ef 46%, #9c9a95 74%, #dedcd7 100%);
+  box-shadow: calc(var(--ex) * .5) calc(var(--ey) * .5) 0 0 #cfcdc8, var(--ex) var(--ey) 0 0 #8a8883, calc(var(--ex) * 4) calc(var(--ey) * 3 + 60px) 110px rgba(16,10,90,.36), 0 14px 30px rgba(16,10,90,.16); }
+.phone3::before { content: ''; position: absolute; left: -4px; top: 178px; width: 5px; height: 34px; border-radius: 3px 0 0 3px; background: #a5a39e; box-shadow: 0 62px 0 #a5a39e, 0 124px 0 #a5a39e; }
+.phone3::after { content: ''; position: absolute; right: -4px; top: 250px; width: 5px; height: 100px; border-radius: 0 3px 3px 0; background: #a5a39e; }
+.p3b { position: absolute; inset: 5px; border-radius: 65px; background: #06070b; padding: 9px; box-shadow: inset 0 0 0 1.5px #23252d; }
+.p3s { position: relative; width: 100%; height: 100%; border-radius: 56px; background: #05060d; overflow: hidden; color: var(--ink); }
+.p3isl { position: absolute; left: 50%; top: 13px; width: 116px; height: 33px; margin-left: -58px; border-radius: 17px; background: #05060a; z-index: 9; }
+.p3gl { position: absolute; inset: 0; z-index: 10; background: linear-gradient(120deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 24%, rgba(255,255,255,0) 36%); pointer-events: none; }
+.p3dark { position: absolute; inset: 0; background: #05060a; z-index: 8; opacity: 0; }
+.scr3 { position: absolute; inset: 0; }
+.stb { position: absolute; left: 0; top: 0; width: 100%; height: 56px; z-index: 5; font-family: 'PJS', sans-serif; }
+.stb b { position: absolute; left: 38px; top: 18px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+.stb .sg { position: absolute; right: 74px; top: 24px; width: 5px; height: 6px; border-radius: 1.5px; background: currentColor; box-shadow: 8px -3px 0 0 currentColor, 8px 0 0 0 currentColor, 16px -6px 0 0 currentColor, 16px 0 0 0 currentColor, 16px -3px 0 0 currentColor; }
+.stb .bt { position: absolute; right: 30px; top: 19px; width: 30px; height: 15px; border-radius: 5px; border: 2px solid currentColor; opacity: .9; }
+.stb .bt::after { content: ''; position: absolute; left: 2px; top: 2px; width: 17px; height: 7px; border-radius: 2px; background: currentColor; }
+/* écrans */
+.appS { background: #fbfbfe; color: var(--ink); transform-origin: 0 0; }
+.appS .aTi { position: absolute; left: 28px; top: 74px; font-size: 42px; letter-spacing: -0.04em; }
+.appS .aSe { position: absolute; left: 24px; top: 140px; width: 324px; height: 54px; border-radius: 18px; background: #f0effa; color: #9299b5; display: flex; align-items: center; gap: 12px; padding-left: 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.appS .aHe { position: absolute; left: 24px; top: 214px; width: 324px; height: 164px; border-radius: 28px; background: linear-gradient(135deg, #9a93ff, #5d53f0); box-shadow: 0 16px 30px rgba(93,83,240,.30); }
+.appS .aHe s { position: absolute; left: 24px; top: 30px; width: 170px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.95); }
+.appS .aHe u { position: absolute; left: 24px; top: 60px; width: 110px; height: 12px; border-radius: 6px; background: rgba(255,255,255,.55); }
+.appS .aHe b { position: absolute; left: 24px; top: 104px; width: 116px; height: 38px; border-radius: 19px; background: #fff; }
+.appS .aR { position: absolute; left: 24px; width: 324px; height: 86px; background: #fff; border: 1.5px solid #eeedf8; border-radius: 24px; box-shadow: 0 8px 18px rgba(60,50,160,.06); }
+.appS .aR i { position: absolute; left: 16px; top: 16px; width: 52px; height: 52px; background: #eceafe; color: #665dff; border-radius: 16px; display: grid; place-items: center; }
+.appS .aR s { position: absolute; left: 84px; top: 26px; height: 13px; background: #033475; opacity: .82; border-radius: 7px; }
+.appS .aR u { position: absolute; left: 84px; top: 50px; height: 10px; background: #c7cbe0; border-radius: 5px; }
+.appS .aT { position: absolute; left: 0; bottom: 0; width: 100%; height: 92px; background: #fff; border-top: 1.5px solid #eeedf8; display: flex; justify-content: space-around; align-items: flex-start; padding: 16px 26px 0; color: #b6bbd2; }
+.appS .aT i { display: grid; place-items: center; } .appS .aT i.on { color: #665dff; }
+.homeS { background: radial-gradient(circle at 28% 18%, #6e66ff 0%, #2b2fa8 42%, #0b0f45 100%); }
+.hI { position: absolute; width: 68px; height: 68px; border-radius: 19px; background: linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,.14)); }
+.hI.app { background: #fffefc; opacity: 1; display: grid; place-items: center; color: #665dff; box-shadow: 0 8px 18px rgba(0,0,30,.3); }
+.hI.app div { position: absolute; inset: 0; border-radius: 19px; background: #6c72a8; opacity: 0; }
+.hL { position: absolute; width: 84px; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.9); letter-spacing: 0; }
+.hDock { position: absolute; left: 18px; bottom: 20px; width: 336px; height: 92px; border-radius: 30px; background: rgba(255,255,255,.18); display: flex; justify-content: space-around; align-items: center; padding: 0 8px; }
+.hDock i { width: 62px; height: 62px; border-radius: 17px; background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(255,255,255,.20)); }
+.touch3 { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: rgba(255,255,255,.42); border: 5px solid #fff; box-shadow: 0 10px 28px rgba(0,0,0,.35); z-index: 7; }
+.sweep3 { position: absolute; left: -10px; width: calc(100% + 20px); height: 8px; border-radius: 4px; background: linear-gradient(90deg, #9e94ff, #fff, #9e94ff); box-shadow: 0 0 34px 12px rgba(150,140,255,.7); z-index: 6; }
+.scr3 { position: absolute; inset: 0; }
+/* verre */
+.glassW { position: absolute; left: 0; top: 0; border-radius: 40px; background: rgba(255,255,255,.82); border: 2px solid #fff; box-shadow: 0 46px 100px rgba(70,58,190,.20), 0 10px 26px rgba(70,58,190,.10); }
+.glassV { position: absolute; left: 0; top: 0; border-radius: 40px; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.10)); border: 2px solid rgba(255,255,255,.38); box-shadow: 0 46px 100px rgba(20,10,110,.34); }
+.glassN { position: absolute; left: 0; top: 0; border-radius: 40px; background: linear-gradient(160deg, rgba(120,116,255,.20), rgba(120,116,255,.07)); border: 2px solid rgba(165,159,255,.38); box-shadow: 0 46px 100px rgba(0,0,20,.5); }
+/* reprise actes 4-6 */
+#aP2 .ser { color: var(--grey); } #aP2 .s { color: var(--muted); }
+.f.vi { background: linear-gradient(150deg, #9a93ff 0%, #6c63ff 55%, #5146e6 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.24), 0 22px 44px rgba(80,68,220,.34); }
+.f.li { background: linear-gradient(160deg, #f4f2ff, #dedaff); color: #7a71f2; box-shadow: inset 0 0 0 2px #fff, 0 12px 26px rgba(80,68,220,.12); }
+.f.wh { background: linear-gradient(160deg, #ffffff, #f1efff); box-shadow: inset 0 0 0 2px #fff, 0 22px 46px rgba(20,10,110,.34); }
+.node { box-shadow: 0 14px 30px rgba(80,68,220,.16); }
+.monL { position: absolute; left: 0; top: 0; width: 212px; height: 88px; margin: -44px 0 0 -106px; border-radius: 26px; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+.monL .f { position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; }
+#cta6 { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; padding: 20px 22px 20px 48px; border-radius: 999px; background: #fffefc; color: #5146e6; font-size: 64px; font-weight: 800; letter-spacing: -0.035em; white-space: nowrap; box-shadow: 0 24px 54px rgba(26,14,130,.34); }
+#cta6 i { width: 88px; height: 88px; border-radius: 50%; background: #665dff; color: #fff; display: grid; place-items: center; overflow: hidden; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="build" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.5l-5.2 2.9L8 13.6l-4.4-4 5.9-.7z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  </defs>
+</svg>
+<div id="stage">
+  <canvas id="silk" width="320" height="180"></canvas>
+  <div class="act" id="aP"><div class="cam" id="cP"></div></div>
+  <div class="act" id="aV"><div class="cam" id="cV"></div></div>
+  <div class="act" id="aN"><div class="cam" id="cN"></div></div>
+  <div class="act" id="aP2"><div class="cam" id="cP2"></div></div>
+  <div class="act" id="aV2"><div class="cam" id="cV2"></div></div>
+</div>
+<script>window.__CUES = window.__CUES || {}; window.__VOIX = VOIXJSON;</script>
+<script src="m2/engine.js"></script>
+SCENES
+<script src="m2/run.js"></script>
+</body></html>

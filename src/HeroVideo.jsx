@@ -34,18 +34,15 @@ import './hero-video.css'
 // main, parce que React ne pose pas l'attribut `muted`.
 
 const SOURCES = {
-  hd: '/assets/videos/hero-v11-1080.mp4',
-  sd: '/assets/videos/hero-v11-720.mp4',
+  hd: '/assets/videos/hero-v12-1080.mp4',
+  sd: '/assets/videos/hero-v12-720.mp4',
 }
 // L'affiche est une vraie image (et pas l'attribut `poster`) : le navigateur choisit la bonne taille et la
-// charge en priorité. Elle couvre la vidéo jusqu'à sa première image. C'est la miniature de la vidéo, dessinée
-// sur le fond blanc du film (celui de « En 2026, un vrai pari ») : « Ton application va décoller. » (« Ton app » jusqu'au
-// 11/10/2026) et une courbe qui
-// monte jusqu'à un point violet. Peu d'éléments, et tout dans les deux tiers du haut : sur ordinateur, le bas de
-// l'écran coupe la vidéo à l'arrivée ; sur téléphone, la barre du lecteur couvre le dernier tiers.
-const AFFICHE = { petite: '/assets/videos/hero-v10-miniature-960.webp', grande: '/assets/videos/hero-v10-miniature.webp' }
+// charge en priorité. Elle couvre la vidéo jusqu'à sa première image. Depuis le film v12 (02/12/2026), c'est une
+// image du film lui-même, à 2 secondes : « Si tu es là, tu as une idée d'application. », sur le fond du film.
+const AFFICHE = { petite: '/assets/videos/hero-v12-miniature-960.webp', grande: '/assets/videos/hero-v12-miniature.webp' }
 const TAILLES_AFFICHE = '(min-width: 1172px) 1100px, (min-width: 768px) calc(100vw - 72px), calc(100vw - 24px)'
-const DUREE_PAR_DEFAUT = 26
+const DUREE_PAR_DEFAUT = 59
 // Premier départ : il faut avoir fait défiler la page (un vrai geste, pas un rebond) et voir au moins la
 // moitié de la vidéo.
 const DEFILEMENT_MIN = 24
