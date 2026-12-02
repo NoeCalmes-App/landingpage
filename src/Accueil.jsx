@@ -29,7 +29,7 @@
 // schémas. Une capture réaliste d'un tableau de bord avec de gros revenus inventés n'a pas sa place sur cette page :
 // elle se lirait comme le résultat d'un client. « Réalisations » ne montre que du vrai.
 import { createElement, useEffect, useRef, useState } from 'react'
-import { Bell, Eye, FileCheck2, KeyRound, Rocket, Timer, UserRound, Wallet } from 'lucide-react'
+import { Bell, Eye, FileCheck2, KeyRound, MessageCircle, Rocket, Timer, UserRound, Wallet } from 'lucide-react'
 import './App.css'
 import './accueil.css'
 import ExemplesMetier from './ExemplesMetier.jsx'
@@ -452,15 +452,6 @@ export default function Accueil() {
           </div>
 
           <div className="at-hero-film"><HeroVideo unSeulPassage /></div>
-          {/* SUR ORDINATEUR SEULEMENT, le même bouton une seconde fois, SOUS la vidéo (Noé, 02/12/2026) : le film finit
-              sur « Réserve ton appel gratuit, juste en dessous ». La vidéo est assez haute pour qu'on ne voie jamais
-              les deux à la fois. Sur téléphone il est masqué : le bouton du haut de page y est déjà sous la vidéo. */}
-          <div className="at-hero-bouton at-hero-bouton-bas flex flex-col items-center">
-            <a href="#contact" onClick={allerAuContact} className="btn-reflet group inline-flex items-center gap-2 min-[360px]:gap-2.5 whitespace-nowrap bg-brand text-surface font-semibold text-[0.95rem] min-[360px]:text-[1rem] sm:text-[1.06rem] md:text-[1.15rem] px-5 min-[360px]:px-8 py-3.5 sm:px-9 md:px-11 md:py-[1.05rem] rounded-full cursor-pointer shadow-[0_10px_28px_-8px_rgba(102,93,255,0.55)] hover:bg-[#5a50f5] transition-colors">
-              Réserver mon appel gratuit
-              <Fleche bas />
-            </a>
-          </div>
           </div>
         </div>
       </section>
@@ -835,8 +826,9 @@ export default function Accueil() {
           </p>
           <div className="reveal flex justify-center mt-8 md:mt-10">
             <a href="#contact" onClick={allerAuContact} className="btn-reflet group inline-flex items-center gap-2 min-[360px]:gap-2.5 whitespace-nowrap bg-brand text-surface font-semibold text-[0.95rem] md:text-base px-5 min-[360px]:px-8 py-3.5 md:px-10 md:py-4 rounded-full cursor-pointer">
+              {/* Une bulle de discussion, pas de flèche (Noé, 02/12/2026). */}
+              <MessageCircle size={19} strokeWidth={2.2} aria-hidden="true" />
               Discuter avec Noé
-              <Fleche />
             </a>
           </div>
         </div>

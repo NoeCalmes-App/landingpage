@@ -181,7 +181,7 @@ En haut de l'accueil, un film de 59 secondes en motion design (voix off à la tr
 pas de musique : Noé a écouté deux essais avec un fond musical le 02/12/2026 et a gardé la version sans). C'est le
 film v12, en ligne depuis le 2 décembre 2026 ; il finit sur « Réserve ton appel gratuit, juste en dessous. ».
 La phrase « Regarde la vidéo avant de réserver ton appel. », entre la vidéo et le bouton, est retirée le 02/12/2026
-(Noé) : le film amène lui-même au bouton. Sur ordinateur, deux boutons identiques sans flèche (Noé, 02/12/2026) : un au-dessus de la vidéo, un dessous (« juste en dessous », dit le film). Sur téléphone, un seul, sous la vidéo.
+(Noé) : le film amène lui-même au bouton. Sur ordinateur, UN SEUL bouton, au-dessus de la vidéo, sans flèche (Noé, 02/12/2026 : pas de bouton sous la vidéo sur ordinateur, ne pas le reproposer). Sur téléphone, le bouton est sous la vidéo. Le dernier bouton de la page, « Discuter avec Noé », porte une bulle de discussion à la place de la flèche.
 Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
 Fichiers : `public/assets/videos/hero-v12-1080.mp4` (ordinateur), `hero-v12-720.mp4` (mobile,
 connexion lente, économiseur de données) et la miniature `hero-v10-miniature.webp` (et `-960`), celle du film d'avant (« Ton application va décoller. »), gardée par Noé.

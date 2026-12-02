@@ -525,13 +525,10 @@
 .at-hero-bas { display: flex; flex-direction: column; }
 .at-hero-film { order: 1; }
 .at-hero-bouton { order: 3; }
-.at-hero-bouton-bas { display: none; }
 @media (min-width: 768px) {
   .at-hero-bouton { order: 1; }
   .at-hero-film { order: 2; }
   .at-hero-bouton a > svg { display: none; }
-  /* le second bouton, sous la vidéo (ordinateur seulement) */
-  .at-hero-bouton.at-hero-bouton-bas { display: flex; order: 3; margin-top: 34px; }
 }
 
 /* LE HAUT DE PAGE SUR TÉLÉPHONE (Noé, 26/11/2026). Deux demandes : « trop de marge » et bouton coupé sur le plus
