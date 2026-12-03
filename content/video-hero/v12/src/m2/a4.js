@@ -4,7 +4,7 @@ DOM('cP2', '<div class="grp" id="g4"></div><div class="grp" id="g5"></div>');
 DOM('g4', `
   <div class="t ctr" id="w1" style="top:236px;font-size:300px;letter-spacing:-0.05em"><span class="grad" id="w1n" style="padding:0 .05em">+20</span></div>
   <div class="t ctr" id="w2" data-w style="top:566px;font-size:112px">applications créées</div>
-  <div class="o3" id="grid4"></div><div class="abs" id="parts4"></div>
+  <div class="o3" id="grid4" style="transform-style:flat;perspective:2400px;perspective-origin:960px 497px;width:1920px;height:1080px"></div><div class="abs" id="parts4"></div>
   <div class="t" id="w4" style="left:0;top:312px;font-size:236px;letter-spacing:-0.05em"><span class="grad" id="w4n" style="padding:0 .05em">1 million</span></div>
   <div class="t ctr" id="w5" data-w style="top:598px;font-size:104px">de téléchargements</div>
   <svg class="abs" id="curve4" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>
@@ -15,7 +15,7 @@ DOM('g4', `
     <path id="c4p" d="M120 1030 C 460 1024, 700 1000, 960 940 S 1480 800, 1800 720" fill="none" stroke="url(#c4s)" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
     <circle id="c4d" r="21" fill="#665dff" stroke="#fffefc" stroke-width="7"/></svg>
   <div class="t ctr" id="w7" style="top:262px;font-size:250px;letter-spacing:-0.05em;font-variant-numeric:tabular-nums"><span class="grad" id="w7n" style="padding:0 .05em">+40 000 €</span></div>
-  <div class="t ctr" id="w8" data-w style="top:540px;font-size:112px">chaque mois</div>
+  <div class="t ctr" id="w8" data-w style="top:548px;font-size:98px">chaque mois à son fondateur</div>
   <div class="av" id="av"><svg width="330" height="330" viewBox="0 0 330 330"><defs><linearGradient id="avg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e94ff"/><stop offset="1" stop-color="#665dff"/></linearGradient></defs><circle id="avc" cx="165" cy="165" r="158" fill="none" stroke="url(#avg)" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 165 165)"/></svg><img id="avi" src="assets/avatar.png" alt=""></div>`);
 const grid4 = [['li', 'music'], ['li', 'dl'], ['li', 'cal']].map(([c, g], i) => tile3('grid4', 'g4' + i, i === 1 ? [['li', 'dl'], ['vi', 'dl']] : [[c, g]]));
 const parts4 = Array.from({ length: 18 }, () => { DOM('parts4', '<div class="abs" style="width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#8f88ff"></div>'); return $('parts4').lastChild; });

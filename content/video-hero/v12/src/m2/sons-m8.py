@@ -60,6 +60,9 @@ for e in ev('check', lambda e: Q['s7'] - 0.1 <= e['t'] < Q['s8'] or Q['s25'] <= 
 for e in ev('opn'): pose('transition/sweep-short', e['t'] + 0.14, -13, 'pic', 0.3, pan=0.25)   # la fermeture reste muette : « et plus jamais »
 # 6. ce qui se pose : l'application construite par le code, la tuile du million
 for e in ev('land'): pose('impact/hit-weak', e['t'] + 0.03, -12, 'pic', 0.4)
+# 6 bis. « +40 000 € chaque mois » (Noé, 03/12/2026) : un souffle léger qui suit la courbe, un petit coup quand le chiffre se pose
+for e in ev('rise'): pose('transition/air-woosh-quick', e['t'] + 0.75, -14, 'pic', 1.0)
+for e in ev('count', lambda e: e.get('big')): pose('impact/hit-weak', e['t'] + 0.6, -12, 'pic', 0.4)
 # 7. l'idée et le métier se collent ; la case vide devient l'application
 for e in ev('snap'): pose('mech/lock-quick', e['t'] + 0.02, -10, 'pic', 0.5)
 for e in ev('fill'): pose('ui/switch-tap', e['t'] + 0.04, -7, 'debut', 0.45)
