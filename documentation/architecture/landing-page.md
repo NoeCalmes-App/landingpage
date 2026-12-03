@@ -184,12 +184,13 @@ La phrase « Regarde la vidéo avant de réserver ton appel. », entre la vidéo
 (Noé) : le film amène lui-même au bouton. Sur ordinateur, UN SEUL bouton, au-dessus de la vidéo, sans flèche (Noé, 02/12/2026 : pas de bouton sous la vidéo sur ordinateur, ne pas le reproposer). Sur téléphone, le bouton est sous la vidéo. Le dernier bouton de la page, « Discuter avec Noé », porte une bulle de discussion à la place de la flèche.
 Code : `src/HeroVideo.jsx` et `src/hero-video.css`.
 Depuis le 03/12/2026, c'est le montage 11 du même film (« chaque mois à son fondateur » écrit à l'écran, ombres des
-icônes réparées, un son sur la courbe des 40 000 €, sons un peu moins forts), publié sous le numéro v13 pour le cache.
-Fichiers : `public/assets/videos/hero-v13-1080.mp4` (ordinateur), `hero-v13-720.mp4` (mobile,
+icônes réparées, un son sur la courbe des 40 000 €, sons un peu moins forts), puis le montage 12 le même jour : **« plus de 30 000 € chaque mois »** à la place de 40 000 (Noé s'était trompé de chiffre),
+à l'écran et dans la voix (seule la fin de la phrase est remplacée). Numéro v14 pour le cache.
+Fichiers : `public/assets/videos/hero-v14-1080.mp4` (ordinateur), `hero-v14-720.mp4` (mobile,
 connexion lente, économiseur de données) et la miniature `hero-v10-miniature.webp` (et `-960`), celle du film d'avant (« Ton application va décoller. »), gardée par Noé.
 Les sources (textes, scènes, repères de la voix, sons, fabrication) sont dans `content/video-hero/v12/`.
 La voix : ElevenLabs « Victor », modèle Eleven v3 (suivi dans le Projet Claude « landing-page »).
-Pour publier un nouveau montage, changer le numéro dans les noms de fichiers (v14…) : le navigateur ne ressert pas l'ancien film en cache.
+Pour publier un nouveau montage, changer le numéro dans les noms de fichiers (v15…) : le navigateur ne ressert pas l'ancien film en cache.
 
 Le lecteur reprend celui d'Ikovaline (ikovaline.com), à la demande de Noé :
 

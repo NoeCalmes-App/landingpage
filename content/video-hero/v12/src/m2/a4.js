@@ -1,4 +1,4 @@
-// ACTE 4 (blanc) : ses preuves. +20 applications (trois tuiles, pas vingt), 1 000 000 de téléchargements, +40 000 € chaque mois.
+// ACTE 4 (blanc) : ses preuves. +20 applications (trois tuiles, pas vingt), 1 000 000 de téléchargements, +30 000 € chaque mois.
 // (retours de Noé du 02/12, 14 h 10 : moins d'éléments, moins de textes, compteurs plus rapides)
 DOM('cP2', '<div class="grp" id="g4"></div><div class="grp" id="g5"></div>');
 DOM('g4', `
@@ -14,7 +14,7 @@ DOM('g4', `
     <path d="M120 1030 C 460 1024, 700 1000, 960 940 S 1480 800, 1800 720 L 1800 1090 L 120 1090 Z" fill="url(#c4a)" clip-path="url(#c4c)"/>
     <path id="c4p" d="M120 1030 C 460 1024, 700 1000, 960 940 S 1480 800, 1800 720" fill="none" stroke="url(#c4s)" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/>
     <circle id="c4d" r="21" fill="#665dff" stroke="#fffefc" stroke-width="7"/></svg>
-  <div class="t ctr" id="w7" style="top:262px;font-size:250px;letter-spacing:-0.05em;font-variant-numeric:tabular-nums"><span class="grad" id="w7n" style="padding:0 .05em">+40 000 €</span></div>
+  <div class="t ctr" id="w7" style="top:262px;font-size:250px;letter-spacing:-0.05em;font-variant-numeric:tabular-nums"><span class="grad" id="w7n" style="padding:0 .05em">+30 000 €</span></div>
   <div class="t ctr" id="w8" data-w style="top:548px;font-size:98px">chaque mois à son fondateur</div>
   <div class="av" id="av"><svg width="330" height="330" viewBox="0 0 330 330"><defs><linearGradient id="avg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e94ff"/><stop offset="1" stop-color="#665dff"/></linearGradient></defs><circle id="avc" cx="165" cy="165" r="158" fill="none" stroke="url(#avg)" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" transform="rotate(-90 165 165)"/></svg><img id="avi" src="assets/avatar.png" alt=""></div>`);
 const grid4 = [['li', 'music'], ['li', 'dl'], ['li', 'cal']].map(([c, g], i) => tile3('grid4', 'g4' + i, i === 1 ? [['li', 'dl'], ['vi', 'dl']] : [[c, g]]));
@@ -71,9 +71,9 @@ SC.push((t) => {
     const p = P(t, T2 + k * 0.045, 0.42), dx = (hash(k + 3) - 0.5) * 360, e = p * p;
     at(d, TX + dx * (1 - e), TY - 70 - (300 + 160 * hash(k * 5 + 1)) * (1 - e), p > 0 && p < 1 ? L(1.1, 0.5, p) : 0, 0, Math.min(1, p * 5) * 0.9);
   });
-  // +40 000 € chaque mois : cette fois la courbe monte
+  // +30 000 € chaque mois : cette fois la courbe monte
   const c3 = slam($('w7'), t, vx2(18, T4.n3) - 0.05, s.s19 - 0.3, { d: 0.26 });
-  if (c3 > 0) $('w7n').textContent = '+' + nb(Math.round(40000 * (1 - Math.pow(1 - P(TQ(t), vx2(18, T4.n3), 0.6), 3)))) + ' €';
+  if (c3 > 0) $('w7n').textContent = '+' + nb(Math.round(30000 * (1 - Math.pow(1 - P(TQ(t), vx2(18, T4.n3), 0.6), 3)))) + ' €';
   const cOn = t >= vx2(18, 0.15) && t < s.s19 + 0.05; show($('curve4'), cOn);
   if (cOn) {
     const p = cIO(P(t, vx2(18, 0.2), 1.0)), pt = $('c4p').getPointAtLength(c4len * p), ex = P(t, s.s19 - 0.3, 0.26);

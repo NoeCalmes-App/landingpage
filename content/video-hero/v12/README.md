@@ -1,3 +1,5 @@
+> **03/12/2026, 11 h 15 : le montage 12 est en ligne** (fichiers `hero-v14-…`). **Le chiffre est 30 000 €, pas 40 000** (Noé : « je me suis trompé ») : écran « +30 000 € / chaque mois à son fondateur », et dans la voix la fin de la phrase (« et rapporte plus de trente mille euros chaque mois à son fondateur ») vient d'une nouvelle prise greffée par `src/voix/greffe30.py` (`son/voix-victor-v3-trente-mille.mp3`), même durée, aucun repère déplacé. Partout plus bas, lire 30 000 à la place de 40 000.
+
 > **03/12/2026 : le montage 11 est en ligne** (fichiers `hero-v13-…`) : « chaque mois à son fondateur » écrit à l'écran, ombres des trois icônes de « +20 applications » réparées (`grid4` à plat), un souffle et un petit coup sur les 40 000 €, sons d'image à 13 LU sous la voix (`son/sons-m11.mp3`). Le texte ci-dessous décrit le montage 9.
 
 # Nouveau film en motion design du haut de l'accueil (v12) : script, voix et montages, 2 décembre 2026
