@@ -155,7 +155,9 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
 - **Calorie : plus de nom nulle part.** Retirée des pages ; dans les articles qui reposent sur l'exemple, au passé et sans
   nom, avec la formule du Drive : « une application que j'ai conçue a généré jusqu'à 13 000 € par mois ».
 - **La maquette n'est plus un cadeau** : jamais « gratuite » ni « offerte ». On dit « tu vois ton application avant de
-  payer », et « tu ne paies rien avant d'avoir vu ton application et signé ton devis ».
+  t'engager », et « tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis ». Jusqu'au 06/12/2026 :
+  « avant de payer » et « tu ne paies rien avant… », faux depuis que la maquette a un prix (offerte seulement au bon
+  prospect) : voir `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».
 - **L'appel : 30 minutes, partout.**
 - **Le titre Google de l'accueil** (Noé : « c'est toi l'expert, tu ferais quoi ? ») : « Ton application mobile ou web, vue
   avant de payer | Noé Calmes » (62 caractères ; sans « & », que le contrôle du build compte « &amp; », cinq

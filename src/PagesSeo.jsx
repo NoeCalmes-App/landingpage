@@ -230,7 +230,7 @@ export function PageAPropos({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           <h2>Comment on travaille ensemble</h2>
           <ul>
             <li><strong>Un seul interlocuteur</strong> : moi, du premier appel à la mise en ligne.</li>
-            <li><strong>Tu vois ton application avant de payer</strong> : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix.</li>
+            <li><strong>Tu vois ton application avant de t'engager</strong> : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix.</li>
             <li><strong>Un prix fixe</strong>, écrit dans ton devis avant de commencer, autour de 10 000 € selon ton projet. Un ajout passe par un nouveau devis, que tu acceptes ou non.</li>
             <li><strong>1 à 2 mois</strong> du cadrage à la mise en ligne. Ton délai est écrit dans ton devis, à côté du prix.</li>
             <li><strong>Un seul nouveau projet par mois</strong>, pour me concentrer sur le tien.</li>
@@ -360,7 +360,7 @@ const ETAPES = [
   {
     n: '02',
     titre: 'Conception : le parcours qui mène à la valeur, puis à l\'achat',
-    texte: "Tu vois ton application avant de payer : des maquettes de ses écrans, avant que la moindre ligne de code soit écrite. On dessine le chemin le plus court entre l'ouverture et le moment où l'utilisateur comprend l'intérêt, puis l'endroit où l'offre payante a du sens. Rien n'est validé au feeling, tout se discute sur écran.",
+    texte: "Tu vois ton application avant de t'engager : des maquettes de ses écrans, avant que la moindre ligne de code soit écrite. On dessine le chemin le plus court entre l'ouverture et le moment où l'utilisateur comprend l'intérêt, puis l'endroit où l'offre payante a du sens. Rien n'est validé au feeling, tout se discute sur écran.",
   },
   {
     n: '03',
@@ -472,7 +472,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
     appliquerMeta({
       path: '/application-mobile-sur-mesure',
       title: "Application mobile sur mesure : prix, délai, devis | Noé Calmes",
-      description: "Une application mobile conçue pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 2 mois, et tu la vois avant de payer.",
+      description: "Une application mobile conçue pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 2 mois, et tu la vois avant de t'engager.",
     })
   }, [])
 
@@ -506,14 +506,14 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           <p>Environ 2 mois pour une application mobile, du cadrage à la mise en ligne, et 2 mois et demi avec une application web à côté. Le développement ne prend pas de retard. Ce qui peut allonger, c'est ta société et la validation de tes comptes par Apple et Google : plus tu t'en occupes tôt, plus vite tu es en ligne. Une application web seule va plus vite, environ 1 mois, parce qu'il n'y a pas de validation par Apple ni par Google. Ton délai est écrit dans ton devis, à côté du prix. Le détail est dans {lien('/blog/combien-de-temps-creer-application-mobile', "combien de temps pour créer une application mobile")}.</p>
 
           <h2>Comment obtenir un devis</h2>
-          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible et ton budget prêt suffisent, traduire l'idée en périmètre fait partie de mon travail. Voici comment ça se passe. Tu ne paies rien avant d'avoir vu ton application et signé ton devis.</p>
+          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible et ton budget prêt suffisent, traduire l'idée en périmètre fait partie de mon travail. Voici comment ça se passe. Tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis.</p>
         </Corps>
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
             { n: '1', titre: 'Tu m\'écris sur WhatsApp', texte: 'En deux lignes : ton idée, et pour qui. Je réponds moi-même, en général dans la journée.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui paie, à quel moment, et si ton produit a sa place sur un téléphone ou sur un ordinateur. Tu repars avec un avis franc, même si c\'est non.' },
-            { n: '3', titre: 'Tu vois ton application avant de payer', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
+            { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
             { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
@@ -634,14 +634,14 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
           <p>Environ 1 mois du cadrage à la mise en ligne, parce qu'il n'y a ni store ni validation à attendre. Avec une application mobile à côté, compte 2 mois et demi. Le développement ne prend pas de retard : ce qui peut allonger, c'est la création de ta société si elle n'existe pas encore. Ton délai est écrit dans ton devis, à côté du prix.</p>
 
           <h2>Comment obtenir un devis</h2>
-          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible, ce que tu veux encaisser et ton budget prêt suffisent. Tu ne paies rien avant d'avoir vu ton application et signé ton devis.</p>
+          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible, ce que tu veux encaisser et ton budget prêt suffisent. Tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis.</p>
         </Corps>
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
             { n: '1', titre: 'Tu m\'écris sur WhatsApp', texte: 'En deux lignes : ce que ton logiciel doit faire, et pour qui. Je réponds moi-même, en général dans la journée.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui s\'en sert, qui paie, à quel moment, et si c\'est bien sur ordinateur que ça doit vivre. Tu repars avec un avis franc, même si c\'est non.' },
-            { n: '3', titre: 'Tu vois ton application avant de payer', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
+            { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
             { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">

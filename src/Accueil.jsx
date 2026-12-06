@@ -163,7 +163,7 @@ const ETAPES = [
 // Les quatre engagements dits à voix haute (leçons 2.15 et 2.17). Ni « garantie » ni « remboursé » : ce sont des
 // engagements déjà tenus, pas une promesse de résultat.
 const ENGAGEMENTS = [
-  { icone: Eye, titre: 'Tu la vois avant de payer', texte: "Tu décides après l'avoir vue, pas avant." },
+  { icone: Eye, titre: 'Tu la vois avant de t\'engager', texte: "Tu décides après l'avoir vue, pas avant." },
   { icone: FileCheck2, titre: 'Le prix est fixe et écrit', texte: 'Un ajout passe par un nouveau devis, que tu acceptes ou non.' },
   { icone: Wallet, titre: 'Tu paies en trois fois', texte: 'À chaque paiement, tu as quelque chose de plus entre les mains.' },
   { icone: KeyRound, titre: 'Elle est à toi, code compris', texte: 'Une fois payée, tu peux partir quand tu veux.' },
@@ -178,8 +178,8 @@ const ENGAGEMENTS = [
 //     ni « plateforme », « avatar », « solution applicative » (Noé doute lui-même que sa cible les comprenne).
 //   - rien qui ne le met pas en valeur : « Et pour trouver des utilisateurs ? » reste retirée. « Et si je ne donne
 //     pas suite après la proposition ? » aussi (retirée par Noé le 25/11/2026 au soir).
-//   - ce que les engagements disent déjà n'est pas redit ici (« tu la vois avant de payer », le paiement en trois
-//     fois, « elle est à toi »). La maquette offerte ne s'annonce pas sur le site.
+//   - ce que les engagements disent déjà n'est pas redit ici (« tu la vois avant de t'engager », le paiement en
+//     trois fois, « elle est à toi »). La maquette offerte ne s'annonce pas sur le site.
 //   - jamais un prix par support ; « site » ne désigne jamais une application web.
 //   - « Application mobile ou application web ? » : les deux mots sont DITS (Noé, 25/11/2026 : il veut qu'on lise
 //     « mobile » et « web ») et expliqués dans la même réponse par « téléphone » et « ordinateur », les mots que sa
@@ -637,7 +637,8 @@ export default function Accueil() {
       {/* ========== CE À QUOI JE M'ENGAGE ========== */}
       {/* Sa peur est de payer et de ne rien avoir (leçon 2.3). Les quatre engagements existent déjà dans le devis et les
           conditions de vente : il manquait de les dire. C'est ICI, et seulement ici, que la page dit « tu la vois
-          avant de payer ». La phrase « Je ne te promets pas un nombre d'utilisateurs… » est retirée (Noé,
+          avant de t'engager » (« avant de payer » jusqu'au 06/12/2026 : la maquette a désormais un prix, offerte
+          seulement au bon prospect, et celui qui la paie ne doit pas se sentir trompé). La phrase « Je ne te promets pas un nombre d'utilisateurs… » est retirée (Noé,
           25/11/2026 : « ça me rabaisse »). La règle ne change pas pour autant : la page ne promet aucun résultat. */}
       <section className="py-14 md:py-28 px-5" id="engagements">
         <div className="max-w-275 mx-auto">

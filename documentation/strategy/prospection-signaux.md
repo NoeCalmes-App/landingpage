@@ -241,6 +241,8 @@ Il ne t'a rien demandé. Le premier message dit qui tu es, ce que tu crées, ce 
 >
 > **Relance à J+3 :** Bonjour [Prénom], je reviens vers vous pour [Nom du projet]. 15 minutes au téléphone, et je vous prépare la maquette de [son projet], gratuitement. Un oui ou un non me suffit.
 >
+> ⚠️ **À revoir avec Noé (6 décembre 2026)** : cette relance promet la maquette gratuite, alors que la maquette a désormais un prix et ne s'offre qu'au bon prospect, décidé à l'appel (`documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette »). Le texte ne change pas sans sa validation.
+>
 > **Si oui :** Super ! 15 minutes au téléphone, je vous donne mon avis sur le projet, gratuitement. Quand êtes-vous disponible ?
 >
 > **Si déjà quelqu'un :** Parfait, bonne continuation avec le projet ! Si un jour vous avez besoin d'un autre avis, n'hésitez pas.

@@ -449,8 +449,8 @@ export const BLOG_ARTICLES = [
       </div>
       <p>Le détail de ce qui fait monter ou descendre un devis est dans <a href="/blog/combien-coute-application-mobile/">le prix d'une application mobile</a>, et il vaut pour une application web.</p>
 
-      <h2>Ce que tu vois avant de payer</h2>
-      <p>Tu n'as pas besoin de cahier des charges ni de vocabulaire technique. On s'appelle 30 minutes, je te dis sur quel support ton outil doit vivre, et tu vois les écrans de ton application avant de payer quoi que ce soit : tu ne paies rien avant d'avoir vu ton application et signé ton devis. Comment ça se passe, selon le support : <a href="/application-web-sur-mesure/">l'application web sur mesure</a> pour un outil que ton équipe ou tes clients utilisent sur ordinateur, <a href="/application-mobile-sur-mesure/">l'application mobile sur mesure</a> quand un des quatre cas s'applique. Et si tu as déjà un logiciel qui ne te convient plus, <a href="/refonte-application-mobile/">la reprise ou la refonte d'une application existante</a> commence par un audit court.</p>
+      <h2>Ce que tu vois avant de t'engager</h2>
+      <p>Tu n'as pas besoin de cahier des charges ni de vocabulaire technique. On s'appelle 30 minutes, je te dis sur quel support ton outil doit vivre, et tu vois les écrans de ton application avant de t'engager : tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis. Comment ça se passe, selon le support : <a href="/application-web-sur-mesure/">l'application web sur mesure</a> pour un outil que ton équipe ou tes clients utilisent sur ordinateur, <a href="/application-mobile-sur-mesure/">l'application mobile sur mesure</a> quand un des quatre cas s'applique. Et si tu as déjà un logiciel qui ne te convient plus, <a href="/refonte-application-mobile/">la reprise ou la refonte d'une application existante</a> commence par un audit court.</p>
 
       <h2>Par où commencer</h2>
       <p>Trois étapes, aucune ne demande d'engager un budget.</p>
@@ -2214,7 +2214,7 @@ export const BLOG_ARTICLES = [
       <p>Pour être clair sur mon périmètre : je conçois et développe une application qui transforme tes utilisateurs en clients. Je ne fais pas la publicité qui amène les utilisateurs. Toi tu amènes les gens, moi je les transforme en clients.</p>
 
       <h2>Ma méthode, de l'idée au lancement</h2>
-      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de payer : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne.</p>
+      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de t'engager : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne.</p>
 
 
       <h2>Combien coûte une application à Toulouse</h2>
@@ -2527,7 +2527,7 @@ export const BLOG_ARTICLES = [
       <p>C'est ce document qui permet d'avoir un devis juste, et de comparer deux devis entre eux. Ce qu'il faut y mettre, et ce qu'il ne faut surtout pas y mettre, est dans <a href="/blog/cahier-des-charges-application-mobile/">le cahier des charges d'application mobile</a>.</p>
 
       <h2>Étape 5 : voir l'application avant qu'elle existe</h2>
-      <p>Avant de développer, on dessine les écrans. Tu vois ton application, tu cliques dedans, tu la montres à des gens autour de toi. Chez moi, tu la vois avant de payer : ta maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe.</p>
+      <p>Avant de développer, on dessine les écrans. Tu vois ton application, tu cliques dedans, tu la montres à des gens autour de toi. Chez moi, tu la vois avant de t'engager : ta maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe.</p>
       <p>C'est le moment le moins cher pour changer d'avis. Déplacer un bouton sur une maquette prend dix minutes. Le déplacer dans une application développée prend une journée. Et c'est là qu'on règle l'essentiel : le chemin entre le moment où l'utilisateur ouvre l'application et le moment où il comprend ce qu'elle lui apporte.</p>
 
       <h2>Étape 6 : développer, en voyant l'avancement</h2>

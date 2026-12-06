@@ -75,6 +75,30 @@ Le délai est un argument secondaire. Si le prospect veut aller vite, je peux ca
 
 ---
 
+## Le parcours d'un prospect et la maquette (décision de Noé, 6 décembre 2026)
+
+Après le retour de son coach (« tu donnes trop avant que le client paie »), Noé garde l'appel gratuit et donne un
+prix à la maquette :
+
+1. **Le premier échange (téléphone ou visio) reste gratuit.** Ses prospects viennent des pubs Meta et ne le
+   connaissent pas : sur un projet autour de 10 000 €, un appel payant les ferait fuir. C'est un audit court : ses
+   conseils, **ce que l'application peut rapporter** (exemple : 200 clients, la moitié à 15 € par mois, 1 500 € par
+   mois, l'application remboursée en 7 mois environ) et une fourchette de prix.
+2. **La maquette a un prix, déduit du prix de l'application si le client continue.** Noé l'**offre** seulement au
+   bon prospect, décidé à l'appel : budget confirmé et lancement prévu dans les trois mois (« ton projet me plaît »).
+   Les autres la paient d'avance (une série de retouches), sans devis ni cahier des charges. Prix : pas encore fixé
+   (demandé au coach).
+3. **Il la montre, il ne l'envoie pas** avant la signature (personne ne construit ailleurs avec sa maquette).
+4. **Un seul document** : le devis et le cahier des charges réunis dans la « Proposition » (le prix, puis « Le
+   détail de ton application »), la signature à la fin. À faire dans Nowork, après le prix de la maquette et la
+   relecture du passage des CGV sur les deux documents.
+
+**Sur le site** : la maquette offerte ne s'annonce jamais (déjà la règle depuis le 18/11/2026) ; on dit « tu la vois
+**avant de t'engager** », plus « avant de payer » (faux pour celui qui paie sa maquette), et « tu ne paies ton
+application qu'après l'avoir vue et avoir signé ton devis ».
+
+---
+
 ## Mon angle business
 
 Le client ne veut pas une app. Il veut une app **qui lui rapporte quelque chose** — des clients, des revenus, de la valeur.

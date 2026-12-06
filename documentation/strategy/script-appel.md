@@ -1,5 +1,14 @@
 # Script d'appel 1 — v5 (2026-10-13)
 
+> ⚠️ **À RÉÉCRIRE, EN ATTENTE DE LA VALIDATION DE NOÉ (6 décembre 2026).** Noé a changé sa règle : la maquette a
+> désormais un prix, déduit si le client continue, et il ne l'offre qu'au bon prospect (budget confirmé, lancement
+> dans les trois mois) ; il la montre en visio sans l'envoyer avant la signature ; l'audit gagne le calcul de ce que
+> l'application peut rapporter ; devis et cahier des charges deviennent un seul document, la « Proposition ». Les
+> phrases de ce script qui disent « le cahier des charges, la maquette et le devis sont offerts » ou « C'est offert.
+> Et ça t'engage à rien » ne sont donc plus justes, mais **rien ne change dans ce texte sans la validation de Noé** :
+> la nouvelle version s'écrit, il la valide ligne par ligne, puis elle se recopie dans Nowork. Règle complète :
+> `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».
+
 > **Le premier appel : au téléphone, 30 minutes (15 jusqu'au 27/11/2026 : Noé, « passe à 30 min partout », comme le rendez-vous réservé sur le site), l'audit gratuit de son idée.** Décision de Noé du 13/10/2026 : deux appels avec chaque prospect. L'appel 1 (ce fichier) sert à inspirer confiance, et il finit sur la visio. L'appel 2 (visio, 30 minutes : maquette, cahier des charges et devis présentés, puis sa décision) aura son propre script, à écrire. Le pourquoi des deux appels : `nowork/documentation/guides/appels-prospects.md`.
 >
 > **Deux scripts, une seule suite.** Script 1, « Il ne me connaît pas » : il a rempli le formulaire, il n'a pas répondu sur WhatsApp, c'est Noé qui appelle. Script 2, « Rendez-vous » : il a répondu sur WhatsApp, l'heure est prise, il sait qui appelle. Seul le début change. Dès qu'il raconte son idée, c'est la même suite.

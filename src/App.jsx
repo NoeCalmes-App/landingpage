@@ -96,12 +96,15 @@ const META_HOME = {
   // Le titre garde le mot cherché (« application mobile ou web ») et dit ce qu'aucun concurrent ne dit : on la voit
   // avant de payer. Sans « & » : le contrôle du build compte « &amp; » pour cinq caractères (limite 65). La description parle à la cible du Drive, le professionnel qui a déjà son activité et ses
   // clients, avec le délai de l'accueil. Même texte dans index.html (title, description, og, twitter).
+  // 06/12/2026 : « tu la vois avant de payer » devient « avant de t'engager » dans la description : la maquette a un
+  // prix par défaut, offerte seulement au bon prospect (décision de Noé), et celui qui la paie ne doit pas se sentir
+  // trompé. Le titre n'en parle pas. « 30 minutes » devient « 30 min » pour tenir sous les 155 caractères.
   // Avant : « Application mobile & web qui génère des revenus » et « Je transforme ton idée en application qui
   // rapporte vraiment… ». Le titre du haut de page (Accueil.jsx) n'a pas changé : c'est l'accroche de Noé.
   // 02/12/2026 (Noé : « mets Noé Calmes en premier, pour qu'on se souvienne de moi ») : le nom d'abord, puis ce qu'il
   // fait, avec les mots que les gens tapent. Avant : « Ton application mobile ou web, vue avant de payer | Noé Calmes ».
   title: "Noé Calmes | Création d'application mobile et web",
-  description: "Tu as déjà ton activité et tes clients ? En 1 à 2 mois, ton application est en ligne, et tu la vois avant de payer. Réserve un appel gratuit de 30 minutes.",
+  description: "Tu as déjà ton activité et tes clients ? En 1 à 2 mois, ton application est en ligne, et tu la vois avant de t'engager. Réserve un appel gratuit de 30 min.",
 }
 
 // L'ACCUEIL (27/11/2026, Noé : « remplace la landing page par accueiltest, puis supprime accueiltest ») : la page
