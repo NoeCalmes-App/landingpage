@@ -112,7 +112,12 @@ position 28,5** (12 clics, 1 650 impressions, 23,2 au 28/11). Mouvements :
   tableau du MARCHÉ par type de prestataire, chiffres sourcés (baromètre de La
   Fabrique du Net pour l'agence, les fourchettes publiées par les concurrents,
   l'aperçu IA), avec son propre prix en un seul chiffre à part. Sans ça, la page
-  reste en page 7 sur la plus grosse demande du site. Pas fait ce jour.
+  reste en page 7 sur la plus grosse demande du site. **Fait le 07/12** après
+  le « go » de Noé : section « Pourquoi tu lis “de 5 000 à 150 000 €” partout
+  ailleurs » avec le tableau du marché sourcé (aperçu IA Google, titres des
+  agences, baromètre LFDN), son prix en un seul chiffre, titre Google « Prix d'une
+  application mobile en 2026 : autour de 10 000 € », FAQ, `dateMaj`. À mesurer
+  le 04/01.
 - Visibilité dans les IA (relevé mensuel, `suivi-ia.md`) : Perplexity reconnaît
   l'entité « Noé Calmes » (mais le dit « basé à Paris », d'après LinkedIn) ;
   sur « qui peut créer mon application mobile à Toulouse », Google ne le cite

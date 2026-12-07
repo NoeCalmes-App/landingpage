@@ -2302,10 +2302,10 @@ export const BLOG_ARTICLES = [
   {
     slug: 'combien-coute-application-mobile',
     title: "Prix d'une application mobile : ce qu'il faut vraiment prévoir",
-    metaTitle: "Prix d'une application mobile en 2026 | Noé Calmes",
-    description: "Autour de 10 000 € avec un indépendant, 30 000 € en agence : ce qui fait monter le prix, et pourquoi deux devis vont du simple au triple.",
+    metaTitle: "Prix d'une application mobile en 2026 : autour de 10 000 €",
+    description: "Autour de 10 000 € avec un indépendant, 30 000 € en agence, et pourquoi tu lis « de 5 000 à 150 000 € » ailleurs : ce qui fait vraiment le prix.",
     date: '2026-09-21',
-    dateMaj: '2026-11-27',
+    dateMaj: '2026-12-07',
     readTime: '11 min',
     finalCta: 'audit',
     categorie: "Budget",
@@ -2330,6 +2330,7 @@ export const BLOG_ARTICLES = [
       "Ton budget n'est pas encore prêt",
     ],
     faq: [
+      { q: "Pourquoi les agences annoncent-elles « de 5 000 à 150 000 € » ?", a: "Parce que leur fourchette couvre tout ce qu'elles vendent, d'un gabarit habillé à une application d'entreprise avec dix personnes pendant un an. Le chiffre du bas fait appeler, le chiffre du haut prépare le devis. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre : autour de 10 000 € avec un indépendant, autour de 30 000 € en agence, et ce qui fait la différence, c'est le périmètre, pas la technologie." },
       { q: "Pourquoi les devis varient autant d'un prestataire à l'autre ?", a: "Parce qu'ils ne décrivent pas la même chose. Un devis à 3 000 € et un devis à 15 000 € couvrent rarement le même périmètre, le même niveau de finition, les mêmes tests et le même suivi après la mise en ligne. Avant de comparer deux prix, mets les deux périmètres côte à côte, ligne par ligne. Dans la majorité des cas l'écart s'explique entièrement, et le moins cher se révèle être le plus incomplet." },
       { q: "Développer iOS et Android coûte-t-il deux fois plus cher ?", a: "Non, pas avec une technologie multiplateforme comme Flutter : le code est écrit une fois et compilé pour les deux systèmes. Ce qui s'ajoute est réel mais limité, quelques jours de tests sur les deux familles d'appareils et deux publications à préparer au lieu d'une. Compte une marge de l'ordre de 10 à 15 %, pas un doublement. Deux développements natifs séparés, eux, coûtent effectivement près du double." },
       { q: "Quels sont les coûts après la mise en ligne ?", a: "Le compte développeur Apple à 99 $ par an, le compte Google Play à 25 $ une seule fois, l'hébergement selon l'usage réel, et la maintenance liée aux mises à jour d'iOS et d'Android. Ces frais sont faibles rapportés au revenu potentiel, mais ils ne sont pas nuls : une application laissée sans mise à jour finit par être retirée des stores. Une exception importante, si ton application appelle un modèle d'IA, le coût devient variable et suit l'usage." },
@@ -2358,6 +2359,27 @@ export const BLOG_ARTICLES = [
       </div>
       <p>Ton prix fixe est écrit dans ton devis, avant que tu signes, et ton délai à côté : environ 1 mois pour une application web, 2 mois pour une application mobile. Le développement ne prend pas de retard : ce qui peut allonger, c'est ta société et la validation de tes comptes par Apple et Google.</p>
       <p>Si tu ne retiens qu'un chiffre, retiens le premier. C'est celui qui correspond à la très grande majorité des projets qui viennent me voir.</p>
+
+      <h2>Pourquoi tu lis « de 5 000 à 150 000 € » partout ailleurs</h2>
+      <p>Tape « prix application mobile » dans Google : la première page est tenue par des agences, et presque toutes affichent une fourchette dans leur titre. Voici ce que le marché annonce, pour que tu saches le lire.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>Ce qu'elle annonce</th><th>Ce que ça couvre</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>L'aperçu IA de Google (décembre 2026)</td><td>« entre 5 000 € et plus de 150 000 € », la plupart des projets « entre 15 000 € et 50 000 € »</td><td>Tout, du prototype à l'application d'une banque</td></tr>
+            <tr><td>Les agences, dans leurs propres titres</td><td>« de 4 000 à 88 000 € », « de 5 000 € à 250 000 € », « dès 5 000 € HT »</td><td>Leur grille, du plus petit forfait au grand compte</td></tr>
+            <tr><td>Le baromètre 2026 de La Fabrique du Net</td><td>autour de 30 000 € en médiane pour une agence</td><td>Le projet type confié à une agence</td></tr>
+            <tr><td>Un expert indépendant, comme moi</td><td><strong>autour de 10 000 €</strong></td><td>L'application d'un professionnel ou d'un entrepreneur, conçue, développée et publiée</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ces fourchettes ne sont pas fausses, elles sont inutiles pour toi : elles vont d'un prototype de stagiaire à l'application d'une compagnie aérienne. Le bas de la fourchette, c'est une maquette ou un gabarit habillé ; le haut, c'est une équipe de dix personnes pendant un an. Si tu es un professionnel qui a déjà son activité et ses clients, et que tu veux une application qui fait travailler ou payer ces clients, tu n'es ni en bas ni en haut : tu es dans la ligne du milieu, et le chiffre utile tient en un seul nombre.</p>
+      <div class="encadre cle">
+        <span class="encadre-titre">Comment lire une fourchette d'agence</span>
+        <p>Le chiffre du bas sert à te faire appeler, le chiffre du haut sert à justifier le devis qui suivra. Demande toujours ce que contient exactement le prix annoncé : combien de types d'utilisateurs, le paiement ou pas, l'espace d'administration ou pas, la publication sur les stores ou pas. Un prix sans périmètre n'est pas un prix.</p>
+      </div>
 
       <h2>Ce qu'il y a derrière ce chiffre</h2>
       <p>Un prix sans son périmètre ne veut rien dire. Voici ce qui rend un projet plus simple ou plus complet, autour de ce repère.</p>

@@ -475,7 +475,10 @@ qui parlent tous de prix). Enrichir plutôt que créer.
 > fourchette et l'année dans le titre. Depuis le 27/11 l'article n'a plus de
 > tableau (un seul prix, règle du Drive). Proposition faite à Noé : un tableau du
 > marché par type de prestataire, chiffres sourcés, et son prix en un seul chiffre
-> à part. En attente de sa décision ; ne rien changer avant.
+> à part. **Fait le 07/12/2026** (« c'est toi l'expert ») : tableau du marché
+> sourcé, un seul chiffre pour Noé, titre avec le chiffre, FAQ. Règle retenue :
+> les fourchettes du marché, sourcées, sont permises dans un article ; le prix de
+> Noé reste un seul nombre. **À mesurer le 04/01.**
 
 ### 3. Les pages déjà en première page qui n'ont aucun clic (réponse nette ajoutée le 16/11/2026 sur le délai)
 `combien-de-temps-creer-application-mobile` (268 impressions, position 9,7),
