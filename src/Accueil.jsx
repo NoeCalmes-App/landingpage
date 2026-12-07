@@ -165,8 +165,8 @@ const ETAPES = [
 // Les quatre engagements dits à voix haute (leçons 2.15 et 2.17). Ni « garantie » ni « remboursé » : ce sont des
 // engagements déjà tenus, pas une promesse de résultat.
 const ENGAGEMENTS = [
-  { icone: Eye, titre: 'Tu la vois avant de t\'engager', texte: "Tu décides après l'avoir vue, pas avant." },
-  { icone: FileCheck2, titre: 'Le prix est fixe et écrit', texte: 'Un ajout passe par un nouveau devis, que tu acceptes ou non.' },
+  { icone: Eye, titre: 'Tu suis tout, chaque semaine', texte: "Un point chaque semaine : tu sais toujours où en est ton application." },
+  { icone: FileCheck2, titre: 'Le prix est fixe et écrit', texte: "Tout ce qui est écrit dans ton devis est compris, jusqu'à l'application finie." },
   { icone: Wallet, titre: 'Tu paies en trois fois', texte: 'À chaque paiement, tu as quelque chose de plus entre les mains.' },
   { icone: KeyRound, titre: 'Elle est à toi, code compris', texte: 'Une fois payée, tu peux partir quand tu veux.' },
 ]
@@ -681,7 +681,7 @@ export default function Accueil() {
               <p className="text-brand font-bold text-[1.05rem] mb-5">Oui, si…</p>
               <ul className="space-y-4">
                 {[
-                  "Tu as une idée d'application, et tu connais les gens à qui elle s'adresse.",
+                  "Tu as une idée d'application. Encore mieux si tu as déjà des clients ou un réseau prêts à l'utiliser.",
                   'Ton budget est prêt : autour de 10\u00a0000\u00a0€.',
                   "Tu veux un résultat, sans t'occuper de la technique.",
                 ].map((ligne) => (

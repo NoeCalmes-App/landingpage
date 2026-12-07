@@ -158,6 +158,12 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
   t'engager », et « tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis ». Jusqu'au 06/12/2026 :
   « avant de payer » et « tu ne paies rien avant… », faux depuis que la maquette a un prix (offerte seulement au bon
   prospect) : voir `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».
+- **Accueil, 07/12/2026 (Noé)** : la carte d'engagement « Tu la vois avant de t'engager » est remplacée par « Tu suis
+  tout, chaque semaine » (« Un point chaque semaine », sans dire écrit ou visio) : elle était fausse pour celui qui paie
+  sa maquette, et le site ne parle plus du tout de la maquette (offerte ou payante, Noé tranche à l'appel). La carte du
+  prix ne parle plus des ajouts (« ça fait peur ») : « Tout ce qui est écrit dans ton devis est compris, jusqu'à
+  l'application finie. » « Pour qui » : « Tu as une idée d'application. Encore mieux si tu as déjà des clients ou un
+  réseau prêts à l'utiliser. » La ligne rouge reste le budget, pas le métier. L'étape 2 ne change pas.
 - **L'appel : 30 minutes, partout.**
 - **Le titre Google de l'accueil** (Noé : « c'est toi l'expert, tu ferais quoi ? ») : « Ton application mobile ou web, vue
   avant de payer | Noé Calmes » (62 caractères ; sans « & », que le contrôle du build compte « &amp; », cinq
