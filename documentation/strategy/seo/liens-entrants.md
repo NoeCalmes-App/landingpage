@@ -78,6 +78,15 @@ ignore au mieux, pénalise au pire.
 Le 09/11, `sameAs` de la page d'accueil complété (Malt, Flutter Pro, GitHub) et ville ajoutée à l'adresse : les moteurs et les IA relient ainsi ces profils à noecalmes.fr.
 
 Relever chaque mois le total du rapport « Liens » de Search Console
+
+| Date | Liens externes | Sites | Détail |
+|---|---|---|---|
+| 09/11/2026 | 1 | 1 | smoothride.fr |
+| 07/12/2026 | **19** | 5 et plus | smoothride.fr 5, itsallwidgets.com 3, trustpilot.com 2, bailora-app.fr 1, flutterpro.dev 1 |
+
+Les 19 viennent tous de sites que Noé contrôle ou de profils. La prochaine marche,
+ce sont les sites qui ne sont pas à lui : la chronique JDN (soumise le 09/11),
+la presse éco toulousaine, un podcast, un article invité.
 (Liens externes → Total) :
 
 | Date | Liens externes | Sites d'origine |

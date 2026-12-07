@@ -48,6 +48,18 @@
 
 Questions 6, 7 et 8 : à poser au prochain relevé.
 
+## Relevé du 07/12/2026 (partiel : Perplexity sans compte s'arrête après une question)
+
+| # | Moteur | Noé cité ? | Qui est cité |
+|---|---|---|---|
+| 1 | Google (aperçu IA + 10 résultats) | non | Digital Unicorn, Pixelance, Dailyweb, Digeek, Luc Gireaud, La Fabrique du Net (liste « Top 17 agences »), Les Bons Freelances, Kwantic, Atecna |
+| 2 | Perplexity | bloqué (« Inscrivez-vous ») | à refaire connecté |
+| 3 | Google (aperçu IA) | non | aperçu IA : « entre 5 000 € et plus de 150 000 € » ; résultats : Codeur, Aquilapp, Atecna, Mirai Tech, Squirrel, Clickanet, Bleu122 |
+| 5 | Perplexity | **oui** | « expert mobile basé à Paris, spécialisé Flutter, aide entrepreneurs, coachs et formateurs à transformer une idée en application mobile ou web destinée à générer des revenus », source LinkedIn (1 194 abonnés). Erreur de ville : Paris au lieu de Toulouse |
+
+Non relevées faute de temps : 4, 6, 7, 8 (ChatGPT et Perplexity connectés). À
+faire au prochain relevé, le 04/01/2027.
+
 ## Ce que ce relevé apprend
 
 1. **Les IA citent des tiers, pas les sites des freelances.** Sur la question

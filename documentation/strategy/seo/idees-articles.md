@@ -459,7 +459,7 @@ Le rapport « Liens » de Search Console ne compte qu'**un seul lien externe**
 corrige. La liste des sources et le suivi : `liens-entrants.md`. Tant que ce
 total ne monte pas, les chantiers ci-dessous auront un effet limité.
 
-### 2. Le prix d'une application, en position 69
+### 2. Le prix d'une application, en position 69 (SERP relevée le 07/12/2026, décision en attente)
 `combien-coute-application-mobile` porte 599 impressions sur « prix application
 mobile » (176), « combien coûte une application mobile » (134), « coût d'une
 application mobile » (105), « prix d'une application mobile » (134 en deux
@@ -469,6 +469,13 @@ regarder les dix premiers résultats Google sur « prix application mobile » et
 comprendre ce qu'ils ont qu'elle n'a pas ; vérifier aussi qu'aucune page du site
 ne lui fait concurrence (`/faq/`, le quiz budget, `pour-entreprise`, `artisan`,
 qui parlent tous de prix). Enrichir plutôt que créer.
+
+> **07/12/2026.** La page est à 112 impressions, position 70, deuxième du site.
+> Les dix premiers sur « prix application mobile » sont neuf agences avec une
+> fourchette et l'année dans le titre. Depuis le 27/11 l'article n'a plus de
+> tableau (un seul prix, règle du Drive). Proposition faite à Noé : un tableau du
+> marché par type de prestataire, chiffres sourcés, et son prix en un seul chiffre
+> à part. En attente de sa décision ; ne rien changer avant.
 
 ### 3. Les pages déjà en première page qui n'ont aucun clic (réponse nette ajoutée le 16/11/2026 sur le délai)
 `combien-de-temps-creer-application-mobile` (268 impressions, position 9,7),

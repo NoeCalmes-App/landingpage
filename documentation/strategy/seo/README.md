@@ -85,6 +85,47 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## Lundi 07/12/2026 : relevé mensuel, liens 1 → 19, prix à trancher
+
+Relevé Search Console, 28 jours au 05/12 : **7 clics, 966 impressions, CTR 0,7 %,
+position 28,5** (12 clics, 1 650 impressions, 23,2 au 28/11). Mouvements :
+- **Les liens externes sont passés de 1 à 19**, depuis 5 sites (smoothride.fr 5,
+  itsallwidgets.com 3, trustpilot.com 2, bailora-app.fr 1, flutterpro.dev 1).
+  Les actions du 09/11 sont comptées. C'est le chiffre qui débloque le reste ;
+  il faut maintenant des sites qui ne sont pas à Noé (JDN, presse, interviews).
+- **Le guide « créer une application mobile » perd ses impressions** : 721 →
+  197, position 33 inchangée, titre, meta et sections inchangés depuis le 02/11.
+  Ce n'est pas une modification du site : Google le montre moins sur quelques
+  requêtes larges. À revoir le 21/12 avant de toucher au texte.
+- **La page d'offre refonte a ses premières impressions** (8, position 55), un
+  mois avant ce qu'on attendait ; mobile et web sur mesure, toujours rien.
+- **Le prix est devenu la deuxième page du site en impressions** : 112
+  (contre 33), position 70, sur « combien coûte une application mobile » (23,
+  position 75), « prix application mobile » (12, 68), « combien coûte la
+  création d'une application » (11, 81), « prix création appli mobile » (9, 76).
+  Les dix premiers résultats Google sur « prix application mobile » : neuf
+  agences, toutes avec une fourchette dans le titre (« 4 000 à 88 000 € », « dès
+  5 000 € HT », « de 5 000 € à 250 000 € ») et l'année ; l'aperçu IA de Google
+  répond « entre 5 000 € et plus de 150 000 € ». Depuis le 27/11, l'article n'a
+  plus de tableau de fourchettes (règle du Drive : un seul prix). **À trancher
+  par Noé** : garder la règle sur son prix, mais remettre dans l'article un
+  tableau du MARCHÉ par type de prestataire, chiffres sourcés (baromètre de La
+  Fabrique du Net pour l'agence, les fourchettes publiées par les concurrents,
+  l'aperçu IA), avec son propre prix en un seul chiffre à part. Sans ça, la page
+  reste en page 7 sur la plus grosse demande du site. Pas fait ce jour.
+- Visibilité dans les IA (relevé mensuel, `suivi-ia.md`) : Perplexity reconnaît
+  l'entité « Noé Calmes » (mais le dit « basé à Paris », d'après LinkedIn) ;
+  sur « qui peut créer mon application mobile à Toulouse », Google ne le cite
+  pas, ni dans l'aperçu IA ni dans les dix résultats (Digital Unicorn,
+  Pixelance, Dailyweb, Digeek, Luc Gireaud, La Fabrique du Net, Les Bons
+  Freelances, Kwantic, Atecna).
+
+Fait ce jour : les quatre « avant de payer » restés dans les textes servis aux
+robots (`generate-routes.js`) passés à « avant de t'engager », conformément à la
+décision du 06/12 (la maquette a un prix). La règle de la commande `seo-lundi`
+reste : pas de page nouvelle sans requête d'acheteur non couverte, et il n'y en a
+pas eu cette semaine.
+
 ## Lundi 30/11/2026 : relevé, titre de l'article délai
 
 Contexte : le 27/11, une autre session a passé tout le site à l'offre du Drive
