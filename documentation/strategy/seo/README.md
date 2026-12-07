@@ -125,6 +125,16 @@ position 28,5** (12 clics, 1 650 impressions, 23,2 au 28/11). Mouvements :
   Pixelance, Dailyweb, Digeek, Luc Gireaud, La Fabrique du Net, Les Bons
   Freelances, Kwantic, Atecna).
 
+Titres des pages d'offre alignés sur les mots tapés (07/12, après la question de
+Noé sur le trafic qualifié) : « développement application mobile sur mesure »
+(13 impressions), « application mobile sur mesure » (18), « devis application
+mobile » (9), « délai développement application web » (16) sont servies par des
+articles, les pages d'offre n'ayant pas ces mots dans leur titre. Nouveaux titres
+Google : « Développement d'application mobile sur mesure : prix, devis » et
+« Développement d'application web sur mesure : prix et devis ». À mesurer le 04/01.
+À ne pas faire : des pages par métier (« application pour salon de coiffure ») :
+celui qui les tape cherche un logiciel tout fait, pas une application à 10 000 €.
+
 Fait ce jour : les quatre « avant de payer » restés dans les textes servis aux
 robots (`generate-routes.js`) passés à « avant de t'engager », conformément à la
 décision du 06/12 (la maquette a un prix). La règle de la commande `seo-lundi`

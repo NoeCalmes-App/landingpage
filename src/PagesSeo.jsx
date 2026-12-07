@@ -471,7 +471,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
     retirerPrerender()
     appliquerMeta({
       path: '/application-mobile-sur-mesure',
-      title: "Application mobile sur mesure : prix, délai, devis | Noé Calmes",
+      title: "Développement d'application mobile sur mesure : prix, devis",
       description: "Une application mobile conçue pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 2 mois, et tu la vois avant de t'engager.",
     })
   }, [])
@@ -576,7 +576,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
     retirerPrerender()
     appliquerMeta({
       path: '/application-web-sur-mesure',
-      title: "Application web sur mesure (SaaS) : prix et devis | Noé Calmes",
+      title: "Développement d'application web sur mesure : prix et devis",
       description: "Un logiciel en ligne conçu pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 1 mois, sans commission de store.",
     })
   }, [])
