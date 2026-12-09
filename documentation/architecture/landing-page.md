@@ -251,6 +251,14 @@ Le lecteur reprend celui d'Ikovaline (ikovaline.com), à la demande de Noé :
 
 Les maquettes HTML faites a la main vivent dans la landing page avec des routes `/maquette/...`.
 
+**Telecharger les ecrans d'une maquette** (9 decembre 2026, maquette vendue seule de Nowork) :
+`src/maquette-commun/Telechargement.jsx`. `<Ecran nom="…">` autour de chaque ecran ajoute son bouton
+« Telecharger l'image » ; `<TelechargerTout nomProjet="…" />` donne un .zip de toutes les images, dans l'ordre.
+L'image est rendue par le navigateur (`html-to-image`), seules les polices ecrites sur les ecrans sont embarquees
+(`telechargement.js`, teste par `npm test`). Les photos d'une maquette se rangent dans `public/`, jamais chargees
+depuis un autre site : un site qui refuse la copie laisse un rond gris dans l'image. Methode :
+`nowork/documentation/guides/creation-maquette-seule.md`.
+
 Ne pas confondre avec Nowork :
 
 - `/maquette/smoothride`, `/maquette/aretha`, `/maquette/cvc-assist` = pages landing page.

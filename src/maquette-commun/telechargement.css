@@ -1,0 +1,29 @@
+/* Le téléchargement des écrans d'une maquette (Telechargement.jsx).
+   Neutre exprès : il se pose sur la charte de n'importe quel projet. */
+.mc-ecran {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.mc-ecran-cadre { display: flex; justify-content: center; }
+.mc-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.mc-bouton:hover:not(:disabled) { border-color: rgba(15, 23, 42, 0.32); background: #f8fafc; }
+.mc-bouton:focus-visible { outline: 2px solid #1f2937; outline-offset: 2px; }
+.mc-bouton:disabled { cursor: progress; opacity: 0.7; }
+.mc-bouton-ecran { padding: 9px 14px; font-size: 12px; }
+.mc-bouton-tout { padding: 12px 18px; }
