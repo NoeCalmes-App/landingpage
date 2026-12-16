@@ -33,6 +33,8 @@ const PageRefonte = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: 
 const PageSecondAvis = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageSecondAvis })))
 const PageFaq = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageFaq })))
 const PageAPropos = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageAPropos })))
+// « Mon histoire » (16/12/2026) : une page à part, pas une page de blog. Voir src/MonHistoire.jsx.
+const PageMonHistoire = lazy(() => import('./MonHistoire.jsx'))
 const CGV = lazy(() => import('./CGV.jsx'))
 const PolitiqueConfidentialite = lazy(() => import('./PolitiqueConfidentialite.jsx'))
 const MentionsLegales = lazy(() => import('./MentionsLegales.jsx'))
@@ -209,6 +211,7 @@ function App() {
     if (path === '/second-avis-devis-application-mobile') return 'page-second-avis'
     if (path === '/faq') return 'page-faq'
     if (path === '/a-propos') return 'page-a-propos'
+    if (path === '/mon-histoire') return 'page-mon-histoire'
     if (path === '/quiz') return 'quiz-hub'
     if (path.startsWith('/quiz/')) return 'quiz'
     if (path === '/blog') return 'blog'
@@ -369,7 +372,7 @@ function App() {
   // Le vrai titre est relu au moment du départ, pas mémorisé une fois pour
   // toutes : chaque page écrit le sien en navigation (appliquerMeta).
   useEffect(() => {
-    const pagesDeVente = ['home', 'blog', 'blog-article', 'audit-app', 'page-expertise', 'page-methode', 'page-sur-mesure', 'page-web-sur-mesure', 'page-refonte', 'page-second-avis', 'page-faq', 'page-a-propos', 'quiz-hub', 'quiz', 'projets']
+    const pagesDeVente = ['home', 'blog', 'blog-article', 'audit-app', 'page-expertise', 'page-methode', 'page-sur-mesure', 'page-web-sur-mesure', 'page-refonte', 'page-second-avis', 'page-faq', 'page-a-propos', 'page-mon-histoire', 'quiz-hub', 'quiz', 'projets']
     if (!pagesDeVente.includes(page)) return
 
     // « Maquette offerte pour ton app » retiré le 27/11/2026 : la maquette ne s'annonce plus comme un cadeau, elle se
@@ -522,6 +525,7 @@ function App() {
     if (chemin === '/second-avis-devis-application-mobile') return setPage('page-second-avis')
     if (chemin === '/faq') return setPage('page-faq')
     if (chemin === '/a-propos') return setPage('page-a-propos')
+    if (chemin === '/mon-histoire') return setPage('page-mon-histoire')
     if (chemin === '/quiz') return setPage('quiz-hub')
     if (chemin.startsWith('/quiz/')) { setCurrentQuizSlug(chemin.replace('/quiz/', '')); setPage('quiz'); window.scrollTo(0, 0); return }
     if (chemin === '/projets') return setPage('projets')
@@ -546,6 +550,7 @@ function App() {
   if (page === 'page-second-avis') return <Suspense fallback={null}><PageSecondAvis {...propsPageSeo} /></Suspense>
   if (page === 'page-faq') return <Suspense fallback={null}><PageFaq {...propsPageSeo} /></Suspense>
   if (page === 'page-a-propos') return <Suspense fallback={null}><PageAPropos {...propsPageSeo} /></Suspense>
+  if (page === 'page-mon-histoire') return <Suspense fallback={null}><PageMonHistoire {...propsPageSeo} /></Suspense>
   if (page === 'quiz-hub') return <Suspense fallback={null}><PageQuizHub onAccueil={goHome} onBookCall={goBookCall} onNaviguer={allerVers} /></Suspense>
   if (page === 'quiz' && currentQuizSlug) return (
     <Suspense fallback={null}><QuizRoute slug={currentQuizSlug} onAccueil={goHome} onBookCall={goBookCall} onAuditApp={goAuditApp} onNaviguer={allerVers} /></Suspense>

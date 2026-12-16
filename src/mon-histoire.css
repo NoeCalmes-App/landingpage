@@ -1,0 +1,73 @@
+/* « MON HISTOIRE » (/mon-histoire), 16/12/2026. Une page racontée, pas un article : de grands titres, peu de
+   texte, une image par moment, le texte et l'image qui changent de côté d'un moment à l'autre, et un seul passage
+   sombre, celui où tout bascule. Aux couleurs du site (--color-text, --color-brand…). */
+.mh { max-width: 940px; margin: 0 auto; padding: 124px 20px 64px; }
+.mh h1, .mh h2 { margin: 0 0 18px; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; letter-spacing: -.02em; color: var(--color-text); text-wrap: balance; }
+.mh h1 { font-size: 1.7rem; line-height: 1.15; }
+.mh h2 { font-size: 1.35rem; line-height: 1.2; }
+.mh h1 span { color: var(--color-brand); }
+.mh p { margin: 0 0 12px; font-size: .95rem; line-height: 1.6; color: var(--color-grey); text-wrap: pretty; }
+.mh .mh-mot { margin-bottom: 12px; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-brand); }
+.mh-rang { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: center; margin-bottom: 52px; }
+.mh-rang > :last-child { width: 100%; max-width: 360px; margin: 0 auto; }
+.mh-photo { display: block; width: 100%; height: auto; border-radius: 20px; }
+.mh-moi { position: relative; margin: 0; overflow: hidden; border-radius: 20px; container-type: inline-size; }
+.mh-moi img { display: block; width: 100%; height: auto; }
+.mh-moi figcaption { position: absolute; left: 19%; top: 11.5%; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 6.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: #fff; white-space: nowrap; text-shadow: 0 1px 10px rgba(0, 0, 0, .28); }
+.mh-moi svg { position: absolute; left: 66%; top: 10%; width: 17%; height: auto; overflow: visible; }
+.mh-moi svg path { stroke: var(--color-brand); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.mh-nuit { margin: 0 -8px 52px; padding: 40px 22px; border-radius: 26px; background: radial-gradient(880px 420px at 50% -6%, rgba(124, 114, 255, .55), rgba(124, 114, 255, 0) 64%), linear-gradient(180deg, #0d1548, #090f33); text-align: center; }
+.mh-nuit .mh-mot { color: var(--color-brand-light); }
+.mh-nuit h2 { color: #fff; font-size: 1.55rem; }
+.mh-nuit h2 span { color: var(--color-brand-light); }
+.mh-nuit p { max-width: 34rem; margin-left: auto; margin-right: auto; color: rgba(255, 255, 255, .78); }
+.mh-nuit .mh-phrase { margin: 26px auto 0; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .16); font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: #fff; text-wrap: balance; }
+.mh-million { margin-bottom: 52px; text-align: center; }
+.mh-million h2 { margin-bottom: 14px; font-size: 1.15rem; font-weight: 700; }
+.mh-million h2 strong { display: block; font-size: 2.9rem; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; color: var(--color-brand); }
+.mh-million p { max-width: 30rem; margin-left: auto; margin-right: auto; }
+.mh-part { padding: 24px 20px; border-radius: 20px; background: var(--color-brand-wash); }
+.mh-barre { display: grid; grid-template-columns: 20fr 80fr; gap: 4px; height: 54px; }
+.mh-barre span { display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: .8rem; font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; }
+.mh-barre span:first-child { background: var(--color-text); color: #fff; font-size: .68rem; }
+.mh-barre span:last-child { background: var(--color-brand); color: #fff; }
+.mh-chiffres { display: grid; grid-template-columns: 20fr 80fr; gap: 4px; margin: 8px 0 18px; }
+.mh-chiffres strong { font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; text-align: center; color: var(--color-text); }
+.mh-chiffres strong:last-child { color: var(--color-brand); }
+.mh-part ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mh-part li { padding: 11px 14px; border-radius: 12px; background: #fff; font-size: .92rem; font-weight: 600; line-height: 1.3; color: var(--color-text); }
+.mh-ecrans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; }
+.mh-ecrans img { display: block; width: 100%; height: auto; border-radius: 16px; border: 3px solid #0b1433; box-shadow: 0 16px 30px -18px rgba(3, 52, 117, .5); }
+.mh-ecrans img:nth-child(2) { transform: scale(1.08); position: relative; z-index: 1; }
+.mh-fin { margin-top: 8px; padding: 44px 22px; border-radius: 26px; background: var(--color-card); text-align: center; }
+.mh-fin h2 { margin-bottom: 10px; }
+.mh-fin p { max-width: 30rem; margin: 0 auto 24px; }
+.mh-fin button { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border: 0; border-radius: 999px; background: var(--color-brand); font-size: 1rem; font-weight: 600; color: var(--color-surface); cursor: pointer; transition: background-color .2s ease; }
+.mh-fin button:hover { background: var(--color-brand-dark); }
+.mh-fin button:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+@media (min-width: 820px) {
+  .mh { padding: 156px 24px 96px; }
+  .mh h1 { font-size: 2.3rem; margin-bottom: 18px; }
+  .mh h2 { font-size: 1.7rem; }
+  .mh p { font-size: 1rem; }
+  .mh-rang { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 64px; margin-bottom: 96px; }
+  .mh-rang > :last-child { max-width: none; margin: 0; }
+  .mh-inverse { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+  .mh-inverse > :first-child { order: 2; }
+  .mh-photo, .mh-moi { border-radius: 26px; }
+  .mh-nuit { margin: 0 0 96px; padding: 60px 40px; border-radius: 30px; }
+  .mh-nuit h2 { font-size: 2.1rem; margin-bottom: 20px; }
+  .mh-nuit .mh-phrase { margin-top: 26px; padding-top: 24px; font-size: 1.2rem; }
+  .mh-million { margin-bottom: 96px; }
+  .mh-million h2 { font-size: 1.3rem; }
+  .mh-million h2 strong { font-size: 4rem; }
+  .mh-part { padding: 26px 24px; border-radius: 24px; }
+  .mh-barre { height: 54px; }
+  .mh-barre span { font-size: .88rem; }
+  .mh-barre span:first-child { font-size: .8rem; }
+  .mh-chiffres strong { font-size: 1.6rem; }
+  .mh-part ul { gap: 8px; }
+  .mh-ecrans { gap: 16px; padding: 0 10px; }
+  .mh-ecrans img { border-radius: 22px; border-width: 4px; }
+  .mh-fin { padding: 56px 40px; border-radius: 30px; }
+}

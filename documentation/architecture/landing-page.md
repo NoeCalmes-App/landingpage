@@ -86,6 +86,41 @@ Trois regles en decoulent, toutes appliquees au build :
 
 `index.html` sert de gabarit a toutes les pages generees. Attention : tout JSON-LD ajoute dans `index.html` se retrouve **sur chaque page generee**. C'est pour ca que `generate-routes.js` retire le bloc `FAQPage` partout sauf sur la home et `/faq`, ou il est regenere depuis `FAQ_ITEMS`. Une page qui declare une FAQ invisible enfreint les regles de Google.
 
+## « Mon histoire » (16/12/2026)
+
+Deux choses, ajoutées le même jour après le module Branding de l'accompagnement (le « WHO » de Noé) :
+
+- **Un bloc au bas de l'accueil, juste avant Instagram** (`#qui-suis-je` dans `src/Accueil.jsx`, classes `at-moi*` de
+  `src/accueil.css`). Place choisie par Noé (« à la fin, avant Instagram »). Forme arrêtée par lui après neuf essais :
+  UNE photo (lui enfant devant un écran), « Moi c'est Noé » et une flèche vers sa tête, le petit titre « Qui je
+  suis ? », SA phrase (« Tout petit, je me passionne pour l'informatique. ») et UN bouton, « Voir mon histoire ».
+  Ce qu'il a refusé en chemin, à ne pas reproposer : plusieurs paragraphes à côté de la photo, quatre vignettes
+  d'étapes, des dessins à la place des photos, une capture d'écran d'application, « Lire mon histoire » et « Voir
+  toute mon histoire » (« toute » laisse croire qu'il en a déjà lu une partie).
+  « Moi c'est Noé » et la flèche sont ÉCRITS par-dessus la photo (`figcaption` + SVG, tailles en `cqw`), pas dans
+  l'image : nets à toute taille, jamais collés au bord. La flèche a la couleur de la marque, la même que
+  « l'informatique » ; sur le mur gris elle paraît plus bleue, c'est un effet d'optique.
+  Pour garder l'alternance des fonds, Instagram est passé sur fond gris et le dernier bouton sur fond clair.
+- **La page `/mon-histoire`** (`src/MonHistoire.jsx`, `src/mon-histoire.css`, classes `mh-*`). Une page À PART, et
+  surtout PAS une page de blog (Noé : « j'ai jamais demandé un mode blog ») : ni fil d'Ariane, ni « Voir mes
+  réalisations », ni liste de profils. Six moments, le texte et l'image changent de côté de l'un à l'autre : tout
+  petit, à 18 ans, les premières applications (le seul bloc sombre : « Elles marchent. Mais elles ne rapportent
+  rien. »), le déclic (« Pour moi, le code, c'est 20 % du succès », montré par une barre 20 / 80), « +1 million de
+  téléchargements », aujourd'hui (trois de ses applications sur téléphone). Elle finit sur UN bouton, « Discuter
+  avec Noé ».
+  Règles d'écriture, données par Noé : sa cible n'est pas technique. « Elles marchent » (pas de panne) et « elles
+  rapportent » (de l'argent) ne sont jamais confondus ; pas de « décollent », pas de « ce qui décide du revenu »,
+  pas de « à quel moment » (c'est à lui de le savoir, pas au client) ; les sites et les logiciels n'y sont pas ;
+  « 20 % » est SON avis (« Pour moi »), jamais un fait ; le million est dit sans nom, sans icône et sans parler
+  d'argent ; peu de texte, des titres et des images de taille modeste.
+  Elle est déclarée dans `scripts/generate-routes.js` (`SOURCES_META`, `sectionRoutes`, `corpsSeoPages`, lien du
+  pré-rendu de l'accueil) : son titre et sa description vivent dans `appliquerMeta` de `MonHistoire.jsx`, entre
+  guillemets doubles, le script les lit.
+
+**Reste à faire.** Les photos (`public/assets/images/profile/noe-*.webp`) sont des captures de son Canva, mises en
+ligne telles quelles à sa demande : à remplacer par les fichiers d'origine. Et « D'où je viens » de `/a-propos`
+raconte encore l'ancienne histoire (300 000 utilisateurs, presque pas d'argent) : à accorder avec `/mon-histoire`.
+
 ## L'accueil (depuis le 27/11/2026)
 
 **noecalmes.fr affiche depuis le 27/11/2026 la page construite sur `/accueiltest`** (Noé : « remplace la landing page

@@ -47,6 +47,10 @@ import ApercuResultat from './ApercuResultat.jsx'
 const AFFICHER_RESULTAT = false
 
 const mePhoto = '/assets/images/profile/me.webp'
+// La photo de « Mon histoire » (16/12/2026) : Noé enfant devant ses ordinateurs, telle qu'elle est dans son Canva,
+// avec « Moi c'est Noé » et la flèche vers sa tête (Noé, 17 h 32 : « c'est le mieux »).
+// ⚠️ C'est une capture de son Canva (mise en ligne telle quelle à sa demande) : à remplacer par le fichier d'origine.
+const photoEnfant = '/assets/images/profile/noe-enfant-moi.webp'
 
 // PLUS DE BOUTON WHATSAPP EN BAS DE PAGE (26/11/2026) : tous les boutons mènent au calendrier Calendly
 // (ReserverAppel.jsx). Le bouton WhatsApp flottant du site est retiré de cette page.
@@ -792,8 +796,35 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* ========== INSTAGRAM (inchangé) ========== */}
-      <section className="py-16 md:py-28 px-5" id="instagram">
+      {/* ========== MON HISTOIRE ========== */}
+      {/* En ligne depuis le 16/12/2026. Place choisie par Noé : à la fin, juste avant Instagram. Forme arrêtée par
+          lui à 17 h 25, après huit essais : « juste mettre "Tout petit, je me passionne…", voir toute
+          l'histoire », puis sa phrase à lui : « l'informatique, la création de logiciels et d'applications », et la
+          photo EN ENTIER (« elle est coupée »). UNE photo (lui enfant devant un écran), SA phrase, UN
+          bouton vers la page « Mon histoire » (/mon-histoire, src/MonHistoire.jsx). Rien d'autre : ni étapes, ni photo d'aujourd'hui, ni dessin, ni image prise
+          ailleurs. Instagram passe sur fond gris et le dernier bouton sur fond clair, pour garder l'alternance. */}
+      <section className="py-14 md:py-24 px-5" id="qui-suis-je">
+        <div className="at-moi">
+          {/* « Moi c'est Noé » et la flèche sont ÉCRITS PAR-DESSUS la photo (pas dans l'image) : nets à toute taille,
+              et jamais collés au bord (Noé, 17 h 38 : « c'est coupé, mets-le plus bas »). La photo est celle de son
+              Canva, sans son texte, avec un peu de mur ajouté au-dessus. */}
+          <figure className="reveal at-moi-photo">
+            <img src={photoEnfant} alt="Noé enfant, devant deux ordinateurs" width="1078" height="1034" loading="lazy" />
+            <figcaption>Moi c'est Noé</figcaption>
+            <svg viewBox="0 0 100 112" fill="none" aria-hidden="true"><path d="M4 10 C55 -2 92 38 58 100" /><path d="M80.2 86.5 L58 100 L57.4 74" /></svg>
+          </figure>
+          <div className="reveal at-moi-texte">
+            <p className="text-brand font-semibold text-[0.78rem] tracking-widest uppercase mb-3 md:mb-4">Qui je suis&nbsp;?</p>
+            <h2 className="font-jakarta text-text font-extrabold tracking-tight">
+              Tout petit, je me passionne pour <span className="text-brand">l'informatique.</span>
+            </h2>
+            <a className="at-moi-bouton" href={lienInterne('/mon-histoire')}>Voir mon histoire</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== INSTAGRAM (inchangé, sauf le fond gris depuis « Qui suis-je ») ========== */}
+      <section className="py-16 md:py-28 px-5 bg-card" id="instagram">
         <div className="max-w-275 mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_400px] gap-8 md:gap-14 items-center">
             <div className="reveal text-center md:text-left">
@@ -822,7 +853,7 @@ export default function Accueil() {
       {/* LA PAGE FINIT SUR L'APPEL, PAS SUR INSTAGRAM (Noé, 27/11/2026 : « après Instagram, un bouton Discuter avec Noé
           qui renvoie au calendrier, il te donne des conseils »). Celui qui a tout lu jusqu'ici a une dernière occasion
           de réserver sans remonter la page. Le bouton descend (sur téléphone : remonte) au calendrier, comme les autres. */}
-      <section className="py-16 md:py-28 px-5 bg-card" id="dernier-appel">
+      <section className="py-16 md:py-28 px-5" id="dernier-appel">
         <div className="max-w-275 mx-auto text-center">
           <h2 className="reveal font-jakarta text-text text-2xl md:text-[2.1rem] font-extrabold tracking-tight mb-0">
             Une idée d'application&nbsp;?

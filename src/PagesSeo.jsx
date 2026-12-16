@@ -26,7 +26,7 @@ export { FAQ_ITEMS }
 
 // ─── Briques partagees ───────────────────────────────────────────────────────
 
-function EnteteSeo({ onAccueil, onBookCall }) {
+export function EnteteSeo({ onAccueil, onBookCall }) {
   return (
     <nav className="fixed inset-x-0 top-2.5 md:top-4.5 z-50 flex justify-center px-4 md:px-6">
       <div className="w-full max-w-230">

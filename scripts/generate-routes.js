@@ -122,6 +122,7 @@ function lireFaqArticles() {
 // exactement un endroit ou son titre est ecrit.
 const SOURCES_META = [
   ['src', 'PagesSeo.jsx'],
+  ['src', 'MonHistoire.jsx'],   // /mon-histoire (16/12/2026)
   ['src', 'Projets.jsx'],
   ['src', 'audit-app', 'AuditApp.jsx'],
   ['src', 'Blog.jsx'],   // index /blog (les articles passent par lireMetaArticles)
@@ -363,6 +364,8 @@ const corpsSeoPages = {
     corpsDepuisComposant('Projets.jsx', 'Projets')
     + avisTrustpilotHtml()
     + `<p>Référencé sur ${lireAnnuaires().map((a) => `<a href="${a.url}">${echapper(a.nom)}</a>`).join(' · ')}</p>`,
+  // /mon-histoire (16/12/2026) : l'histoire de Noe est ecrite en JSX dans sa propre page, lue ici comme les autres.
+  '/mon-histoire': corpsDepuisComposant('MonHistoire.jsx', 'PageMonHistoire'),
   // Les profils vivent dans le tableau PROFILS (hors corps JSX) : ajoutes ici
   // pour que les robots sans JavaScript voient aussi les liens d'identite.
   '/a-propos':
@@ -726,6 +729,11 @@ const sectionRoutes = [
     path: '/a-propos',
     heading: "Qui je suis, et pourquoi je conçois des applications qui rapportent",
     content: "Noé Calmes, près de Toulouse. Bachelor de développeur web et mobile en trois ans, puis plus de 20 applications conçues et publiées, 1,3 million de téléchargements. La première version d'une application qu'il a conçue a dépassé 300 000 utilisateurs, et cette application dépasse aujourd'hui le million de téléchargements. Il aide les professionnels qui ont déjà leur activité et leurs clients à lancer l'application de leur métier, mobile ou web, de la stratégie à la mise en ligne : un seul interlocuteur, l'application vue avant de t'engager, un prix fixe autour de 10 000 €, 1 à 2 mois, corrections incluses 30 jours après la sortie, un seul nouveau projet par mois.",
+  },
+  {
+    path: '/mon-histoire',
+    heading: 'Mon histoire',
+    content: "Tout petit, Noé Calmes se passionne pour l'informatique. Des études, de premières applications qui marchent mais ne rapportent rien, un déclic : pour lui, le code compte pour 20 % du succès d'une application. Puis la première version d'une application qui dépasse aujourd'hui le million de téléchargements.",
   },
   {
     path: '/projets',
@@ -1383,7 +1391,7 @@ const baseHome = retirerFaqPage(baseHtml).replace(
 
 // Liens du pre-rendu en forme canonique : sans la barre finale, chacun coute
 // une 301 a chaque passage de robot.
-const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/audit-app', '/faq', '/a-propos']
+const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/audit-app', '/faq', '/a-propos', '/mon-histoire']
 const libelles = {
   '/expertise': 'Concevoir une application qui rapporte',
   '/creation-application-mobile': 'Ma méthode',
@@ -1398,6 +1406,7 @@ const libelles = {
   '/audit-app': 'Tester ton idée',
   '/faq': 'FAQ',
   '/a-propos': 'Qui je suis',
+  '/mon-histoire': 'Mon histoire',
 }
 const navHomeHtml = navHome.map((p) => `<a href="${urlPublique(p)}">${libelles[p]}</a>`).join(' · ')
 
