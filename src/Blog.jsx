@@ -2214,7 +2214,7 @@ export const BLOG_ARTICLES = [
       <p>Pour être clair sur mon périmètre : je conçois et développe une application qui transforme tes utilisateurs en clients. Je ne fais pas la publicité qui amène les utilisateurs. Toi tu amènes les gens, moi je les transforme en clients.</p>
 
       <h2>Ma méthode, de l'idée au lancement</h2>
-      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de t'engager : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne.</p>
+      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de t'engager : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne. Les étapes elles-mêmes, dans l'ordre où je les mène, sont détaillées dans <a href="/blog/creer-application-mobile-guide/">comment créer une application mobile : les étapes</a>.</p>
 
 
       <h2>Combien coûte une application à Toulouse</h2>

@@ -85,6 +85,38 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## Mercredi 16/12/2026 (le lundi décalé) : le prix décolle, le guide cannibalisé
+
+Relevé Search Console, 28 jours au 14/12 : **8 clics, 1 040 impressions, CTR
+0,8 %, position 41,7** (7 clics, 966 impressions, 28,5 au 05/12). **Liens
+externes : 34** (19 le 07/12) : bailora-app.fr 11, trustpilot.com 7,
+smoothride.fr 6, itsallwidgets.com 4, clutchpilot.com 1.
+- **L'article prix fait 410 impressions** (112 au 05/12, 33 au 28/11), position
+  68 : « prix application mobile » 104 impressions (12 avant), « combien coûte
+  une application mobile » 75, « prix d'une application mobile » 39 + 35,
+  « combien coûte la création d'une application » 38. Le tableau du marché du
+  07/12 a quadruplé la visibilité en une semaine ; la position moyenne du site
+  baisse mécaniquement (une page en page 7 qui prend 40 % des impressions).
+  Prochaine marche : des liens vers cette page, et le temps.
+- **La page d'offre web a ses premières impressions, en position 7** (4
+  impressions). La page refonte monte : 23 impressions, position 57.
+- **Le guide « créer une application mobile » a disparu des 20 premières
+  pages** (721 impressions au 14/11, 197 au 05/12). Technique vérifiée : 200,
+  indexable, canonique propre, dans le sitemap. La cause : sur « création
+  application mobile », Google montre maintenant l'accueil (titre « Création
+  d'application mobile et web » depuis le 27/11), puis la page méthode, puis
+  Toulouse, et le guide quatrième. Trois pages du site se disputent la requête
+  et l'accueil, page de vente, ne peut pas la gagner. Et aucune page n'envoyait
+  de lien de l'accueil vers le guide.
+- Décembre : la demande professionnelle baisse jusqu'au début janvier ; ne pas
+  lire les prochaines semaines comme une tendance.
+
+Fait : le guide reçoit un lien depuis la navigation servie aux robots de toutes
+les pages (accueil compris, avec son ancre exacte), depuis la page méthode et
+depuis l'article Toulouse. Le titre de l'accueil n'est pas touché (décision de
+Noé du 27/11). **À mesurer le 04/01** : le guide revient-il sur « création
+application mobile » et « comment créer une application mobile ».
+
 ## Lundi 07/12/2026 : relevé mensuel, liens 1 → 19, prix à trancher
 
 Relevé Search Console, 28 jours au 05/12 : **7 clics, 966 impressions, CTR 0,7 %,
