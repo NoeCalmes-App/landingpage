@@ -85,6 +85,35 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## 16/12/2026 : viser le budget, la page « second avis sur ton devis »
+
+Noé : la cible, ce sont les gens qui ont l'idée (dans leur métier ou non) **et
+surtout le budget**. On ne trouve pas un budget avec des pages par métier ; on le
+trouve par ce que la personne a déjà fait : reçu un devis, déjà payé une
+application (page refonte), cherché « sur mesure ».
+
+- **Page `/second-avis-devis-application-mobile`** : l'appel gratuit de 30
+  minutes, avec son devis comme point de départ. Reliée depuis l'article prix
+  (410 impressions), `choisir-expert`, la page mobile sur mesure, le maillage et
+  la navigation des robots. Pas dans le pied de page (Noé l'a allégé le 02/12).
+- **Pas unique** : agenceapplicationmobile.fr propose déjà un second avis gratuit
+  (vérifié le 16/12). La différence : Noé dit qu'il construit aussi, et donne son
+  prix en un seul chiffre. Ne jamais écrire qu'il est le seul.
+- **Villes riches** (idée de Noé : Monaco, Luxembourg, Paris). Search Console, 3
+  mois : France 3 633 impressions, Belgique 118, Suisse 86, Luxembourg 12, Monaco
+  hors des 30 premiers pays. La première page Google « Monaco » et « Luxembourg »
+  est déjà tenue par des pages « agence + ville ». Donc pas de page par ville : une
+  phrase sur la page, la réponse « à distance » de la FAQ et `areaServed`
+  (FR, MC, LU, BE, CH). Pour viser ces villes, l'outil est la publicité
+  géolocalisée, pas le SEO.
+- **Boutons corrigés** : sur les pages SEO, le blog et les tests, « Écrire à Noé sur
+  WhatsApp » menait au calendrier depuis le 27/11. Ils disent maintenant
+  « Réserver mon appel gratuit ».
+- Article prix : deux phrases qui moquaient les fourchettes des agences remises au
+  factuel (règle : ne jamais dénigrer).
+- **À mesurer le 18/01/2027** : impressions de la page, et surtout les appels où la
+  personne arrive avec un devis (le demander à l'appel).
+
 ## Mercredi 16/12/2026 (le lundi décalé) : le prix décolle, le guide cannibalisé
 
 Relevé Search Console, 28 jours au 14/12 : **8 clics, 1 040 impressions, CTR

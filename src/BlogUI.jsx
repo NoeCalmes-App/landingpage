@@ -359,8 +359,8 @@ export function AppelMilieu({ variante = 'audit', onAuditApp, onBookCall }) {
       }
     : {
         titre: 'Ton application est déjà en ligne ?',
-        texte: "Envoie-moi le lien et ce qui bloque. Je regarde et je te dis franchement ce qui est récupérable.",
-        bouton: 'En parler sur WhatsApp',
+        texte: "Réserve un appel gratuit de 30 minutes, avec le lien et ce qui bloque. Je te dis franchement ce qui est récupérable.",
+        bouton: 'Réserver mon appel',
         action: onBookCall,
       }
 

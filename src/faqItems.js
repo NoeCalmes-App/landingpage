@@ -52,6 +52,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Tu travailles à distance ou sur place ?",
-    a: "À distance partout en France, et en direct sur Toulouse et l'Occitanie. Le suivi se fait sur WhatsApp, c'est moi qui réponds, pas un intermédiaire.",
+    a: "À distance partout en France, à Monaco, au Luxembourg, en Belgique et en Suisse, et en direct sur Toulouse et l'Occitanie. Le suivi se fait sur WhatsApp, c'est moi qui réponds, pas un intermédiaire.",
   },
 ]

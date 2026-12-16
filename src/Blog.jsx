@@ -2305,7 +2305,7 @@ export const BLOG_ARTICLES = [
     metaTitle: "Prix d'une application mobile en 2026 : autour de 10 000 €",
     description: "Autour de 10 000 € avec un indépendant, 30 000 € en agence, et pourquoi tu lis « de 5 000 à 150 000 € » ailleurs : ce qui fait vraiment le prix.",
     date: '2026-09-21',
-    dateMaj: '2026-12-07',
+    dateMaj: '2026-12-16',
     readTime: '11 min',
     finalCta: 'audit',
     categorie: "Budget",
@@ -2330,7 +2330,7 @@ export const BLOG_ARTICLES = [
       "Ton budget n'est pas encore prêt",
     ],
     faq: [
-      { q: "Pourquoi les agences annoncent-elles « de 5 000 à 150 000 € » ?", a: "Parce que leur fourchette couvre tout ce qu'elles vendent, d'un gabarit habillé à une application d'entreprise avec dix personnes pendant un an. Le chiffre du bas fait appeler, le chiffre du haut prépare le devis. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre : autour de 10 000 € avec un indépendant, autour de 30 000 € en agence, et ce qui fait la différence, c'est le périmètre, pas la technologie." },
+      { q: "Pourquoi les agences annoncent-elles « de 5 000 à 150 000 € » ?", a: "Parce que leur fourchette couvre tout ce qu'elles vendent, d'une première version très simple à l'application d'une grande entreprise. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre : autour de 10 000 € avec un indépendant, autour de 30 000 € en agence, et ce qui fait la différence, c'est le périmètre, pas la technologie." },
       { q: "Pourquoi les devis varient autant d'un prestataire à l'autre ?", a: "Parce qu'ils ne décrivent pas la même chose. Un devis à 3 000 € et un devis à 15 000 € couvrent rarement le même périmètre, le même niveau de finition, les mêmes tests et le même suivi après la mise en ligne. Avant de comparer deux prix, mets les deux périmètres côte à côte, ligne par ligne. Dans la majorité des cas l'écart s'explique entièrement, et le moins cher se révèle être le plus incomplet." },
       { q: "Développer iOS et Android coûte-t-il deux fois plus cher ?", a: "Non, pas avec une technologie multiplateforme comme Flutter : le code est écrit une fois et compilé pour les deux systèmes. Ce qui s'ajoute est réel mais limité, quelques jours de tests sur les deux familles d'appareils et deux publications à préparer au lieu d'une. Compte une marge de l'ordre de 10 à 15 %, pas un doublement. Deux développements natifs séparés, eux, coûtent effectivement près du double." },
       { q: "Quels sont les coûts après la mise en ligne ?", a: "Le compte développeur Apple à 99 $ par an, le compte Google Play à 25 $ une seule fois, l'hébergement selon l'usage réel, et la maintenance liée aux mises à jour d'iOS et d'Android. Ces frais sont faibles rapportés au revenu potentiel, mais ils ne sont pas nuls : une application laissée sans mise à jour finit par être retirée des stores. Une exception importante, si ton application appelle un modèle d'IA, le coût devient variable et suit l'usage." },
@@ -2375,10 +2375,10 @@ export const BLOG_ARTICLES = [
           </tbody>
         </table>
       </div>
-      <p>Ces fourchettes ne sont pas fausses, elles sont inutiles pour toi : elles vont d'un prototype de stagiaire à l'application d'une compagnie aérienne. Le bas de la fourchette, c'est une maquette ou un gabarit habillé ; le haut, c'est une équipe de dix personnes pendant un an. Si tu es un professionnel qui a déjà son activité et ses clients, et que tu veux une application qui fait travailler ou payer ces clients, tu n'es ni en bas ni en haut : tu es dans la ligne du milieu, et le chiffre utile tient en un seul nombre.</p>
+      <p>Ces fourchettes ne sont pas fausses, elles sont trop larges pour te servir : elles couvrent des projets qui n'ont rien à voir entre eux, d'une première version très simple à l'application d'une grande entreprise. Si tu es un professionnel qui a déjà son activité et ses clients, et que tu veux une application qui fait travailler ou payer ces clients, ton projet n'est à aucun des deux bouts, et le chiffre utile tient en un seul nombre.</p>
       <div class="encadre cle">
         <span class="encadre-titre">Comment lire une fourchette d'agence</span>
-        <p>Le chiffre du bas sert à te faire appeler, le chiffre du haut sert à justifier le devis qui suivra. Demande toujours ce que contient exactement le prix annoncé : combien de types d'utilisateurs, le paiement ou pas, l'espace d'administration ou pas, la publication sur les stores ou pas. Un prix sans périmètre n'est pas un prix.</p>
+        <p>Elle décrit tout ce que l'agence sait faire, pas ton projet. Demande toujours ce que contient exactement le prix annoncé : combien de types d'utilisateurs, le paiement ou pas, l'espace d'administration ou pas, la publication sur les stores ou pas. Un prix sans périmètre n'est pas un prix.</p>
       </div>
 
       <h2>Ce qu'il y a derrière ce chiffre</h2>
@@ -2417,6 +2417,7 @@ export const BLOG_ARTICLES = [
         <p>Demande à chaque prestataire de <strong>lister ce qui n'est pas inclus</strong>. C'est plus révélateur que la liste de ce qui l'est. Celui qui répond précisément a compris le projet. Celui qui répond que tout est inclus n'a pas encore lu le besoin.</p>
       </div>
       <p>Ce qui disparaît le plus souvent d'un devis bas, dans l'ordre de fréquence : les tests sur appareils réels, la préparation des fiches store, la gestion des cas d'erreur, l'accompagnement à la publication, et la reprise après le premier retour d'utilisateurs.</p>
+      <p>Tu as déjà un devis en main ? Je le relis avec toi pendant un appel gratuit de 30 minutes : <a href="/second-avis-devis-application-mobile/">un second avis sur ton devis</a>, avant que tu signes.</p>
 
       <h2>Les cinq choses qui font monter le prix</h2>
       <p>Classées par impact réel sur le devis, pas par fréquence dans les discussions.</p>
@@ -2993,6 +2994,7 @@ export const BLOG_ARTICLES = [
         <li>Une communication qui passe par des intermédiaires dès le départ</li>
         <li>Un tarif anormalement bas, le développement de qualité a un coût</li>
       </ul>
+      <p>Si tu as déjà reçu un devis et que tu hésites, je te donne <a href="/second-avis-devis-application-mobile/">un second avis gratuit sur ce devis</a> avant que tu signes.</p>
 
       <h2>Tu cherches un expert en application mobile ?</h2>
       <p>Je travaille sur des projets de création, de reprise et d'évolution d'applications mobiles, avec une approche qui combine vision produit et exécution technique. Écris-moi sur WhatsApp, c'est moi qui réponds, et on voit en deux messages si ton projet tient la route.</p>
@@ -3190,14 +3192,14 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
               Tu penses que ton idée a du potentiel ?
             </h2>
             <p className="text-white/75 text-[0.93rem] mb-6 max-w-130 mx-auto leading-relaxed">
-              Écris-moi directement sur WhatsApp, ou teste ton idée en 2 minutes : potentiel de revenus, budget à prévoir et délai réaliste.
+              Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel de revenus, budget à prévoir et délai réaliste.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <button
                 onClick={onBookCall}
                 className="inline-flex justify-center items-center gap-2.5 bg-white text-brand font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer hover:bg-white/90 transition-colors"
               >
-                Écrire à Noé sur WhatsApp
+                Réserver mon appel gratuit
               </button>
               <button
                 onClick={onAuditApp}
@@ -3213,13 +3215,13 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
               Tu as un projet d&apos;application mobile ?
             </h2>
             <p className="text-white/75 text-[0.93rem] mb-6 leading-relaxed">
-              Écris-moi sur WhatsApp, c&apos;est moi qui réponds.
+              Réserve un appel gratuit de 30 minutes, c&apos;est moi qui réponds.
             </p>
             <button
               onClick={onBookCall}
               className="inline-flex items-center gap-2.5 bg-white text-brand font-semibold text-[0.95rem] px-8 py-3.5 rounded-full cursor-pointer hover:bg-white/90 transition-colors"
             >
-              Écrire à Noé sur WhatsApp
+              Réserver mon appel gratuit
             </button>
           </div>
         )}

@@ -82,7 +82,7 @@ function BlocAudit({ onAuditApp, onBookCall, titre, texte }) {
           onClick={onBookCall}
           className="inline-flex justify-center items-center gap-2.5 bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
         >
-          Écrire à Noé sur WhatsApp
+          Réserver mon appel gratuit
         </button>
         <button
           onClick={onAuditApp}
@@ -104,6 +104,7 @@ const LIENS_MAILLAGE = [
   { href: '/creation-application-mobile', titre: 'Ma méthode, étape par étape', texte: 'Du cadrage du modèle économique au lancement sur les stores.' },
   { href: '/application-mobile-sur-mesure', titre: 'Application sur mesure : prix, délai, devis', texte: 'Autour de 10 000 €, un prix fixe écrit dans le devis, en ligne en 2 mois environ.' },
   { href: '/application-web-sur-mesure', titre: 'Application web sur mesure : prix, délai, devis', texte: 'Un logiciel pour ton activité, ouvert dans le navigateur, prêt en 1 mois environ, sans commission de store.' },
+  { href: '/second-avis-devis-application-mobile', titre: 'Un second avis sur ton devis', texte: 'Tu as reçu un devis pour ton application ? 30 minutes gratuites pour savoir ce qu\'il couvre et ce qui manque.' },
   { href: '/refonte-application-mobile', titre: 'Refonte ou reprise d\'une application existante', texte: 'Un audit court qui tranche, puis reprise ou refonte à tarif fixe, en gardant tes utilisateurs et leurs comptes.' },
   { href: '/projets', titre: 'Les applications que j\'ai conçues', texte: '+1 million de téléchargements, +20 applications publiées.' },
   { href: '/faq', titre: 'Questions fréquentes', texte: 'Budget, délai, reprise, stores, ce qui se passe après la mise en ligne.' },
@@ -256,7 +257,7 @@ export function PageAPropos({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu as une idée d'application ?"
-          texte="Écris-moi directement sur WhatsApp, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/a-propos" titre="Qui je suis, applications mobiles et web" />
@@ -337,7 +338,7 @@ export function PageExpertise({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Ton idée peut-elle générer des revenus ?"
-          texte="Écris-moi directement sur WhatsApp, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/expertise" titre="Concevoir une application mobile qui génère des revenus" />
@@ -434,7 +435,7 @@ export function PageMethode({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="On cadre ton projet ?"
-          texte="Écris-moi directement sur WhatsApp, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/creation-application-mobile" titre="Ma méthode pour créer une application mobile qui rapporte" />
@@ -501,6 +502,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           <p>Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €, parce qu'elle fait payer une équipe, un chef de projet et des processus. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, avant de signer.</p>
           <p>Le prix ne dépend presque pas de la technologie. Il dépend de ce que l'application fait : le nombre de types d'utilisateurs (tes clients seuls, ou tes clients et ton équipe), le paiement, une fonction en direct comme une messagerie, et une application web à côté pour tout gérer depuis l'ordinateur. Le détail de ce qui fait monter un devis est dans {lien('/blog/combien-coute-application-mobile', "l'article sur le prix d'une application mobile")}.</p>
           <p>Le prix est fixe : il est écrit dans le devis, et il ne bouge pas en cours de route. Un ajout passe par un nouveau devis, que tu acceptes ou non. Pas de compteur horaire. Les corrections sont incluses pendant 30 jours après la mise en ligne.</p>
+          <p>Tu as déjà reçu un devis ailleurs ? Montre-le-moi pendant l'appel, je te donne {lien('/second-avis-devis-application-mobile', 'un second avis sur ton devis')}.</p>
 
           <h2>Le délai</h2>
           <p>Environ 2 mois pour une application mobile, du cadrage à la mise en ligne, et 2 mois et demi avec une application web à côté. Le développement ne prend pas de retard. Ce qui peut allonger, c'est ta société et la validation de tes comptes par Apple et Google : plus tu t'en occupes tôt, plus vite tu es en ligne. Une application web seule va plus vite, environ 1 mois, parce qu'il n'y a pas de validation par Apple ni par Google. Ton délai est écrit dans ton devis, à côté du prix. Le détail est dans {lien('/blog/combien-de-temps-creer-application-mobile', "combien de temps pour créer une application mobile")}.</p>
@@ -511,7 +513,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu m\'écris sur WhatsApp', texte: 'En deux lignes : ton idée, et pour qui. Je réponds moi-même, en général dans la journée.' },
+            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ton idée et pour qui.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui paie, à quel moment, et si ton produit a sa place sur un téléphone ou sur un ordinateur. Tu repars avec un avis franc, même si c\'est non.' },
             { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
             { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
@@ -542,7 +544,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu veux un devis pour ton application ?"
-          texte="Écris-moi sur WhatsApp, on s'appelle 30 minutes et tu repars avec un avis franc. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/application-mobile-sur-mesure" titre="Application mobile sur mesure : prix, délai, et comment obtenir un devis" />
@@ -639,7 +641,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu m\'écris sur WhatsApp', texte: 'En deux lignes : ce que ton logiciel doit faire, et pour qui. Je réponds moi-même, en général dans la journée.' },
+            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ce que ton logiciel doit faire et pour qui.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui s\'en sert, qui paie, à quel moment, et si c\'est bien sur ordinateur que ça doit vivre. Tu repars avec un avis franc, même si c\'est non.' },
             { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
             { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
@@ -673,7 +675,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu veux un devis pour ton application web ?"
-          texte="Écris-moi sur WhatsApp, on s'appelle 30 minutes et tu repars avec un avis franc. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/application-web-sur-mesure" titre="Application web sur mesure : prix, délai, et comment obtenir un devis" />
@@ -768,7 +770,7 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu m\'écris sur WhatsApp', texte: 'Le lien de ton application, et ce qui bloque, en deux lignes. Je réponds moi-même, en général dans la journée.' },
+            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me donnes le lien de ton application et ce qui bloque.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te dis franchement ce que je vois de l\'extérieur, et ce qu\'il faut pour aller plus loin. Si je pense que ça ne vaut pas le coup, je te le dis aussi.' },
             { n: '3', titre: 'L\'audit', texte: 'Quelques jours sur le code réel, bornés et chiffrés à l\'avance. Tu reçois un plan d\'action écrit : ce qui est gardé, ce qui est corrigé, ce qui est reconstruit.' },
             { n: '4', titre: 'Le devis à tarif fixe', texte: 'Reprise ou refonte, le périmètre, le prix, le délai, et ce qui est inclus après la mise en ligne, noir sur blanc.' },
@@ -794,18 +796,114 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
 
         <div className="mt-14 p-7 md:p-8 bg-card border border-card-border rounded-[15px] text-center">
           <h2 className="font-heading text-text text-lg md:text-xl font-bold mb-3">Ton application bloque, vieillit ou ne rapporte pas ?</h2>
-          <p className="text-grey text-[0.93rem] mb-5 max-w-130 mx-auto">Envoie-moi son lien et ce qui coince sur WhatsApp. Je regarde, et je te dis franchement ce qui est récupérable.</p>
+          <p className="text-grey text-[0.93rem] mb-5 max-w-130 mx-auto">Réserve un appel gratuit de 30 minutes, avec son lien et ce qui coince. Je regarde, et je te dis franchement ce qui est récupérable.</p>
           <button
             onClick={onBookCall}
             className="inline-flex justify-center items-center gap-2.5 bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
           >
-            Écrire à Noé sur WhatsApp
+            Réserver mon appel gratuit
           </button>
         </div>
 
         <ResumerAvecIA chemin="/refonte-application-mobile" titre="Refonte ou reprise d'une application existante : audit, prix et délai" />
 
         <MaillageInterne exclure={['/refonte-application-mobile']} onNaviguer={onNaviguer} />
+      </main>
+      <RetourEnHaut />
+    </Coquille>
+  )
+}
+
+// ─── /second-avis-devis-application-mobile ───────────────────────────────────
+//
+// Page d'offre, ajoutee le 16/12/2026. Le critere de Noe est le budget, pas le
+// metier : celui qui a deja un devis a un projet defini et un budget en tete.
+// Les requetes « prix » et « devis » font 40 % des impressions du site (28
+// jours au 14/12), et aucune page ne s'adressait a celui qui a un devis en main.
+// Ce n'est PAS une offre de plus : c'est l'appel gratuit de 30 minutes, avec
+// son devis comme point de depart.
+//
+// Concurrence (verifiee le 16/12/2026) : agenceapplicationmobile.fr propose deja
+// un second avis gratuit. La difference tient en deux points, a garder : Noe dit
+// qu'il construit aussi des applications (donc pas neutre), et il donne son prix
+// en un seul chiffre. Ne jamais ecrire qu'il est le seul a le faire.
+//
+// Regles : ne jamais denigrer une agence, ne pas demander qui a ecrit le devis,
+// pas de page par ville (Paris, Monaco, Luxembourg : une phrase suffit).
+
+export function PageSecondAvis({ onAccueil, onBookCall, onNaviguer }) {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    retirerPrerender()
+    appliquerMeta({
+      path: '/second-avis-devis-application-mobile',
+      title: "Devis d'application mobile reçu ? Un second avis gratuit",
+      description: "Tu as reçu un devis pour ton application ? En 30 minutes gratuites, je te dis ce qu'il couvre, ce qui manque, et ce que je demanderais.",
+    })
+  }, [])
+
+  const lien = (chemin, texte) => (
+    <a href={lienInterne(chemin)} onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer(chemin) } }}>{texte}</a>
+  )
+
+  return (
+    <Coquille>
+      <EnteteSeo onAccueil={onAccueil} onBookCall={onBookCall} />
+      <main className="max-w-160 mx-auto px-5 pt-32 md:pt-36 pb-20">
+        <FilAriane courant="Second avis sur ton devis" onAccueil={onAccueil} />
+
+        <h1 className="font-heading text-text text-[1.75rem] md:text-[2.25rem] font-bold tracking-tight leading-[1.2] mb-8">
+          Tu as reçu un devis pour ton application ? Je te donne un second avis
+        </h1>
+
+        <Corps>
+          <p>Tu as une idée d'application, un budget, et un devis sur ton bureau. Parfois deux ou trois, qui vont du simple au triple pour la même chose. Avant de signer, montre-le-moi : pendant un appel gratuit de 30 minutes, je te dis ce que ce devis couvre, ce qui n'y est pas, et les questions à poser à celui qui l'a écrit.</p>
+          <p>Je préfère te le dire tout de suite : je construis aussi des applications, donc je ne suis pas neutre. C'est pour ça que je te donne mon prix dans la même conversation, pour que tu puisses comparer les deux. Si ton devis est bon, je te dis de le signer.</p>
+
+          <h2>Ce que je regarde dans ton devis</h2>
+          <ul>
+            <li><strong>Ce qui sera fait, écrit noir sur blanc.</strong> Les écrans, les fonctions, les types d'utilisateurs. Si deux personnes peuvent lire la même ligne et imaginer deux applications différentes, la ligne ne protège personne.</li>
+            <li><strong>Ce qui n'est pas compris.</strong> Les tests sur de vrais téléphones, les fiches App Store et Google Play, la mise en ligne, l'espace pour gérer tes clients. Ce sont les postes qui manquent le plus souvent.</li>
+            <li><strong>Prix fixe ou temps passé.</strong> Au temps passé, le montant en bas de page est une estimation. Il faut savoir qui paie si ça dure plus longtemps.</li>
+            <li><strong>À qui appartient l'application.</strong> Le code, les comptes Apple et Google, l'hébergement. Tout doit être à ton nom une fois l'application payée.</li>
+            <li><strong>Ce que tu as entre les mains à chaque paiement.</strong> Un bon échéancier te fait payer quand tu reçois quelque chose, pas seulement quand une date arrive.</li>
+            <li><strong>Ce qui se passe après la mise en ligne.</strong> Les corrections, combien de temps, et le prix d'une évolution.</li>
+          </ul>
+
+          <h2>Les trois réponses que je peux te donner</h2>
+          <p><strong>« Il est bon, tu peux signer. »</strong> Le travail est bien décrit, le prix correspond, et la personne en face te convient. Je n'ai rien à y ajouter.</p>
+          <p><strong>« Il manque des choses, demande ça avant de signer. »</strong> Tu repars avec la liste des questions à poser. Souvent, la réponse suffit à rendre le devis clair.</p>
+          <p><strong>« Tu paies pour plus que ce dont tu as besoin. »</strong> Le devis couvre une application plus grosse que celle qui te permettrait de commencer. Je te dis ce que je garderais pour la première version, et ce que je demanderais pour la faire.</p>
+
+          <h2>Pourquoi deux devis pour la même idée n'ont rien à voir</h2>
+          <p>Une application se situe autour de 10 000 € avec moi, et plutôt autour de 30 000 € en agence. L'écart a des raisons : une agence met plusieurs personnes sur ton projet, un chef de projet et des processus, et pour certains projets c'est justifié. Avec moi, tu parles directement à celui qui conçoit et qui construit, et je prends peu de projets à la fois.</p>
+          <p>Mais la première cause d'écart est ailleurs : deux devis chiffrent rarement le même travail. Sur une idée racontée en trois phrases, chacun remplit les trous à sa façon. Tout ce qui fait bouger un prix est détaillé dans {lien('/blog/combien-coute-application-mobile', "l'article sur le prix d'une application mobile")}.</p>
+
+          <h2>Ce que tu me montres, et ce que tu gardes pour toi</h2>
+          <p>Le devis suffit. Cache le nom de l'entreprise et tout ce qui est confidentiel : je n'ai pas besoin de savoir qui l'a écrit, et je ne commente pas les gens, je commente ce qui est écrit. Si tu n'as pas encore raconté ton idée à grand monde, dis-le-moi, on peut parler du devis sans entrer dans les détails.</p>
+
+          <h2>À Paris, à Monaco, au Luxembourg ou ailleurs</h2>
+          <p>Je suis près de Toulouse et je travaille à distance. L'appel se fait au téléphone ou en visio, et le projet aussi : où que tu sois en France, à Monaco, au Luxembourg, en Belgique ou en Suisse, ça ne change ni le prix, ni la façon de travailler.</p>
+
+          <h2>Pour qui, et pour qui pas</h2>
+          <p>Pour toi si tu as une idée d'application, un devis en main ou un montant annoncé, et un budget prêt pour la lancer. Pas pour toi si tu cherches seulement le prix le plus bas, ou si tu veux un développeur qui exécute tes consignes.</p>
+          <p>Tu n'as pas encore de devis ? L'appel est le même : tu me racontes ton idée, et tu repars avec mes conseils et une fourchette de prix. Ce que je construis est décrit sur les pages {lien('/application-mobile-sur-mesure', 'application mobile sur mesure')} et {lien('/application-web-sur-mesure', 'application web sur mesure')}. Et si ton devis concerne une application qui existe déjà, regarde {lien('/refonte-application-mobile', 'la refonte ou la reprise')}.</p>
+        </Corps>
+
+        <div className="mt-14 p-7 md:p-8 bg-card border border-card-border rounded-[15px] text-center">
+          <h2 className="font-heading text-text text-lg md:text-xl font-bold mb-3">Ton devis, relu avant de signer</h2>
+          <p className="text-grey text-[0.93rem] mb-5 max-w-130 mx-auto">30 minutes, gratuites, au téléphone ou en visio. Prépare ton devis, je m'occupe du reste.</p>
+          <button
+            onClick={onBookCall}
+            className="inline-flex justify-center items-center gap-2.5 bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
+          >
+            Réserver mon appel gratuit
+          </button>
+        </div>
+
+        <ResumerAvecIA chemin="/second-avis-devis-application-mobile" titre="Tu as reçu un devis pour ton application ? Je te donne un second avis" />
+
+        <MaillageInterne exclure={['/second-avis-devis-application-mobile']} onNaviguer={onNaviguer} />
       </main>
       <RetourEnHaut />
     </Coquille>
@@ -865,7 +963,7 @@ export function PageFaq({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Une question sur ton projet précis ?"
-          texte="Écris-moi directement sur WhatsApp, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/faq" titre="FAQ, créer une application mobile qui rapporte" />

@@ -587,6 +587,12 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
 5. ~~créer son application~~ : plus nécessaire depuis le 27/11/2026, le nouvel
    accueil (`src/Accueil.jsx`, offre du Drive, Cal.com) est cette page.
 
+6. ✅ `/second-avis-devis-application-mobile` (16/12/2026) : pour celui qui a déjà
+   un devis, donc un projet et un budget. **À mesurer le 18/01/2027.**
+7. `idée` : un simulateur « ce que ton application peut te rapporter » (clients,
+   prix par mois, mois pour se rembourser), le calcul de l'appel. À proposer à Noé
+   après la mesure du point 6 ; vérifier d'abord la concurrence.
+
 > **27/11/2026, à retenir pour toute page d'offre** : un seul prix, « autour de
 > 10 000 € », jamais de fourchette ni de paliers (les tableaux des points 1 à 3
 > ont été retirés ce jour-là), « 1 à 2 mois », maquette « vue avant de payer ».

@@ -371,6 +371,7 @@ const corpsSeoPages = {
   '/application-mobile-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageSurMesure'),
   '/application-web-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageWebSurMesure'),
   '/refonte-application-mobile': corpsDepuisComposant('PagesSeo.jsx', 'PageRefonte'),
+  '/second-avis-devis-application-mobile': corpsDepuisComposant('PagesSeo.jsx', 'PageSecondAvis'),
   '/faq':
     corpsDepuisComposant('PagesSeo.jsx', 'PageFaq')
     + lireFaq().map((f) => `<h2>${echapper(f.q)}</h2><p>${echapper(f.a)}</p>`).join(''),
@@ -646,7 +647,7 @@ function patchHtml(html, {
   // Liens internes en forme finale (barre comprise) : chaque lien sans barre
   // coûte une redirection 301 à chaque passage de robot, et un maillage qui
   // pointe partout sur des redirections brouille la version canonique.
-  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Comment créer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/audit-app')}">Tester ton idée</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
+  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Comment créer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/audit-app')}">Tester ton idée</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
   // Maillage du cluster dans le HTML brut : Google explore d'abord le HTML
   // servi, avant tout rendu JavaScript. Les liens « A lire aussi » doivent donc
   // exister ici aussi, pas seulement dans le DOM rendu par React.
@@ -705,6 +706,11 @@ const sectionRoutes = [
     path: '/application-web-sur-mesure',
     heading: 'Application web sur mesure : prix, délai, et comment obtenir un devis',
     content: 'Un logiciel qu\'on ouvre dans un navigateur avec un identifiant, ce qu\'on appelle aussi un SaaS : comptes, rôles, paiement par carte, espace d\'administration, mise en ligne sur ton nom de domaine. Pour des professionnels assis devant un écran, souvent avec plusieurs rôles. Sans commission de store, il te reste environ 78 % du prix affiché contre environ 70 % sur mobile, et la mise en ligne prend environ 1 mois. Autour de 10 000 €, avec un prix fixe écrit dans le devis. Devis après un appel gratuit de 30 minutes, et tu vois ton application avant de t\'engager.',
+  },
+  {
+    path: '/second-avis-devis-application-mobile',
+    heading: 'Tu as reçu un devis pour ton application ? Je te donne un second avis',
+    content: "Un appel gratuit de 30 minutes pour relire un devis d'application avant de signer : ce qu'il couvre, ce qui n'est pas compris, prix fixe ou temps passé, à qui appartient le code, ce que tu reçois à chaque paiement, et ce qui se passe après la mise en ligne. Noé Calmes construit aussi des applications et donne son prix dans la même conversation, autour de 10 000 €, contre plutôt autour de 30 000 € en agence. À distance, en France, à Monaco, au Luxembourg, en Belgique et en Suisse.",
   },
   {
     path: '/refonte-application-mobile',
@@ -1377,7 +1383,7 @@ const baseHome = retirerFaqPage(baseHtml).replace(
 
 // Liens du pre-rendu en forme canonique : sans la barre finale, chacun coute
 // une 301 a chaque passage de robot.
-const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/audit-app', '/faq', '/a-propos']
+const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/audit-app', '/faq', '/a-propos']
 const libelles = {
   '/expertise': 'Concevoir une application qui rapporte',
   '/creation-application-mobile': 'Ma méthode',
@@ -1385,6 +1391,7 @@ const libelles = {
   '/application-web-sur-mesure': 'Application web sur mesure',
   '/blog/creer-application-mobile-guide': 'Comment créer une application mobile : les étapes',
   '/refonte-application-mobile': 'Refonte ou reprise d\'une application',
+  '/second-avis-devis-application-mobile': 'Un second avis sur ton devis',
   '/projets': 'Réalisations et méthode',
   '/blog/combien-coute-application-mobile': "Prix d'une application",
   '/blog': 'Blog',
@@ -1502,6 +1509,7 @@ prends un seul nouveau projet par mois.
 - [Ma méthode](${urlPublique('/creation-application-mobile')}) : les 5 étapes, du cadrage au lancement sur les stores
 - [Application mobile sur mesure](${urlPublique('/application-mobile-sur-mesure')}) : prix (autour de 10 000 €, prix fixe écrit dans le devis), délai (environ 2 mois), comment obtenir un devis
 - [Application web sur mesure](${urlPublique('/application-web-sur-mesure')}) : un logiciel en ligne, ce qu'on appelle aussi un SaaS, autour de 10 000 €, environ 1 mois, sans commission de store, devis après un appel
+- [Un second avis sur ton devis](${urlPublique('/second-avis-devis-application-mobile')}) : relecture gratuite d'un devis d'application pendant un appel de 30 minutes
 - [Refonte ou reprise d'une application existante](${urlPublique('/refonte-application-mobile')}) : audit court qui tranche, reprise ou refonte à tarif fixe, utilisateurs et comptes conservés
 - [FAQ](${urlPublique('/faq')}) : budget, délai, reprise, stores, suivi après mise en ligne
 - [Qui je suis](${urlPublique('/a-propos')}) : parcours, preuves, profils, façon de travailler

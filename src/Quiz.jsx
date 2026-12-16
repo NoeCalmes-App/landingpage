@@ -464,7 +464,7 @@ function MoteurQuiz({ quiz, onAuditApp, onBookCall }) {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button onClick={onBookCall} className="inline-flex justify-center items-center bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer">
-              En parler sur WhatsApp
+              Réserver mon appel gratuit
             </button>
             <button onClick={onAuditApp} className="inline-flex justify-center items-center bg-[#ececf0] text-text font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer">
               Tester mon idée en 2 minutes
