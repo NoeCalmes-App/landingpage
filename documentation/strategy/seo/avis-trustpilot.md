@@ -59,6 +59,8 @@ Variante plus courte, pour un client qu'il tutoie peu :
   Source : `src/avisTrustpilot.json`. Pas le widget officiel (script tiers, lent,
   illisible par les robots) : les avis sont recopiés mot pour mot, un extrait,
   prénom seul. **Quand un nouvel avis arrive** : l'ajouter en tête du JSON, rebuild.
+  Photo du client à côté du prénom depuis le 16/12/2026 (champ `photo`, facultatif) :
+  carré webp de 144 px, `public/assets/images/people/avis-prenom.webp`.
 - Réponses : Noé répond à chaque avis (court, personnalisé, même ton que le client,
   pas de pub ni de lien, jamais le nom d'une application confidentielle).
 - Noter la note et le nombre d'avis dans `suivi-ia.md` au relevé mensuel : c'est

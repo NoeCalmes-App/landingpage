@@ -35,7 +35,8 @@ import avisTrustpilot from './avisTrustpilot.json'
 // Source unique : src/avisTrustpilot.json (prénom, rôle affiché sous l'avis à la place de la date, Noé 11/11 ; date gardée pour l'ordre ; titre, extrait, URL de la fiche) ; scripts/generate-routes.js
 // le lit pour le texte servi aux robots. Règles : seulement des avis réellement publiés sur Trustpilot, recopiés
 // mot pour mot (un extrait, pas forcément tout), prénom seul, jamais le nom d'une application confidentielle. Quand un
-// nouvel avis arrive, l'ajouter en tête du tableau. Le lien « Lire les avis sur Trustpilot » prouve que c'est vérifiable.
+// nouvel avis arrive, l'ajouter en tête du tableau. Photo du client à côté du prénom (Noé, 16/12/2026) : champ `photo`,
+// facultatif, carré webp dans public/assets/images/people/ ; `alt` vide, le prénom est écrit à côté. Le lien « Lire les avis sur Trustpilot » prouve que c'est vérifiable.
 function EtoilesTrustpilot() {
   return (
     <span className="inline-flex gap-[2px]" aria-label="5 étoiles sur 5">
@@ -57,7 +58,10 @@ export function AvisTrustpilot() {
             <EtoilesTrustpilot />
             <p className="font-jakarta text-text font-bold text-[0.95rem] leading-snug m-0">{a.titre}</p>
             <p className="text-grey text-[0.88rem] leading-relaxed m-0">« {a.extrait} »</p>
-            <p className="text-grey text-[0.78rem] m-0 mt-auto pt-1"><strong className="text-text font-semibold">{a.prenom}</strong> · {a.role}</p>
+            <div className="flex items-center gap-3 mt-auto pt-1">
+              {a.photo && <img src={a.photo} alt="" width="44" height="44" loading="lazy" decoding="async" className="w-11 h-11 shrink-0 rounded-full object-cover" />}
+              <p className="text-grey text-[0.78rem] m-0"><strong className="text-text font-semibold">{a.prenom}</strong> · {a.role}</p>
+            </div>
           </li>
         ))}
       </ul>

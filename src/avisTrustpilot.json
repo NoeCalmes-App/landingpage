@@ -3,6 +3,7 @@
   "avis": [
     {
       "prenom": "Patrick",
+      "photo": "/assets/images/people/avis-patrick.webp",
       "date": "2026-11-27",
       "titre": "J'ai eu le plaisir de travailler avec Noé Calmes",
       "extrait": "Noé a été de très bon conseil tout au long du projet. Il a su être à l'écoute de mes besoins, comprendre ma vision et m'accompagner avec professionnalisme. Il est également très réactif, disponible et impliqué.",
@@ -10,6 +11,7 @@
     },
     {
       "prenom": "Dorian",
+      "photo": "/assets/images/people/avis-dorian.webp",
       "date": "2026-11-11",
       "titre": "Un audit complet de mes apps",
       "extrait": "Il a pu me dire ce qui pouvait bloquer l'utilisateur, le frustrer, et il m'a expliqué quelles solutions mettre en place pour améliorer tout ça, et surtout, cela a permis d'améliorer les revenus de mes apps.",
@@ -17,6 +19,7 @@
     },
     {
       "prenom": "Charly",
+      "photo": "/assets/images/people/avis-charly.webp",
       "date": "2026-11-11",
       "titre": "Application livré en temps et en heure",
       "extrait": "… avec une approche personnalisé sur ses conseil, je recommande",
