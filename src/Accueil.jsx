@@ -595,6 +595,11 @@ export default function Accueil() {
           <p className="reveal at-roles">
             <span>Toi, tu connais ton métier, et les premières personnes à qui la montrer.</span>
             <span className="at-roles-moi">Moi, je construis l'application qui les garde.</span>
+            {/* 17/12/2026 (Noé : « ok change alors dans pourquoi moi ») : la troisième ligne dit le résultat du travail à
+                deux. C'est la seule phrase de l'accueil qui dit « nouvelle source de revenus », depuis que la phrase sous
+                le titre a changé le même jour. Pas de « en plus de ton activité » : elle vaut aussi pour celui qui n'a
+                qu'une idée. */}
+            <span className="at-roles-nous">Ensemble, on en fait une nouvelle source de revenus.</span>
           </p>
         </div>
       </section>
@@ -676,7 +681,11 @@ export default function Accueil() {
       {/* Les trois « oui » et les trois « non » du brouillon de la liste « Offre - À changer après validation ». Le
           budget est la ligne rouge (leçon 2.13), pas le réseau ni le métier : celui dont l'idée ne touche pas son
           métier n'est pas dans les « non ». Le premier « oui » dit le vrai critère : il connaît les gens à qui son
-          application s'adresse (Noé, 25/11/2026 : on ne suppose pas qu'il a déjà des clients). */}
+          application s'adresse (Noé, 25/11/2026 : on ne suppose pas qu'il a déjà des clients).
+          17/12/2026 (Noé : « 2. oui ok go ») : le premier « oui » ouvre les deux portes, celle de LinkedIn en premier
+          (une activité et des clients, sans idée arrêtée), puis celle des pubs (une idée, et il sait à qui elle
+          s'adresse, les mots de la FAQ). Avant : « Tu as une idée d'application. Encore mieux si tu as déjà des clients
+          ou un réseau prêts à l'utiliser. » */}
       <section className="pt-14 pb-14 md:py-28 px-5 bg-card" id="pour-qui">
         <div className="max-w-240 mx-auto">
           <p className="reveal text-brand font-semibold text-[0.78rem] tracking-widest uppercase text-center mb-3">Pour qui</p>
@@ -688,7 +697,7 @@ export default function Accueil() {
               <p className="text-brand font-bold text-[1.05rem] mb-5">Oui, si…</p>
               <ul className="space-y-4">
                 {[
-                  "Tu as une idée d'application. Encore mieux si tu as déjà des clients ou un réseau prêts à l'utiliser.",
+                  "Tu as déjà une activité et des clients. Ou une idée d'application, et tu sais à qui elle s'adresse.",
                   'Ton budget est prêt : autour de 10\u00a0000\u00a0€.',
                   "Tu veux un résultat, sans t'occuper de la technique.",
                 ].map((ligne) => (

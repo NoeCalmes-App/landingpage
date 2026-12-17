@@ -144,6 +144,15 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   métier. Avant : « Tu connais ton métier. On en fait une nouvelle source de revenus. » Elle est écrite à deux endroits,
   à changer ensemble : `src/Accueil.jsx` et `PHRASE_ACCUEIL` dans `scripts/generate-routes.js` (le bloc servi aux robots
   avant que React soit monté).
+- **Deux phrases ajustées le même jour (17/12/2026, 18 h, accord de Noé)**, après relecture de l'accueil face à son
+  profil LinkedIn. (1) Bloc « Pourquoi avec moi » : une troisième ligne sous « Toi… / Moi… », « Ensemble, on en fait une
+  nouvelle source de revenus. » (`.at-roles-nous`). C'est la seule phrase de l'accueil qui dit « nouvelle source de
+  revenus » depuis le changement de la phrase sous le titre ; elle ne dit pas « en plus de ton activité », pour valoir
+  aussi pour celui qui n'a qu'une idée. (2) Bloc « Pour qui », premier « Oui, si… » : « Tu as déjà une activité et des
+  clients. Ou une idée d'application, et tu sais à qui elle s'adresse. » (avant : « Tu as une idée d'application. Encore
+  mieux si tu as déjà des clients ou un réseau prêts à l'utiliser. »). Les deux portes y sont : celui qui vient de
+  LinkedIn (des clients, pas forcément d'idée) et celui qui vient des pubs (une idée). Le film du haut ne change pas :
+  il part de l'idée et finit sur « Il ne te manque plus que l'application ». La ligne rouge reste le budget.
 - **Retiré à la mise en ligne** : le titre d'onglet « Page test » et la balise `noindex, nofollow` que la page posait
   elle-même.
 - **Ordre de la fin de l'accueil depuis le 27/11/2026** (Noé) : « Pour qui », puis les avis (Trustpilot, puis
