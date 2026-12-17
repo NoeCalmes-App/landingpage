@@ -416,9 +416,12 @@ export default function Accueil() {
           LE TITRE : « Je transforme ton idée en application qui rapporte vraiment. » Choisi par Noé le 26/11/2026
           parmi trois, vus côte à côte sur téléphone (« la deuxième, parfait »). À la première personne : on sait
           ce qu'il fait. « Qui rapporte vraiment » reste, c'est ce qui le sépare d'un développeur.
-          DESSOUS : « Tu connais ton métier. On en fait une nouvelle source de revenus. » C'est cette phrase qui
-          cible maintenant (le professionnel installé), plus le titre. « Nouvelle source de revenus » est le mot de
-          Noé : pour sa cible, qui a un métier et des contacts à qui montrer l'application, c'est son marketing.
+          DESSOUS (17/12/2026) : « Tu as déjà une activité et des clients ? Il ne te manque plus que l'application. »
+          C'est la phrase de Noé, la même que sur sa bannière LinkedIn : celui qui vient de LinkedIn la retrouve ici.
+          Elle dit à qui il parle (le professionnel installé) sans fermer la porte à celui qui a seulement une idée :
+          c'est une question, et la FAQ répond « oui » à l'idée sans rapport avec le métier.
+          AVANT (26/11/2026) : « Tu connais ton métier. On en fait une nouvelle source de revenus. » Remplacée parce
+          que « tu connais ton métier » peut se dire à n'importe qui.
           TITRE D'AVANT (25/11/2026) : « Fais de ton métier une application qui rapporte vraiment. », où « ton
           métier » alternait avec « ton activité ». Les styles du mot qui alterne (.at-titre-metier, .at-mot) sont
           gardés dans accueil.css.
@@ -441,7 +444,7 @@ export default function Accueil() {
           </h1>
 
           <p className="at-hero-sous text-grey text-[0.98rem] sm:text-[1.08rem] md:text-[1.18rem] leading-relaxed mx-auto mb-8 md:mb-10">
-            Tu connais ton métier. <span className="at-hero-sous-suite">On en fait une nouvelle source de revenus.</span>
+            Tu as déjà une activité et des clients&nbsp;? <span className="at-hero-sous-suite">Il ne te manque plus que l'application.</span>
           </p>
 
           {/* L'ORDRE DÉPEND DE L'ÉCRAN (Noé, 26/11/2026, confirmé le 02/12/2026) : sur téléphone, la vidéo puis le

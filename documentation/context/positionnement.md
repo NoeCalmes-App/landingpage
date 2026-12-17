@@ -368,7 +368,7 @@ Ce qui le définit ensuite, ce n'est pas son secteur, c'est son **cadre de déci
 - **Après accord sur le tutoiement**, le conserver dans tous les échanges personnels, même par email. Ne pas revenir au vouvoiement en changeant de canal. « Je t’envoie ton devis » peut accompagner un document rédigé au vouvoiement ou sans pronom.
 - Ton direct, structuré, pro mais pas corporate
 - Cadre clair > promesses floues
-- Affirmations > questions dans les écrits formels (le sous-titre hero est une affirmation). Exception : hook par question accepté sur les bios/pubs/reels Insta où le format direct-response l'exige.
+- Affirmations > questions dans les écrits formels. Deux exceptions : la phrase sous le titre de l'accueil, qui est depuis le 17/12/2026 la question de Noé (« Tu as déjà une activité et des clients ? Il ne te manque plus que l'application. » ; une question laisse la porte ouverte à celui qui a seulement une idée, avant c'était une affirmation), et le hook par question accepté sur les bios/pubs/reels Insta où le format direct-response l'exige.
 
 ---
 

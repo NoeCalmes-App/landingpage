@@ -138,6 +138,12 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   `ETAPES`, `ENGAGEMENTS` et `QUESTIONS` (rendus par des `.map()`, lus par `lireTableauAccueil`, jamais recopiés),
   titre « Je transforme ton idée en application qui rapporte vraiment. ». La FAQ balisée de l'accueil reprend ses dix
   `QUESTIONS`.
+- **La phrase sous le titre (depuis le 17/12/2026)** : « Tu as déjà une activité et des clients ? Il ne te manque plus
+  que l'application. » C'est la phrase de Noé, la même que sur sa bannière LinkedIn. Elle dit à qui il parle sans fermer
+  la porte à celui qui a seulement une idée : c'est une question, et la FAQ répond « oui » à l'idée sans rapport avec le
+  métier. Avant : « Tu connais ton métier. On en fait une nouvelle source de revenus. » Elle est écrite à deux endroits,
+  à changer ensemble : `src/Accueil.jsx` et `PHRASE_ACCUEIL` dans `scripts/generate-routes.js` (le bloc servi aux robots
+  avant que React soit monté).
 - **Retiré à la mise en ligne** : le titre d'onglet « Page test » et la balise `noindex, nofollow` que la page posait
   elle-même.
 - **Ordre de la fin de l'accueil depuis le 27/11/2026** (Noé) : « Pour qui », puis les avis (Trustpilot, puis
@@ -207,7 +213,8 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
   application est en ligne, et tu la vois avant de payer. Réserve un appel gratuit de 30 minutes. » (`META_HOME` et
   `index.html`). Avant : « Application mobile & web qui génère des revenus ». **Le titre du haut de page ne change
   pas** (« Je transforme ton idée en application qui rapporte vraiment. », « une nouvelle source de revenus ») :
-  c'est l'accroche de Noé, que le Drive veut travailler avec le coach.
+  c'est l'accroche de Noé, que le Drive veut travailler avec le coach. (La phrase sous le titre a changé le 17/12/2026 :
+  voir « L'accueil ».)
 
 Pas encore aligné :
 

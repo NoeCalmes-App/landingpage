@@ -1416,7 +1416,7 @@ const navHomeHtml = navHome.map((p) => `<a href="${urlPublique(p)}">${libelles[p
 // seul moyen pour les moteurs de reponse de voir autre chose que le titre.
 // Le titre et la phrase du haut de l'accueil, servis aux robots (27/11/2026 : sans la preuve Calorie « 13 000 €/mois »).
 const TITRE_ACCUEIL = 'Je transforme ton idée en application qui rapporte vraiment.'
-const PHRASE_ACCUEIL = "Tu connais ton métier. On en fait une nouvelle source de revenus. Plus de 20 applications publiées, dont une que j'ai conçue, téléchargée plus d'un million de fois."
+const PHRASE_ACCUEIL = "Tu as déjà une activité et des clients ? Il ne te manque plus que l'application. Plus de 20 applications publiées, dont une que j'ai conçue, téléchargée plus d'un million de fois."
 
 const noscriptAccueil = corpsSeoAccueil
   ? `<noscript><div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:Inter,sans-serif"><p><strong>${echapper(TITRE_ACCUEIL)}</strong></p>${corpsSeoAccueil}<nav aria-label="Pages du site">${navHomeHtml}</nav></div></noscript>`
