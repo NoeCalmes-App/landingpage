@@ -387,6 +387,7 @@ const corpsSeoPages = {
   '/application-mobile-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageSurMesure'),
   '/application-web-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageWebSurMesure'),
   '/refonte-application-mobile': corpsDepuisComposant('PagesSeo.jsx', 'PageRefonte'),
+  '/refonte-application-web': corpsDepuisComposant('PagesSeo.jsx', 'PageRefonteWeb'),
   '/second-avis-devis-application-mobile':
     corpsDepuisComposant('PagesSeo.jsx', 'PageSecondAvis')
     + `<ul>${lireLignesDevis().map((l) => `<li>${echapper(l.ligne)} : ${echapper(l.dit)}</li>`).join('')}</ul>`,
@@ -665,7 +666,7 @@ function patchHtml(html, {
   // Liens internes en forme finale (barre comprise) : chaque lien sans barre
   // coûte une redirection 301 à chaque passage de robot, et un maillage qui
   // pointe partout sur des redirections brouille la version canonique.
-  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Faire développer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
+  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Faire développer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/refonte-application-web')}">Refonte d'application web</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
   // Maillage du cluster dans le HTML brut : Google explore d'abord le HTML
   // servi, avant tout rendu JavaScript. Les liens « A lire aussi » doivent donc
   // exister ici aussi, pas seulement dans le DOM rendu par React.
@@ -704,6 +705,15 @@ function patchHtml(html, {
 // Ces entrees ne portent que la copie du pre-rendu (heading, content) et le
 // chemin. Les title/description viennent de `src/PagesSeo.jsx` : ne pas les
 // redefinir ici, ils seraient ignores.
+// Le service que vend chaque page d'offre, balisé à part (voir la boucle plus bas).
+const SERVICES_PAR_PAGE = {
+  '/application-mobile-sur-mesure': { nom: "Application mobile sur mesure", type: "Développement d'application mobile iOS et Android" },
+  '/application-web-sur-mesure': { nom: "Application web sur mesure", type: "Développement d'application web et SaaS" },
+  '/refonte-application-mobile': { nom: "Refonte ou reprise d'une application mobile", type: "Refonte d'application mobile" },
+  '/refonte-application-web': { nom: "Refonte d'une application web ou d'un logiciel métier", type: "Refonte d'application web" },
+  '/second-avis-devis-application-mobile': { nom: "Second avis sur un devis d'application", type: "Conseil avant développement d'application" },
+}
+
 const sectionRoutes = [
   {
     path: '/expertise',
@@ -734,6 +744,11 @@ const sectionRoutes = [
     path: '/refonte-application-mobile',
     heading: 'Refonte ou reprise d\'une application existante : audit, prix et délai',
     content: 'Pour une application en ligne qui bloque, vieillit ou ne rapporte pas : un audit court et borné (code, comptes, sécurité, dépendances) qui débouche sur un plan et un budget écrits, puis une reprise si le code est sain ou une refonte s\'il faut reconstruire. Trois signaux de refonte : chaque ajout coûte plus cher, le produit a changé de cible ou de modèle de revenu, la première version était un prototype qui a grossi. La refonte se chiffre comme une création, autour de 10 000 € selon le périmètre, 1 à 2 mois, en gardant les utilisateurs, leurs comptes et leurs abonnements.',
+  },
+  {
+    path: '/refonte-application-web',
+    heading: "Refonte d'une application web ou d'un logiciel métier : audit, prix et délai",
+    content: "Pour un logiciel métier ou une application web qui vieillit, ralentit une équipe, ou que plus personne ne peut modifier : un audit court et borné (code, données, sécurité) qui dit s'il faut refaire ou seulement reprendre. Une refonte se chiffre comme une création, autour de 10 000 €, prix fixe écrit dans le devis, 1 à 2 mois selon les données à reprendre, 30 jours de corrections. Les données, les comptes et les rôles sont repris ; l'ancien logiciel tourne jusqu'au jour du passage. Appel gratuit de 30 minutes.",
   },
   {
     path: '/faq',
@@ -787,6 +802,27 @@ for (const route of sectionRoutes) {
 
   if (route.path === '/faq') {
     html = html.replace('</head>', `    <script type="application/ld+json">\n    ${faqJson}\n    </script>\n  </head>`)
+  }
+
+  // Un service par page d'offre (audit SEO du 20/12/2026). Avant, chaque page portait le seul bloc
+  // générique de l'accueil : Google ne savait pas que /refonte-application-web vend une refonte et
+  // /application-web-sur-mesure une application web. Pas de prix chiffré dans le balisage : le prix est
+  // « autour de 10 000 € », un nombre exact y serait faux.
+  const serviceDeLaPage = SERVICES_PAR_PAGE[route.path]
+  if (serviceDeLaPage) {
+    const serviceJson = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${urlPublique(route.path)}#service`,
+      "name": serviceDeLaPage.nom,
+      "serviceType": serviceDeLaPage.type,
+      "description": meta?.description || route.description,
+      "url": urlPublique(route.path),
+      "provider": { "@id": "https://noecalmes.fr/#person" },
+      "areaServed": ['FR', 'MC', 'LU', 'BE', 'CH'].map((c) => ({ "@type": "Country", "name": c })),
+      "availableChannel": { "@type": "ServiceChannel", "serviceUrl": "https://noecalmes.fr/rendez-vous/", "name": "Appel gratuit de 30 minutes" },
+    }, null, 6)
+    html = html.replace('</head>', `    <script type="application/ld+json">\n    ${serviceJson}\n    </script>\n  </head>`)
   }
 
   // /projets (et son alias /projet) n'est plus indexee depuis le 26/11/2026 : c'est le support envoye apres un premier
@@ -1447,7 +1483,7 @@ const baseHome = retirerFaqPage(baseHtml).replace(
 
 // Liens du pre-rendu en forme canonique : sans la barre finale, chacun coute
 // une 301 a chaque passage de robot.
-const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/faq', '/a-propos', '/mon-histoire']
+const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/refonte-application-web', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/faq', '/a-propos', '/mon-histoire']
 const libelles = {
   '/expertise': 'Concevoir une application qui rapporte',
   '/creation-application-mobile': 'Ma méthode',
@@ -1455,6 +1491,7 @@ const libelles = {
   '/application-web-sur-mesure': 'Application web sur mesure',
   '/blog/creer-application-mobile-guide': 'Faire développer une application mobile : les étapes',
   '/refonte-application-mobile': 'Refonte ou reprise d\'une application',
+  '/refonte-application-web': 'Refonte d\'application web',
   '/second-avis-devis-application-mobile': 'Un second avis sur ton devis',
   '/projets': 'Réalisations et méthode',
   '/blog/combien-coute-application-mobile': "Prix d'une application",
@@ -1575,6 +1612,7 @@ prends un seul nouveau projet par mois.
 - [Application web sur mesure](${urlPublique('/application-web-sur-mesure')}) : un logiciel en ligne, ce qu'on appelle aussi un SaaS, autour de 10 000 €, environ 1 mois, sans commission de store, devis après un appel
 - [Un second avis sur ton devis](${urlPublique('/second-avis-devis-application-mobile')}) : relecture gratuite d'un devis d'application pendant un appel de 30 minutes
 - [Refonte ou reprise d'une application existante](${urlPublique('/refonte-application-mobile')}) : audit court qui tranche, reprise ou refonte à tarif fixe, utilisateurs et comptes conservés
+- [Refonte d'une application web ou d'un logiciel métier](${urlPublique('/refonte-application-web')}) : audit court, refonte à prix fixe (autour de 10 000 €), 1 à 2 mois, données, comptes et rôles repris
 - [FAQ](${urlPublique('/faq')}) : budget, délai, reprise, stores, suivi après mise en ligne
 - [Qui je suis](${urlPublique('/a-propos')}) : parcours, preuves, profils, façon de travailler
 

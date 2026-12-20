@@ -34,6 +34,15 @@ jobs:
           # A creer dans Settings > Secrets and variables > Actions.
           VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
 
+      # Photo des pages (20/12/2026) : chaque article et chaque page d'offre arrive déjà dessiné, le
+      # visiteur voit la page avant le code (scripts/photographier-pages.mjs). Si l'étape échoue, le
+      # site part quand même, avec les pages d'avant : plus lentes à s'afficher, mais justes.
+      - name: Photo des pages
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/photographier-pages.mjs
+
       - name: Checkout Nowork
         id: checkout-nowork
         continue-on-error: true

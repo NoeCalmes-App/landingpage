@@ -2452,7 +2452,7 @@ export const BLOG_ARTICLES = [
 
       <h2>Expert indépendant, agence, offshore</h2>
       <p>Ils existent tous, chacun a sa logique, et l'écart de prix a des causes identifiables.</p>
-      <p>Un <strong>expert indépendant</strong> coûte en général bien moins cher qu'une agence : autour de 10 000 € pour une application, quand une agence demande 30 000 à 60 000 €. Tu parles directement à celui qui construit.</p>
+      <p>Un <strong>expert indépendant</strong> coûte en général bien moins cher qu'une agence : autour de 10 000 € pour une application, quand une agence demande 30 000 à 60 000 €. Tu parles directement à celui qui construit. Pour comparer plusieurs prestataires, voici <a href="/blog/choisir-expert-application-mobile/">les questions à poser pour choisir ton expert</a>.</p>
       <p>Un <strong>développeur qui exécute</strong> peut être encore moins cher. Son devis couvre le code, pas ce qui fait payer et revenir tes utilisateurs : c'est <a href="/#pourquoi-avec-moi">ce qui change avec moi</a>.</p>
       <p>Une <strong>agence</strong> apporte une capacité que l'indépendant n'a pas : plusieurs personnes en parallèle, une continuité si quelqu'un part, des process. Ça se paie, et pour un projet à plusieurs équipes c'est justifié.</p>
       <p>L'<strong>offshore</strong> affiche des prix imbattables. Ce qu'il faut savoir avant de trancher : le décalage horaire sur les allers-retours, la barrière de langue sur un besoin qui se précise en discutant, et surtout la question de savoir qui reprendra le code dans un an. Le coût réel d'une application se mesure sur trois ans, pas sur le premier devis.</p>
@@ -2789,7 +2789,7 @@ export const BLOG_ARTICLES = [
       </ul>
 
       <h2>Tu as une application mobile à faire évoluer, ou à refondre ?</h2>
-      <p>Réserve un <a href="/rendez-vous/">appel gratuit de 30 minutes</a>, on regarde ta situation concrète : évolution ou refonte, les priorités, et par où commencer. L'audit, le prix et le délai d'une refonte sont sur <a href="/refonte-application-mobile/">la page refonte ou reprise</a>.</p>
+      <p>Réserve un <a href="/rendez-vous/">appel gratuit de 30 minutes</a>, on regarde ta situation concrète : évolution ou refonte, les priorités, et par où commencer. L'audit, le prix et le délai d'une refonte sont sur <a href="/refonte-application-mobile/">la page refonte ou reprise</a>, et pour un logiciel métier ou une application web, sur <a href="/refonte-application-web/">la refonte d'application web</a>.</p>
     `,
   },
   {
@@ -2922,6 +2922,7 @@ export const BLOG_ARTICLES = [
     metaTitle: "Choisir le bon expert pour ton application | Noé Calmes",
     description: "Freelance, agence ou no-code : les critères pour choisir qui va créer ton application mobile, les questions à poser et les signaux d'alerte.",
     date: '2026-04-29',
+    dateMaj: '2026-12-20',
     readTime: '6 min',
     finalCta: 'audit',
     categorie: "Créer",

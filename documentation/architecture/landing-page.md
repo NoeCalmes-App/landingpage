@@ -130,6 +130,35 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   (`src/PagesSeo.jsx`). Sur un article vu sur ordinateur, pas de bouton flottant : le bloc de droite le remplace.
   Pas sur l'accueil du site. Tous mènent au calendrier (`/rendez-vous`).
 
+## La photo des pages (20/12/2026)
+
+Le site est une application React : le HTML envoyé contenait le texte pour Google, caché hors de
+l'écran (`data-seo-prerender`), et un `#root` vide. Le visiteur voyait une page blanche jusqu'à la
+fin du chargement du code (3,9 à 6,2 s sur téléphone pour l'article prix, Lighthouse).
+
+- **Au déploiement**, après `npm run build`, `scripts/photographier-pages.mjs` ouvre chaque page
+  du sitemap (sauf l'accueil, dont le film et les variantes dépendent de l'écran) dans un navigateur
+  sans écran, attend qu'elle soit dessinée, et recopie le rendu dans `#root` (attribut
+  `data-photo`). Il ajoute dans l'en-tête les feuilles de style et le code chargés en route
+  (`Blog-*.css`, `Blog-*.js`), et retire le bloc caché pour Google (un seul H1). Google, Meta,
+  Cal.com et Firebase sont bloqués pendant la photo.
+- **Au chargement**, `src/main.jsx` sort la photo de `#root`, laisse React dessiner la vraie page
+  invisible par-dessus, et l'affiche quand elle a son titre et que sa hauteur est stable trois
+  images de suite : la photo part dans la même image, sans saut. Filet de 8 s.
+- **Si l'étape échoue** (Playwright absent, page qui ne se dessine pas), la page garde son HTML
+  d'avant : elle est juste plus lente. L'étape est en `continue-on-error` dans `deploy.yml`.
+- **En local** : `npm run build && node scripts/photographier-pages.mjs`, puis l'aperçu
+  `landing-page-dist` (`.claude/launch.json`, port 4790).
+- **Piège** : une page dont le contenu dépend de la largeur de l'écran (`matchMedia`,
+  `innerWidth`) ne doit pas être photographiée telle quelle ; c'est pourquoi l'accueil est exclu.
+
+## La page refonte d'application web (20/12/2026)
+
+`/refonte-application-web`, composant `PageRefonteWeb` de `src/PagesSeo.jsx`, câblée comme les
+autres pages d'offre (App, pied de page « Refonte web », pré-rendu, sitemap, navigation des robots,
+llms.txt, maillage). Raison et chiffres : `documentation/strategy/seo/README.md`, section du
+20/12/2026.
+
 ## La newsletter du blog (20/12/2026)
 
 Un formulaire en bas de chaque article (`src/NewsletterBlog.jsx`, placé dans `src/Blog.jsx` avant « Pour qui »), et nulle part ailleurs : ni l'accueil, ni la liste `/blog`.

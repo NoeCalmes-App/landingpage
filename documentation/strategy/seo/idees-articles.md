@@ -580,6 +580,10 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
    Le 20/12 : « SaaS sur mesure » apparaît (5 impressions, positions 9 à 14) ; titre
    passé à « Application web (SaaS) sur mesure : autour de 10 000 €, 1 mois ».
    **À mesurer le 18/01/2027.**
+3 bis. ✅ `/refonte-application-web` (20/12/2026) : 65 des 76 impressions « refonte » en
+   90 jours sont web ou logiciel métier (« refonte applicative » 16, « quand refondre une
+   application métier » 12, « reprise d'application web » 6, « refonte application web » 4).
+   **À mesurer le 18/01/2027.**
 3. ✅ `/refonte-application-mobile` (23/11/2026) : une seule page pour reprendre
    ET refondre (points 3 et 4 fusionnés : les deux s'adressent à quelqu'un qui a
    déjà une application, et c'est l'audit qui tranche). Slug sur « refonte », le

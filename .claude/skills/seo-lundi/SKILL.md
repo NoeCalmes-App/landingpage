@@ -34,6 +34,20 @@ Mettre 250 lignes par page, puis lire le tableau par JavaScript (les lignes
 chose avec `breakdown=page`. Noter dans le README, sous la stratégie, une ligne
 datée : clics, impressions, position moyenne, et les trois mouvements notables.
 
+Puis, chaque lundi, deux contrôles ajoutés le 20/12/2026 (ils auraient montré dès septembre
+quatre articles hors de Google) :
+
+- **Indexation** : Search Console, « Pages ». Noter « Dans l'index » et lire la ligne « Explorée,
+  actuellement non indexée » (clic sur la ligne, liste des adresses). Une page d'offre ou un article
+  d'acheteur qui y figure passe avant tout le reste : la dater si elle a vraiment changé, la relier
+  depuis une page qui a des impressions, et donner sa ligne d'indexation à Noé.
+- **Vitesse** : `npx -y lighthouse@12 https://noecalmes.fr/blog/combien-coute-application-mobile/
+  --quiet --chrome-flags="--headless=new" --only-categories=performance --form-factor=mobile
+  --output=json --output-path=/tmp/lh.json`, puis lire `largest-contentful-paint` et
+  `cumulative-layout-shift`. Le chiffre varie d'une mesure à l'autre : en faire deux.
+
+Reporter les 8 chiffres dans le tableau en tête du README (une colonne par lundi).
+
 Ce qu'on cherche, dans l'ordre :
 
 - **Une requête d'acheteur sans page** : « sur mesure », « devis », « prix »,

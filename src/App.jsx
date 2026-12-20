@@ -30,6 +30,7 @@ const PageMethode = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: 
 const PageSurMesure = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageSurMesure })))
 const PageWebSurMesure = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageWebSurMesure })))
 const PageRefonte = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageRefonte })))
+const PageRefonteWeb = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageRefonteWeb })))
 const PageSecondAvis = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageSecondAvis })))
 const PageFaq = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageFaq })))
 const PageAPropos = lazy(() => import('./PagesSeo.jsx').then((m) => ({ default: m.PageAPropos })))
@@ -217,6 +218,7 @@ function App() {
     if (path === '/application-mobile-sur-mesure') return 'page-sur-mesure'
     if (path === '/application-web-sur-mesure') return 'page-web-sur-mesure'
     if (path === '/refonte-application-mobile') return 'page-refonte'
+    if (path === '/refonte-application-web') return 'page-refonte-web'
     if (path === '/second-avis-devis-application-mobile') return 'page-second-avis'
     if (path === '/faq') return 'page-faq'
     if (path === '/a-propos') return 'page-a-propos'
@@ -382,7 +384,7 @@ function App() {
   // Le vrai titre est relu au moment du départ, pas mémorisé une fois pour
   // toutes : chaque page écrit le sien en navigation (appliquerMeta).
   useEffect(() => {
-    const pagesDeVente = ['home', 'blog', 'blog-article', 'audit-app', 'page-expertise', 'page-methode', 'page-sur-mesure', 'page-web-sur-mesure', 'page-refonte', 'page-second-avis', 'page-faq', 'page-a-propos', 'page-mon-histoire', 'quiz-hub', 'quiz', 'projets']
+    const pagesDeVente = ['home', 'blog', 'blog-article', 'audit-app', 'page-expertise', 'page-methode', 'page-sur-mesure', 'page-web-sur-mesure', 'page-refonte', 'page-refonte-web', 'page-second-avis', 'page-faq', 'page-a-propos', 'page-mon-histoire', 'quiz-hub', 'quiz', 'projets']
     if (!pagesDeVente.includes(page)) return
 
     // « Maquette offerte pour ton app » retiré le 27/11/2026 : la maquette ne s'annonce plus comme un cadeau, elle se
@@ -532,6 +534,7 @@ function App() {
     if (chemin === '/application-mobile-sur-mesure') return setPage('page-sur-mesure')
     if (chemin === '/application-web-sur-mesure') return setPage('page-web-sur-mesure')
     if (chemin === '/refonte-application-mobile') return setPage('page-refonte')
+    if (chemin === '/refonte-application-web') return setPage('page-refonte-web')
     if (chemin === '/second-avis-devis-application-mobile') return setPage('page-second-avis')
     if (chemin === '/faq') return setPage('page-faq')
     if (chemin === '/a-propos') return setPage('page-a-propos')
@@ -557,6 +560,7 @@ function App() {
   if (page === 'page-sur-mesure') return <Suspense fallback={null}><PageSurMesure {...propsPageSeo} /></Suspense>
   if (page === 'page-web-sur-mesure') return <Suspense fallback={null}><PageWebSurMesure {...propsPageSeo} /></Suspense>
   if (page === 'page-refonte') return <Suspense fallback={null}><PageRefonte {...propsPageSeo} /></Suspense>
+  if (page === 'page-refonte-web') return <Suspense fallback={null}><PageRefonteWeb {...propsPageSeo} /></Suspense>
   if (page === 'page-second-avis') return <Suspense fallback={null}><PageSecondAvis {...propsPageSeo} /></Suspense>
   if (page === 'page-faq') return <Suspense fallback={null}><PageFaq {...propsPageSeo} /></Suspense>
   if (page === 'page-a-propos') return <Suspense fallback={null}><PageAPropos {...propsPageSeo} /></Suspense>

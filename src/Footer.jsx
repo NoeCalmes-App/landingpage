@@ -113,6 +113,7 @@ export default function Footer({ allerVers, onLegal }) {
           { href: '/application-mobile-sur-mesure', label: 'Application mobile' },
           { href: '/application-web-sur-mesure', label: 'Application web' },
           { href: '/refonte-application-mobile', label: 'Refonte' },
+          { href: '/refonte-application-web', label: 'Refonte web' },
           { href: '/projets', label: 'Projets' },
           { href: '/blog/combien-coute-application-mobile', label: 'Prix' },
           { href: '/blog', label: 'Blog' },

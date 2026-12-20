@@ -50,6 +50,31 @@ MàJ : 20/08/2026
 - **IndexNow** (depuis le 09/11/2026) : à chaque push sur `main`, la dernière étape de `.github/workflows/deploy.yml` envoie les URL du sitemap à `api.indexnow.org` (Bing, Yandex, Seznam). La clé vit dans `public/02be746d7eb78efdbd07bde9284dfb03.txt` ; ne pas renommer ce fichier. Réponse attendue dans le journal : `IndexNow : HTTP 202` ou `200`.
 - **Bing Webmaster Tools** (depuis le 09/11/2026) : noecalmes.fr et wakeupalarm.app importés depuis Search Console avec le compte noecalmes.pro@gmail.com, sitemap envoyé, 39 URL soumises. Les rapports à suivre : « Performances de l'IA » (citations par Copilot et les assistants appuyés sur Bing) et « Liens retour ». SmoothRide et Bailora retirés à la demande de Noé.
 
+## Le tableau de bord (8 chiffres, relevés chaque lundi)
+
+Ajouté le 20/12/2026 après l'audit en six points (accessibilité, pages qui vendent,
+compréhension par Google, local, tableau de bord). Une colonne par lundi, la plus
+récente à droite. Le dernier chiffre est celui qui compte : le reste n'en est que
+la cause.
+
+| Chiffre | Où le lire | 20/12/2026 |
+|---|---|---|
+| Clics (28 jours) | Search Console, Performances | 9 |
+| Impressions (28 jours) | Search Console, Performances | 1 370 |
+| Position moyenne | Search Console, Performances | 43 |
+| Pages dans Google | Search Console, Pages, « Dans l'index » | 39 (5 « explorées, non indexées ») |
+| Sites qui renvoient vers noecalmes.fr | Search Console, Liens, « Sites les plus liés » | 34 |
+| Avis sur la fiche Google | La fiche Google, ou `avis-trustpilot.md` | 0 |
+| Vitesse mobile de l'article prix (contenu principal) | Lighthouse, mobile (commande dans la routine) | 3,9 à 6,2 s avant la photo des pages |
+| Appels venus de Google | La question « comment tu m'as trouvé ? » à l'appel, notée sur la fiche Nowork | à noter dès maintenant |
+
+**Les 5 pages « explorées, actuellement non indexées » au 20/12** : `choisir-expert-application-mobile`
+(lue le 22/09, réécrite le 20/12, indexation demandée), `combien-rapporte-application-mobile`,
+`creer-application-avec-ia`, `application-par-abonnement` (et son ancienne adresse sans barre). Les
+trois dernières sont déjà reliées par 5 à 8 pages : Google les juge trop proches de
+`rentabiliser`, `combien-de-clients`, `application-audience-revenus-recurrents`, `creer-application-sans-savoir-coder`.
+**Le 18/01/2027 : si elles sont toujours hors de Google, les fusionner dans leur voisine la plus proche.**
+
 ## Stratégie arrêtée le 16/11/2026 : clients vite, autorité lentement
 
 Relevé Search Console des 28 jours au 14/11 : 9 clics, 1 870 impressions, position
@@ -152,6 +177,27 @@ Le corps n'a pas bougé. Le build laisse maintenant échouer un titre « undefin
 (un commentaire placé entre `path` et `title` l'avait produit sans alerte).
 L'article prix : son titre de section a changé le 20/12, rien à lire avant le 28/12.
 **À mesurer le 18/01/2027** : clics de la page web sur « SaaS sur mesure ».
+
+Puis l'audit en six points (cours « SEO Engine » de Noé), et tout ce qu'il a trouvé est corrigé :
+- **Indexation** : 5 pages lues par Google mais pas gardées (liste dans le tableau de bord).
+  « Choisir son expert » datée du 20/12 et reliée depuis l'article prix ; les trois autres à
+  fusionner le 18/01 si rien ne bouge. La routine du lundi lit maintenant ce rapport.
+- **Vitesse** : les pages étaient blanches jusqu'à la fin du chargement du code (le texte pour
+  Google était caché hors de l'écran). Chaque article et chaque page d'offre arrive maintenant
+  déjà dessiné (`scripts/photographier-pages.mjs`, étape du déploiement), avec ses styles et son
+  code demandés d'avance. En local : plus aucun saut à l'affichage sur l'article prix (CLS 0),
+  et le texte apparaît dès le premier affichage.
+- **Page d'offre `/refonte-application-web`** : 65 des 76 impressions « refonte » en 90 jours
+  parlent de web ou de logiciel métier (« refonte applicative », « quand refondre une
+  application métier », « reprise d'application web »). Reliée depuis la page refonte mobile, la
+  page web sur mesure, l'article évolution, le maillage, le pied de page et la navigation des
+  robots. **À mesurer le 18/01/2027.**
+- **Données structurées** : un `Service` propre à chaque page d'offre ; la fiche Google
+  (`maps.google.com/?cid=6454620900217807874`) ajoutée aux profils de la fiche Person et à la
+  page « Qui je suis ».
+- **Local** : pas de page par ville (décision maintenue). Le levier est la fiche Google, à zéro
+  avis : c'est la partie de Noé.
+- **Tableau de bord** : les 8 chiffres en tête de ce fichier.
 
 ## 16/12/2026 : viser le budget, la page « second avis sur ton devis »
 

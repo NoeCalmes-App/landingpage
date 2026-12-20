@@ -107,6 +107,7 @@ const LIENS_MAILLAGE = [
   { href: '/application-web-sur-mesure', titre: 'Application web sur mesure : prix, délai, devis', texte: 'Un logiciel pour ton activité, ouvert dans le navigateur, prêt en 1 mois environ, sans commission de store.' },
   { href: '/second-avis-devis-application-mobile', titre: 'Un second avis sur ton devis', texte: 'Tu as reçu un devis pour ton application ? 30 minutes gratuites pour savoir ce qu\'il couvre et ce qui manque.' },
   { href: '/refonte-application-mobile', titre: 'Refonte ou reprise d\'une application existante', texte: 'Un audit court qui tranche, puis reprise ou refonte à tarif fixe, en gardant tes utilisateurs et leurs comptes.' },
+  { href: '/refonte-application-web', titre: 'Refonte d\'une application web ou d\'un logiciel métier', texte: 'Un outil qui ralentit ton équipe : audit court, puis refonte à prix fixe, en gardant tes données et tes comptes.' },
   { href: '/projets', titre: 'Les applications que j\'ai conçues', texte: '+1 million de téléchargements, +20 applications publiées.' },
   { href: '/faq', titre: 'Questions fréquentes', texte: 'Budget, délai, reprise, stores, ce qui se passe après la mise en ligne.' },
   { href: '/a-propos', titre: 'Qui je suis', texte: 'Mon parcours, mes preuves, et la façon dont je travaille avec toi.' },
@@ -167,6 +168,7 @@ function Corps({ children }) {
 const PROFILS = [
   { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/noecalmes' },
   { nom: 'Trustpilot', url: 'https://fr.trustpilot.com/review/noecalmes.fr' },
+  { nom: 'Fiche Google', url: 'https://maps.google.com/?cid=6454620900217807874' },
   { nom: 'Journal du Net (chroniques)', url: 'https://www.journaldunet.com/account/noe-calmes-243620' },
   { nom: 'Malt', url: 'https://www.malt.fr/profile/noecalmes' },
   { nom: 'Sortlist', url: 'https://www.sortlist.fr/agency/noe-calmes' },
@@ -665,7 +667,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
             <p>Il comprend le cadrage, le design des écrans, le développement, la mise en ligne sur ton nom de domaine, et 30 jours de corrections. Il ne comprend pas les frais fixes qui ne dépendent pas de moi : l'hébergement, le nom de domaine, et les services que ton application utilise, comme l'envoi d'emails ou le paiement par carte, qui prennent un petit pourcentage par transaction. Je te les liste avant, pour qu'il n'y ait pas de surprise.</p>
 
             <h2>Ce qu'un logiciel généré ne règle pas</h2>
-            <p>Les outils qui génèrent une application web à partir d'une phrase vont vite, et je m'en sers moi-même pour écrire du code. Ce qu'ils ne décident pas : qui paie, à quel moment, et pourquoi il revient le mois suivant. Ils laissent aussi de côté ce qui fait qu'un logiciel tient : la mise en ligne, les comptes, la sécurité, le paiement. Si tu as déjà un prototype qui tourne, je peux le reprendre ou le refaire proprement, c'est le sujet de {lien('/blog/creer-application-web-avec-claude', "créer une application web avec Claude")}.</p>
+            <p>Les outils qui génèrent une application web à partir d'une phrase vont vite, et je m'en sers moi-même pour écrire du code. Ce qu'ils ne décident pas : qui paie, à quel moment, et pourquoi il revient le mois suivant. Ils laissent aussi de côté ce qui fait qu'un logiciel tient : la mise en ligne, les comptes, la sécurité, le paiement. Si tu as déjà un prototype qui tourne, je peux le reprendre ou le refaire proprement, c'est le sujet de {lien('/blog/creer-application-web-avec-claude', "créer une application web avec Claude")}. Et si ton logiciel existe déjà mais vieillit, c'est {lien('/refonte-application-web', 'la refonte d\'application web')}.</p>
 
             <h2>Pour qui, et pour qui pas</h2>
             <p>Pour un professionnel qui a déjà son activité et ses clients et veut leur proposer son logiciel, une entreprise qui a besoin d'un outil pour ses équipes ou ses clients, un indépendant qui veut que ses clients suivent leur dossier en ligne. Avec un budget prêt, et une réponse à la question « qui paie ». Si cette réponse n'existe pas encore, {lien('/audit-app', 'le test de ton idée')} est fait pour la trouver.</p>
@@ -791,7 +793,7 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
         <div className="mt-12">
           <Corps>
             <h2>Pour qui, et pour qui pas</h2>
-            <p>Pour une application en ligne dont le développeur ou l'agence n'est plus là, une application qui a des utilisateurs mais qui ne rapporte pas, une application que les stores menacent de retirer, ou un prototype généré qui a grossi et que personne ne peut plus faire évoluer. Mobile d'abord, c'est là que j'ai mes preuves, et aussi une application web quand le besoin est le même.</p>
+            <p>Pour une application en ligne dont le développeur ou l'agence n'est plus là, une application qui a des utilisateurs mais qui ne rapporte pas, une application que les stores menacent de retirer, ou un prototype généré qui a grossi et que personne ne peut plus faire évoluer. Mobile d'abord, c'est là que j'ai mes preuves. Pour un logiciel métier ou une application web, c'est {lien('/refonte-application-web', 'la refonte d\'application web')}.</p>
             <p>Pas pour une application sans accès au code ni aux comptes développeur : c'est le premier point à débloquer, et je t'aide à le faire avant tout le reste. Et si le code est irrécupérable, je te le dis clairement, avec les raisons, et on compare honnêtement une remise en état et une réécriture. Comment se passe une reprise, étape par étape : {lien('/blog/reprendre-application-mobile-existante', "reprendre une application mobile existante")}.</p>
 
             <h2>Pourquoi un indépendant plutôt qu'une agence</h2>
@@ -813,6 +815,149 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
         <ResumerAvecIA chemin="/refonte-application-mobile" titre="Refonte ou reprise d'une application existante : audit, prix et délai" />
 
         <MaillageInterne exclure={['/refonte-application-mobile']} onNaviguer={onNaviguer} />
+      </main>
+      <RetourEnHaut />
+    </Coquille>
+  )
+}
+
+// ─── /refonte-application-web ────────────────────────────────────────────────
+//
+// Page d'offre, ajoutee le 20/12/2026 (audit SEO du soir). Search Console, 90 jours au 18/12 : les
+// recherches « refonte » font 76 impressions, dont 11 seulement sur le mobile. Le reste parle de web
+// ou de logiciel metier : « refonte applicative » (16), « quand refondre une application metier » (12),
+// « refonte application web » (4), « reprise d'application web » (6), « refonte application legacy ».
+// Elles tombaient sur la page refonte mobile et l'article evolution, en position 56 a 80. Ces gens ont
+// deja paye une application : le budget existe (regle de Noe du 16/12, la cible se trie par le budget).
+// Phase 0 : aucune page ni aucun article ne porte « refonte d'application web » ni « logiciel metier »
+// en titre. Pas de copie de la page mobile : ici, ce qu'on garde, ce sont les donnees, les roles et
+// les habitudes d'une equipe, pas des fiches de store. Chiffres : ceux du site (autour de 10 000 €,
+// 1 a 2 mois, 30 jours de corrections, audit borne). Vocabulaire : jamais « site » pour une
+// application web, « SaaS » une fois et accompagne.
+
+export function PageRefonteWeb({ onAccueil, onBookCall, onNaviguer }) {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    retirerPrerender()
+    appliquerMeta({
+      path: '/refonte-application-web',
+      title: "Refonte d'application web ou logiciel métier : audit, prix, délai",
+      description: "Ton logiciel métier ou ton application web vieillit, ralentit ton équipe ou plus personne ne sait le modifier : audit court, puis refonte à prix fixe.",
+    })
+  }, [])
+
+  const lien = (chemin, texte) => (
+    <a href={lienInterne(chemin)} onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer(chemin) } }}>{texte}</a>
+  )
+
+  return (
+    <Coquille>
+      <EnteteSeo onAccueil={onAccueil} onBookCall={onBookCall} />
+      <main className="max-w-160 mx-auto px-5 pt-32 md:pt-36 pb-20">
+        <FilAriane courant="Refonte d'application web" onAccueil={onAccueil} />
+
+        <h1 className="font-heading text-text text-[1.75rem] md:text-[2.25rem] font-bold tracking-tight leading-[1.2] mb-8">
+          Refonte d'une application web ou d'un logiciel métier : audit, prix et délai
+        </h1>
+
+        <Corps>
+          <p>Ton équipe travaille tous les jours dans un logiciel qui a vieilli. Il est lent, chaque modification coûte plus cher que la précédente, celui qui l'a construit n'est plus là, ou il ne colle plus à ta façon de travailler et tout le monde le contourne avec des tableurs. Je refais ce genre d'outil : une application web qu'on ouvre dans un navigateur, avec des comptes et des rôles, ce qu'on appelle aussi un SaaS quand tes clients s'en servent. Avant de reconstruire quoi que ce soit, un audit dit s'il faut refaire, ou seulement reprendre.</p>
+
+          <h2>Quand refondre une application métier</h2>
+          <p>Un logiciel ne se refait pas parce qu'il est ancien. Il se refait quand il coûte plus qu'il ne rapporte. Quatre signaux font pencher vers la refonte :</p>
+        </Corps>
+
+        <ul className="mt-5 flex flex-col gap-3 list-none p-0">
+          {[
+            { t: 'Chaque changement devient un chantier', d: 'Une case à ajouter prend des semaines, et corriger un écran en casse un autre. Le code ne se lit plus, il se subit.' },
+            { t: 'Ton équipe le contourne', d: 'Des tableurs à côté, des copier-coller entre deux outils, des étapes faites à la main parce que le logiciel ne sait pas les faire. Le temps perdu se paie chaque mois.' },
+            { t: 'Plus personne ne peut le modifier', d: 'Le développeur ou l\'agence est parti, la technologie n\'est plus maintenue, et chaque mise à jour de sécurité est repoussée.' },
+            { t: 'Ton activité a changé', d: 'De nouveaux clients, une nouvelle offre, un abonnement à encaisser, un espace pour tes clients : l\'outil a été pensé pour l\'entreprise d\'il y a cinq ans.' },
+          ].map((e) => (
+            <li key={e.t} className="bg-card border border-card-border rounded-[15px] p-5 md:p-6">
+              <p className="font-heading text-text text-[1rem] font-bold leading-snug mb-1.5">{e.t}</p>
+              <p className="text-grey text-[0.9rem] leading-relaxed">{e.d}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10">
+          <Corps>
+            <p>Si aucun de ces signaux n'est là, on ne refait pas : on reprend le code existant, on met à jour ce qui a vieilli et on avance dessus. C'est moins cher, et c'est l'audit qui le dit.</p>
+
+            <h2>L'audit : court, borné, et il débouche sur un plan</h2>
+            <p>Quelques jours, pas des semaines. Je lis le code, j'utilise le logiciel avec ceux qui s'en servent, je regarde où sont les données, comment elles sont rangées, et ce qui est fragile côté sécurité. À la fin, tu as un plan écrit : ce qu'on garde, ce qu'on corrige, ce qu'on reconstruit, et le budget. L'audit se chiffre selon la taille du logiciel, et il est toujours borné à l'avance. Il me faut l'accès au code, à l'hébergement et à la base de données.</p>
+
+            <h2>Le prix d'une refonte d'application web</h2>
+            <p>Une refonte se chiffre comme une création, parce que c'en est une : autour de 10 000 €, selon la taille et la complexité de ton logiciel. Ce qui fait varier le prix, ce n'est pas la technologie : c'est le nombre de rôles, la quantité de données à reprendre, et les outils extérieurs auxquels le logiciel doit rester branché. Une reprise dépend de l'état du code, et c'est l'audit qui la chiffre.</p>
+            <p>La refonte a un avantage que la première version n'avait pas : tu sais ce que ton équipe fait vraiment dans l'outil. On coupe les écrans que personne n'ouvre, on automatise ce qui se fait à la main, et la nouvelle version est souvent plus simple que l'ancienne. Le prix est fixe, écrit dans le devis, et les corrections sont incluses pendant 30 jours après la mise en ligne.</p>
+
+            <h2>Le délai</h2>
+            <p>1 à 2 mois du cadrage à la mise en ligne, selon ce qu'il y a à reprendre. Le plus long n'est presque jamais le développement : c'est la reprise des données, qu'on prépare dès le début et qu'on répète avant le jour du passage. Le délai est écrit dans le devis, à côté du prix.</p>
+
+            <h2>Ce qu'on ne perd pas en route</h2>
+          </Corps>
+        </div>
+
+        <ul className="mt-5 flex flex-col gap-3 list-none p-0">
+          {[
+            { t: 'Tes données', d: 'Clients, dossiers, factures, historique : tout est repris dans la nouvelle version, vérifié avant le passage, et l\'ancienne base est gardée de côté.' },
+            { t: 'Les comptes et les rôles', d: 'Chacun retrouve son accès et ce qu\'il a le droit de faire. Personne ne doit se réinscrire.' },
+            { t: 'Le travail de ton équipe', d: 'L\'ancien logiciel tourne jusqu\'au jour du passage. Quand c\'est possible, on refait module par module, en commençant par celui qui fait perdre le plus de temps.' },
+          ].map((e) => (
+            <li key={e.t} className="bg-card border border-card-border rounded-[15px] p-5 md:p-6">
+              <p className="font-heading text-text text-[1rem] font-bold leading-snug mb-1.5">{e.t}</p>
+              <p className="text-grey text-[0.9rem] leading-relaxed">{e.d}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10">
+          <Corps>
+            <h2>Comment ça commence</h2>
+          </Corps>
+        </div>
+
+        <ol className="mt-6 flex flex-col gap-4 list-none p-0">
+          {[
+            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ce que fait ton logiciel et ce qui coince.' },
+            { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te dis franchement ce que j\'en pense, et ce qu\'il faut pour aller plus loin. Si une reprise suffit, ou si ça ne vaut pas le coup, je te le dis aussi.' },
+            { n: '3', titre: 'L\'audit', texte: 'Quelques jours sur le code et les données réels, bornés et chiffrés à l\'avance. Tu reçois un plan écrit : ce qui est gardé, corrigé ou reconstruit.' },
+            { n: '4', titre: 'Le devis à tarif fixe', texte: 'Le périmètre, le prix, le délai, la reprise des données et ce qui est inclus après la mise en ligne, noir sur blanc.' },
+          ].map((e) => (
+            <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
+              <span className="block text-brand font-bold text-[0.8rem] tracking-widest mb-2">ÉTAPE {e.n}</span>
+              <h3 className="font-heading text-text text-[1.05rem] md:text-[1.15rem] font-bold leading-snug mb-2.5">{e.titre}</h3>
+              <p className="text-grey text-[0.9rem] md:text-[0.93rem] leading-relaxed">{e.texte}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-12">
+          <Corps>
+            <h2>Pour qui, et pour qui pas</h2>
+            <p>Pour un logiciel métier utilisé chaque jour par une équipe, un espace client en ligne, une plateforme de réservation ou de gestion, ou un prototype généré qui a grossi et que plus personne ne peut faire évoluer. Pour une application sur téléphone, c'est {lien('/refonte-application-mobile', 'la refonte d\'application mobile')}. Pour un nouvel outil sans existant, c'est {lien('/application-web-sur-mesure', 'l\'application web sur mesure')}.</p>
+            <p>Pas pour un site vitrine, que je ne fais pas. Et si le code ou les données sont irrécupérables, je te le dis clairement, avec les raisons, avant le moindre devis.</p>
+
+            <h2>Pourquoi un indépendant plutôt qu'une agence</h2>
+            <p>Tu parles directement à celui qui lit le code et qui le refait, sans chef de projet entre nous. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Ma façon de travailler est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
+          </Corps>
+        </div>
+
+        <div className="mt-14 p-7 md:p-8 bg-card border border-card-border rounded-[15px] text-center">
+          <h2 className="font-heading text-text text-lg md:text-xl font-bold mb-3">Ton logiciel ralentit ton équipe ?</h2>
+          <p className="text-grey text-[0.93rem] mb-5 max-w-130 mx-auto">Réserve un appel gratuit de 30 minutes. Tu me dis ce qu'il fait et ce qui coince, et je te dis franchement s'il faut le refaire.</p>
+          <button
+            onClick={onBookCall}
+            className="inline-flex justify-center items-center gap-2.5 bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
+          >
+            Réserver mon appel gratuit
+          </button>
+        </div>
+
+        <ResumerAvecIA chemin="/refonte-application-web" titre="Refonte d'une application web ou d'un logiciel métier : audit, prix et délai" />
+
+        <MaillageInterne exclure={['/refonte-application-web']} onNaviguer={onNaviguer} />
       </main>
       <RetourEnHaut />
     </Coquille>
