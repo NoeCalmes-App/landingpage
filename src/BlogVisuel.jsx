@@ -4,9 +4,8 @@
 // l'auteur avec sa photo, un sommaire sur le côté avec un bloc d'appel, un bouton de rendez-vous qui reste à
 // l'écran), plus une fenêtre d'appel quand le lecteur a beaucoup défilé.
 //
-// LES COUVERTURES SONT DESSINÉES EN CODE, pas en images : deux mots fantômes, un objet propre à l'article, une pastille.
-// Rien à télécharger (la page reste rapide), le même dessin sert sur une carte et en tête d'article, et il suit
-// les couleurs du site. Elles sont décoratives (`aria-hidden`) : le titre reste le seul texte lu.
+// LES COUVERTURES SONT DESSINÉES EN CODE, pas en images : un mot gris derrière, un petit objet au centre.
+// Presque rien à télécharger (la page reste rapide), le même dessin sert sur une carte et en tête d'article. Elles sont décoratives (`aria-hidden`) : le titre reste le seul texte lu.
 // Pour un nouvel article : ajouter une ligne à COUVERTURES ; sans ligne, il prend le dessin de son thème.
 //
 // Les mots et chiffres des couvertures viennent des articles eux-mêmes (aucun chiffre nouveau).
@@ -14,37 +13,39 @@ import { useEffect, useState } from 'react'
 import {
   Hammer, Dumbbell, FileText, Users, HeartPulse, TrendingDown, Lightbulb, TrendingUp, MapPin, Landmark, Calculator, Wrench, Rocket, CalendarCheck, X, BookOpen,
 } from 'lucide-react'
-import { SiClaude, SiOpenai, SiGooglegemini, SiAppstore, SiGoogleplay, SiGooglemaps, SiTrustpilot, SiStripe, SiInstagram, SiYoutube, SiGlide } from 'react-icons/si'
+import { SiClaude, SiOpenai, SiAppstore, SiGoogleplay, SiGooglemaps, SiTrustpilot, SiInstagram, SiYoutube, SiGlide } from 'react-icons/si'
 import { lienInterne } from './seo.js'
 import './blog-visuel.css'
 
 // La photo d'auteur du blog : celle que Noé a choisie le 20/12/2026 (image de sa vidéo, recadrée sur le visage).
 const mePhoto = '/assets/images/profile/noe-auteur.webp'
 
-// LES COUVERTURES, version du 20/12/2026 au soir. Noé a trouvé la première version « générée » : toutes violettes,
-// toutes pareilles, puis les icônes génériques « toujours IA ». Comme sur firstapp.fr : un fond gris neutre, deux
-// mots fantômes, et UN objet propre à l'article, fait de VRAIES choses dès que c'est possible :
-//   logos   : les vrais logos des outils dont parle l'article   { t: 'logos', l: [LOGOS.claude, …] }
-//   icones  : les vraies icônes des applications de Noé          { t: 'icones', l: [APPS.smoothride, …] }
-//   capture : un vrai écran d'une application de Noé             { t: 'capture', img: 'plouff-abonnement' }
-//   carte   : une petite carte d'interface                       { t: 'carte', i: Icone, a: 'étiquette', v: 'valeur' }
-//   notif   : une notification d'application                     { t: 'notif', i: Icone, n: 'titre', x: 'texte' }
-//   tuile   : une icône sur un carré de couleur (dessin par défaut d'un thème, à éviter pour un article)
-// `c` est la couleur de l'article (carte, notification, pastille), `mots` les deux mots fantômes.
+// LES COUVERTURES, quatrième version (20/12/2026 au soir), calquée sur firstapp.fr/blog.
+// Les retours de Noé, dans l'ordre : « ça fait généré, toutes la même couleur » ; « mêmes icônes, prends de vraies
+// images » ; « pas en lettres partout, 2 icônes pas 10 » ; puis « c'est éclaté, pas beau ; pas d'écran
+// d'application, en plus coupé ; un truc au milieu, derrière du texte ; inspire-toi vraiment de la DA de firstapp ».
+//
+// LA RÈGLE, pour chaque couverture, y compris celles des prochains articles :
+//   - UN mot gris, court, en majuscules, droit, derrière (`mot`). À la place, trois signes (`symboles`).
+//   - UN petit objet au centre, bien droit (`objet`), fait de vraies choses dès que possible :
+//       logos  : un ou deux vrais logos d'outils cités dans l'article   { t: 'logos', l: [LOGOS.claude] }
+//       icones : une ou deux vraies icônes d'applications de Noé        { t: 'icones', l: [APPS.smoothride] }
+//       carte  : une petite carte d'interface                           { t: 'carte', i: Icone, a: 'étiquette', v: 'valeur' }
+//       notif  : une notification d'application                         { t: 'notif', i: Icone, n: 'titre', x: 'texte' }
+//       tuile  : une icône sur un carré de couleur (dessin par défaut d'un thème)
+//   - Rien d'autre : pas de capture d'écran, pas d'étiquette, pas de rotation, jamais plus de deux logos.
+// `c` est la couleur de la petite icône d'une carte ou d'une notification.
 // Les chiffres viennent de l'article ; les notifications sont des exemples d'écran, pas des résultats.
-// Les captures sont dans public/assets/images/blog/ (300 px de large, le haut de l'écran).
-// Jamais l'icône ni la capture de l'application confidentielle, ni celles de Calorie (règles du 09/11 et du 27/11).
-const C = { violet: '#665dff', orange: '#ff6a3d', vert: '#12a36b', bleu: '#2f6bff', rose: '#ec4899', ambre: '#f5a524', noir: '#18181b', rouge: '#ef4444', claude: '#d97757' }
+// Jamais l'icône de l'application confidentielle ni celle de Calorie (règles du 09/11 et du 27/11).
+const C = { violet: '#665dff', orange: '#ff6a3d', vert: '#12a36b', bleu: '#2f6bff', rose: '#ec4899', ambre: '#f5a524', noir: '#18181b', rouge: '#ef4444' }
 
 const LOGOS = {
   claude: { i: SiClaude, c: '#d97757' },
   openai: { i: SiOpenai, c: '#0d0d0d' },
-  gemini: { i: SiGooglegemini, c: '#4e82ee' },
   appstore: { i: SiAppstore, c: '#0d96f6' },
   googleplay: { i: SiGoogleplay, c: '#34a853' },
   maps: { i: SiGooglemaps, c: '#4285f4' },
   trustpilot: { i: SiTrustpilot, c: '#00b67a' },
-  stripe: { i: SiStripe, c: '#635bff' },
   instagram: { i: SiInstagram, c: '#e4405f' },
   youtube: { i: SiYoutube, c: '#ff0000' },
   glide: { i: SiGlide, c: '#0d0d0d' },
@@ -57,62 +58,57 @@ const APPS = {
   plouff: '/assets/images/app-icons/plouffhabitudes.webp',
 }
 
-// RÈGLE D'ÉPURE (Noé, 20/12/2026 : « pas en lettres partout, 2 icônes pas 10, c'est plus clean firstapp ») :
-// un objet, deux logos ou deux icônes au maximum, et au plus UN mot fantôme. Une couverture dont l'objet contient
-// déjà du texte (carte, notification) n'a pas de mot du tout. Pas de pastille.
 const COUVERTURES = {
-  'creer-application-web-avec-claude': { c: C.claude, mots: ['WEB'], objet: { t: 'logos', l: [LOGOS.claude] } },
-  'ce-que-j-ai-appris-20-applications': { c: C.violet, mots: ['+20'], objet: { t: 'icones', l: [APPS.smoothride, APPS.bailora] } },
-  'application-mobile-artisan': { c: C.orange, mots: [], objet: { t: 'carte', i: Hammer, a: 'Devis fait sur place', v: 'Envoyé' } },
-  'application-mobile-pour-entreprise': { c: C.bleu, mots: ['ÉQUIPE'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
-  'application-mobile-salle-de-sport': { c: C.vert, mots: [], objet: { t: 'notif', i: Dumbbell, n: 'Ta séance de ce soir', x: 'Rappel envoyé à tes adhérents' } },
-  'cahier-des-charges-application-mobile': { c: C.bleu, mots: [], objet: { t: 'carte', i: FileText, a: 'Cahier des charges', v: '1 page' } },
-  'combien-de-temps-creer-application-mobile': { c: C.orange, mots: ['2 MOIS'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
-  'application-avec-ia-rentable': { c: C.violet, mots: ['MARGE'], objet: { t: 'logos', l: [LOGOS.openai, LOGOS.claude] } },
-  'combien-de-clients-pour-rentabiliser-application': { c: C.vert, mots: [], objet: { t: 'carte', i: Users, a: 'Ce que tu touches', v: '70 %' } },
-  'application-mobile-avec-claude': { c: C.claude, mots: [], objet: { t: 'logos', l: [LOGOS.claude, LOGOS.appstore] } },
-  'lovable-base44-application-mobile': { c: C.rose, mots: ['LOVABLE'], objet: { t: 'logos', l: [LOGOS.appstore] } },
-  'creer-application-sans-savoir-coder': { c: C.bleu, mots: ['NO-CODE'], objet: { t: 'logos', l: [LOGOS.glide, LOGOS.openai] } },
-  'application-audience-revenus-recurrents': { c: C.rose, mots: ['/MOIS'], objet: { t: 'logos', l: [LOGOS.instagram, LOGOS.youtube] } },
-  'application-mobile-coach-formateur': { c: C.rose, mots: [], objet: { t: 'notif', i: HeartPulse, n: 'Programme du jour', x: 'Ta séance t’attend' } },
-  'creer-application-avec-ia': { c: C.noir, mots: ['€ ?'], objet: { t: 'logos', l: [LOGOS.openai] } },
-  'pourquoi-applications-ne-rapportent-rien': { c: C.rouge, mots: [], objet: { t: 'carte', i: TrendingDown, a: 'Revenus du mois', v: '0 €' } },
-  'idee-application-business-rentable': { c: C.ambre, mots: [], objet: { t: 'notif', i: Lightbulb, n: 'Premier abonné', x: 'Ton idée a trouvé un client' } },
-  'application-par-abonnement': { c: C.violet, mots: ['/MOIS'], objet: { t: 'capture', img: 'plouff-abonnement' } },
-  'modele-economique-application-mobile': { c: C.bleu, mots: ['FREEMIUM'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
-  'combien-rapporte-application-mobile': { c: C.vert, mots: [], objet: { t: 'notif', i: TrendingUp, n: 'Nouveau paiement', x: 'Abonnement mensuel' } },
-  'rentabiliser-application-mobile': { c: C.ambre, mots: ['€'], objet: { t: 'capture', img: 'plouff-habitudes' } },
-  'creation-application-mobile-toulouse': { c: C.rose, mots: ['TOULOUSE'], objet: { t: 'logos', l: [LOGOS.maps] } },
-  'application-mobile-meilleur-investissement': { c: C.noir, mots: [], objet: { t: 'carte', i: Landmark, a: 'Ton application', v: 'Un actif' } },
-  'combien-coute-application-mobile': { c: C.violet, mots: [], objet: { t: 'carte', i: Calculator, a: 'Ton devis', v: '10 000 €' } },
-  'creer-application-mobile-guide': { c: C.bleu, mots: ['ÉTAPES'], objet: { t: 'capture', img: 'bailora-accueil' } },
-  'reprendre-application-mobile-existante': { c: C.orange, mots: [], objet: { t: 'carte', i: Wrench, a: 'Audit du code', v: 'Récupérable ?' } },
-  'faire-evoluer-application-mobile': { c: C.vert, mots: ['V2'], objet: { t: 'capture', img: 'smoothride-navigation' } },
-  'mvp-application-mobile': { c: C.orange, mots: ['MVP'], objet: { t: 'capture', img: 'wakeup-alarme' } },
-  'choisir-expert-application-mobile': { c: C.vert, mots: ['EXPERT'], objet: { t: 'logos', l: [LOGOS.trustpilot] } },
+  'creer-application-web-avec-claude': { mot: 'WEB', objet: { t: 'logos', l: [LOGOS.claude] } },
+  'ce-que-j-ai-appris-20-applications': { mot: '+20', objet: { t: 'icones', l: [APPS.smoothride, APPS.bailora] } },
+  'application-mobile-artisan': { c: C.orange, mot: 'ARTISAN', objet: { t: 'carte', i: Hammer, a: 'Devis fait sur place', v: 'Envoyé' } },
+  'application-mobile-pour-entreprise': { c: C.bleu, mot: 'ÉQUIPE', objet: { t: 'notif', i: Users, n: 'Nouvelle demande', x: 'Envoyée à ton équipe' } },
+  'application-mobile-salle-de-sport': { c: C.vert, mot: 'SPORT', objet: { t: 'notif', i: Dumbbell, n: 'Ta séance de ce soir', x: 'Rappel envoyé à tes adhérents' } },
+  'cahier-des-charges-application-mobile': { c: C.bleu, mot: 'CAHIER', objet: { t: 'carte', i: FileText, a: 'Cahier des charges', v: '1 page' } },
+  'combien-de-temps-creer-application-mobile': { c: C.orange, mot: 'DÉLAI', objet: { t: 'carte', i: CalendarCheck, a: 'Mise en ligne', v: '1 à 2 mois' } },
+  'application-avec-ia-rentable': { mot: 'MARGE', objet: { t: 'logos', l: [LOGOS.openai, LOGOS.claude] } },
+  'combien-de-clients-pour-rentabiliser-application': { c: C.vert, mot: 'CLIENTS', objet: { t: 'carte', i: Users, a: 'Ce que tu touches', v: '70 %' } },
+  'application-mobile-avec-claude': { mot: 'MOBILE', objet: { t: 'logos', l: [LOGOS.claude, LOGOS.appstore] } },
+  'lovable-base44-application-mobile': { mot: 'LOVABLE', objet: { t: 'logos', l: [LOGOS.appstore] } },
+  'creer-application-sans-savoir-coder': { mot: 'NO-CODE', objet: { t: 'logos', l: [LOGOS.glide, LOGOS.openai] } },
+  'application-audience-revenus-recurrents': { mot: 'AUDIENCE', objet: { t: 'logos', l: [LOGOS.instagram, LOGOS.youtube] } },
+  'application-mobile-coach-formateur': { c: C.rose, mot: 'COACH', objet: { t: 'notif', i: HeartPulse, n: 'Programme du jour', x: 'Ta séance t’attend' } },
+  'creer-application-avec-ia': { mot: 'IA', objet: { t: 'logos', l: [LOGOS.openai] } },
+  'pourquoi-applications-ne-rapportent-rien': { c: C.rouge, mot: '90 %', objet: { t: 'carte', i: TrendingDown, a: 'Revenus du mois', v: '0 €' } },
+  'idee-application-business-rentable': { c: C.ambre, mot: 'IDÉE', objet: { t: 'notif', i: Lightbulb, n: 'Premier abonné', x: 'Ton idée a trouvé un client' } },
+  'application-par-abonnement': { mot: 'ABONNEMENT', objet: { t: 'icones', l: [APPS.plouff] } },
+  'modele-economique-application-mobile': { symboles: ['€', '%', '+'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
+  'combien-rapporte-application-mobile': { c: C.vert, mot: '/MOIS', objet: { t: 'notif', i: TrendingUp, n: 'Nouveau paiement', x: 'Abonnement mensuel' } },
+  'rentabiliser-application-mobile': { mot: 'REVENUS', objet: { t: 'icones', l: [APPS.wakeup] } },
+  'creation-application-mobile-toulouse': { mot: 'TOULOUSE', objet: { t: 'logos', l: [LOGOS.maps] } },
+  'application-mobile-meilleur-investissement': { c: C.noir, mot: 'ACTIF', objet: { t: 'carte', i: Landmark, a: 'Ton application', v: 'Un actif' } },
+  'combien-coute-application-mobile': { c: C.violet, mot: 'PRIX', objet: { t: 'carte', i: Calculator, a: 'Ton devis', v: '10 000 €' } },
+  'creer-application-mobile-guide': { mot: 'ÉTAPES', objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
+  'reprendre-application-mobile-existante': { c: C.orange, mot: 'AUDIT', objet: { t: 'carte', i: Wrench, a: 'Audit du code', v: 'Récupérable ?' } },
+  'faire-evoluer-application-mobile': { mot: 'V2', objet: { t: 'icones', l: [APPS.smoothride] } },
+  'mvp-application-mobile': { c: C.orange, mot: 'MVP', objet: { t: 'carte', i: Rocket, a: 'Première version', v: 'En ligne' } },
+  'choisir-expert-application-mobile': { mot: 'EXPERT', objet: { t: 'logos', l: [LOGOS.trustpilot] } },
 }
 
 const COUVERTURES_THEME = {
-  'Monétisation': { c: C.vert, mots: ['€'], objet: { t: 'tuile', i: TrendingUp } },
-  'Budget': { c: C.violet, mots: ['PRIX'], objet: { t: 'tuile', i: Calculator } },
-  'Créer': { c: C.orange, mots: ['IDÉE'], objet: { t: 'tuile', i: Rocket } },
-  'Ton activité': { c: C.bleu, mots: ['CLIENTS'], objet: { t: 'tuile', i: Users } },
-  'Reprendre': { c: C.orange, mots: ['AUDIT'], objet: { t: 'tuile', i: Wrench } },
-  'Toulouse': { c: C.rose, mots: ['TOULOUSE'], objet: { t: 'tuile', i: MapPin } },
+  'Monétisation': { c: C.vert, mot: 'REVENUS', objet: { t: 'tuile', i: TrendingUp } },
+  'Budget': { c: C.violet, mot: 'PRIX', objet: { t: 'tuile', i: Calculator } },
+  'Créer': { c: C.orange, mot: 'IDÉE', objet: { t: 'tuile', i: Rocket } },
+  'Ton activité': { c: C.bleu, mot: 'CLIENTS', objet: { t: 'tuile', i: Users } },
+  'Reprendre': { c: C.orange, mot: 'AUDIT', objet: { t: 'tuile', i: Wrench } },
+  'Toulouse': { c: C.rose, mot: 'TOULOUSE', objet: { t: 'tuile', i: MapPin } },
 }
 
-const COUVERTURE_DEFAUT = { c: C.violet, mots: ['GUIDE'], objet: { t: 'tuile', i: BookOpen } }
+const COUVERTURE_DEFAUT = { c: C.violet, mot: 'GUIDE', objet: { t: 'tuile', i: BookOpen } }
 
-// Un mot court s'affiche en très grand, un mot long plus petit : il reste entier dans le cadre.
-const tailleMot = (mot) => Math.min(24, 82 / Math.max(mot.length, 1)).toFixed(1)
-
-// La disposition (trois variantes) dépend du slug : elle ne change pas d'un affichage à l'autre.
-const variante = (slug) => [...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 3
+// La taille du mot : il occupe la largeur de la couverture, quel que soit son nombre de lettres (chasse fixe,
+// chaque lettre fait environ 0,6 fois la taille). Un mot très court est plafonné pour ne pas déborder en hauteur.
+const tailleMot = (mot) => Math.min(30, 140 / Math.max(mot.length, 1)).toFixed(1)
 
 function ObjetCouverture({ objet }) {
   if (objet.t === 'logos') {
     return (
-      <span className="couv-eventail" style={{ '--t': objet.l.length > 1 ? 17 : 19 }}>
+      <span className="couv-logos" style={{ '--t': objet.l.length > 1 ? 14 : 16 }}>
         {objet.l.map((logo, n) => {
           const Logo = logo.i
           return <span key={n}><Logo style={{ color: logo.c }} /></span>
@@ -122,15 +118,8 @@ function ObjetCouverture({ objet }) {
   }
   if (objet.t === 'icones') {
     return (
-      <span className="couv-eventail" style={{ '--t': 17 }}>
+      <span className="couv-logos" style={{ '--t': objet.l.length > 1 ? 14 : 16 }}>
         {objet.l.map((src) => <span key={src}><img src={src} alt="" width="120" height="120" loading="lazy" decoding="async" /></span>)}
-      </span>
-    )
-  }
-  if (objet.t === 'capture') {
-    return (
-      <span className="couv-telephone">
-        <img src={`/assets/images/blog/capture-${objet.img}.webp`} alt="" width="300" height="440" loading="lazy" decoding="async" />
       </span>
     )
   }
@@ -166,18 +155,12 @@ function ObjetCouverture({ objet }) {
 
 export function CouvertureArticle({ article, grande = false, className = '' }) {
   const c = COUVERTURES[article.slug] || COUVERTURES_THEME[article.categorie] || COUVERTURE_DEFAUT
-  const capture = c.objet.t === 'capture'
   return (
-    <div
-      className={`couv couv-v${variante(article.slug)} ${grande ? 'couv-large' : ''} ${capture ? 'couv-a-capture' : ''} ${className}`}
-      style={{ '--c': c.c }}
-      aria-hidden="true"
-    >
-      {c.mots.map((mot, i) => (
-        <span key={i} className={`couv-mot couv-mot-${i + 1}`} style={{ '--l': tailleMot(mot) }}>{mot}</span>
-      ))}
-      <span className={`couv-objet ${capture ? 'est-capture' : ''}`}><ObjetCouverture objet={c.objet} /></span>
-      {c.pastille && <span className="couv-pastille">{c.pastille}</span>}
+    <div className={`couv ${grande ? 'couv-large' : ''} ${c.symboles ? 'couv-a-symboles' : ''} ${className}`} style={c.c ? { '--c': c.c } : undefined} aria-hidden="true">
+      {c.symboles
+        ? c.symboles.map((signe, i) => <span key={i} className={`couv-symbole couv-symbole-${i + 1}`}>{signe}</span>)
+        : c.mot && <span className="couv-mot" style={{ '--l': tailleMot(c.mot) }}>{c.mot}</span>}
+      <span className="couv-objet"><ObjetCouverture objet={c.objet} /></span>
     </div>
   )
 }
@@ -307,6 +290,28 @@ export function CarteAppel({ onBookCall }) {
       </button>
     </div>
   )
+}
+
+// LA BARRE DU HAUT QUI SE CACHE (Noé, 20/12/2026) : elle glisse hors de l'écran quand on descend, pour laisser la
+// place à la lecture, et revient dès qu'on remonte un peu. Toujours visible en haut de page.
+export function useBarreCachee() {
+  const [cachee, setCachee] = useState(false)
+
+  useEffect(() => {
+    let dernier = window.scrollY
+    const surDefilement = () => {
+      const y = window.scrollY
+      const ecart = y - dernier
+      if (y < 120) setCachee(false)
+      else if (ecart > 6) setCachee(true)
+      else if (ecart < -6) setCachee(false)
+      if (Math.abs(ecart) > 6 || y < 120) dernier = y
+    }
+    window.addEventListener('scroll', surDefilement, { passive: true })
+    return () => window.removeEventListener('scroll', surDefilement)
+  }, [])
+
+  return cachee
 }
 
 // LE BOUTON D'APPEL QUI RESTE À L'ÉCRAN, ET LA FENÊTRE AU DÉFILEMENT.

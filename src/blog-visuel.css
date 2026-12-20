@@ -1,146 +1,144 @@
 /* Le blog en plus visuel (20/12/2026, Noé : « vraiment visuel c'est mieux », modèle firstapp.fr/blog).
-   Couvertures dessinées en CSS (aucune image à charger), bouton d'appel flottant, fenêtre d'appel au défilement.
+   Couvertures dessinées en CSS, bouton d'appel flottant, fenêtre d'appel au défilement.
    Composants : src/BlogVisuel.jsx. */
 
 /* ── Couverture d'un article ───────────────────────────────────────────────
-   Refaite le 20/12/2026 au soir (Noé : « ça fait généré, toutes la même couleur ; regarde firstapp »).
-   Fond gris neutre, deux mots fantômes, et UN objet propre à l'article, avec sa couleur : une tuile d'icône, une
-   petite carte d'interface (« Devis · 10 000 € »), une notification, ou un logo. Tout est proportionnel à la largeur
-   de la couverture (unités cqw × --k), donc le même dessin sert sur une carte et en tête d'article. */
+   QUATRIÈME VERSION (20/12/2026 au soir). Noé : « c'est éclaté, pas beau ; pas d'écran d'application, en plus
+   coupé ; un truc au milieu, derrière du texte ; inspire-toi vraiment de la DA de firstapp ».
+   Donc, comme sur firstapp.fr/blog : un fond très clair avec un fin cadre intérieur, UN mot gris en grand, bien
+   droit, derrière, et UN petit objet bien droit au centre (un ou deux vrais logos, une icône d'application, une
+   petite carte). Aucune rotation, aucune grosse ombre, aucune capture d'écran, aucune étiquette.
+   Tout est proportionnel à la largeur de la couverture (unités cqw) : le même dessin sert sur une carte et en
+   tête d'article. --k règle la taille de l'objet, --km celle du mot. */
 .couv {
   --k: 1;
+  --km: 1;
   --c: #665dff;
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
   isolation: isolate;
   container-type: inline-size;
-  background: #f4f4f5;
-  border: 1px solid #0000000a;
+  background: #f7f7f8;
+  box-shadow: inset 0 0 0 1px #00000008;
 }
 
+/* Le fin cadre intérieur. */
+.couv::after {
+  content: '';
+  position: absolute;
+  inset: 8% 5.5%;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Le mot : un seul, droit, en chasse fixe (chaque lettre a la même largeur, donc il tient toujours). Il est un
+   peu au-dessus du centre et l'objet un peu en dessous : l'objet mord sur le bas des lettres sans les cacher. */
 .couv-mot {
   position: absolute;
-  font-family: var(--font-heading);
+  left: 50%;
+  top: 41%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, 'Roboto Mono', Consolas, monospace;
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  color: #e2e2e6;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #e3e3e8;
   white-space: nowrap;
   user-select: none;
   font-size: 44px;
-  font-size: calc(var(--l) * var(--k) * 1cqw);
+  font-size: calc(var(--l) * var(--km) * 1cqw);
 }
 
-.couv-mot-1 { left: 6%; top: 12%; transform: rotate(-6deg); }
-.couv-mot-2 { right: 6%; bottom: 10%; transform: rotate(5deg); }
-.couv-v1 .couv-mot-1 { left: auto; right: 7%; top: 12%; transform: rotate(5deg); }
-.couv-v1 .couv-mot-2 { right: auto; left: 7%; bottom: 11%; transform: rotate(-5deg); }
-.couv-v2 .couv-mot-1 { left: 6%; top: auto; bottom: 12%; transform: rotate(4deg); }
-.couv-v2 .couv-mot-2 { right: 6%; bottom: auto; top: 12%; transform: rotate(-5deg); }
+/* Les symboles : trois signes gris autour de l'objet, à la place du mot. */
+.couv-symbole {
+  position: absolute;
+  z-index: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1;
+  color: #e6e6ea;
+  user-select: none;
+  font-size: 40px;
+  font-size: calc(21cqw * var(--km));
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+.couv-a-symboles .couv-objet { top: 50%; }
+.couv-symbole-1 { left: 27%; top: 37%; --r: -8deg; }
+.couv-symbole-2 { left: 73%; top: 31%; --r: 9deg; }
+.couv-symbole-3 { left: 57%; top: 81%; --r: -6deg; }
 
 .couv-objet {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 64%;
   z-index: 1;
-  transform: translate(-50%, -50%) rotate(-4deg);
+  transform: translate(-50%, -50%);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .group:hover .couv-objet,
 a:focus-visible .couv-objet {
-  transform: translate(-50%, -50%) rotate(0deg) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
-/* La tuile : un carré de couleur avec une icône blanche. */
-.couv-tuile {
-  display: grid;
-  place-items: center;
-  width: calc(19cqw * var(--k));
-  height: calc(19cqw * var(--k));
-  border-radius: calc(5cqw * var(--k));
-  background: var(--c);
-  box-shadow: 0 calc(1.4cqw * var(--k)) calc(3.6cqw * var(--k)) color-mix(in srgb, var(--c) 38%, transparent), inset 0 calc(0.3cqw * var(--k)) 0 #ffffff40;
-}
-.couv-tuile svg { width: calc(9.5cqw * var(--k)); height: calc(9.5cqw * var(--k)); color: #fff; }
-
-/* Le logo : la même tuile, en blanc, avec le logo dans sa couleur. */
-.couv-tuile.est-logo { background: #fff; box-shadow: 0 calc(1.4cqw * var(--k)) calc(3.6cqw * var(--k)) #00000017; }
-.couv-tuile.est-logo svg { color: var(--c); width: calc(10.5cqw * var(--k)); height: calc(10.5cqw * var(--k)); }
-
-/* L'éventail : de vrais logos (les outils dont parle l'article) ou les vraies icônes des applications de Noé. */
-.couv-eventail { display: flex; align-items: center; }
-.couv-eventail > * {
+/* Les logos et les icônes d'applications : de petits carrés blancs arrondis, côte à côte, bien droits. */
+.couv-logos { display: flex; align-items: center; gap: calc(1.6cqw * var(--k)); }
+.couv-logos > * {
   flex: none;
   display: grid;
   place-items: center;
   width: calc(var(--t) * var(--k) * 1cqw);
   height: calc(var(--t) * var(--k) * 1cqw);
-  border-radius: calc(var(--t) * 0.26 * var(--k) * 1cqw);
+  border-radius: calc(var(--t) * 0.25 * var(--k) * 1cqw);
   background: #fff;
-  box-shadow: 0 calc(1.4cqw * var(--k)) calc(3.6cqw * var(--k)) #0000001c, 0 0 0 1px #0000000a;
+  box-shadow: 0 calc(0.5cqw * var(--k)) calc(1.8cqw * var(--k)) #00000012, 0 0 0 1px #0000000d;
   overflow: hidden;
 }
-.couv-eventail > * + * { margin-left: calc(-2.2cqw * var(--k)); }
-.couv-eventail > :nth-child(1) { transform: rotate(-7deg); }
-.couv-eventail > :nth-child(2) { transform: rotate(4deg) translateY(calc(-1.6cqw * var(--k))); z-index: 1; }
-.couv-eventail > :nth-child(3) { transform: rotate(-3deg) translateY(calc(1cqw * var(--k))); }
-.couv-eventail > :nth-child(4) { transform: rotate(8deg); }
-.couv-eventail > :only-child { transform: none; }
-.couv-eventail svg { width: 56%; height: 56%; }
-.couv-eventail img { width: 100%; height: 100%; object-fit: cover; }
+.couv-logos svg { width: 54%; height: 54%; }
+.couv-logos img { width: 100%; height: 100%; object-fit: cover; }
 
-/* La capture : un vrai écran d'application, dans un téléphone qui dépasse par le bas de la couverture. */
-.couv-objet.est-capture {
-  top: 13%;
-  transform: translateX(-50%) rotate(-4deg);
+/* La tuile : une icône blanche sur un carré de couleur (dessin par défaut d'un thème). */
+.couv-tuile {
+  display: grid;
+  place-items: center;
+  width: calc(15cqw * var(--k));
+  height: calc(15cqw * var(--k));
+  border-radius: calc(3.8cqw * var(--k));
+  background: var(--c);
 }
-.group:hover .couv-objet.est-capture,
-a:focus-visible .couv-objet.est-capture {
-  transform: translateX(-50%) rotate(-1deg) translateY(-3%);
-}
-.couv-telephone {
-  display: block;
-  width: calc(25cqw * var(--k));
-  aspect-ratio: 300 / 440;
-  border: calc(0.7cqw * var(--k)) solid #18181b;
-  border-bottom: 0;
-  border-radius: calc(3.6cqw * var(--k)) calc(3.6cqw * var(--k)) 0 0;
-  background: #18181b;
-  overflow: hidden;
-  box-shadow: 0 calc(1.6cqw * var(--k)) calc(4.4cqw * var(--k)) #00000026;
-}
-.couv-telephone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.couv-a-capture .couv-pastille { left: 60%; top: 56%; }
+.couv-tuile svg { width: 50%; height: 50%; color: #fff; }
 
-/* La petite carte d'interface : une étiquette et une valeur, comme un écran d'application. */
+/* La petite carte d'interface : une étiquette et une valeur. Plate, avec un fin contour. */
 .couv-carte {
   display: flex;
   flex-direction: column;
-  gap: calc(1cqw * var(--k));
-  min-width: calc(33cqw * var(--k));
-  padding: calc(2.8cqw * var(--k)) calc(3.4cqw * var(--k));
-  border-radius: calc(3.4cqw * var(--k));
+  gap: calc(0.9cqw * var(--k));
+  min-width: calc(24cqw * var(--k));
+  padding: calc(2.2cqw * var(--k)) calc(2.8cqw * var(--k));
+  border-radius: calc(2.6cqw * var(--k));
   background: #fff;
-  box-shadow: 0 calc(1.4cqw * var(--k)) calc(4cqw * var(--k)) #0000001a, 0 0 0 1px #0000000a;
+  box-shadow: 0 calc(0.5cqw * var(--k)) calc(1.8cqw * var(--k)) #0000000f, 0 0 0 1px #00000012;
 }
-.couv-carte-tete { display: flex; align-items: center; gap: calc(1.4cqw * var(--k)); }
+.couv-carte-tete { display: flex; align-items: center; gap: calc(1.1cqw * var(--k)); }
 .couv-carte-puce {
   display: grid;
   place-items: center;
-  width: calc(5.4cqw * var(--k));
-  height: calc(5.4cqw * var(--k));
-  border-radius: calc(1.5cqw * var(--k));
+  width: calc(4.2cqw * var(--k));
+  height: calc(4.2cqw * var(--k));
+  border-radius: calc(1.2cqw * var(--k));
   background: var(--c);
 }
-.couv-carte-puce svg { width: calc(3.2cqw * var(--k)); height: calc(3.2cqw * var(--k)); color: #fff; }
-.couv-carte-etiquette { font-size: calc(2.7cqw * var(--k)); font-weight: 600; color: #8a8a94; white-space: nowrap; }
+.couv-carte-puce svg { width: 60%; height: 60%; color: #fff; }
+.couv-carte-etiquette { font-size: calc(2.3cqw * var(--k)); font-weight: 600; color: #8a8a94; white-space: nowrap; }
 .couv-carte-valeur {
   font-family: var(--font-heading);
-  font-size: calc(7.4cqw * var(--k));
+  font-size: calc(5.6cqw * var(--k));
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -152,64 +150,37 @@ a:focus-visible .couv-objet.est-capture {
 .couv-notif {
   display: flex;
   align-items: center;
-  gap: calc(2.2cqw * var(--k));
-  padding: calc(2.2cqw * var(--k)) calc(3.2cqw * var(--k)) calc(2.2cqw * var(--k)) calc(2.2cqw * var(--k));
-  border-radius: calc(3.4cqw * var(--k));
+  gap: calc(1.8cqw * var(--k));
+  padding: calc(1.7cqw * var(--k)) calc(2.6cqw * var(--k)) calc(1.7cqw * var(--k)) calc(1.7cqw * var(--k));
+  border-radius: calc(2.6cqw * var(--k));
   background: #fff;
-  box-shadow: 0 calc(1.4cqw * var(--k)) calc(4cqw * var(--k)) #0000001a, 0 0 0 1px #0000000a;
+  box-shadow: 0 calc(0.5cqw * var(--k)) calc(1.8cqw * var(--k)) #0000000f, 0 0 0 1px #00000012;
 }
 .couv-notif-icone {
   display: grid;
   place-items: center;
   flex: none;
-  width: calc(8.6cqw * var(--k));
-  height: calc(8.6cqw * var(--k));
-  border-radius: calc(2.3cqw * var(--k));
+  width: calc(6.4cqw * var(--k));
+  height: calc(6.4cqw * var(--k));
+  border-radius: calc(1.7cqw * var(--k));
   background: var(--c);
 }
-.couv-notif-icone svg { width: calc(4.8cqw * var(--k)); height: calc(4.8cqw * var(--k)); color: #fff; }
-.couv-notif-titre { display: block; font-size: calc(3cqw * var(--k)); font-weight: 700; color: #18181b; white-space: nowrap; line-height: 1.25; }
-.couv-notif-texte { display: block; font-size: calc(2.6cqw * var(--k)); color: #8a8a94; white-space: nowrap; line-height: 1.3; }
+.couv-notif-icone svg { width: 56%; height: 56%; color: #fff; }
+.couv-notif-titre { display: block; font-size: calc(2.5cqw * var(--k)); font-weight: 700; color: #18181b; white-space: nowrap; line-height: 1.25; }
+.couv-notif-texte { display: block; font-size: calc(2.1cqw * var(--k)); color: #8a8a94; white-space: nowrap; line-height: 1.3; }
 
-/* La pastille : une petite étiquette de la couleur de l'article, avec sa flèche, comme un curseur. */
-.couv-pastille {
-  position: absolute;
-  left: 58%;
-  top: 66%;
-  z-index: 2;
-  padding: calc(0.8cqw * var(--k)) calc(2cqw * var(--k));
-  border-radius: 999px;
-  border-top-left-radius: calc(0.4cqw * var(--k));
-  background: var(--c);
-  color: #fff;
-  font-weight: 600;
-  font-size: max(9px, calc(2.5cqw * var(--k)));
-  line-height: 1.3;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-  box-shadow: 0 calc(0.6cqw * var(--k)) calc(1.8cqw * var(--k)) color-mix(in srgb, var(--c) 30%, transparent);
-}
-.couv-pastille::before {
-  content: '';
-  position: absolute;
-  left: calc(-1.5cqw * var(--k));
-  top: calc(-1.5cqw * var(--k));
-  border: calc(1.1cqw * var(--k)) solid transparent;
-  border-top-color: var(--c);
-  border-left-color: var(--c);
-  border-radius: calc(0.3cqw * var(--k));
-}
-
-/* En tête d'article : plus large que haute sur ordinateur, et les objets un peu plus petits. */
+/* En tête d'article : plus large que haute sur ordinateur, le mot et l'objet un peu plus petits. */
 @media (min-width: 1024px) {
   .couv-large {
-    --k: 0.62;
+    --k: 0.66;
+    --km: 0.7;
     aspect-ratio: 21 / 8;
     border-radius: 28px;
   }
-  .couv-large .couv-pastille { left: 55%; top: 64%; }
-  .couv-large.couv-a-capture .couv-pastille { left: 56%; top: 54%; }
-  .couv-large .couv-objet.est-capture { top: 11%; }
+  .couv-large::after { inset: 9% 3.5%; }
+  .couv-large .couv-symbole-1 { left: 36%; top: 36%; }
+  .couv-large .couv-symbole-2 { left: 64%; top: 30%; }
+  .couv-large .couv-symbole-3 { left: 54%; top: 80%; }
 }
 
 /* ── Fenêtre d'appel au défilement ─────────────────────────────────────── */

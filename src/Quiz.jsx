@@ -396,7 +396,7 @@ function Ariane({ courant, onAccueil, onNaviguer, avecHub = true }) {
 // sans inscription ni collecte. La conversion se fait en sortie, vers
 // /audit-app, qui est l'outil de qualification.
 
-function MoteurQuiz({ quiz, onAuditApp, onBookCall }) {
+function MoteurQuiz({ quiz, onBookCall }) {
   const [reponses, setReponses] = useState({})
   const [termine, setTermine] = useState(false)
 
@@ -465,9 +465,6 @@ function MoteurQuiz({ quiz, onAuditApp, onBookCall }) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button onClick={onBookCall} className="inline-flex justify-center items-center bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer">
               Réserver mon appel gratuit
-            </button>
-            <button onClick={onAuditApp} className="inline-flex justify-center items-center bg-[#ececf0] text-text font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer">
-              Tester mon idée en 2 minutes
             </button>
           </div>
 
@@ -613,7 +610,7 @@ export function PageQuizHub({ onAccueil, onBookCall, onNaviguer }) {
 
         <div className="mt-14 prose-blog text-text text-[0.95rem] md:text-base leading-relaxed">
           <h2>Et après le test</h2>
-          <p>Un test donne une direction, pas un devis. Si le résultat te confirme que ton projet tient, l'étape suivante est le <a href={lienInterne('/audit-app')} onClick={(e) => { e.preventDefault(); onNaviguer('/audit-app') }}>test de ton idée</a> : il prend deux minutes de plus, mais il porte sur ton idée précise et te donne le potentiel, le budget et le délai.</p>
+          <p>Un test donne une direction, pas un devis. Si le résultat te confirme que ton projet tient, l'étape suivante est un <a href={lienInterne('/rendez-vous')} onClick={(e) => { e.preventDefault(); onNaviguer('/rendez-vous') }}>appel gratuit de 30 minutes</a> : il porte sur ton idée précise, et tu repars avec le potentiel, le budget et le délai.</p>
           <p>Si tu préfères lire avant de tester, commence par <a href={lienInterne('/blog/rentabiliser-application-mobile')} onClick={(e) => { e.preventDefault(); onNaviguer('/blog/rentabiliser-application-mobile') }}>comment rentabiliser une application mobile</a>, ou par <a href={lienInterne('/creation-application-mobile')} onClick={(e) => { e.preventDefault(); onNaviguer('/creation-application-mobile') }}>ma méthode</a> si tu veux savoir comment je travaille.</p>
         </div>
       </main>

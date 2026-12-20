@@ -78,7 +78,8 @@ function FilAriane({ courant, onAccueil }) {
   )
 }
 
-function BlocAudit({ onAuditApp, onBookCall, titre, texte }) {
+// Noé, 20/12/2026 : « Tester mon idée en 2 min », on l'enlève de partout. Un seul bouton : l'appel.
+function BlocAudit({ onBookCall, titre, texte }) {
   return (
     <div className="mt-14 p-7 md:p-8 bg-card border border-card-border rounded-[15px] text-center">
       <h2 className="font-heading text-text text-lg md:text-xl font-bold mb-3">{titre}</h2>
@@ -89,12 +90,6 @@ function BlocAudit({ onAuditApp, onBookCall, titre, texte }) {
           className="inline-flex justify-center items-center gap-2.5 bg-brand text-surface font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
         >
           Réserver mon appel gratuit
-        </button>
-        <button
-          onClick={onAuditApp}
-          className="inline-flex justify-center items-center gap-2.5 bg-[#ececf0] text-text font-semibold text-[0.95rem] px-7 py-3.5 rounded-full cursor-pointer"
-        >
-          Tester mon idée en 2 minutes
         </button>
       </div>
     </div>
@@ -264,7 +259,7 @@ export function PageAPropos({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu as une idée d'application ?"
-          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/a-propos" titre="Qui je suis, applications mobiles et web" />
@@ -345,7 +340,7 @@ export function PageExpertise({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Ton idée peut-elle générer des revenus ?"
-          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/expertise" titre="Concevoir une application mobile qui génère des revenus" />
@@ -442,7 +437,7 @@ export function PageMethode({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="On cadre ton projet ?"
-          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/creation-application-mobile" titre="Ma méthode pour créer une application mobile qui rapporte" />
@@ -551,7 +546,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu veux un devis pour ton application ?"
-          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix."
         />
 
         <ResumerAvecIA chemin="/application-mobile-sur-mesure" titre="Application mobile sur mesure : prix, délai, et comment obtenir un devis" />
@@ -682,7 +677,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Tu veux un devis pour ton application web ?"
-          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix. Ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve ton appel gratuit de 30 minutes, tu repars avec un avis franc et une fourchette de prix."
         />
 
         <ResumerAvecIA chemin="/application-web-sur-mesure" titre="Application web sur mesure : prix, délai, et comment obtenir un devis" />
@@ -999,7 +994,7 @@ export function PageFaq({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           onAuditApp={onAuditApp}
           onBookCall={onBookCall}
           titre="Une question sur ton projet précis ?"
-          texte="Réserve un appel gratuit de 30 minutes, ou teste ton idée en 2 minutes : potentiel, budget à prévoir et délai réaliste."
+          texte="Réserve un appel gratuit de 30 minutes : potentiel, budget à prévoir et délai réaliste."
         />
 
         <ResumerAvecIA chemin="/faq" titre="FAQ, créer une application mobile qui rapporte" />

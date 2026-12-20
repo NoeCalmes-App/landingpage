@@ -252,7 +252,8 @@ Elles complètent celles de `content-plan.md`, qui restent la référence.
   se suivent.
 - Dès qu'une phrase énumère trois éléments ou plus, la passer en `<ul>` avec
   une amorce finissant par deux points.
-- **Liens internes avec la barre finale** : `/blog/slug/`, `/audit-app/`.
+- **Liens internes avec la barre finale** : `/blog/slug/`, `/rendez-vous/`. Plus aucun lien vers `/audit-app/`
+  ni « teste ton idée » (Noé, 20/12/2026) : l'invitation de fin d'article est l'appel gratuit de 30 minutes.
   Sans elle, le build échoue.
 - 2 à 4 liens internes dans le corps, dont un vers la page pilier
   `/blog/rentabiliser-application-mobile/`.
@@ -273,6 +274,6 @@ Elles complètent celles de `content-plan.md`, qui restent la référence.
 ## La couverture de l'article (depuis le 20/12/2026)
 
 Chaque article a une couverture dessinée en code. À la publication, ajouter une ligne dans `COUVERTURES`
-(`src/BlogVisuel.jsx`) : une couleur, au plus un mot court en fond (aucun si l'objet contient déjà du texte), et un
-objet fait de vraies choses, deux logos ou icônes au maximum : le logo de l'outil dont l'article parle, l'icône ou une capture d'une application de
-Noé, sinon une petite carte d'interface. Éviter les icônes génériques (Noé : « ça fait IA »). Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.
+(`src/BlogVisuel.jsx`) : un mot court en majuscules (gris, derrière) et un petit objet au centre, fait de vraies
+choses : un ou deux logos d'outils cités, une icône d'application de Noé, sinon une petite carte d'interface. Pas de
+capture d'écran, pas d'icône générique, jamais plus de deux logos (modèle : firstapp.fr/blog). Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.

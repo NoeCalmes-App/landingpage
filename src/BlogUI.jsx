@@ -350,13 +350,15 @@ export function PourQui({ pourQui, pasPourQui }) {
 // Les articles dont le lecteur possede deja une application (reprise,
 // evolution, « mon application ne rapporte rien ») pointent donc vers WhatsApp,
 // ou la conversation part de ce qui existe.
-export function AppelMilieu({ variante = 'audit', onAuditApp, onBookCall }) {
+// Noé, 20/12/2026 : « Tester mon idée en 2 min », on l'enlève de partout. Les deux variantes mènent à l'appel ;
+// seul le texte change (une idée à cadrer, ou une application déjà en ligne).
+export function AppelMilieu({ variante = 'audit', onBookCall }) {
   const contenu = variante === 'audit'
     ? {
         titre: 'Tu te demandes si ton idée tient la route ?',
-        texte: '2 minutes, sans inscription : potentiel de revenus, budget à prévoir et délai réaliste.',
-        bouton: 'Tester mon idée',
-        action: onAuditApp,
+        texte: 'Un appel gratuit de 30 minutes : potentiel de revenus, budget à prévoir et délai réaliste.',
+        bouton: 'Réserver mon appel',
+        action: onBookCall,
       }
     : {
         titre: 'Ton application est déjà en ligne ?',

@@ -92,16 +92,21 @@ Trois regles en decoulent, toutes appliquees au build :
 Noé : « vraiment visuel c'est mieux », modèle firstapp.fr/blog, « écrit par Noé Calmes avec ma photo », un appel
 qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/BlogVisuel.jsx` et `src/blog-visuel.css`.
 
-- **Une couverture par article** (`CouvertureArticle`), refaite le soir même après le retour de Noé (« ça fait
-  généré, toutes la même couleur », puis « prends de vraies images ») : fond gris neutre, deux mots fantômes, et un
-  objet propre à l'article fait de vraies choses dès que possible : les vrais logos des outils cités (Claude,
-  App Store, Google Play…), les vraies icônes de ses applications, ou une vraie capture d'écran dans un téléphone
-  (`public/assets/images/blog/capture-*.webp`, 300 px de large). À défaut, une petite carte d'interface ou une
-  notification. Chaque article a sa couleur. **Règle d'épure** (Noé : « pas en lettres partout, 2 icônes pas 10 ») :
-  deux logos ou icônes au plus, un seul mot en fond, aucun si l'objet contient déjà du texte, pas de pastille.
-  Décorative (`aria-hidden`). **Pour un nouvel article : ajouter une ligne
-  à `COUVERTURES`** ; sans ligne, il prend le dessin de son thème. Jamais l'icône ni la capture de l'application
-  confidentielle ou de Calorie. Les chiffres viennent de l'article.
+- **Une couverture par article** (`CouvertureArticle`), quatrième version, calquée sur firstapp.fr/blog après les
+  retours de Noé (« ça fait généré », « pas en lettres partout, 2 icônes pas 10 », « c'est éclaté ; pas d'écran
+  d'application, en plus coupé ; un truc au milieu, derrière du texte ») : fond très clair avec un fin cadre, UN mot
+  gris en majuscules, droit, derrière, et UN petit objet droit au centre : un ou deux vrais logos (Claude, App
+  Store…), une ou deux icônes de ses applications, ou une petite carte d'interface. Pas de capture d'écran, pas
+  d'étiquette, pas de rotation. Décorative (`aria-hidden`). **Pour un nouvel article : ajouter une ligne à
+  `COUVERTURES`** (la règle est écrite au-dessus du tableau) ; sans ligne, il prend le dessin de son thème. Jamais
+  l'icône de l'application confidentielle ou de Calorie. Les chiffres viennent de l'article.
+- **La barre du haut** (20/12/2026) : elle glisse hors de l'écran quand on descend et revient dès qu'on remonte
+  (`useBarreCachee`). Sur /blog elle garde « Noé Calmes ». Sur un article, pas de « Noé Calmes » (son nom est sous le
+  titre) : « ← Blog » à gauche, et le bouton dit « J'ai une idée d'application » sur ordinateur.
+- **« Tester mon idée en 2 min » retiré de partout** (Noé, 20/12/2026 ; le pied de page l'avait déjà perdu le 02/12) :
+  blog, pages d'offre, tests. Les appels du milieu et de fin d'article, et les phrases des articles, mènent à
+  l'appel de 30 minutes (`/rendez-vous`). La page `/audit-app` existe toujours (les pubs y mènent) mais plus aucun
+  bouton du site n'y renvoie. `finalCta: 'audit'` ne change plus que le texte de l'appel (une idée à cadrer).
 - **La largeur** : le blog et ses articles vont jusqu'à 1 200 px sur ordinateur (920 avant, Noé : « très réduit »),
   la barre du haut aussi sur ces pages. Cartes sans cadre, comme firstapp ; l'accueil du blog range les articles par
   thème, tous restent liés depuis la page.
