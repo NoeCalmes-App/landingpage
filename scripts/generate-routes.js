@@ -1674,10 +1674,14 @@ function metaHorsLimites(html) {
   const propre = (v) => v.replace(/\s+/g, ' ').trim()
 
   if (!titre) ecarts.push('title absent')
+  // 20/12/2026 : un commentaire glissé entre path et title dans appliquerMeta a donné <title>undefined</title>
+  // sans rien bloquer. Un titre ou une description « undefined » ou vide fait maintenant échouer le build.
+  else if (['', 'undefined', 'null'].includes(propre(titre[1]))) ecarts.push(`title vide ou « ${propre(titre[1])} »`)
   else if (propre(titre[1]).length > LIMITE_META_TITRE) {
     ecarts.push(`title de ${propre(titre[1]).length} caracteres (max ${LIMITE_META_TITRE})`)
   }
   if (!desc) ecarts.push('description absente')
+  else if (['', 'undefined', 'null'].includes(propre(desc[1]))) ecarts.push(`description vide ou « ${propre(desc[1])} »`)
   else if (propre(desc[1]).length > LIMITE_DESCRIPTION) {
     ecarts.push(`description de ${propre(desc[1]).length} caracteres (max ${LIMITE_DESCRIPTION})`)
   }

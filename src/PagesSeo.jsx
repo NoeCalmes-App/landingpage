@@ -577,10 +577,14 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
   useEffect(() => {
     window.scrollTo(0, 0)
     retirerPrerender()
+    // Titre du 20/12/2026 (SEO du lundi) : la page sort en position 11,5 sur « SaaS sur mesure », sans clic. Le chiffre
+    // et le mot tapé dans le titre ; « SaaS » entre parenthèses derrière « web » (vocabulaire, règle 6 bis). Ancien titre :
+    // « Développement d'application web sur mesure : prix et devis ». Commentaire hors du bloc : le build lit title juste
+    // après path. À mesurer le 18/01/2027.
     appliquerMeta({
       path: '/application-web-sur-mesure',
-      title: "Développement d'application web sur mesure : prix et devis",
-      description: "Un logiciel en ligne conçu pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 1 mois, sans commission de store.",
+      title: "Application web (SaaS) sur mesure : autour de 10 000 €, 1 mois",
+      description: "Développement d'une application web sur mesure pour ton activité : autour de 10 000 €, prix fixe écrit dans le devis, environ 1 mois, sans store.",
     })
   }, [])
 

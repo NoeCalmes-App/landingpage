@@ -142,6 +142,17 @@ développement d'une application web : environ 1 mois » avec un lien vers la pa
 d'offre web, `dateMaj` ; sur la page web, le titre de section « Le délai de
 développement d'une application web ». **À mesurer le 18/01/2027.**
 
+Le soir, deuxième passage (mêmes chiffres, Search Console arrêté au 18/12) :
+**« développement saas sur mesure » (3 impressions, position 14) et « connexion
+logiciel saas sur mesure » (2, position 9) sortent sur la page web sur mesure**,
+6 impressions en position 11,5, aucun clic. Première requête « SaaS » du site.
+Titre changé : « Application web (SaaS) sur mesure : autour de 10 000 €, 1 mois »
+(le mot en parenthèses derrière « web », règle 6 bis du vocabulaire ; le chiffre).
+Le corps n'a pas bougé. Le build laisse maintenant échouer un titre « undefined »
+(un commentaire placé entre `path` et `title` l'avait produit sans alerte).
+L'article prix : son titre de section a changé le 20/12, rien à lire avant le 28/12.
+**À mesurer le 18/01/2027** : clics de la page web sur « SaaS sur mesure ».
+
 ## 16/12/2026 : viser le budget, la page « second avis sur ton devis »
 
 Noé : la cible, ce sont les gens qui ont l'idée (dans leur métier ou non) **et

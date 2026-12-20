@@ -577,6 +577,9 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
    78 % contre 70 %, deux à trois semaines de moins. **À mesurer le 07/12** :
    première apparition de requêtes « application web », « logiciel sur mesure »,
    « SaaS sur mesure ».
+   Le 20/12 : « SaaS sur mesure » apparaît (5 impressions, positions 9 à 14) ; titre
+   passé à « Application web (SaaS) sur mesure : autour de 10 000 €, 1 mois ».
+   **À mesurer le 18/01/2027.**
 3. ✅ `/refonte-application-mobile` (23/11/2026) : une seule page pour reprendre
    ET refondre (points 3 et 4 fusionnés : les deux s'adressent à quelqu'un qui a
    déjà une application, et c'est l'audit qui tranche). Slug sur « refonte », le
