@@ -375,7 +375,7 @@ export function AppelFlottant({ onBookCall, seuil = 0.55, boutonSurGrandEcran = 
           type="button"
           onClick={reserver}
           tabIndex={fenetre ? 0 : -1}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand text-surface font-semibold text-[0.92rem] px-5 py-3.5 cursor-pointer hover:opacity-90 transition-opacity"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0e1c3f] text-white font-semibold text-[0.92rem] px-5 py-3.5 cursor-pointer hover:bg-[#15275a] transition-colors"
         >
           <CalendarCheck className="w-[18px] h-[18px]" aria-hidden="true" />
           Réserver mon appel gratuit
