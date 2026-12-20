@@ -1133,7 +1133,9 @@ for (const route of blogRoutes) {
         { "@type": "AdministrativeArea", "name": "Haute-Garonne" },
         { "@type": "AdministrativeArea", "name": "Occitanie" },
       ],
-      "address": { "@type": "PostalAddress", "addressLocality": "Toulouse", "addressRegion": "Occitanie", "addressCountry": "FR" },
+      // Même adresse que la fiche Google (20/12/2026) : nom, adresse et site identiques partout.
+      "address": { "@type": "PostalAddress", "streetAddress": "4 Rue John-Fitzgerald Kennedy", "postalCode": "31000", "addressLocality": "Toulouse", "addressRegion": "Occitanie", "addressCountry": "FR" },
+      "hasMap": "https://maps.google.com/?cid=6454620900217807874",
       "priceRange": "€€",
       "serviceType": ["Création d'application mobile", "Développement iOS et Android", "Reprise d'application existante"],
     }, null, 6)
