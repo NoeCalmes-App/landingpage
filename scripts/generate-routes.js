@@ -1504,6 +1504,9 @@ const libelles = {
 }
 const navHomeHtml = navHome.map((p) => `<a href="${urlPublique(p)}">${libelles[p]}</a>`).join(' · ')
 
+// 21/12/2026 : le bloc masque est sorti du flux (position:absolute, sans marge). Sa marge de 40 px poussait
+// <body> vers le bas, puis React le remplacait et toute la page remontait de 40 px : un saut compte par Google
+// (CLS 0,05 mesure en local).
 // Le bloc masque ci-dessous existait deja : il sert aux analyseurs qui ignorent
 // <noscript>, et il est retire du DOM des que React est monte. Le <noscript>
 // qui le suit est l'ajout du 21/09/2026 : il porte le corps COMPLET de la page,
@@ -1518,7 +1521,7 @@ const noscriptAccueil = corpsSeoAccueil
 
 const homeHtml = baseHome.replace(
   '<div id="root"></div>',
-  `<div id="root"><div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:Inter,sans-serif;visibility:hidden" aria-hidden="true"><h1 style="font-size:2.5rem;font-weight:800;line-height:1.15;margin-bottom:1rem">${echapper(TITRE_ACCUEIL)}</h1><p style="font-size:1rem;color:#555;margin-bottom:1.5rem">${echapper(PHRASE_ACCUEIL)}</p><a href="${urlPublique('/rendez-vous')}" style="display:inline-block;background:#6760ff;color:#fff;padding:0.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600">Réserver mon appel gratuit</a><nav aria-label="Pages du site" style="margin-top:1.5rem;font-size:0.85rem">${navHomeHtml}</nav></div></div>` + noscriptAccueil
+  `<div id="root"><div style="position:absolute;top:0;left:0;right:0;max-width:700px;margin:0 auto;padding:0 20px;font-family:Inter,sans-serif;visibility:hidden" aria-hidden="true"><h1 style="font-size:2.5rem;font-weight:800;line-height:1.15;margin-bottom:1rem">${echapper(TITRE_ACCUEIL)}</h1><p style="font-size:1rem;color:#555;margin-bottom:1.5rem">${echapper(PHRASE_ACCUEIL)}</p><a href="${urlPublique('/rendez-vous')}" style="display:inline-block;background:#6760ff;color:#fff;padding:0.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600">Réserver mon appel gratuit</a><nav aria-label="Pages du site" style="margin-top:1.5rem;font-size:0.85rem">${navHomeHtml}</nav></div></div>` + noscriptAccueil
 )
 writeFileSync(join(distDir, 'index.html'), homeHtml)
 pagesGenerees.push(join(distDir, 'index.html'))

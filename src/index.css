@@ -26,7 +26,8 @@
 
 @font-face {
   font-family: 'Plus Jakarta Sans Local';
-  src: url('/assets/fonts/plus-jakarta/PlusJakartaSans-Bold.ttf') format('truetype');
+  src: url('/assets/fonts/plus-jakarta/PlusJakartaSans-Bold.woff2') format('woff2'),
+       url('/assets/fonts/plus-jakarta/PlusJakartaSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -34,7 +35,8 @@
 
 @font-face {
   font-family: 'Plus Jakarta Sans Local';
-  src: url('/assets/fonts/plus-jakarta/PlusJakartaSans-ExtraBold.ttf') format('truetype');
+  src: url('/assets/fonts/plus-jakarta/PlusJakartaSans-ExtraBold.woff2') format('woff2'),
+       url('/assets/fonts/plus-jakarta/PlusJakartaSans-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
   font-display: swap;

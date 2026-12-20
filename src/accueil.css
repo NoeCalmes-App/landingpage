@@ -21,6 +21,15 @@
 @media (min-width: 768px) { .at-accroche { font-size: 1.32rem; margin-bottom: 20px; } }
 @media (min-width: 1024px) { .at-accroche { font-size: 1.45rem; margin-bottom: 22px; } }
 .at-titre { font-size: 1.6rem; line-height: 1.16; }
+/* LE TITRE ARRIVE EN PREMIER, SANS ATTENDRE (21/12/2026). Il montait comme les autres après 0,15 s, en partant
+   d'invisible : Google ne compte un élément qu'à partir du moment où il se voit, et tout ce qui se chargeait
+   pendant cette attente (polices, images) retardait son « plus grand élément affiché » (4,4 s mesurées sur
+   téléphone). Il part maintenant tout de suite, à peine visible, et monte de la même façon. */
+@keyframes at-titre-entree {
+  from { opacity: .01; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-hero > h1.at-titre { animation-name: at-titre-entree; animation-delay: 0s; }
 @media (min-width: 360px) { .at-titre { font-size: 1.85rem; } }
 @media (min-width: 375px) { .at-titre { font-size: 1.94rem; } }
 @media (min-width: 390px) { .at-titre { font-size: 2.02rem; } }

@@ -161,7 +161,8 @@ const DELAI_APRES_GESTE = 8000
 // long (Noé, 27/11/2026 : « un peu long avant de passer de SmoothRide à Bailora ») : 5 s, une seconde de plus que les autres.
 const DELAI_PREMIERE = 5000
 
-function Telephone({ image }) {
+// `charger` : l'image n'a sa source que si sa scène est affichée ou si la galerie approche de l'écran (voir `proche`).
+function Telephone({ image, charger }) {
   return (
     <div className="ex-scene-tel">
       <div className="app-phone">
@@ -170,7 +171,7 @@ function Telephone({ image }) {
         <i className="app-phone-button app-phone-volume-down" aria-hidden="true" />
         <i className="app-phone-button app-phone-power" aria-hidden="true" />
         <div className="app-phone-screen">
-          <img src={image.src} alt={image.alt} width={image.largeur} height={image.hauteur} style={{ aspectRatio: `${image.largeur} / ${image.hauteur}` }} loading="lazy" decoding="async" draggable="false" />
+          <img src={charger ? image.src : undefined} alt={image.alt} width={image.largeur} height={image.hauteur} style={{ aspectRatio: `${image.largeur} / ${image.hauteur}` }} loading="lazy" decoding="async" draggable="false" />
         </div>
       </div>
     </div>
@@ -185,6 +186,12 @@ export default function ExemplesMetier() {
   const [apresGeste, setApresGeste] = useState(false)
   const [pause, setPause] = useState(false)
   const [aLecran, setALecran] = useState(false)
+  // LES IMAGES DES AUTRES APPLICATIONS ATTENDENT (21/12/2026). Les scènes sont empilées : le navigateur chargeait les
+  // quatorze images (900 Ko) dès l'arrivée, avant même que le haut de la page soit dessiné sur un téléphone lent.
+  // Seule l'application affichée se charge ; les autres partent dès que la galerie entre dans l'écran (elle est
+  // juste sous le haut de page : avec une marge, elles partaient quand même à l'arrivée). La première reste 5 s
+  // à l'écran, les suivantes ont le temps d'arriver.
+  const [proche, setProche] = useState(false)
   const racine = useRef(null)
   const scenes = useRef(null)
   const doigt = useRef(null)
@@ -208,8 +215,12 @@ export default function ExemplesMetier() {
       if (!entree.isIntersecting) { setActif(0); setApresGeste(false) }
     }, { threshold: 0 })
     sortie.observe(bloc)
+    const approche = new IntersectionObserver(([entree]) => {
+      if (entree.isIntersecting) { setProche(true); approche.disconnect() }
+    }, { rootMargin: '0px' })
+    approche.observe(bloc)
     document.addEventListener('visibilitychange', maj)
-    return () => { guetteur.disconnect(); sortie.disconnect(); document.removeEventListener('visibilitychange', maj) }
+    return () => { guetteur.disconnect(); sortie.disconnect(); approche.disconnect(); document.removeEventListener('visibilitychange', maj) }
   }, [])
 
   useEffect(() => {
@@ -253,10 +264,10 @@ export default function ExemplesMetier() {
             {app.ordinateur && (
               <div className="ex-scene-ordi">
                 <div className="ex-ordi-barre" aria-hidden="true"><i /><i /><i /><span><b /></span></div>
-                <img src={app.ordinateur.src} alt={app.ordinateur.alt} width={app.ordinateur.largeur} height={app.ordinateur.hauteur} loading="lazy" decoding="async" draggable="false" />
+                <img src={proche || i === actif ? app.ordinateur.src : undefined} alt={app.ordinateur.alt} width={app.ordinateur.largeur} height={app.ordinateur.hauteur} loading="lazy" decoding="async" draggable="false" />
               </div>
             )}
-            {app.telephones.map((image) => <Telephone key={image.src} image={image} />)}
+            {app.telephones.map((image) => <Telephone key={image.src} image={image} charger={proche || i === actif} />)}
           </div>
         ))}
       </div>

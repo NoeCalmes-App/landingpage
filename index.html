@@ -219,6 +219,9 @@
     <!-- End Meta Pixel Code -->
 
     <style>.anim-hero > * { opacity: 0; }</style>
+    <!-- La police des grands titres, demandée dès le HTML (21/12/2026) : sans cela le navigateur ne la découvre
+         qu'après la feuille de style, le titre s'affiche d'abord dans une autre police, puis change et pousse la page. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/plus-jakarta/PlusJakartaSans-ExtraBold.woff2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

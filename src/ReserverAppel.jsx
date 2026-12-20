@@ -33,25 +33,52 @@ function preparerCal() {
 export default function ReserverAppel({ source = 'accueil' }) {
   const carte = useRef(null)
 
+  // LE CALENDRIER NE SE CHARGE PLUS À L'ARRIVÉE (21/12/2026). Cal.com pèse 1,8 Mo et occupait le téléphone pendant
+  // que le haut de la page se dessinait (Lighthouse mobile : 50 sur 100, 1,4 s de blocage). Il part maintenant au
+  // premier geste du visiteur (toucher, défilement, clavier) ou dès que le bloc est à moins de 1 500 px de l'écran
+  // (arrivée directe sur /rendez-vous). Celui qui clique « Réserver mon appel gratuit » a donc déjà lancé le
+  // chargement avant que la page n'ait fini de descendre.
   useEffect(() => {
-    const Cal = preparerCal()
-    Cal('init', CAL_ESPACE, { origin: CAL_ORIGINE })
-    Cal.ns[CAL_ESPACE]('inline', {
-      elementOrSelector: '#ra-cal',
-      config: configCal(window.location.href),
-      calLink: CAL_LIEN,
-    })
-    Cal.ns[CAL_ESPACE]('ui', UI_CAL)
-    // Les étapes mesurées pour Meta (metaTracking.js).
-    Cal.ns[CAL_ESPACE]('on', { action: 'rescheduleBookingSuccessfulV2', callback: () => trackBookingStep('deplace', source) })
-    Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', source) })
-    Cal.ns[CAL_ESPACE]('on', {
-      action: 'bookingSuccessfulV2',
-      callback: () => {
-        trackCallBooked(source)
-        carte.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      },
-    })
+    let lance = false
+    let observateur = null
+    const gestes = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel']
+    const nettoyer = () => {
+      gestes.forEach((geste) => window.removeEventListener(geste, lancer))
+      observateur?.disconnect()
+    }
+    function lancer() {
+      if (lance) return
+      lance = true
+      nettoyer()
+      const Cal = preparerCal()
+      Cal('init', CAL_ESPACE, { origin: CAL_ORIGINE })
+      Cal.ns[CAL_ESPACE]('inline', {
+        elementOrSelector: '#ra-cal',
+        config: configCal(window.location.href),
+        calLink: CAL_LIEN,
+      })
+      Cal.ns[CAL_ESPACE]('ui', UI_CAL)
+      // Les étapes mesurées pour Meta (metaTracking.js).
+      Cal.ns[CAL_ESPACE]('on', { action: 'rescheduleBookingSuccessfulV2', callback: () => trackBookingStep('deplace', source) })
+      Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', source) })
+      Cal.ns[CAL_ESPACE]('on', {
+        action: 'bookingSuccessfulV2',
+        callback: () => {
+          trackCallBooked(source)
+          carte.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        },
+      })
+    }
+    if (typeof IntersectionObserver === 'undefined' || !carte.current) {
+      lancer()
+      return undefined
+    }
+    gestes.forEach((geste) => window.addEventListener(geste, lancer, { passive: true }))
+    observateur = new IntersectionObserver((entrees) => {
+      if (entrees.some((entree) => entree.isIntersecting)) lancer()
+    }, { rootMargin: '1500px 0px' })
+    observateur.observe(carte.current)
+    return nettoyer
   }, [source])
 
   // Le calendrier est « vu » quand son haut a dépassé le tiers bas de l'écran. Pas « la moitié du bloc à l'écran » :

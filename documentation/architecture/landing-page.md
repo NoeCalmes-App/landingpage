@@ -130,6 +130,26 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   (`src/PagesSeo.jsx`). Sur un article vu sur ordinateur, pas de bouton flottant : le bloc de droite le remplace.
   Pas sur l'accueil du site. Tous mènent au calendrier (`/rendez-vous`).
 
+## La vitesse de l'accueil (21/12/2026)
+
+L'accueil n'a pas de photo (voir plus bas). Mesuré sur téléphone avec Lighthouse : 50 sur 100 en ligne avant, 83 à 85
+en local après. Cinq réglages, à ne pas défaire :
+
+- **Le calendrier Cal.com attend** (`src/ReserverAppel.jsx`) : 1,8 Mo, il ne part qu'au premier geste du visiteur
+  (toucher, défilement, clavier) ou quand le bloc est à moins de 1 500 px de l'écran. Blocage : 1,4 s → 0,4 s.
+- **La galerie ne charge que l'application affichée** (`src/ExemplesMetier.jsx`, état `proche`) : les autres images
+  partent quand la galerie entre dans l'écran. `loading="lazy"` ne suffisait pas, les scènes sont empilées.
+- **Le titre part sans attendre** (`src/accueil.css`, `at-titre-entree`) : sans délai et à peine visible dès la
+  première image. Un titre qui part d'invisible n'est compté par Google qu'à la fin de son attente.
+- **Le bloc caché de l'accueil est hors du flux** (`scripts/generate-routes.js`, `position:absolute`) : sa marge de
+  40 px faisait sauter toute la page quand React le remplaçait (CLS 0,05 → 0,005).
+- **La police des titres est en woff2 et demandée dès le HTML** (`src/index.css`, `<link rel="preload">` dans
+  `index.html`) : 30 Ko au lieu de 95. Les `.ttf` restent pour les scripts d'images (`scripts/og`, `scripts/guides`).
+
+Mesurer : `npm run build && node scripts/photographier-pages.mjs`, servir `dist/` (`npx serve dist`), puis
+`npx lighthouse@12 http://localhost:PORT/ --only-categories=performance --form-factor=mobile`. Ce qui reste : les
+scripts de mesure Meta et Google (0,3 s de blocage), gardés tels quels pour ne perdre aucune visite des pubs.
+
 ## La photo des pages (20/12/2026)
 
 Le site est une application React : le HTML envoyé contenait le texte pour Google, caché hors de
