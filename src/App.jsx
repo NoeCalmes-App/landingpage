@@ -65,6 +65,7 @@ const PulsoMockups = lazy(() => import('./PulsoMockups.jsx'))
 const PortierMockups = lazy(() => import('./PortierMockups.jsx'))
 const OuiMockups = lazy(() => import('./OuiMockups.jsx'))
 const AuditApp = lazy(() => import('./audit-app/AuditApp.jsx'))
+import { AUDIT_APP_EN_LIGNE } from './audit-app/enLigne.js'
 const Projets = lazy(() => import('./Projets.jsx'))
 
 // Le numéro WhatsApp de Noé, pour la route /whatsapp (fin du formulaire Meta). Le lien WhatsApp de l'accueil vit dans
@@ -200,7 +201,12 @@ function App() {
     }
     if (path === '/contactnoe') return 'contact'
     if (path === '/legal') return 'legal'
-    if (path === '/audit-app') return 'audit-app'
+    // Hors ligne depuis le 20/12/2026 : l'adresse mène à l'accueil. Voir src/audit-app/enLigne.js pour la remettre.
+    if (path === '/audit-app') {
+      if (AUDIT_APP_EN_LIGNE) return 'audit-app'
+      history.replaceState(null, '', '/')
+      return 'home'
+    }
     if (path === '/cgv') return 'cgv'
     if (path === '/mentions') return 'mentions'
     if (path === '/privacy') return 'privacy'
@@ -535,7 +541,7 @@ function App() {
     if (chemin === '/projets') return setPage('projets')
     if (chemin === '/blog') return setPage('blog')
     if (chemin.startsWith('/blog/')) { setCurrentSlug(chemin.replace('/blog/', '')); setPage('blog-article'); window.scrollTo(0, 0); return }
-    if (chemin === '/audit-app') return setPage('audit-app')
+    if (chemin === '/audit-app') return AUDIT_APP_EN_LIGNE ? setPage('audit-app') : goHome()
     setPage('home')
   }
 

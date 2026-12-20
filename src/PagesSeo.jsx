@@ -110,7 +110,6 @@ const LIENS_MAILLAGE = [
   { href: '/projets', titre: 'Les applications que j\'ai conçues', texte: '+1 million de téléchargements, +20 applications publiées.' },
   { href: '/faq', titre: 'Questions fréquentes', texte: 'Budget, délai, reprise, stores, ce qui se passe après la mise en ligne.' },
   { href: '/a-propos', titre: 'Qui je suis', texte: 'Mon parcours, mes preuves, et la façon dont je travaille avec toi.' },
-  { href: '/quiz', titre: 'Tester ton projet en 2 minutes', texte: 'Trois tests courts : besoin réel, application ou site web, budget à prévoir.' },
   { href: '/blog/rentabiliser-application-mobile', titre: 'Comment rentabiliser une application mobile', texte: 'Le guide de fond sur les modèles de revenus et la conversion.' },
   { href: '/blog/combien-coute-application-mobile', titre: 'Combien coûte une application mobile', texte: 'Ce qui fait le prix, et ce que le devis ne dit pas.' },
 ]

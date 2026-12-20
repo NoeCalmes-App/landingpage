@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 // Les adresses de l'espace documents viennent de leur source unique — jamais
 // recopiees ici. `routesDocuments.js` est du JS pur, sans JSX ni image : Node
 // le lit tel quel, comme le navigateur.
+import { AUDIT_APP_EN_LIGNE } from '../src/audit-app/enLigne.js'
 import { ROUTE_APP_WEB, ROUTES_GUIDES, ROUTES_GUIDES_WEB, ANCIENNES_ROUTES_GUIDES } from '../src/routesDocuments.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -1263,12 +1264,18 @@ const auditHtml = patchHtml(baseHtml, {
     { "@type": "ListItem", "position": 2, "name": auditAppRoute.heading, "item": urlPublique(auditAppRoute.path) },
   ],
 })
-const auditDir = join(distDir, auditAppRoute.path)
-mkdirSync(auditDir, { recursive: true })
-writeFileSync(join(auditDir, 'index.html'), auditHtml)
-pagesGenerees.push(join(auditDir, 'index.html'))
-declarerSitemap(auditAppRoute.path, { priority: '0.9', changefreq: 'monthly', lastmod: dateBuild })
-console.log(`✓ Generated ${auditAppRoute.path}/index.html`)
+// Hors ligne depuis le 20/12/2026 (src/audit-app/enLigne.js) : ni page, ni sitemap. GitHub Pages répond par
+// public/404.html, qui recharge l'application, et l'application envoie sur l'accueil.
+if (AUDIT_APP_EN_LIGNE) {
+  const auditDir = join(distDir, auditAppRoute.path)
+  mkdirSync(auditDir, { recursive: true })
+  writeFileSync(join(auditDir, 'index.html'), auditHtml)
+  pagesGenerees.push(join(auditDir, 'index.html'))
+  declarerSitemap(auditAppRoute.path, { priority: '0.9', changefreq: 'monthly', lastmod: dateBuild })
+  console.log(`✓ Generated ${auditAppRoute.path}/index.html`)
+} else {
+  console.log('· /audit-app hors ligne (src/audit-app/enLigne.js)')
+}
 
 // ─── Client mockup routes — noindex autonomous visual proposal pages ─────────
 //
