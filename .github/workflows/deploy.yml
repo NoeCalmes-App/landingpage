@@ -18,7 +18,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04 et non ubuntu-latest (20/12/2026) : latest est passé à 26.04, que Playwright 1.55
+    # (photo des pages) ne sait pas équiper. Changer de version de Playwright avant de changer ici.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
