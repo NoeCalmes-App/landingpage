@@ -34,7 +34,7 @@
   font-size: calc(var(--l) * var(--k) * 1cqw);
 }
 
-.couv-mot-1 { left: 7%; top: 13%; transform: rotate(-6deg); }
+.couv-mot-1 { left: 6%; top: 12%; transform: rotate(-6deg); }
 .couv-mot-2 { right: 6%; bottom: 10%; transform: rotate(5deg); }
 .couv-v1 .couv-mot-1 { left: auto; right: 7%; top: 12%; transform: rotate(5deg); }
 .couv-v1 .couv-mot-2 { right: auto; left: 7%; bottom: 11%; transform: rotate(-5deg); }

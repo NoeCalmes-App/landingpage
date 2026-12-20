@@ -97,7 +97,9 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   objet propre à l'article fait de vraies choses dès que possible : les vrais logos des outils cités (Claude,
   App Store, Google Play…), les vraies icônes de ses applications, ou une vraie capture d'écran dans un téléphone
   (`public/assets/images/blog/capture-*.webp`, 300 px de large). À défaut, une petite carte d'interface ou une
-  notification. Chaque article a sa couleur. Décorative (`aria-hidden`). **Pour un nouvel article : ajouter une ligne
+  notification. Chaque article a sa couleur. **Règle d'épure** (Noé : « pas en lettres partout, 2 icônes pas 10 ») :
+  deux logos ou icônes au plus, un seul mot en fond, aucun si l'objet contient déjà du texte, pas de pastille.
+  Décorative (`aria-hidden`). **Pour un nouvel article : ajouter une ligne
   à `COUVERTURES`** ; sans ligne, il prend le dessin de son thème. Jamais l'icône ni la capture de l'application
   confidentielle ou de Calorie. Les chiffres viennent de l'article.
 - **La largeur** : le blog et ses articles vont jusqu'à 1 200 px sur ordinateur (920 avant, Noé : « très réduit »),

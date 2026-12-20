@@ -57,51 +57,54 @@ const APPS = {
   plouff: '/assets/images/app-icons/plouffhabitudes.webp',
 }
 
+// RÈGLE D'ÉPURE (Noé, 20/12/2026 : « pas en lettres partout, 2 icônes pas 10, c'est plus clean firstapp ») :
+// un objet, deux logos ou deux icônes au maximum, et au plus UN mot fantôme. Une couverture dont l'objet contient
+// déjà du texte (carte, notification) n'a pas de mot du tout. Pas de pastille.
 const COUVERTURES = {
-  'creer-application-web-avec-claude': { c: C.claude, mots: ['WEB', 'CODE'], objet: { t: 'logos', l: [LOGOS.claude] }, pastille: 'La pire erreur' },
-  'ce-que-j-ai-appris-20-applications': { c: C.violet, mots: ['+20', 'APPS'], objet: { t: 'icones', l: [APPS.smoothride, APPS.bailora, APPS.wakeup, APPS.plouff] }, pastille: 'Ce que j’ai appris' },
-  'application-mobile-artisan': { c: C.orange, mots: ['DEVIS', 'CHANTIER'], objet: { t: 'carte', i: Hammer, a: 'Devis fait sur place', v: 'Envoyé' }, pastille: 'Utile ou pas ?' },
-  'application-mobile-pour-entreprise': { c: C.bleu, mots: ['ÉQUIPE', 'CLIENTS'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] }, pastille: 'Ou sur ordinateur ?' },
-  'application-mobile-salle-de-sport': { c: C.vert, mots: ['200', 'ADHÉRENTS'], objet: { t: 'notif', i: Dumbbell, n: 'Ta séance de ce soir', x: 'Rappel envoyé à tes adhérents' }, pastille: 'Le calcul' },
-  'cahier-des-charges-application-mobile': { c: C.bleu, mots: ['CDC', 'OK'], objet: { t: 'carte', i: FileText, a: 'Cahier des charges', v: '1 page' }, pastille: 'Le modèle' },
-  'combien-de-temps-creer-application-mobile': { c: C.orange, mots: ['DÉLAI', '2 MOIS'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] }, pastille: 'Environ 2 mois' },
-  'application-avec-ia-rentable': { c: C.violet, mots: ['IA', 'MARGE'], objet: { t: 'logos', l: [LOGOS.openai, LOGOS.claude, LOGOS.gemini] }, pastille: 'Rentable ?' },
-  'combien-de-clients-pour-rentabiliser-application': { c: C.vert, mots: ['CLIENTS', '€'], objet: { t: 'carte', i: Users, a: 'Ce que tu touches', v: '70 %' }, pastille: 'Le calcul' },
-  'application-mobile-avec-claude': { c: C.claude, mots: ['STORE', 'CODE'], objet: { t: 'logos', l: [LOGOS.claude, LOGOS.appstore] }, pastille: 'Et après ?' },
-  'lovable-base44-application-mobile': { c: C.rose, mots: ['LOVABLE', 'BASE44'], objet: { t: 'logos', l: [LOGOS.appstore] }, pastille: 'Sur l’App Store ?' },
-  'creer-application-sans-savoir-coder': { c: C.bleu, mots: ['NO-CODE', 'IA'], objet: { t: 'logos', l: [LOGOS.glide, LOGOS.openai] }, pastille: '3 options' },
-  'application-audience-revenus-recurrents': { c: C.rose, mots: ['AUDIENCE', '/MOIS'], objet: { t: 'logos', l: [LOGOS.instagram, LOGOS.youtube] }, pastille: 'Chaque mois' },
-  'application-mobile-coach-formateur': { c: C.rose, mots: ['COACH', '/MOIS'], objet: { t: 'notif', i: HeartPulse, n: 'Programme du jour', x: 'Ta séance t’attend' }, pastille: 'Ton expertise' },
-  'creer-application-avec-ia': { c: C.noir, mots: ['IA', '€ ?'], objet: { t: 'logos', l: [LOGOS.openai, LOGOS.claude] }, pastille: 'La pire idée' },
-  'pourquoi-applications-ne-rapportent-rien': { c: C.rouge, mots: ['90 %', '?'], objet: { t: 'carte', i: TrendingDown, a: 'Revenus du mois', v: '0 €' }, pastille: '6 raisons' },
-  'idee-application-business-rentable': { c: C.ambre, mots: ['IDÉE', '€'], objet: { t: 'notif', i: Lightbulb, n: 'Premier abonné', x: 'Ton idée a trouvé un client' }, pastille: 'En 6 étapes' },
-  'application-par-abonnement': { c: C.violet, mots: ['/MOIS', 'ABO'], objet: { t: 'capture', img: 'plouff-abonnement' }, pastille: 'L’écran d’abonnement' },
-  'modele-economique-application-mobile': { c: C.bleu, mots: ['FREEMIUM', 'ABO'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] }, pastille: 'Lequel choisir' },
-  'combien-rapporte-application-mobile': { c: C.vert, mots: ['€', '/MOIS'], objet: { t: 'notif', i: TrendingUp, n: 'Nouveau paiement', x: 'Abonnement mensuel' }, pastille: 'Les vrais chiffres' },
-  'rentabiliser-application-mobile': { c: C.ambre, mots: ['RENTABLE', '€'], objet: { t: 'capture', img: 'plouff-habitudes' }, pastille: '4 modèles' },
-  'creation-application-mobile-toulouse': { c: C.rose, mots: ['TOULOUSE', '31'], objet: { t: 'logos', l: [LOGOS.maps] }, pastille: 'Occitanie' },
-  'application-mobile-meilleur-investissement': { c: C.noir, mots: ['ACTIF', '2026'], objet: { t: 'carte', i: Landmark, a: 'Ton application', v: 'Un actif' }, pastille: 'Investissement' },
-  'combien-coute-application-mobile': { c: C.violet, mots: ['PRIX', '€'], objet: { t: 'carte', i: Calculator, a: 'Ton devis', v: '10 000 €' }, pastille: 'Prix fixe' },
-  'creer-application-mobile-guide': { c: C.bleu, mots: ['7', 'ÉTAPES'], objet: { t: 'capture', img: 'bailora-accueil' }, pastille: 'Dans le bon ordre' },
-  'reprendre-application-mobile-existante': { c: C.orange, mots: ['AUDIT', 'CODE'], objet: { t: 'carte', i: Wrench, a: 'Audit du code', v: 'Récupérable ?' }, pastille: 'Reprise' },
-  'faire-evoluer-application-mobile': { c: C.vert, mots: ['V2', 'REFONTE'], objet: { t: 'capture', img: 'smoothride-navigation' }, pastille: 'Évoluer ou refondre' },
-  'mvp-application-mobile': { c: C.orange, mots: ['MVP', 'V1'], objet: { t: 'capture', img: 'wakeup-alarme' }, pastille: '1 à 2 mois' },
-  'choisir-expert-application-mobile': { c: C.vert, mots: ['AGENCE', 'EXPERT'], objet: { t: 'logos', l: [LOGOS.trustpilot] }, pastille: 'Les questions à poser' },
+  'creer-application-web-avec-claude': { c: C.claude, mots: ['WEB'], objet: { t: 'logos', l: [LOGOS.claude] } },
+  'ce-que-j-ai-appris-20-applications': { c: C.violet, mots: ['+20'], objet: { t: 'icones', l: [APPS.smoothride, APPS.bailora] } },
+  'application-mobile-artisan': { c: C.orange, mots: [], objet: { t: 'carte', i: Hammer, a: 'Devis fait sur place', v: 'Envoyé' } },
+  'application-mobile-pour-entreprise': { c: C.bleu, mots: ['ÉQUIPE'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
+  'application-mobile-salle-de-sport': { c: C.vert, mots: [], objet: { t: 'notif', i: Dumbbell, n: 'Ta séance de ce soir', x: 'Rappel envoyé à tes adhérents' } },
+  'cahier-des-charges-application-mobile': { c: C.bleu, mots: [], objet: { t: 'carte', i: FileText, a: 'Cahier des charges', v: '1 page' } },
+  'combien-de-temps-creer-application-mobile': { c: C.orange, mots: ['2 MOIS'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
+  'application-avec-ia-rentable': { c: C.violet, mots: ['MARGE'], objet: { t: 'logos', l: [LOGOS.openai, LOGOS.claude] } },
+  'combien-de-clients-pour-rentabiliser-application': { c: C.vert, mots: [], objet: { t: 'carte', i: Users, a: 'Ce que tu touches', v: '70 %' } },
+  'application-mobile-avec-claude': { c: C.claude, mots: [], objet: { t: 'logos', l: [LOGOS.claude, LOGOS.appstore] } },
+  'lovable-base44-application-mobile': { c: C.rose, mots: ['LOVABLE'], objet: { t: 'logos', l: [LOGOS.appstore] } },
+  'creer-application-sans-savoir-coder': { c: C.bleu, mots: ['NO-CODE'], objet: { t: 'logos', l: [LOGOS.glide, LOGOS.openai] } },
+  'application-audience-revenus-recurrents': { c: C.rose, mots: ['/MOIS'], objet: { t: 'logos', l: [LOGOS.instagram, LOGOS.youtube] } },
+  'application-mobile-coach-formateur': { c: C.rose, mots: [], objet: { t: 'notif', i: HeartPulse, n: 'Programme du jour', x: 'Ta séance t’attend' } },
+  'creer-application-avec-ia': { c: C.noir, mots: ['€ ?'], objet: { t: 'logos', l: [LOGOS.openai] } },
+  'pourquoi-applications-ne-rapportent-rien': { c: C.rouge, mots: [], objet: { t: 'carte', i: TrendingDown, a: 'Revenus du mois', v: '0 €' } },
+  'idee-application-business-rentable': { c: C.ambre, mots: [], objet: { t: 'notif', i: Lightbulb, n: 'Premier abonné', x: 'Ton idée a trouvé un client' } },
+  'application-par-abonnement': { c: C.violet, mots: ['/MOIS'], objet: { t: 'capture', img: 'plouff-abonnement' } },
+  'modele-economique-application-mobile': { c: C.bleu, mots: ['FREEMIUM'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
+  'combien-rapporte-application-mobile': { c: C.vert, mots: [], objet: { t: 'notif', i: TrendingUp, n: 'Nouveau paiement', x: 'Abonnement mensuel' } },
+  'rentabiliser-application-mobile': { c: C.ambre, mots: ['€'], objet: { t: 'capture', img: 'plouff-habitudes' } },
+  'creation-application-mobile-toulouse': { c: C.rose, mots: ['TOULOUSE'], objet: { t: 'logos', l: [LOGOS.maps] } },
+  'application-mobile-meilleur-investissement': { c: C.noir, mots: [], objet: { t: 'carte', i: Landmark, a: 'Ton application', v: 'Un actif' } },
+  'combien-coute-application-mobile': { c: C.violet, mots: [], objet: { t: 'carte', i: Calculator, a: 'Ton devis', v: '10 000 €' } },
+  'creer-application-mobile-guide': { c: C.bleu, mots: ['ÉTAPES'], objet: { t: 'capture', img: 'bailora-accueil' } },
+  'reprendre-application-mobile-existante': { c: C.orange, mots: [], objet: { t: 'carte', i: Wrench, a: 'Audit du code', v: 'Récupérable ?' } },
+  'faire-evoluer-application-mobile': { c: C.vert, mots: ['V2'], objet: { t: 'capture', img: 'smoothride-navigation' } },
+  'mvp-application-mobile': { c: C.orange, mots: ['MVP'], objet: { t: 'capture', img: 'wakeup-alarme' } },
+  'choisir-expert-application-mobile': { c: C.vert, mots: ['EXPERT'], objet: { t: 'logos', l: [LOGOS.trustpilot] } },
 }
 
 const COUVERTURES_THEME = {
-  'Monétisation': { c: C.vert, mots: ['€', '/MOIS'], objet: { t: 'tuile', i: TrendingUp } },
-  'Budget': { c: C.violet, mots: ['PRIX', '€'], objet: { t: 'tuile', i: Calculator } },
-  'Créer': { c: C.orange, mots: ['IDÉE', 'APP'], objet: { t: 'tuile', i: Rocket } },
-  'Ton activité': { c: C.bleu, mots: ['CLIENTS', 'APP'], objet: { t: 'tuile', i: Users } },
-  'Reprendre': { c: C.orange, mots: ['AUDIT', 'CODE'], objet: { t: 'tuile', i: Wrench } },
-  'Toulouse': { c: C.rose, mots: ['TOULOUSE', '31'], objet: { t: 'tuile', i: MapPin } },
+  'Monétisation': { c: C.vert, mots: ['€'], objet: { t: 'tuile', i: TrendingUp } },
+  'Budget': { c: C.violet, mots: ['PRIX'], objet: { t: 'tuile', i: Calculator } },
+  'Créer': { c: C.orange, mots: ['IDÉE'], objet: { t: 'tuile', i: Rocket } },
+  'Ton activité': { c: C.bleu, mots: ['CLIENTS'], objet: { t: 'tuile', i: Users } },
+  'Reprendre': { c: C.orange, mots: ['AUDIT'], objet: { t: 'tuile', i: Wrench } },
+  'Toulouse': { c: C.rose, mots: ['TOULOUSE'], objet: { t: 'tuile', i: MapPin } },
 }
 
-const COUVERTURE_DEFAUT = { c: C.violet, mots: ['APP', 'GUIDE'], objet: { t: 'tuile', i: BookOpen } }
+const COUVERTURE_DEFAUT = { c: C.violet, mots: ['GUIDE'], objet: { t: 'tuile', i: BookOpen } }
 
 // Un mot court s'affiche en très grand, un mot long plus petit : il reste entier dans le cadre.
-const tailleMot = (mot) => Math.min(19, 62 / Math.max(mot.length, 1)).toFixed(1)
+const tailleMot = (mot) => Math.min(24, 82 / Math.max(mot.length, 1)).toFixed(1)
 
 // La disposition (trois variantes) dépend du slug : elle ne change pas d'un affichage à l'autre.
 const variante = (slug) => [...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 3
@@ -109,7 +112,7 @@ const variante = (slug) => [...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 
 function ObjetCouverture({ objet }) {
   if (objet.t === 'logos') {
     return (
-      <span className="couv-eventail" style={{ '--t': objet.l.length > 2 ? 15 : objet.l.length === 2 ? 17 : 19 }}>
+      <span className="couv-eventail" style={{ '--t': objet.l.length > 1 ? 17 : 19 }}>
         {objet.l.map((logo, n) => {
           const Logo = logo.i
           return <span key={n}><Logo style={{ color: logo.c }} /></span>
@@ -119,7 +122,7 @@ function ObjetCouverture({ objet }) {
   }
   if (objet.t === 'icones') {
     return (
-      <span className="couv-eventail" style={{ '--t': objet.l.length > 3 ? 14 : 16 }}>
+      <span className="couv-eventail" style={{ '--t': 17 }}>
         {objet.l.map((src) => <span key={src}><img src={src} alt="" width="120" height="120" loading="lazy" decoding="async" /></span>)}
       </span>
     )
