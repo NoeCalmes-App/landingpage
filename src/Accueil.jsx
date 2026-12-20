@@ -59,11 +59,17 @@ const photoEnfant = '/assets/images/profile/noe-enfant-moi.webp'
 // visiteur avant de réserver : qu'a-t-il déjà fait, pourquoi lui, comment ça se passe, qu'en disent ses clients.
 // « Pourquoi moi » manquait : c'est le bloc qui le sépare d'un simple développeur. « Questions » n'est que dans le
 // menu du téléphone (`menuSeul`) : sur ordinateur, cinq liens ne tiennent pas entre le nom et le bouton.
+// 21/12/2026 : les deux premiers liens mènent à de vraies pages (les offres mobile et web). Google ne tire les
+// liens qu'il affiche sous un résultat (« sitelinks ») que de vraies pages du menu principal, jamais d'ancres de
+// l'accueil. /projets reste hors du menu : c'est le support envoyé aux clients, pas une page de référencement (Noé).
 const NAV_LINKS = [
+  { href: '/application-mobile-sur-mesure/', label: 'Application mobile' },
+  { href: '/application-web-sur-mesure/', label: 'Application web' },
   { ancre: 'realisations', label: 'Réalisations' },
-  { ancre: 'pourquoi-avec-moi', label: 'Pourquoi moi' },
-  { ancre: 'etapes-et-tarif', label: 'Les étapes' },
   { ancre: 'avis-clients', label: 'Avis clients' },
+  { ancre: 'pourquoi-avec-moi', label: 'Pourquoi moi', menuSeul: true },
+  { ancre: 'etapes-et-tarif', label: 'Les étapes', menuSeul: true },
+  { href: '/blog/', label: 'Blog', menuSeul: true },
   { ancre: 'faq', label: 'Questions', menuSeul: true },
 ]
 
@@ -379,8 +385,8 @@ export default function Accueil() {
                 </span>
               </a>
               <div className="hidden lg:flex items-center gap-6">
-                {NAV_LINKS.filter((lien) => !lien.menuSeul).map(({ ancre, label }) => (
-                  <a key={label} href={`#${ancre}`} onClick={allerA(ancre)} className="text-text text-[0.95rem] font-semibold hover:text-brand transition-colors">{label}</a>
+                {NAV_LINKS.filter((lien) => !lien.menuSeul).map(({ ancre, href, label }) => (
+                  <a key={label} href={href ?? `#${ancre}`} onClick={ancre ? allerA(ancre) : undefined} className="text-text text-[0.95rem] font-semibold hover:text-brand transition-colors">{label}</a>
                 ))}
               </div>
               <div className="flex items-center gap-3">
@@ -401,8 +407,8 @@ export default function Accueil() {
             <div className={`lg:hidden grid transition-[grid-template-rows] duration-300 ease-in-out ${menuOuvert ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
               <div className="overflow-hidden">
                 <div className="border-t border-black/5 px-6 pb-5 pt-4 flex flex-col gap-3">
-                  {NAV_LINKS.map(({ ancre, label }) => (
-                    <a key={label} href={`#${ancre}`} onClick={allerA(ancre)} className="text-text text-base font-medium hover:text-brand transition-colors">{label}</a>
+                  {NAV_LINKS.map(({ ancre, href, label }) => (
+                    <a key={label} href={href ?? `#${ancre}`} onClick={ancre ? allerA(ancre) : undefined} className="text-text text-base font-medium hover:text-brand transition-colors">{label}</a>
                   ))}
                   <a href="#contact" onClick={allerAuContact} className="btn-reflet sm:hidden text-center bg-[#0d1548] text-white font-medium text-sm px-5 py-2.5 rounded-full mt-1 cursor-pointer">
                     {/* Dans le menu du téléphone, la phrase entière (Noé, 27/11/2026) : la place ne manque pas. */}

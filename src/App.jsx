@@ -111,8 +111,12 @@ const META_HOME = {
   // rapporte vraiment… ». Le titre du haut de page (Accueil.jsx) n'a pas changé : c'est l'accroche de Noé.
   // 02/12/2026 (Noé : « mets Noé Calmes en premier, pour qu'on se souvienne de moi ») : le nom d'abord, puis ce qu'il
   // fait, avec les mots que les gens tapent. Avant : « Ton application mobile ou web, vue avant de payer | Noé Calmes ».
-  title: "Noé Calmes | Création d'application mobile et web",
-  description: "Tu as déjà ton activité et tes clients ? En 1 à 2 mois, ton application est en ligne, et tu la vois avant de t'engager. Réserve un appel gratuit de 30 min.",
+  // 21/12/2026 (Noé : « plus fort, création d'application qui rapporte vraiment, orienté psychologie de l'utilisateur,
+  // le faire revenir, routine, habitude, payer chaque mois ») : « qui rapporte » revient dans le titre, et la
+  // description commence par « Noé Calmes » (sans son nom, Google l'ignorait sur la recherche « Noé Calmes » et
+  // affichait le haut de la page). C'est aussi la phrase que reprennent les IA quand on leur demande qui il est.
+  title: "Noé Calmes | Création d'application mobile et web qui rapporte",
+  description: "Noé Calmes crée l'application qui rapporte vraiment : tes clients en font une habitude, reviennent et paient chaque mois. Un nouveau revenu, en 1 à 2 mois.",
 }
 
 // L'ACCUEIL (27/11/2026, Noé : « remplace la landing page par accueiltest, puis supprime accueiltest ») : la page
