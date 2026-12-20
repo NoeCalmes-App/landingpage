@@ -87,6 +87,27 @@ Trois regles en decoulent, toutes appliquees au build :
 
 `index.html` sert de gabarit a toutes les pages generees. Attention : tout JSON-LD ajoute dans `index.html` se retrouve **sur chaque page generee**. C'est pour ca que `generate-routes.js` retire le bloc `FAQPage` partout sauf sur la home et `/faq`, ou il est regenere depuis `FAQ_ITEMS`. Une page qui declare une FAQ invisible enfreint les regles de Google.
 
+## Le blog en plus visuel (20/12/2026)
+
+Noé : « vraiment visuel c'est mieux », modèle firstapp.fr/blog, « écrit par Noé Calmes avec ma photo », un appel
+qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/BlogVisuel.jsx` et `src/blog-visuel.css`.
+
+- **Une couverture par article, dessinée en code** (`CouvertureArticle`) : trois mots fantômes, un objet de couleur
+  avec une icône, une pastille. Pas d'image à charger (2,8 Ko de styles pour tout le blog), mêmes couleurs que le
+  site, le même dessin sert sur les cartes et en tête d'article. Décorative (`aria-hidden`). **Pour un nouvel
+  article : ajouter une ligne à `COUVERTURES`** ; sans ligne, il prend le dessin de son thème. Les mots et chiffres
+  viennent de l'article, jamais inventés.
+- **L'article** : titre, accroche, « Écrit par Noé Calmes » avec sa photo et les dates (`SignatureAuteur`, qui
+  remplace `MetaArticle`), grande couverture, puis sur ordinateur (1024 px et plus) deux colonnes : l'article à
+  gauche, à droite le sommaire qui suit la lecture (`SommaireLateral`) et le bloc d'appel (`CarteAppel`), collés à
+  l'écran. Sur téléphone : une colonne et le sommaire repliable. « À lire aussi » : trois cartes avec couverture.
+- **L'accueil du blog** : l'article mis en avant et les cartes ont leur couverture, la date et l'auteur avec sa photo.
+- **Le bouton d'appel flottant et la fenêtre au défilement** (`AppelFlottant`) : bouton en bas à droite après 600 px ;
+  fenêtre « Tu as un projet d'application ? » une seule fois par visite, à 55 % de la page (sessionStorage), petite
+  carte en bas, croix ou Échap pour fermer. Sur le blog, et sur toutes les pages d'offre par `EnteteSeo`
+  (`src/PagesSeo.jsx`). Sur un article vu sur ordinateur, pas de bouton flottant : le bloc de droite le remplace.
+  Pas sur l'accueil du site. Tous mènent au calendrier (`/rendez-vous`).
+
 ## « Mon histoire » (16/12/2026)
 
 Deux choses, ajoutées le même jour après le module Branding de l'accompagnement (le « WHO » de Noé) :

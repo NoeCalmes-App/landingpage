@@ -1,0 +1,154 @@
+/* Le blog en plus visuel (20/12/2026, Noé : « vraiment visuel c'est mieux », modèle firstapp.fr/blog).
+   Couvertures dessinées en CSS (aucune image à charger), bouton d'appel flottant, fenêtre d'appel au défilement.
+   Composants : src/BlogVisuel.jsx. */
+
+/* ── Couverture d'un article ───────────────────────────────────────────────
+   Trois mots fantômes en grand, un objet de couleur au centre, une pastille. Tout est proportionnel à la largeur
+   de la couverture (unités cqw), donc la même couverture sert sur une carte de 300 px et en tête d'article. */
+.couv {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: radial-gradient(120% 130% at 18% 0%, #f8f6ff 0%, #efecff 55%, #e8e4ff 100%);
+  border: 1px solid #665dff14;
+}
+
+.couv-mot {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #d8d3fb;
+  white-space: nowrap;
+  user-select: none;
+  font-size: 44px;
+  font-size: calc(var(--l) * 1cqw);
+}
+
+.couv-mot-1 { left: 7%; top: 12%; transform: rotate(-7deg); }
+.couv-mot-2 { right: 6%; top: 17%; transform: rotate(6deg); }
+.couv-mot-3 { left: 50%; bottom: 8%; transform: translateX(-20%) rotate(-4deg); }
+
+.couv-v1 .couv-mot-1 { left: auto; right: 7%; top: 11%; transform: rotate(5deg); }
+.couv-v1 .couv-mot-2 { right: auto; left: 6%; top: 19%; transform: rotate(-6deg); }
+.couv-v1 .couv-mot-3 { left: 12%; bottom: 9%; transform: rotate(3deg); }
+
+.couv-v2 .couv-mot-1 { left: 5%; top: auto; bottom: 10%; transform: rotate(4deg); }
+.couv-v2 .couv-mot-2 { right: 5%; top: 9%; transform: rotate(-5deg); }
+.couv-v2 .couv-mot-3 { left: 9%; bottom: auto; top: 10%; transform: rotate(-3deg); }
+
+.couv-objet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  width: 19cqw;
+  height: 19cqw;
+  border-radius: 18px;
+  border-radius: 5cqw;
+  background: linear-gradient(145deg, #7d75ff, #584ef3);
+  box-shadow: 0 1.2cqw 3.6cqw #665dff59, inset 0 0.3cqw 0 #ffffff47;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.couv-objet svg {
+  width: 36px;
+  height: 36px;
+  width: 9.5cqw;
+  height: 9.5cqw;
+  color: #fff;
+}
+
+.couv-pastille {
+  position: absolute;
+  left: 56%;
+  top: 65%;
+  z-index: 2;
+  padding: 0.9cqw 2.2cqw;
+  border-radius: 999px;
+  background: #033475;
+  color: #fff;
+  font-weight: 600;
+  font-size: 11px;
+  font-size: max(10px, 2.7cqw);
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  box-shadow: 0 0.6cqw 1.8cqw #03347533;
+}
+
+.group:hover .couv-objet,
+a:focus-visible .couv-objet {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.06);
+}
+
+/* En tête d'article : plus large que haute sur ordinateur, pour laisser le texte au-dessus de la ligne de flottaison. */
+@media (min-width: 1024px) {
+  .couv-large {
+    aspect-ratio: 21 / 8;
+    border-radius: 26px;
+  }
+  .couv-large .couv-objet {
+    width: 12.5cqw;
+    height: 12.5cqw;
+    border-radius: 3.2cqw;
+  }
+  .couv-large .couv-objet svg {
+    width: 6.2cqw;
+    height: 6.2cqw;
+  }
+  .couv-large .couv-mot {
+    font-size: calc(var(--l) * 0.72cqw);
+  }
+  .couv-large .couv-pastille {
+    left: 54%;
+    top: 67%;
+    font-size: max(12px, 1.45cqw);
+    padding: 0.5cqw 1.3cqw;
+  }
+}
+
+/* ── Fenêtre d'appel au défilement ─────────────────────────────────────── */
+.appel-fenetre {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.appel-fenetre.est-ouverte {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.appel-pastille {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.appel-pastille.est-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .couv-objet,
+  .appel-fenetre,
+  .appel-pastille {
+    transition: none;
+  }
+}

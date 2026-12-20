@@ -65,3 +65,18 @@ Variante plus courte, pour un client qu'il tutoie peu :
   pas de pub ni de lien, jamais le nom d'une application confidentielle).
 - Noter la note et le nombre d'avis dans `suivi-ia.md` au relevé mensuel : c'est
   exactement ce que ChatGPT recopie.
+
+## 5. Avis Google (relevé le 20/12/2026 : aucun avis)
+
+La fiche Google « Noé Calmes » est validée et n'a aucun avis. Lien direct pour laisser un avis (bouton « Demander
+des avis » de la fiche) : https://g.page/r/CQJkS72Ca5NZEBM/review
+
+Message à envoyer par Noé (WhatsApp, un client à la fois, jamais en masse) :
+
+> Salut [Prénom], j'espère que tout roule avec [nom de l'application]. J'ai un petit service à te demander : un
+> avis sur ma fiche Google, ça aide beaucoup ceux qui me cherchent à savoir comment je travaille. Ça prend deux
+> minutes : https://g.page/r/CQJkS72Ca5NZEBM/review
+> Merci, et dis-moi si tu as besoin de quoi que ce soit.
+
+À ceux qui ont déjà laissé un avis Trustpilot : leur dire qu'ils peuvent reprendre le même texte. Mêmes règles :
+pas de récompense, pas d'avis écrit par Noé ni par ses proches, pas de texte suggéré.

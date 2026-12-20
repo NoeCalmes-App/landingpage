@@ -90,6 +90,20 @@ Pour une page d'offre, les six endroits à câbler (voir le commit de
 
 Pour un article : phases 0 à 8 du runbook, sans exception.
 
+## Étape 3 bis : ce que je prépare pour Noé chaque lundi (Noé, 20/12/2026 : « fais tout à chaque fois »)
+
+Noé veut que tout soit prêt, il ne lui reste qu'à cliquer ou à coller.
+
+- **Journal du Net** : ouvrir le profil public (`journaldunet.com/account/noe-calmes-243620`, sans connexion) pour
+  voir ce qui est publié. Une chronique par mois : je l'écris (`tribune-jdn-N.md`), et si Noé est connecté au JDN
+  dans son Chrome je remplis le formulaire ; **c'est lui qui relit et clique « Soumettre »**. Je ne saisis jamais
+  son mot de passe.
+- **LinkedIn** : un post par semaine tiré de la page ou de l'article travaillé, dans un bloc de code, selon
+  `documentation/strategy/linkedin-posts.md` (pas de lien dans le corps, un seul appel par mot-clé). Noé publie.
+- **Avis** : rappeler le message et le lien Google (`avis-trustpilot.md`, section 5) tant que la fiche Google a
+  moins de cinq avis. Noé envoie lui-même, je n'écris jamais à ses clients.
+- **Nouvel article** : sa ligne dans `COUVERTURES` (`src/BlogVisuel.jsx`).
+
 ## Étape 4 : consigner et terminer
 
 - `idees-articles.md` : le chantier passe en ✅ avec la date, ce qui a été appris, et « à mesurer le » (un mois).

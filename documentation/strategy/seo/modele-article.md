@@ -269,3 +269,9 @@ Elles complètent celles de `content-plan.md`, qui restent la référence.
 3. `npm run build` affiche les cinq contrôles au vert. Si tu oublies l'étape 2,
    le build refuse de passer et te dit exactement quoi corriger.
 4. Commit, push, puis indexation dans Search Console.
+
+## La couverture de l'article (depuis le 20/12/2026)
+
+Chaque article a une couverture dessinée en code. À la publication, ajouter une ligne dans `COUVERTURES`
+(`src/BlogVisuel.jsx`) : trois mots courts tirés de l'article (un chiffre, un mot-clé), une icône, une pastille de
+deux ou trois mots. Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.

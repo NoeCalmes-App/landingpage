@@ -16,6 +16,7 @@
 
 import { useEffect } from 'react'
 import { lienInterne, appliquerMeta, retirerPrerender } from './seo.js'
+import { AppelFlottant } from './BlogVisuel.jsx'
 import { ResumerAvecIA, RetourEnHaut } from './BlogUI.jsx'
 import { AvisClients } from './AvisClients.jsx'
 
@@ -26,8 +27,12 @@ export { FAQ_ITEMS }
 
 // ─── Briques partagees ───────────────────────────────────────────────────────
 
-export function EnteteSeo({ onAccueil, onBookCall }) {
+export // L'en-tête porte aussi le bouton d'appel flottant et la fenêtre au défilement (20/12/2026), les mêmes que sur le
+// blog : chaque page d'offre les a sans rien ajouter.
+function EnteteSeo({ onAccueil, onBookCall }) {
   return (
+    <>
+    <AppelFlottant onBookCall={onBookCall} />
     <nav className="fixed inset-x-0 top-2.5 md:top-4.5 z-50 flex justify-center px-4 md:px-6">
       <div className="w-full max-w-230">
         <div className="backdrop-blur-md border border-[#70707029] shadow-[0_1px_3px_#00000017] rounded-[40px] bg-[#fffefceb]">
@@ -57,6 +62,7 @@ export function EnteteSeo({ onAccueil, onBookCall }) {
         </div>
       </div>
     </nav>
+    </>
   )
 }
 
