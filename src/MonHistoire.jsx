@@ -99,7 +99,7 @@ export default function PageMonHistoire({ onAccueil, onBookCall }) {
         <section className="mh-million">
           <p className="mh-mot">Après le déclic</p>
           <h2><strong>+1 million</strong>de téléchargements</h2>
-          <p>Je conçois la première version d'une application. Elle dépasse aujourd'hui le million de téléchargements.</p>
+          <p>Je conçois la première version d'une application. Elle dépasse aujourd'hui 1&nbsp;million de téléchargements.</p>
         </section>
 
         {/* 6. AUJOURD'HUI : ses vraies applications, pas une photo de plus. Deux questions que sa cible comprend

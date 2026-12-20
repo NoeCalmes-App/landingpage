@@ -276,4 +276,7 @@ Elles complètent celles de `content-plan.md`, qui restent la référence.
 Chaque article a une couverture dessinée en code. À la publication, ajouter une ligne dans `COUVERTURES`
 (`src/BlogVisuel.jsx`) : un mot court en majuscules (gris, derrière) et un petit objet au centre, fait de vraies
 choses : un ou deux logos d'outils cités, une icône d'application de Noé, sinon une petite carte d'interface. Pas de
-capture d'écran, pas d'icône générique, jamais plus de deux logos (modèle : firstapp.fr/blog). Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.
+capture d'écran, pas d'icône générique, jamais plus de deux logos (modèle : firstapp.fr/blog). Style validé par Noé le 20/12/2026 : ne plus le changer. Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.
+
+**Le million s'écrit en chiffre** (Noé, 20/12/2026) : « 1 million de téléchargements », jamais « un million » ni
+« le million ».

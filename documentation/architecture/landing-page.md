@@ -101,8 +101,11 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   `COUVERTURES`** (la règle est écrite au-dessus du tableau) ; sans ligne, il prend le dessin de son thème. Jamais
   l'icône de l'application confidentielle ou de Calorie. Les chiffres viennent de l'article.
 - **La barre du haut** (20/12/2026) : elle glisse hors de l'écran quand on descend et revient dès qu'on remonte
-  (`useBarreCachee`). Sur /blog elle garde « Noé Calmes ». Sur un article, pas de « Noé Calmes » (son nom est sous le
-  titre) : « ← Blog » à gauche, et le bouton dit « J'ai une idée d'application » sur ordinateur.
+  (`useBarreCachee`). Elle affiche « Noé Calmes » sur /blog comme sur un
+  article ; sur un article, le bouton dit « J'ai une idée d'application » sur ordinateur.
+- **Les encadrés des articles** (`.encadre`, `.chiffre` dans `src/index.css`) : l'icône est centrée sur la ligne du
+  titre et le grand chiffre est centré en hauteur sur son texte (Noé : « décalé, pas centré »). Icônes en SVG, plus
+  d'emojis : leur hauteur change d'un appareil à l'autre. Les prochains articles en héritent sans rien faire.
 - **« Tester mon idée en 2 min » retiré de partout** (Noé, 20/12/2026 ; le pied de page l'avait déjà perdu le 02/12) :
   blog, pages d'offre, tests. Les appels du milieu et de fin d'article, et les phrases des articles, mènent à
   l'appel de 30 minutes (`/rendez-vous`). La page `/audit-app` existe toujours (les pubs y mènent) mais plus aucun
@@ -111,9 +114,10 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   la barre du haut aussi sur ces pages. Cartes sans cadre, comme firstapp ; l'accueil du blog range les articles par
   thème, tous restent liés depuis la page.
 - **En haut d'un article** : fil d'Ariane « Accueil / Blog » sans le titre répété ; au-dessus du titre, le thème, la
-  date (celle de mise à jour s'il y en a une) et le temps de lecture (`MetaHaut`) ; sous l'accroche, la photo et
-  « Noé Calmes · Applications mobiles et web » (`SignatureAuteur`), qui mène à `/mon-histoire`. Photo d'auteur du
-  blog : `public/assets/images/profile/noe-auteur.webp`, choisie par Noé.
+  date (celle de mise à jour s'il y en a une) et le temps de lecture (`MetaHaut`). Pas de signature sous
+  l'accroche (retirée par Noé le soir même) : son nom est dans la barre du haut et dans le bloc auteur en fin d'article,
+  qui mène à `/mon-histoire` (« Voir mes applications » retiré). Photo : `me.webp`, la même que dans la barre du haut (Noé, 20/12/2026). En bas de /blog, un seul bouton, l'appel, en
+  bleu nuit comme le bouton flottant ; « Voir les tests » retiré (/quiz reste lié depuis les pages d'offre).
 - **Le pied de page n'apparaît plus seul au chargement** : `App.jsx` réserve la hauteur de l'écran pendant que le
   blog se charge.
 - **L'article** : titre, accroche, signature, grande couverture, puis sur ordinateur (1024 px et plus) deux colonnes : l'article à
@@ -226,7 +230,8 @@ Noé : « dans la landing page, positionnement, cible et prix, mets tout à jour
 validation », partie « Le site », et « Mon offre sur une page »). Ce qui vaut partout, accueil compris :
 
 - **Le prix : un seul chiffre**, « autour de 10 000 € », selon la taille et la complexité du projet ; en agence,
-  « autour de 30 000 € » (médiane du baromètre 2026 de La Fabrique du Net). Jamais « à partir de » (il attirait des
+  « 30 000 à 60 000 € » sur tout le site depuis le 20/12/2026 (Noé ; avant, « autour de 30 000 € », médiane du
+  baromètre 2026 de La Fabrique du Net, qui reste citée dans l'article sur le prix). Jamais « à partir de » (il attirait des
   personnes hors cible et a fait peur à un prospect qui l'était), jamais une fourchette (le visiteur retient le chiffre
   du bas), jamais un prix par support. « Ta fourchette dès le premier appel, ton prix fixe dans ton devis. » Les
   tableaux de paliers de `/application-mobile-sur-mesure`, `/application-web-sur-mesure`, `/refonte-application-mobile`

@@ -11,14 +11,13 @@
 // Les mots et chiffres des couvertures viennent des articles eux-mêmes (aucun chiffre nouveau).
 import { useEffect, useState } from 'react'
 import {
-  Hammer, Dumbbell, FileText, Users, HeartPulse, TrendingDown, Lightbulb, TrendingUp, MapPin, Landmark, Calculator, Wrench, Rocket, CalendarCheck, X, BookOpen,
+  DollarSign, Hammer, Dumbbell, FileText, Users, HeartPulse, TrendingDown, Lightbulb, TrendingUp, MapPin, Landmark, Calculator, Wrench, Rocket, CalendarCheck, X, BookOpen,
 } from 'lucide-react'
 import { SiClaude, SiOpenai, SiAppstore, SiGoogleplay, SiGooglemaps, SiTrustpilot, SiInstagram, SiYoutube, SiGlide } from 'react-icons/si'
-import { lienInterne } from './seo.js'
 import './blog-visuel.css'
 
-// La photo d'auteur du blog : celle que Noé a choisie le 20/12/2026 (image de sa vidéo, recadrée sur le visage).
-const mePhoto = '/assets/images/profile/noe-auteur.webp'
+// La photo d'auteur : la même que dans la barre du haut (Noé, 20/12/2026, après avoir essayé une autre image).
+const mePhoto = '/assets/images/profile/me.webp'
 
 // LES COUVERTURES, quatrième version (20/12/2026 au soir), calquée sur firstapp.fr/blog.
 // Les retours de Noé, dans l'ordre : « ça fait généré, toutes la même couleur » ; « mêmes icônes, prends de vraies
@@ -54,7 +53,6 @@ const LOGOS = {
 const APPS = {
   smoothride: '/assets/images/apps/smoothride.svg',
   bailora: '/assets/images/apps/bailora.webp',
-  wakeup: '/assets/images/app-icons/wackupalarme.webp',
   plouff: '/assets/images/app-icons/plouffhabitudes.webp',
 }
 
@@ -79,7 +77,7 @@ const COUVERTURES = {
   'application-par-abonnement': { mot: 'ABONNEMENT', objet: { t: 'icones', l: [APPS.plouff] } },
   'modele-economique-application-mobile': { symboles: ['€', '%', '+'], objet: { t: 'logos', l: [LOGOS.appstore, LOGOS.googleplay] } },
   'combien-rapporte-application-mobile': { c: C.vert, mot: '/MOIS', objet: { t: 'notif', i: TrendingUp, n: 'Nouveau paiement', x: 'Abonnement mensuel' } },
-  'rentabiliser-application-mobile': { mot: 'REVENUS', objet: { t: 'icones', l: [APPS.wakeup] } },
+  'rentabiliser-application-mobile': { c: C.vert, mot: 'REVENUS', objet: { t: 'tuile', i: DollarSign } }, // icône d'application verte, un dollar dedans (Noé, 20/12/2026)
   'creation-application-mobile-toulouse': { mot: 'TOULOUSE', objet: { t: 'logos', l: [LOGOS.maps] } },
   'application-mobile-meilleur-investissement': { c: C.noir, mot: 'ACTIF', objet: { t: 'carte', i: Landmark, a: 'Ton application', v: 'Un actif' } },
   'combien-coute-application-mobile': { c: C.violet, mot: 'PRIX', objet: { t: 'carte', i: Calculator, a: 'Ton devis', v: '10 000 €' } },
@@ -181,29 +179,6 @@ export function MetaHaut({ categorie, date, dateMaj, readTime }) {
       <span aria-hidden="true">·</span>
       <span>{readTime} de lecture</span>
     </p>
-  )
-}
-
-// SOUS L'ACCROCHE : la photo et le nom, sur une seule ligne courte (Noé : la version d'avant était trop longue).
-// Un clic mène à « Mon histoire » (Noé, 20/12/2026).
-export function SignatureAuteur({ onNaviguer }) {
-  return (
-    <a
-      href={lienInterne('/mon-histoire')}
-      onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/mon-histoire') } }}
-      className="group inline-flex items-center gap-3 mb-8"
-    >
-      <img
-        src={mePhoto}
-        alt="Noé Calmes"
-        width="44"
-        height="44"
-        className="w-11 h-11 rounded-full object-cover shrink-0"
-      />
-      <span className="text-[0.92rem] leading-tight text-grey">
-        <strong className="text-text font-semibold group-hover:text-brand transition-colors">Noé Calmes</strong> · Applications mobiles et web
-      </span>
-    </a>
   )
 }
 

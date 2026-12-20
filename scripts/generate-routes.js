@@ -664,7 +664,7 @@ function patchHtml(html, {
   // Liens internes en forme finale (barre comprise) : chaque lien sans barre
   // coûte une redirection 301 à chaque passage de robot, et un maillage qui
   // pointe partout sur des redirections brouille la version canonique.
-  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Faire développer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/audit-app')}">Tester ton idée</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
+  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Faire développer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
   // Maillage du cluster dans le HTML brut : Google explore d'abord le HTML
   // servi, avant tout rendu JavaScript. Les liens « A lire aussi » doivent donc
   // exister ici aussi, pas seulement dans le DOM rendu par React.
@@ -707,7 +707,7 @@ const sectionRoutes = [
   {
     path: '/expertise',
     heading: 'Concevoir une application mobile qui génère des revenus',
-    content: 'La plupart des applications ne rapportent rien, et ce n\'est presque jamais un problème de code. Je conçois ton application comme un actif : modèle économique décidé avant la première ligne de code, moment de valeur atteint vite, offre placée là où elle a du sens. Plus de 20 applications publiées, dont la première version d\'une application qui dépasse aujourd\'hui le million de téléchargements.',
+    content: 'La plupart des applications ne rapportent rien, et ce n\'est presque jamais un problème de code. Je conçois ton application comme un actif : modèle économique décidé avant la première ligne de code, moment de valeur atteint vite, offre placée là où elle a du sens. Plus de 20 applications publiées, dont la première version d\'une application qui dépasse aujourd\'hui 1\u00a0million de téléchargements.',
   },
   {
     path: '/creation-application-mobile',
@@ -717,7 +717,7 @@ const sectionRoutes = [
   {
     path: '/application-mobile-sur-mesure',
     heading: 'Application mobile sur mesure : prix, délai, et comment obtenir un devis',
-    content: 'Une application conçue pour ton activité, prise en charge du cadrage à la mise en ligne. Autour de 10 000 €, selon la taille et la complexité du projet, contre plutôt 30 000 € en agence : la fourchette se donne au premier appel, et le prix fixe est écrit dans le devis. Environ 2 mois pour une application mobile, 2 mois et demi avec une application web à côté. Le devis vient après un appel gratuit de 30 minutes, et tu vois ton application avant de t\'engager. Mobile ou web, selon l\'usage.',
+    content: 'Une application conçue pour ton activité, prise en charge du cadrage à la mise en ligne. Autour de 10 000 €, selon la taille et la complexité du projet, contre 30 000 à 60 000 € en agence : la fourchette se donne au premier appel, et le prix fixe est écrit dans le devis. Environ 2 mois pour une application mobile, 2 mois et demi avec une application web à côté. Le devis vient après un appel gratuit de 30 minutes, et tu vois ton application avant de t\'engager. Mobile ou web, selon l\'usage.',
   },
   {
     path: '/application-web-sur-mesure',
@@ -727,7 +727,7 @@ const sectionRoutes = [
   {
     path: '/second-avis-devis-application-mobile',
     heading: 'Tu as reçu un devis pour ton application ? Je te donne un second avis',
-    content: "Un appel gratuit de 30 minutes pour relire un devis d'application avant de signer : ce qu'il couvre, ce qui n'est pas compris, prix fixe ou temps passé, à qui appartient le code, ce que tu reçois à chaque paiement, et ce qui se passe après la mise en ligne. Noé Calmes construit aussi des applications et donne son prix dans la même conversation, autour de 10 000 €, contre plutôt autour de 30 000 € en agence. À distance, en France, à Monaco, au Luxembourg, en Belgique et en Suisse.",
+    content: "Un appel gratuit de 30 minutes pour relire un devis d'application avant de signer : ce qu'il couvre, ce qui n'est pas compris, prix fixe ou temps passé, à qui appartient le code, ce que tu reçois à chaque paiement, et ce qui se passe après la mise en ligne. Noé Calmes construit aussi des applications et donne son prix dans la même conversation, autour de 10 000 €, contre 30 000 à 60 000 € en agence. À distance, en France, à Monaco, au Luxembourg, en Belgique et en Suisse.",
   },
   {
     path: '/refonte-application-mobile',
@@ -742,23 +742,23 @@ const sectionRoutes = [
   {
     path: '/a-propos',
     heading: "Qui je suis, et pourquoi je conçois des applications qui rapportent",
-    content: "Noé Calmes, près de Toulouse. Bachelor de développeur web et mobile en trois ans, puis plus de 20 applications conçues et publiées, 1,3 million de téléchargements. La première version d'une application qu'il a conçue a dépassé 300 000 utilisateurs, et cette application dépasse aujourd'hui le million de téléchargements. Il aide les professionnels qui ont déjà leur activité et leurs clients à lancer l'application de leur métier, mobile ou web, de la stratégie à la mise en ligne : un seul interlocuteur, l'application vue avant de t'engager, un prix fixe autour de 10 000 €, 1 à 2 mois, corrections incluses 30 jours après la sortie, un seul nouveau projet par mois.",
+    content: "Noé Calmes, près de Toulouse. Bachelor de développeur web et mobile en trois ans, puis plus de 20 applications conçues et publiées, 1,3 million de téléchargements. La première version d'une application qu'il a conçue a dépassé 300 000 utilisateurs, et cette application dépasse aujourd'hui 1\u00a0million de téléchargements. Il aide les professionnels qui ont déjà leur activité et leurs clients à lancer l'application de leur métier, mobile ou web, de la stratégie à la mise en ligne : un seul interlocuteur, l'application vue avant de t'engager, un prix fixe autour de 10 000 €, 1 à 2 mois, corrections incluses 30 jours après la sortie, un seul nouveau projet par mois.",
   },
   {
     path: '/mon-histoire',
     heading: 'Mon histoire',
-    content: "Tout petit, Noé Calmes se passionne pour l'informatique. Des études, de premières applications qui marchent mais ne rapportent rien, un déclic : pour lui, le code compte pour 20 % du succès d'une application. Puis la première version d'une application qui dépasse aujourd'hui le million de téléchargements.",
+    content: "Tout petit, Noé Calmes se passionne pour l'informatique. Des études, de premières applications qui marchent mais ne rapportent rien, un déclic : pour lui, le code compte pour 20 % du succès d'une application. Puis la première version d'une application qui dépasse aujourd'hui 1\u00a0million de téléchargements.",
   },
   {
     path: '/projets',
     heading: 'Réalisations et façon de travailler de Noé Calmes',
-    content: 'Plus de 20 applications publiées, dont une messagerie qui dépasse aujourd’hui un million de téléchargements. Chaque projet est cadré avant le devis : stratégie, design, développement et mise en ligne.',
+    content: 'Plus de 20 applications publiées, dont une messagerie qui dépasse aujourd’hui 1\u00a0million de téléchargements. Chaque projet est cadré avant le devis : stratégie, design, développement et mise en ligne.',
   },
   {
     path: '/projet',
     canonicalPath: '/projets',
     heading: 'Réalisations et façon de travailler de Noé Calmes',
-    content: 'Plus de 20 applications publiées, dont une messagerie qui dépasse aujourd’hui un million de téléchargements. Chaque projet est cadré avant le devis : stratégie, design, développement et mise en ligne.',
+    content: 'Plus de 20 applications publiées, dont une messagerie qui dépasse aujourd’hui 1\u00a0million de téléchargements. Chaque projet est cadré avant le devis : stratégie, design, développement et mise en ligne.',
   },
 ]
 
@@ -963,7 +963,7 @@ const blogRoutes = [
   {
     path: '/blog/combien-coute-application-mobile',
     heading: "Prix d'une application mobile : ce qu'il faut vraiment prévoir",
-    content: "Le prix ne depend presque pas de la technologie, il depend du perimetre. Une application se situe autour de 10 000 euros, selon sa taille et sa complexite, et plutot autour de 30 000 euros en agence ; la fourchette se donne au premier appel, et le prix fixe est ecrit dans le devis. Deux devis sur un meme projet vont du simple au triple parce qu'ils ne chiffrent pas le meme travail : ce qui disparait d'un devis bas est d'abord les tests sur appareils reels, la preparation des fiches store et la gestion des cas d'erreur. Les cinq facteurs qui font monter le prix sont le nombre de types d'utilisateurs, le temps reel, les integrations avec l'existant, le paiement et le niveau de finition. Pour une application web, ce qu'on appelle aussi un SaaS, le support ne fait pas le prix, le perimetre le fait ; le web change le delai et ce qu'on encaisse, environ 78 pour cent sans commission de store. Trois postes echappent au devis : le cout d'acquisition, les 70 pour cent qui restent apres TVA et commission des stores, et le delai avant la mise en vente. Les fourchettes lues ailleurs, de 5 000 € à plus de 150 000 € selon l'aperçu IA de Google, de 4 000 à 88 000 € ou de 5 000 à 250 000 € dans les titres des agences, couvrent tout du prototype à l'application d'une grande entreprise ; le baromètre 2026 de La Fabrique du Net donne une médiane autour de 30 000 € en agence. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre, autour de 10 000 € avec un expert indépendant.",
+    content: "Le prix ne depend presque pas de la technologie, il depend du perimetre. Une application se situe autour de 10 000 euros, selon sa taille et sa complexite, et 30 000 a 60 000 euros en agence, ou l'on paie aussi les salaires de toute une equipe, le loyer des bureaux et la marge ; la fourchette se donne au premier appel, et le prix fixe est ecrit dans le devis. Deux devis sur un meme projet vont du simple au triple parce qu'ils ne chiffrent pas le meme travail : ce qui disparait d'un devis bas est d'abord les tests sur appareils reels, la preparation des fiches store et la gestion des cas d'erreur. Les cinq facteurs qui font monter le prix sont le nombre de types d'utilisateurs, le temps reel, les integrations avec l'existant, le paiement et le niveau de finition. Pour une application web, ce qu'on appelle aussi un SaaS, le support ne fait pas le prix, le perimetre le fait ; le web change le delai et ce qu'on encaisse, environ 78 pour cent sans commission de store. Trois postes echappent au devis : le cout d'acquisition, les 70 pour cent qui restent apres TVA et commission des stores, et le delai avant la mise en vente. Les fourchettes lues ailleurs, de 5 000 € à plus de 150 000 € selon l'aperçu IA de Google, de 4 000 à 88 000 € ou de 5 000 à 250 000 € dans les titres des agences, couvrent tout du prototype à l'application d'une grande entreprise ; le baromètre 2026 de La Fabrique du Net donne une médiane autour de 30 000 € en agence. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre, autour de 10 000 € avec un expert indépendant.",
   },
   {
     path: '/blog/creer-application-sans-savoir-coder',
@@ -1242,6 +1242,8 @@ for (const quiz of quizzes) {
 }
 
 // ─── Audit app route — landing dediee /audit-app ─────────────────────────────
+// Noe, 20/12/2026 : la page reste en ligne, mais plus rien n'y mene (ni bouton, ni menu,
+// ni lien dans le texte servi aux robots, ni pub). Ne pas remettre de lien vers elle.
 
 // title/description viennent de src/audit-app/AuditApp.jsx : ne pas les
 // redefinir ici, ils seraient ignores.
@@ -1438,7 +1440,7 @@ const baseHome = retirerFaqPage(baseHtml).replace(
 
 // Liens du pre-rendu en forme canonique : sans la barre finale, chacun coute
 // une 301 a chaque passage de robot.
-const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/audit-app', '/faq', '/a-propos', '/mon-histoire']
+const navHome = ['/expertise', '/blog/creer-application-mobile-guide', '/creation-application-mobile', '/application-mobile-sur-mesure', '/application-web-sur-mesure', '/second-avis-devis-application-mobile', '/refonte-application-mobile', '/projets', '/blog/combien-coute-application-mobile', '/blog', '/faq', '/a-propos', '/mon-histoire']
 const libelles = {
   '/expertise': 'Concevoir une application qui rapporte',
   '/creation-application-mobile': 'Ma méthode',
@@ -1450,7 +1452,6 @@ const libelles = {
   '/projets': 'Réalisations et méthode',
   '/blog/combien-coute-application-mobile': "Prix d'une application",
   '/blog': 'Blog',
-  '/audit-app': 'Tester ton idée',
   '/faq': 'FAQ',
   '/a-propos': 'Qui je suis',
   '/mon-histoire': 'Mon histoire',
@@ -1463,7 +1464,7 @@ const navHomeHtml = navHome.map((p) => `<a href="${urlPublique(p)}">${libelles[p
 // seul moyen pour les moteurs de reponse de voir autre chose que le titre.
 // Le titre et la phrase du haut de l'accueil, servis aux robots (27/11/2026 : sans la preuve Calorie « 13 000 €/mois »).
 const TITRE_ACCUEIL = 'Je transforme ton idée en application qui rapporte vraiment.'
-const PHRASE_ACCUEIL = "Tu as déjà une activité et des clients ? Il ne te manque plus que l'application. Plus de 20 applications publiées, dont une que j'ai conçue, téléchargée plus d'un million de fois."
+const PHRASE_ACCUEIL = "Tu as déjà une activité et des clients ? Il ne te manque plus que l'application. Plus de 20 applications publiées, dont une que j'ai conçue, téléchargée plus de 1\u00a0million de fois."
 
 const noscriptAccueil = corpsSeoAccueil
   ? `<noscript><div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:Inter,sans-serif"><p><strong>${echapper(TITRE_ACCUEIL)}</strong></p>${corpsSeoAccueil}<nav aria-label="Pages du site">${navHomeHtml}</nav></div></noscript>`
@@ -1471,7 +1472,7 @@ const noscriptAccueil = corpsSeoAccueil
 
 const homeHtml = baseHome.replace(
   '<div id="root"></div>',
-  `<div id="root"><div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:Inter,sans-serif;visibility:hidden" aria-hidden="true"><h1 style="font-size:2.5rem;font-weight:800;line-height:1.15;margin-bottom:1rem">${echapper(TITRE_ACCUEIL)}</h1><p style="font-size:1rem;color:#555;margin-bottom:1.5rem">${echapper(PHRASE_ACCUEIL)}</p><a href="${urlPublique('/audit-app')}" style="display:inline-block;background:#6760ff;color:#fff;padding:0.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600">Tester mon idée d'application</a><nav aria-label="Pages du site" style="margin-top:1.5rem;font-size:0.85rem">${navHomeHtml}</nav></div></div>` + noscriptAccueil
+  `<div id="root"><div style="max-width:700px;margin:40px auto;padding:0 20px;font-family:Inter,sans-serif;visibility:hidden" aria-hidden="true"><h1 style="font-size:2.5rem;font-weight:800;line-height:1.15;margin-bottom:1rem">${echapper(TITRE_ACCUEIL)}</h1><p style="font-size:1rem;color:#555;margin-bottom:1.5rem">${echapper(PHRASE_ACCUEIL)}</p><a href="${urlPublique('/rendez-vous')}" style="display:inline-block;background:#6760ff;color:#fff;padding:0.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600">Réserver mon appel gratuit</a><nav aria-label="Pages du site" style="margin-top:1.5rem;font-size:0.85rem">${navHomeHtml}</nav></div></div>` + noscriptAccueil
 )
 writeFileSync(join(distDir, 'index.html'), homeHtml)
 pagesGenerees.push(join(distDir, 'index.html'))
@@ -1546,7 +1547,7 @@ const llms = `# Noé Calmes, applications mobiles et web qui rapportent
 > mission : un seul interlocuteur, et le client voit son application avant de
 > payer. Plus de 20 applications à mon actif, plus de 1,3 million de
 > téléchargements cumulés, dont la première version d'une application qui
-> dépasse aujourd'hui le million de téléchargements.
+> dépasse aujourd'hui 1\u00a0million de téléchargements.
 
 Le support se choisit selon le projet : une application mobile pour le grand
 public, une application web pour une plateforme professionnelle.
@@ -1554,7 +1555,7 @@ public, une application web pour une plateforme professionnelle.
 Basé près de Toulouse, j'interviens à distance partout en France sur trois
 situations : créer une application à partir d'une idée, reprendre une
 application existante instable ou abandonnée, faire évoluer une application déjà
-en ligne. Une application coûte autour de 10 000 € (plutôt 30 000 € en agence),
+en ligne. Une application coûte autour de 10 000 € (30 000 à 60 000 € en agence),
 avec un prix fixe écrit dans le devis, et elle est en ligne en 1 à 2 mois. Je
 prends un seul nouveau projet par mois.
 
@@ -1569,7 +1570,6 @@ prends un seul nouveau projet par mois.
 - [Refonte ou reprise d'une application existante](${urlPublique('/refonte-application-mobile')}) : audit court qui tranche, reprise ou refonte à tarif fixe, utilisateurs et comptes conservés
 - [FAQ](${urlPublique('/faq')}) : budget, délai, reprise, stores, suivi après mise en ligne
 - [Qui je suis](${urlPublique('/a-propos')}) : parcours, preuves, profils, façon de travailler
-- [Teste ton idée](${urlPublique('/audit-app')}) : potentiel, budget et délai d'une idée d'application en 2 minutes
 
 ## Tests d'orientation
 

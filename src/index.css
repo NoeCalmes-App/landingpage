@@ -444,12 +444,20 @@ details summary {
   line-height: 1.7;
 }
 
+/* L'icone est centree sur la ligne du titre (Noe, 20/12/2026 : « decale ») : sa boite a exactement la hauteur de
+   cette ligne (--ligne-titre), et le dessin est centre dedans. Dessins SVG et plus emojis : un emoji n'a pas la
+   meme hauteur d'un appareil a l'autre, donc il ne pouvait pas rester aligne. */
+.prose-blog .encadre { --ligne-titre: 1.5rem; }
 .prose-blog .encadre::before {
+  content: '';
   position: absolute;
   left: 1.1rem;
-  top: 1.05rem;
-  font-size: 1.05rem;
-  line-height: 1;
+  top: 1.15rem;
+  width: 1.25rem;
+  height: var(--ligne-titre);
+  background: var(--color-text);
+  -webkit-mask: var(--icone) center / 1.2rem 1.2rem no-repeat;
+  mask: var(--icone) center / 1.2rem 1.2rem no-repeat;
 }
 
 .prose-blog .encadre > *:last-child {
@@ -466,6 +474,7 @@ details summary {
   font-family: var(--font-heading), sans-serif;
   font-weight: 700;
   font-size: 0.92rem;
+  line-height: var(--ligne-titre);
   color: var(--color-text);
   margin-bottom: 0.3rem;
   letter-spacing: -0.01em;
@@ -475,28 +484,32 @@ details summary {
   border-left: 3px solid var(--color-brand);
   background: var(--color-brand-wash);
 }
-.prose-blog .encadre.astuce::before { content: '💡'; }
+.prose-blog .encadre.astuce { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E"); }
+.prose-blog .encadre.astuce::before { background: var(--color-brand); }
 
 .prose-blog .encadre.attention {
   border-left: 3px solid var(--color-red-text);
   background: var(--color-red-bg);
 }
-.prose-blog .encadre.attention::before { content: '⚠️'; }
+.prose-blog .encadre.attention { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 2.5 20.5h19z'/%3E%3Cpath d='M12 10v4.5'/%3E%3Cpath d='M12 17.5h.01'/%3E%3C/svg%3E"); }
+.prose-blog .encadre.attention::before { background: var(--color-red-text); }
 .prose-blog .encadre.attention .encadre-titre { color: var(--color-red-text); }
 
 .prose-blog .encadre.cle {
   border-left: 3px solid var(--color-green-text);
   background: var(--color-green-bg);
 }
-.prose-blog .encadre.cle::before { content: '✅'; }
+.prose-blog .encadre.cle { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m8 12.2 2.8 2.8L16 9.5'/%3E%3C/svg%3E"); }
+.prose-blog .encadre.cle::before { background: var(--color-green-text); }
 .prose-blog .encadre.cle .encadre-titre { color: var(--color-green-text); }
 
 /* Chiffre mis en avant au fil du texte : une preuve chiffree noyee dans un
    paragraphe ne se voit pas, isolee elle devient un point d'arret. */
+/* Le chiffre est centre en hauteur sur son texte, meme quand celui-ci passe sur plusieurs lignes (Noe, 20/12/2026). */
 .prose-blog .chiffre {
   display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 1.1rem;
   margin: 1.6rem 0;
   padding: 1rem 1.25rem;
   border-radius: 14px;

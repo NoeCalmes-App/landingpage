@@ -27,7 +27,7 @@ import { SiOpenai, SiClaude, SiGooglegemini } from 'react-icons/si'
 import { lienInterne, urlPublique } from './seo.js'
 
 // La photo d'auteur du blog (choisie par Noé le 20/12/2026), la même que dans src/BlogVisuel.jsx.
-const mePhoto = '/assets/images/profile/noe-auteur.webp'
+const mePhoto = '/assets/images/profile/me.webp'
 
 export const LIENS_SOCIAUX = {
   linkedin: 'https://www.linkedin.com/in/noecalmes',
@@ -226,7 +226,7 @@ export function extraireSections(html) {
   let m
   let i = 0
   while ((m = motif.exec(html)) !== null) {
-    const texte = m[1].replace(/<[^>]+>/g, '').trim()
+    const texte = m[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').trim()
     if (texte) sections.push({ id: `section-${i}`, texte })
     i += 1
   }
@@ -355,13 +355,13 @@ export function PourQui({ pourQui, pasPourQui }) {
 export function AppelMilieu({ variante = 'audit', onBookCall }) {
   const contenu = variante === 'audit'
     ? {
-        titre: 'Tu te demandes si ton idée tient la route ?',
-        texte: 'Un appel gratuit de 30 minutes : potentiel de revenus, budget à prévoir et délai réaliste.',
+        titre: 'Tu te demandes si ton idée tient la route\u00a0?',
+        texte: "Un appel gratuit de 30 minutes : application mobile ou web, ce qu'elle peut te rapporter, le budget et le délai.",
         bouton: 'Réserver mon appel',
         action: onBookCall,
       }
     : {
-        titre: 'Ton application est déjà en ligne ?',
+        titre: 'Ton application est déjà en ligne\u00a0?',
         texte: "Réserve un appel gratuit de 30 minutes, avec le lien et ce qui bloque. Je te dis franchement ce qui est récupérable.",
         bouton: 'Réserver mon appel',
         action: onBookCall,
@@ -461,7 +461,7 @@ export function BlocAuteur({ onNaviguer }) {
             Je ne livre pas seulement une application qui marche : je la construis pour que
             ses utilisateurs restent, reviennent et paient chaque mois. Plus de 20 applications
             publiées, et j&apos;ai conçu la première version d&apos;une application qui dépasse
-            aujourd&apos;hui <strong className="text-text font-semibold">le million de téléchargements</strong>.
+            aujourd&apos;hui <strong className="text-text font-semibold">1&nbsp;million de téléchargements</strong>.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.84rem]">
             <a
@@ -471,12 +471,9 @@ export function BlocAuteur({ onNaviguer }) {
             >
               Mon histoire
             </a>
-            <a
-              href={lienInterne('/projets')}
-              onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/projets') } }}
-              className="text-brand font-semibold hover:underline"
-            >
-              Voir mes applications
+            {/* Noé, 20/12/2026 : à la place de « Voir mes applications », la section « Pourquoi avec moi » de l'accueil. */}
+            <a href="/#pourquoi-avec-moi" className="text-brand font-semibold hover:underline">
+              Pourquoi avec moi
             </a>
             <a href={LIENS_SOCIAUX.linkedin} target="_blank" rel="noopener noreferrer" className="text-grey hover:text-brand transition-colors">
               LinkedIn

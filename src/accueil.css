@@ -353,6 +353,8 @@
 .at-faq { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'titre' 'liste'; gap: 20px; max-width: 920px; margin: 0 auto; }
 .at-faq-titre { grid-area: titre; margin: 0; font-size: 1.6rem; line-height: 1.16; text-align: center; }
 .at-faq-liste { grid-area: liste; text-align: left; }
+.at-faq-appel { color: #665dff; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.at-faq-appel:hover { color: #033475; }
 /* Pas de trait au-dessus de la première question (Noé, 25/11/2026) : elle démarre à la hauteur du titre. */
 .at-faq-liste details:first-child > summary { padding-top: 8px; }
 .at-faq-liste details { border-bottom: 1px solid #e2dfee; }

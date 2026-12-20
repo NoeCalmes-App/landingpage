@@ -194,7 +194,7 @@ const ENGAGEMENTS = [
 //     10 000 € de budget. AUCUN prix dans cette réponse (le web ne doit pas passer pour l'option moins chère) ;
 //     les deux ensemble (autour de 15 000 €) se disent à l'oral, dans la fourchette du premier appel, jamais sur le site.
 //   - « Je conçois la tienne comme si c'était la mienne » : ses mots (« et je le mets dans la tienne », refusé).
-//   - le prix : UN chiffre (« autour de 10 000 € ») et la comparaison à une agence (« autour de 30 000 € »).
+//   - le prix : UN chiffre (« autour de 10 000 € ») et la comparaison à une agence (« 30 000 à 60 000 € », Noé, 20/12/2026).
 //   - LA PREUVE DU MILLION (réponse sur le développeur moins cher, voulue par Noé) s'écrit comme en haut de page :
 //     une application qu'il a CONÇUE, et des TÉLÉCHARGEMENTS, jamais « utilisateurs », jamais « mon application »
 //     (accord de son patron du 23/11/2026).
@@ -202,7 +202,10 @@ const ENGAGEMENTS = [
 const QUESTIONS = [
   {
     q: 'Combien coûte une application ?',
-    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet, payés en trois fois. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, sous 48 h après l'appel.",
+    a: "Autour de 10 000 €, selon la taille et la complexité de ton projet, payés en trois fois. En agence, c'est plutôt 30 000 à 60 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, sous 48 h après l'appel.",
+    // Le lien « Réserver un appel » à la suite de la réponse (Noé, 20/12/2026) : il descend au calendrier, comme le
+    // bouton « J'ai une idée » de la barre du haut.
+    appel: true,
   },
   {
     q: "Mon idée n'a pas de rapport avec mon métier, c'est possible ?",
@@ -230,7 +233,7 @@ const QUESTIONS = [
   },
   {
     q: "J'ai trouvé un développeur moins cher. Quelle différence ?",
-    a: "Il construit ce que tu lui demandes. Moi, j'ai conçu une application téléchargée plus d'un million de fois\u00a0: je sais ce qui fait qu'une application rapporte, et je conçois la tienne comme si c'était la mienne.",
+    a: "Il construit ce que tu lui demandes. Moi, j'ai conçu une application téléchargée plus de 1\u00a0million de fois\u00a0: je sais ce qui fait qu'une application rapporte, et je conçois la tienne comme si c'était la mienne.",
   },
   {
     q: 'Quelle différence avec une agence ?',
@@ -302,11 +305,11 @@ function Fleche({ className = '', bas = false }) {
   )
 }
 
-function Questions() {
+function Questions({ onAppel }) {
   const [ouverte, setOuverte] = useState(null)
   return (
     <div className="reveal at-faq-liste">
-      {QUESTIONS.map(({ q, a }, i) => (
+      {QUESTIONS.map(({ q, a, appel }, i) => (
         <details
           key={q}
           open={ouverte === i}
@@ -316,7 +319,10 @@ function Questions() {
           }}
         >
           <summary>{q}<i aria-hidden="true" /></summary>
-          <p>{a}</p>
+          <p>
+            {a}
+            {appel && <>{' '}<a href="#contact" onClick={onAppel} className="at-faq-appel">Réserver un appel</a></>}
+          </p>
         </details>
       ))}
     </div>
@@ -617,7 +623,7 @@ export default function Accueil() {
           10 000 € ») et dans la FAQ, avec la comparaison à une agence. Toujours UN chiffre, celui du milieu, jamais
           « à partir de » ni une fourchette (le visiteur retient le chiffre du bas), jamais un prix par support
           (règle du 05/10/2026). Les fourchettes par support se donnent au premier appel.
-          LE PRIX D'UNE AGENCE : « autour de 30 000 € » (budget médian d'une application mobile en agence, fourchette
+          LE PRIX D'UNE AGENCE : « 30 000 à 60 000 € » depuis le 20/12/2026 (Noé ; avant, « autour de 30 000 € », budget médian d'une application mobile en agence, fourchette
           courante 15 000 à 50 000 €, baromètre 2026 de La Fabrique du Net, plus de 100 budgets réels). Le reste du
           site est aligné sur ce prix depuis le 27/11/2026 (pages d'offre, FAQ, blog, quiz, audit).
           ⚠️ Ce prix devra changer LE MÊME JOUR dans la pub et le formulaire Meta. */}
@@ -804,7 +810,7 @@ export default function Accueil() {
           <h2 className="reveal at-faq-titre font-jakarta text-text font-extrabold tracking-tight">
             Tes questions,<br /><span className="text-brand">mes réponses</span>
           </h2>
-          <Questions />
+          <Questions onAppel={allerAuContact} />
         </div>
       </section>
 

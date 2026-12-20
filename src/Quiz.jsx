@@ -29,7 +29,7 @@ export const QUIZZES = [
     description: "7 questions pour savoir si une application mobile a du sens pour ton activité, ou si tu ferais mieux d'attendre. Réponse immédiate et sans inscription.",
     resume: "7 questions pour savoir si une application a du sens pour ton activité, ou si tu ferais mieux d'attendre.",
     intro: [
-      "Une application mobile coûte autour de 10 000 € chez un indépendant, et plutôt autour de 30 000 € en agence. C'est un investissement, pas un achat d'impulsion, et la mauvaise réponse coûte cher dans les deux sens : développer trop tôt, c'est payer pour un produit que personne n'ouvrira ; attendre trop longtemps, c'est laisser un revenu récurrent sur la table.",
+      "Une application mobile coûte autour de 10 000 € chez un indépendant, et 30 000 à 60 000 € en agence. C'est un investissement, pas un achat d'impulsion, et la mauvaise réponse coûte cher dans les deux sens : développer trop tôt, c'est payer pour un produit que personne n'ouvrira ; attendre trop longtemps, c'est laisser un revenu récurrent sur la table.",
       "Ce test pose les sept questions que je pose moi-même en premier appel. Il ne remplace pas une discussion, mais il te dit honnêtement dans quelle situation tu te trouves.",
     ],
     questions: [

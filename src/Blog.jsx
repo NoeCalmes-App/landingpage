@@ -14,7 +14,7 @@ import {
   RetourEnHaut,
   BarreProgression,
 } from './BlogUI.jsx'
-import { CouvertureArticle, MetaHaut, SignatureAuteur, AuteurCarte, SommaireLateral, CarteAppel, AppelFlottant, dateCourte, useBarreCachee } from './BlogVisuel.jsx'
+import { CouvertureArticle, MetaHaut, AuteurCarte, SommaireLateral, CarteAppel, AppelFlottant, dateCourte, useBarreCachee } from './BlogVisuel.jsx'
 
 const mePhoto = '/assets/images/profile/me.webp'
 
@@ -392,7 +392,7 @@ export const BLOG_ARTICLES = [
     ],
     content: `
       <p>Quand une entreprise m'appelle pour « une application mobile », dans la majorité des cas ce n'est pas d'une application mobile qu'elle a besoin. C'est d'un outil. Et la différence entre les deux décide de ton budget, de ton délai et de ce que tu auras vraiment entre les mains.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Voici une réponse franche à la question, avec les quatre cas où le mobile se justifie, et ce qu'il faut faire sinon.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Voici une réponse franche à la question, avec les quatre cas où le mobile se justifie, et ce qu'il faut faire sinon.</p>
 
       <h2>La bonne question : qui va s'en servir, et où</h2>
       <p>Personne ne te la pose, et c'est pourtant elle qui tranche. Pas ton budget, pas la mode, pas ce que fait ton concurrent.</p>
@@ -440,7 +440,7 @@ export const BLOG_ARTICLES = [
       </div>
 
       <h2>Ce que ça coûte, et en combien de temps</h2>
-      <p>Une application se situe autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €. Ton prix fixe est écrit dans ton devis, avant que tu signes.</p>
+      <p>Une application se situe autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt 30 000 à 60 000 €. Ton prix fixe est écrit dans ton devis, avant que tu signes.</p>
       <p>Ce qui fait monter le prix : les paiements, un espace d'administration, davantage d'écrans et de fonctions, et surtout deux profils distincts, par exemple tes clients et ton équipe. Une plateforme plus lourde, pour toute une organisation, se chiffre après le cadrage.</p>
       <div class="chiffre">
         <span class="chiffre-valeur">1 à 2 mois</span>
@@ -883,7 +883,7 @@ export const BLOG_ARTICLES = [
     content: `
       <p>Il y a une phrase qu'on répète partout sur les applications mobiles : une fois lancée, elle ne coûte presque rien à faire tourner. C'est vrai. Je l'ai écrite moi-même dans <a href="/blog/application-mobile-meilleur-investissement/">l'application mobile comme investissement</a>, et je la maintiens.</p>
       <p>Elle devient fausse le jour où tu mets de l'IA dedans.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Voici ce que change réellement l'IA dans un modèle économique, avec les chiffres.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Voici ce que change réellement l'IA dans un modèle économique, avec les chiffres.</p>
 
       <h2>Ce que l'IA change dans ton modèle économique</h2>
       <p>Une application classique a un coût de départ, puis des frais fixes : comptes développeur, hébergement, maintenance. Que tu aies cent ou dix mille utilisateurs, ces frais bougent à peine. C'est exactement ce qui rend le modèle intéressant : chaque nouvel abonné arrive presque entièrement en marge.</p>
@@ -1015,7 +1015,7 @@ export const BLOG_ARTICLES = [
     ],
     content: `
       <p>C'est le calcul que tout le monde fait dans sa tête avant de signer, souvent mal, et toujours trop vite. Il tient pourtant en une ligne, à condition de ne pas oublier ce que presque tous les calculs oublient.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Voici la formule que j'utilise avec mes clients avant d'écrire la moindre ligne de code.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Voici la formule que j'utilise avec mes clients avant d'écrire la moindre ligne de code.</p>
 
       <h2>La formule, en une ligne</h2>
       <p>Nombre de clients à acquérir = coût de l'application ÷ (revenu net par client et par mois × nombre de mois où il reste abonné).</p>
@@ -1376,7 +1376,7 @@ export const BLOG_ARTICLES = [
       <p>J'ai écrit un article entier là-dessus, parce que le sujet mérite mieux que trois lignes : <a href="/blog/creer-application-avec-ia/">créer une application avec l'IA</a>.</p>
 
       <h2>L'expert : ce que tu paies en plus du code</h2>
-      <p>C'est l'option la plus chère à l'entrée, et il faut être honnête sur ce qu'elle contient. Le code n'est pas la partie qui coûte.</p>
+      <p>C'est l'option la plus chère à l'entrée, et il faut être honnête sur ce qu'elle contient. Le code n'est pas la partie qui coûte : un développeur seul peut l'écrire, mais il construira ta liste, bonne ou mauvaise.</p>
       <p>Ce que tu achètes en plus :</p>
       <ul>
         <li>les décisions prises avant d'écrire la moindre ligne : ce qui sera payant, ce qui attend la version suivante</li>
@@ -1469,7 +1469,7 @@ export const BLOG_ARTICLES = [
     content: `
       <p>Tu as une audience. Une newsletter, une communauté Instagram, une chaîne YouTube, une liste de clients qui te font confiance. Et pourtant tes revenus dépendent encore de ce que tu vends à la main, un lancement après l'autre.</p>
       <p>C'est le décalage le plus fréquent chez les créateurs et les entrepreneurs avec qui je travaille : beaucoup d'attention, peu de récurrence.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>le million de téléchargements</strong>. Voici comment une audience devient un revenu qui revient chaque mois.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>1&nbsp;million de téléchargements</strong>. Voici comment une audience devient un revenu qui revient chaque mois.</p>
 
       <h2>Une audience ne se transforme pas toute seule en revenus</h2>
       <p>Une audience, c'est de l'attention empruntée. Elle vit sur une plateforme que tu ne contrôles pas, dans un flux où ton contenu disparaît en quelques heures.</p>
@@ -1559,7 +1559,7 @@ export const BLOG_ARTICLES = [
     content: `
       <p>Tu as des clients, une audience ou une offre qui tourne. Coaching, formation, accompagnement, studio, consulting. Et cette question revient : est-ce qu'une application mobile a du sens pour toi, ou est-ce que c'est un gadget coûteux.</p>
       <p>La réponse courte : ça dépend de ce que tu vends aujourd'hui et de la façon dont tes clients l'utilisent. Voici comment trancher, sans y passer six mois.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>le million de téléchargements</strong>. Je travaille surtout avec des professionnels qui ont déjà leur activité et leurs clients, pas avec des projets qui partent de rien.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>1&nbsp;million de téléchargements</strong>. Je travaille surtout avec des professionnels qui ont déjà leur activité et leurs clients, pas avec des projets qui partent de rien.</p>
 
       <h2>Le vrai déclencheur n'est pas technologique</h2>
       <p>La bonne raison de faire une application n'est jamais « il me faut une application ». C'est un problème concret dans ton activité :</p>
@@ -1657,7 +1657,7 @@ export const BLOG_ARTICLES = [
     content: `
       <p>L'IA sait générer une application en quelques heures. Tu décris ce que tu veux, le code sort, l'écran s'affiche. C'est réel, et c'est impressionnant.</p>
       <p>Le problème arrive après : cette application ne te rapportera probablement rien. Et la raison n'a rien à voir avec la qualité du code.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>le million de téléchargements</strong>. J'utilise l'IA tous les jours dans mon travail. Ce n'est donc pas un article contre l'IA, c'est un article contre l'idée qu'elle remplace la conception.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai publié plus de 20 applications, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>1&nbsp;million de téléchargements</strong>. J'utilise l'IA tous les jours dans mon travail. Ce n'est donc pas un article contre l'IA, c'est un article contre l'idée qu'elle remplace la conception.</p>
 
       <h2>Ce que l'IA fait vraiment bien</h2>
       <p>Autant être honnête, elle est excellente sur une chose : aller vite jusqu'à quelque chose qui s'affiche.</p>
@@ -2212,8 +2212,8 @@ export const BLOG_ARTICLES = [
       <p>Je m'appelle Noé Calmes, je conçois et développe des applications mobiles iOS et Android, et je suis basé près de Toulouse. Mon métier ne se limite pas à écrire du code propre : je conçois ton application pour qu'elle <strong>génère des revenus</strong>, de la première idée jusqu'au lancement sur l'App Store et Google Play.</p>
 
       <h2>Pas juste un développeur, un concepteur d'applications qui rapportent</h2>
-      <p>La plupart des applications ne rapportent jamais un euro. La différence ne vient pas de l'idée, mais de la <strong>conception</strong> : comment l'application transforme ses utilisateurs en clients, quel modèle économique tient la route (abonnement, essai gratuit, fidélisation), et comment garder les gens sur la durée. C'est ce que je pense <strong>avant</strong> la première ligne de code.</p>
-      <p>Cette approche, je ne la sors pas d'un livre. J'ai publié plus de 20 applications, et j'ai développé la première version d'une application qui a dépassé 300 000 utilisateurs et qui dépasse aujourd'hui <strong>le million de téléchargements</strong>. Quand on travaille ensemble, tu profites de cette expérience concrète.</p>
+      <p>La plupart des applications ne rapportent jamais un euro. La différence ne vient pas de l'idée, mais de la <strong>conception</strong> : comment l'application transforme ses utilisateurs en clients, quel modèle économique tient la route (abonnement, essai gratuit, fidélisation), et comment garder les gens sur la durée. C'est ce que je pense <strong>avant</strong> la première ligne de code : <a href="/#pourquoi-avec-moi">voici comment</a>.</p>
+      <p>Cette approche, je ne la sors pas d'un livre. J'ai publié plus de 20 applications, et j'ai développé la première version d'une application qui a dépassé 300 000 utilisateurs et qui dépasse aujourd'hui <strong>1&nbsp;million de téléchargements</strong>. Quand on travaille ensemble, tu profites de cette expérience concrète.</p>
 
       <h2>Créer, reprendre ou faire évoluer ton application</h2>
       <p>Que tu partes d'une simple idée ou d'un projet déjà avancé, je peux intervenir à trois niveaux : <strong>créer</strong> ton application de zéro avec une première version pensée pour le business, <strong>reprendre</strong> une application existante instable ou mal codée pour la remettre sur de bonnes bases, ou <strong>faire évoluer</strong> une application déjà en ligne avec de nouvelles fonctionnalités.</p>
@@ -2312,7 +2312,7 @@ export const BLOG_ARTICLES = [
     slug: 'combien-coute-application-mobile',
     title: "Prix d'une application mobile : ce qu'il faut vraiment prévoir",
     metaTitle: "Prix d'une application mobile en 2026 : autour de 10 000 €",
-    description: "Autour de 10 000 € avec un indépendant, 30 000 € en agence, et pourquoi tu lis « de 5 000 à 150 000 € » ailleurs : ce qui fait vraiment le prix.",
+    description: "Autour de 10 000 € avec un indépendant, 30 000 à 60 000 € en agence : ce que tu paies vraiment, et ce qui fait bouger le prix.",
     date: '2026-09-21',
     dateMaj: '2026-12-16',
     readTime: '11 min',
@@ -2320,11 +2320,11 @@ export const BLOG_ARTICLES = [
     categorie: "Budget",
     accroche: "Le vrai chiffre, et pourquoi deux devis pour la même app varient du simple au triple.",
     tldr: {
-      verdict: "Compte autour de 10 000 € pour une application conçue et publiée par un expert indépendant, et plutôt autour de 30 000 € en agence. Le prix ne dépend presque pas de la technologie : il dépend de ce que fait l'application, et pour combien de types d'utilisateurs. C'est pour ça que deux devis sur un besoin flou peuvent aller du simple au triple. Ton prix fixe est écrit dans ton devis, avant que tu signes.",
+      verdict: "Compte autour de 10 000 € pour une application conçue et publiée par un expert indépendant, et 30 000 à 60 000 € en agence. Le prix ne dépend presque pas de la technologie : il dépend de ce que fait l'application, et pour combien de types d'utilisateurs. C'est pour ça que deux devis sur un besoin flou peuvent aller du simple au triple. Ton prix fixe est écrit dans ton devis, avant que tu signes.",
       points: [
         { label: "Le sujet", valeur: "Le prix réel d'une application, et ce qui le fait bouger" },
         { label: "Pour qui", valeur: "Tu construis un budget ou tu compares des devis très écartés" },
-        { label: "Le repère", valeur: "Autour de 10 000 € avec un indépendant, autour de 30 000 € en agence" },
+        { label: "Le repère", valeur: "Autour de 10 000 € avec un indépendant, 30 000 à 60 000 € en agence" },
         { label: "À retenir", valeur: "Un devis précis sur un besoin flou n'existe pas" },
       ],
     },
@@ -2339,7 +2339,7 @@ export const BLOG_ARTICLES = [
       "Ton budget n'est pas encore prêt",
     ],
     faq: [
-      { q: "Pourquoi les agences annoncent-elles « de 5 000 à 150 000 € » ?", a: "Parce que leur fourchette couvre tout ce qu'elles vendent, d'une première version très simple à l'application d'une grande entreprise. Pour un professionnel qui veut une application pour ses clients, le repère utile est un seul nombre : autour de 10 000 € avec un indépendant, autour de 30 000 € en agence, et ce qui fait la différence, c'est le périmètre, pas la technologie." },
+      { q: "Pourquoi une agence demande-t-elle 30 000 à 60 000 € ?", a: "Parce que tu ne paies pas que ton application. Tu paies les salaires de toute une équipe, le loyer des bureaux et, souvent, une grosse marge. Avec un indépendant, tu paies la personne qui conçoit et développe ton application : autour de 10 000 €. Une agence a du sens pour un projet qui occupe vraiment toute une équipe. Pour la première application d'un professionnel, c'est rarement le cas." },
       { q: "Pourquoi les devis varient autant d'un prestataire à l'autre ?", a: "Parce qu'ils ne décrivent pas la même chose. Un devis à 3 000 € et un devis à 15 000 € couvrent rarement le même périmètre, le même niveau de finition, les mêmes tests et le même suivi après la mise en ligne. Avant de comparer deux prix, mets les deux périmètres côte à côte, ligne par ligne. Dans la majorité des cas l'écart s'explique entièrement, et le moins cher se révèle être le plus incomplet." },
       { q: "Développer iOS et Android coûte-t-il deux fois plus cher ?", a: "Non, pas avec une technologie multiplateforme comme Flutter : le code est écrit une fois et compilé pour les deux systèmes. Ce qui s'ajoute est réel mais limité, quelques jours de tests sur les deux familles d'appareils et deux publications à préparer au lieu d'une. Compte une marge de l'ordre de 10 à 15 %, pas un doublement. Deux développements natifs séparés, eux, coûtent effectivement près du double." },
       { q: "Quels sont les coûts après la mise en ligne ?", a: "Le compte développeur Apple à 99 $ par an, le compte Google Play à 25 $ une seule fois, l'hébergement selon l'usage réel, et la maintenance liée aux mises à jour d'iOS et d'Android. Ces frais sont faibles rapportés au revenu potentiel, mais ils ne sont pas nuls : une application laissée sans mise à jour finit par être retirée des stores. Une exception importante, si ton application appelle un modèle d'IA, le coût devient variable et suit l'usage." },
@@ -2350,7 +2350,7 @@ export const BLOG_ARTICLES = [
     ],
     content: `
       <p>C'est la première question de tous les projets, et c'est une bonne question. Voici le vrai chiffre, ce qu'il couvre, et surtout ce qui explique qu'un même projet reçoive un devis à 4 000 € et un autre à 18 000 €.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai plus de 20 applications à mon actif, plus de 1,3 million de téléchargements cumulés, et j'ai conçu la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Les chiffres qui suivent sont ceux que je pratique et que je vois pratiquer, mis à jour en novembre 2026.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois. J'ai plus de 20 applications à mon actif, plus de 1,3 million de téléchargements cumulés, et j'ai conçu la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Les chiffres qui suivent sont ceux que je pratique et que je vois pratiquer, mis à jour en novembre 2026.</p>
 
       <h2>La réponse courte, en un tableau</h2>
       <p>Le prix ne dépend presque pas de la technologie. Il dépend du périmètre, c'est-à-dire de ce que l'application fait et pour combien de types d'utilisateurs différents.</p>
@@ -2361,7 +2361,7 @@ export const BLOG_ARTICLES = [
           </thead>
           <tbody>
             <tr><td>Un expert indépendant, comme moi</td><td><strong>autour de 10 000 €</strong></td><td>1 à 2 mois</td></tr>
-            <tr><td>Une agence ou une ESN</td><td>autour de 30 000 €</td><td>six à douze mois</td></tr>
+            <tr><td>Une agence ou une ESN</td><td>30 000 à 60 000 €</td><td>six à douze mois</td></tr>
             <tr><td>La reprise d'une application existante</td><td>très variable, selon l'état du code</td><td>selon ce que l'audit trouve</td></tr>
           </tbody>
         </table>
@@ -2369,8 +2369,15 @@ export const BLOG_ARTICLES = [
       <p>Ton prix fixe est écrit dans ton devis, avant que tu signes, et ton délai à côté : environ 1 mois pour une application web, 2 mois pour une application mobile. Le développement ne prend pas de retard : ce qui peut allonger, c'est ta société et la validation de tes comptes par Apple et Google.</p>
       <p>Si tu ne retiens qu'un chiffre, retiens le premier. C'est celui qui correspond à la très grande majorité des projets qui viennent me voir.</p>
 
-      <h2>Pourquoi tu lis « de 5 000 à 150 000 € » partout ailleurs</h2>
-      <p>Tape « prix application mobile » dans Google : la première page est tenue par des agences, et presque toutes affichent une fourchette dans leur titre. Voici ce que le marché annonce, pour que tu saches le lire.</p>
+      <h2>Pourquoi une agence te demande 30&nbsp;000 à 60&nbsp;000&nbsp;€</h2>
+      <p>Parce que tu ne paies pas que ton application. Dans un devis d'agence, tu paies aussi :</p>
+      <ul>
+        <li><strong>Les salaires.</strong> Un commercial, un chef de projet, un designer, plusieurs développeurs : ils sont tous dans ton prix, même ceux que tu ne verras jamais.</li>
+        <li><strong>Le local.</strong> Le loyer des bureaux se paie avec les devis des clients.</li>
+        <li><strong>La marge.</strong> Elle s'ajoute par-dessus tout le reste, et elle est souvent grosse.</li>
+      </ul>
+      <p>Avec moi, il n'y a rien de tout ça : tu paies la personne qui conçoit et développe ton application, et c'est à elle que tu parles. C'est pour ça que le même projet se fait autour de 10 000 €.</p>
+      <p>Et si tu tapes « prix application mobile » dans Google, tu vas tomber sur des fourchettes très larges. Voici ce que le marché annonce, pour que tu saches le lire.</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -2443,8 +2450,9 @@ export const BLOG_ARTICLES = [
       </div>
 
       <h2>Expert indépendant, agence, offshore</h2>
-      <p>Les trois existent, les trois ont leur logique, et l'écart de prix a des causes identifiables.</p>
-      <p>Un <strong>expert indépendant</strong> coûte en général bien moins cher qu'une agence : autour de 10 000 € pour une application, quand le budget habituel en agence tourne autour de 30 000 €. Pas de marge d'agence, pas de chef de projet intermédiaire, pas de transmission d'information entre trois personnes. Tu parles directement à celui qui construit.</p>
+      <p>Ils existent tous, chacun a sa logique, et l'écart de prix a des causes identifiables.</p>
+      <p>Un <strong>expert indépendant</strong> coûte en général bien moins cher qu'une agence : autour de 10 000 € pour une application, quand une agence demande 30 000 à 60 000 €. Tu parles directement à celui qui construit.</p>
+      <p>Un <strong>développeur qui exécute</strong> peut être encore moins cher. Son devis couvre le code, pas ce qui fait payer et revenir tes utilisateurs : c'est <a href="/#pourquoi-avec-moi">ce qui change avec moi</a>.</p>
       <p>Une <strong>agence</strong> apporte une capacité que l'indépendant n'a pas : plusieurs personnes en parallèle, une continuité si quelqu'un part, des process. Ça se paie, et pour un projet à plusieurs équipes c'est justifié.</p>
       <p>L'<strong>offshore</strong> affiche des prix imbattables. Ce qu'il faut savoir avant de trancher : le décalage horaire sur les allers-retours, la barrière de langue sur un besoin qui se précise en discutant, et surtout la question de savoir qui reprendra le code dans un an. Le coût réel d'une application se mesure sur trois ans, pas sur le premier devis.</p>
 
@@ -2522,7 +2530,7 @@ export const BLOG_ARTICLES = [
       "Ton seul critère est le prix : ce n'est pas mon métier",
     ],
     faq: [
-      { q: "Quel prix pour faire développer une application ?", a: "Autour de 10 000 € avec un expert indépendant, selon la taille et la complexité de ton projet, et plutôt autour de 30 000 € en agence. Le prix dépend de ce que fait l'application et du nombre de types d'utilisateurs, presque pas de la technologie. Ton prix fixe est écrit dans ton devis, avant que tu signes." },
+      { q: "Quel prix pour faire développer une application ?", a: "Autour de 10 000 € avec un expert indépendant, selon la taille et la complexité de ton projet, et 30 000 à 60 000 € en agence. Le prix dépend de ce que fait l'application et du nombre de types d'utilisateurs, presque pas de la technologie. Ton prix fixe est écrit dans ton devis, avant que tu signes." },
       { q: "Je n'y connais rien en technique, je peux quand même créer une application ?", a: "Oui, et c'est le cas de presque tous les gens qui m'appellent. On n'attend pas de toi que tu saches comment une application se construit, on attend que tu connaisses ton idée, ton marché et ce que tu veux en tirer. Sur tout le projet, tu as quelques décisions à prendre, et je te dis lesquelles et quand. Le reste, tu n'as pas à t'en occuper." },
       { q: "Faut-il développer une version iPhone et une version Android ?", a: "Non. Une seule application couvre les deux, avec le même rendu sur chaque téléphone. C'est ce qui permet de ne pas payer deux fois le même travail. Et si ton projet relève d'une application web, la question ne se pose même pas : elle s'ouvre dans le navigateur de n'importe quel appareil." },
       { q: "Combien de temps prend la validation d'Apple et de Google pour une application mobile ?", a: "En général quelques jours. Un refus peut ajouter une à deux semaines, et c'est la principale source de retard imprévu sur un projet mobile. C'est pour ça que je prépare la publication et que je gère les échanges avec les stores, plutôt que de te laisser découvrir leurs règles au dernier moment." },
@@ -2553,7 +2561,7 @@ export const BLOG_ARTICLES = [
 
       <h2>Étape 3 : garder le strict nécessaire</h2>
       <p>Ta liste de fonctionnalités est trop longue. Celle de tout le monde l'est.</p>
-      <p>On ne construit pas tout d'un coup. On construit ce qui permet à l'application d'apporter sa valeur et d'encaisser, et rien d'autre. C'est ce qu'on appelle un MVP, un produit minimum viable : pas une version au rabais, la version qui teste ton idée sur de vrais utilisateurs avant que tu aies mis tout ton budget.</p>
+      <p>On ne construit pas tout d'un coup. On construit ce qui permet à l'application d'apporter sa valeur et d'encaisser, et rien d'autre. C'est ce qu'on appelle un MVP, un produit minimum viable : pas une version au rabais, la version qui met ton idée entre les mains de vrais utilisateurs avant que tu aies mis tout ton budget.</p>
       <p>Le reste attend, et ce sont tes premiers utilisateurs qui te diront quoi ajouter. Ils se trompent rarement, ta liste d'avant le lancement souvent. Le sujet est développé dans <a href="/blog/mvp-application-mobile/">le MVP d'application mobile</a>.</p>
 
       <h2>Étape 4 : écrire un cahier des charges court</h2>
@@ -2577,7 +2585,7 @@ export const BLOG_ARTICLES = [
       <p>Dans les deux cas, cette étape ne doit pas reposer sur toi. C'est la plus administrative du projet, et elle peut bloquer une mise en ligne si elle est mal préparée.</p>
 
       <h2>À qui faire développer ton application</h2>
-      <p>Trois possibilités : une agence, un développeur qui exécute ce que tu lui écris, ou un expert indépendant qui conçoit l'application avec toi et la construit. Le bon choix dépend de la taille de ton projet et de ce que tu veux déléguer. Les critères, les questions à poser et les signaux d'alerte sont dans <a href="/blog/choisir-expert-application-mobile/">comment choisir son expert</a>.</p>
+      <p>Trois possibilités : une agence, un développeur qui exécute ce que tu lui écris, ou un expert indépendant qui conçoit l'application avec toi et la construit. Si tu veux qu'elle rapporte, écarte le deuxième : il code ta liste, il ne te dit pas comment faire payer ni revenir tes utilisateurs. C'est <a href="/#pourquoi-avec-moi">toute la différence avec moi</a>. Les critères, les questions à poser et les signaux d'alerte sont dans <a href="/blog/choisir-expert-application-mobile/">comment choisir son expert</a>.</p>
       <p>Si tu as déjà reçu un devis, je le relis avec toi avant que tu signes : <a href="/second-avis-devis-application-mobile/">un second avis sur ton devis</a>, pendant un appel gratuit de 30 minutes.</p>
 
       <h2>Combien ça coûte, et combien de temps ça prend</h2>
@@ -2684,7 +2692,7 @@ export const BLOG_ARTICLES = [
       <p>Dans tous les cas, cette décision doit être prise après un audit sérieux, pas sur une impression ou une hypothèse.</p>
 
       <h2>Tu as une application mobile à reprendre ?</h2>
-      <p>Discutons-en. Écris-moi sur WhatsApp avec le lien de ton application et ce qui bloque. Je regarde, j'évalue les enjeux et je te dis franchement ce qui est récupérable. Comment ça se passe, l'audit, le prix et le délai : <a href="/refonte-application-mobile/">refonte ou reprise d'une application existante</a>.</p>
+      <p>Réserve un <a href="/rendez-vous/">appel gratuit de 30 minutes</a>, avec le lien de ton application et ce qui bloque. Je regarde, j'évalue les enjeux et je te dis franchement ce qui est récupérable. Comment ça se passe, l'audit, le prix et le délai : <a href="/refonte-application-mobile/">refonte ou reprise d'une application existante</a>.</p>
     `,
   },
   {
@@ -2780,7 +2788,7 @@ export const BLOG_ARTICLES = [
       </ul>
 
       <h2>Tu as une application mobile à faire évoluer, ou à refondre ?</h2>
-      <p>Écris-moi sur WhatsApp, on regarde ta situation concrète. Un appel de 30 minutes permet de dire si c'est une évolution ou une refonte, d'identifier les priorités et de voir comment avancer de façon structurée, gratuit, sans engagement. L'audit, le prix et le délai d'une refonte sont sur <a href="/refonte-application-mobile/">la page refonte ou reprise</a>.</p>
+      <p>Réserve un <a href="/rendez-vous/">appel gratuit de 30 minutes</a>, on regarde ta situation concrète : évolution ou refonte, les priorités, et par où commencer. L'audit, le prix et le délai d'une refonte sont sur <a href="/refonte-application-mobile/">la page refonte ou reprise</a>.</p>
     `,
   },
   {
@@ -2937,7 +2945,7 @@ export const BLOG_ARTICLES = [
       "Tu cherches une ressource au forfait journalier",
     ],
     faq: [
-      { q: "Agence ou indépendant ?", a: "Une agence apporte une équipe et une continuité si le projet est gros. Un indépendant apporte un interlocuteur unique, un coût plus bas et des décisions plus rapides. Pour une première application, l'indépendant spécialisé est presque toujours plus efficace : autour de 10 000 €, quand une agence tourne plutôt autour de 30 000 €." },
+      { q: "Agence ou indépendant ?", a: "Une agence apporte une équipe et une continuité si le projet est gros. Un indépendant apporte un interlocuteur unique, un coût plus bas et des décisions plus rapides. Pour une première application, l'indépendant spécialisé est presque toujours plus efficace : autour de 10 000 €, quand une agence demande 30 000 à 60 000 €." },
       { q: "Quelles questions poser en premier rendez-vous ?", a: "Trois suffisent à trier : qu'est-ce qui sera payant dans mon application et pourquoi, que se passe-t-il après la mise en ligne, et à qui je parle quand il y a un problème. Un prestataire qui esquive la première ne fera que du code." },
       { q: "Comment repérer un mauvais devis ?", a: "Un périmètre flou, une promesse de tout faire sans spécialisation affichée, aucune référence en production, une communication qui passe par des intermédiaires dès le départ, et un tarif anormalement bas." },
     ],
@@ -2951,13 +2959,13 @@ export const BLOG_ARTICLES = [
       <p>Une équipe pluridisciplinaire : chef de projet, designer, développeurs, parfois un consultant. Des processus structurés, une capacité à gérer des projets complexes et de grande envergure.</p>
       <p>Les limites : coût élevé (marges d'agence, équipes importantes), délais longs, communication souvent filtrée par un chef de projet. Pour une première application autour de 10 000 €, la plupart des agences ne sont pas le bon choix.</p>
 
-      <h3>Le freelance généraliste</h3>
-      <p>Un profil technique qui développe selon ton brief. Moins cher qu'une agence, disponible rapidement. Mais souvent sans vision produit, il exécute ce que tu lui demandes, sans forcément t'aider à faire les bons choix.</p>
-      <p>Le risque : tu te retrouves à prendre toutes les décisions techniques et produit sans en avoir forcément l'expertise.</p>
+      <h3>Le développeur qui exécute</h3>
+      <p>Moins cher qu'une agence, et disponible vite. Il code ce que tu lui demandes, et il peut très bien le coder. Mais ce n'est pas son métier de te dire ce qui doit être payant, à quel moment le proposer, ni comment faire revenir tes utilisateurs.</p>
+      <p>Le risque : tu reçois une application qui marche, et qui ne rapporte rien. Toutes les décisions qui font entrer l'argent sont restées sur tes épaules, et personne ne t'a prévenu.</p>
 
       <h3>L'expert indépendant spécialisé</h3>
-      <p>Un profil qui combine expertise technique et compréhension produit. Il connaît son domaine en profondeur, il t'aide à cadrer autant qu'à construire. Il est joignable directement, pas de chef de projet intermédiaire.</p>
-      <p>C'est le profil le plus pertinent pour la majorité des projets d'application mobile : plus accessible qu'une agence, plus structuré qu'un généraliste.</p>
+      <p>Il construit ton application, et il la pense avec toi avant : mobile, web ou les deux, ce qui sera payant, et ce qui fera revenir tes utilisateurs. Tu lui parles directement, sans chef de projet au milieu.</p>
+      <p>C'est ma façon de travailler, et les quatre moments où tout se joue sont montrés ici : <a href="/#pourquoi-avec-moi">pourquoi avec moi</a>.</p>
 
       <h3>Les trois profils en un tableau</h3>
       <div class="table-scroll">
@@ -2966,8 +2974,8 @@ export const BLOG_ARTICLES = [
             <tr><th>Profil</th><th>Budget pour une application complète</th><th>Ce qui est inclus</th><th>Pour qui</th></tr>
           </thead>
           <tbody>
-            <tr><td>Agence digitale</td><td>Autour de 30 000 €, six à douze mois</td><td>Une équipe, un chef de projet, des processus</td><td>Un projet à plusieurs équipes ou un grand compte</td></tr>
-            <tr><td>Freelance généraliste</td><td>Variable, souvent facturé au temps passé</td><td>Le développement de ce que tu as spécifié</td><td>Un projet déjà cadré, avec quelqu'un qui pilote</td></tr>
+            <tr><td>Agence digitale</td><td>30 000 à 60 000 €, six à douze mois</td><td>Une équipe, un chef de projet, des processus</td><td>Un projet à plusieurs équipes ou un grand compte</td></tr>
+            <tr><td>Développeur qui exécute</td><td>Variable, souvent facturé au temps passé</td><td>Le développement de ce que tu as spécifié</td><td>Un projet déjà cadré, avec quelqu'un qui pilote</td></tr>
             <tr><td>Expert indépendant spécialisé</td><td>Autour de 10 000 €, 1 à 2 mois</td><td>Le cadrage, le design, le développement, la mise en ligne</td><td>Un professionnel qui a déjà son activité et ses clients, sans équipe technique</td></tr>
           </tbody>
         </table>
@@ -3012,7 +3020,7 @@ export const BLOG_ARTICLES = [
       <p>Si tu as déjà reçu un devis et que tu hésites, je te donne <a href="/second-avis-devis-application-mobile/">un second avis gratuit sur ce devis</a> avant que tu signes.</p>
 
       <h2>Tu cherches un expert en application mobile ?</h2>
-      <p>Je travaille sur des projets de création, de reprise et d'évolution d'applications mobiles, avec une approche qui combine vision produit et exécution technique. Écris-moi sur WhatsApp, c'est moi qui réponds, et on voit en deux messages si ton projet tient la route.</p>
+      <p>Je travaille sur des projets de création, de reprise et d'évolution d'applications mobiles, avec une approche qui combine vision produit et exécution technique. Réserve un <a href="/rendez-vous/">appel gratuit de 30 minutes</a> : c'est moi qui réponds, et tu repars avec mes conseils et une fourchette de prix.</p>
     `,
   },
 ]
@@ -3147,22 +3155,27 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
       <nav className={`fixed inset-x-0 top-2.5 md:top-4.5 z-50 flex justify-center px-4 md:px-6 transition-transform duration-300 ease-out motion-reduce:transition-none ${barreCachee ? '-translate-y-[150%]' : 'translate-y-0'}`}>
         <div className="w-full max-w-300">
           <div className="backdrop-blur-md border border-[#70707029] shadow-[0_1px_3px_#00000017] rounded-[40px] bg-[#fffefceb]">
-            <div className="flex items-center justify-between h-16 md:h-20 px-5 md:px-7">
-              {/* Noé, 20/12/2026 : pas de « Noé Calmes » dans la barre d'un article (son nom est déjà sous le titre) ;
-                  le bouton dit « J'ai une idée d'application » sur ordinateur. La barre de /blog garde son nom. */}
+            <div className="flex items-center justify-center min-[480px]:justify-between h-20 px-5 md:px-7">
               <a
-                href={lienInterne('/blog')}
-                onClick={(e) => { e.preventDefault(); onBack() }}
-                className="inline-flex items-center gap-2 text-text font-semibold text-[0.95rem] md:text-base cursor-pointer hover:text-brand transition-colors"
+                href="/"
+                onClick={(e) => { e.preventDefault(); (onAccueil || onBack)() }}
+                className="flex items-center gap-3 text-left cursor-pointer min-w-0"
               >
-                <span aria-hidden="true">←</span> Blog
+                <img src={mePhoto} alt="Noé Calmes" width="44" height="44" className="h-11 w-11 rounded-full object-cover shrink-0" />
+                <span className="flex flex-col min-w-0">
+                  <span className="text-text font-bold text-lg md:text-1xl leading-tight tracking-tight truncate" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                    Noé Calmes
+                  </span>
+                  <span className="text-grey text-xs md:text-md leading-tight font-normal truncate">
+                    Expert en applications mobiles & web
+                  </span>
+                </span>
               </a>
               <button
                 onClick={onBookCall}
-                className="bg-[#131313] text-white text-[0.88rem] sm:text-md font-medium px-5 sm:px-8 py-2.5 sm:py-3 rounded-full hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
+                className="hidden sm:inline-block bg-[#131313] text-white text-md font-medium px-8 py-3 rounded-full hover:bg-black transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span className="sm:hidden">J'ai une idée</span>
-                <span className="hidden sm:inline">J'ai une idée d'application</span>
+                J'ai une idée d'application
               </button>
             </div>
           </div>
@@ -3184,10 +3197,9 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
         </h1>
 
         {article.accroche && (
-          <p className="text-[#4b5a70] text-[1.02rem] md:text-[1.13rem] leading-relaxed mb-6">{article.accroche}</p>
+          <p className="text-[#4b5a70] text-[1.02rem] md:text-[1.13rem] leading-relaxed mb-8">{article.accroche}</p>
         )}
 
-        <div><SignatureAuteur onNaviguer={onNaviguer} /></div>
         </header>
 
         <CouvertureArticle article={article} grande className="mb-9 lg:mb-12" />
@@ -3305,7 +3317,7 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
 
 const SLUG_PILIER = 'rentabiliser-application-mobile'
 
-function BlogList({ onBack, onArticle, onBookCall, onNaviguer }) {
+function BlogList({ onBack, onArticle, onBookCall }) {
   const [theme, setTheme] = useState('Tout')
   const barreCachee = useBarreCachee()
 
@@ -3376,16 +3388,13 @@ function BlogList({ onBack, onArticle, onBookCall, onNaviguer }) {
       <div className="max-w-300 mx-auto px-5 lg:px-8 pt-32 md:pt-36 pb-20">
         {/* En-tete, aligne a gauche et page plus large depuis le 20/12/2026 (Noe : « tres reduit », modele firstapp). */}
         <div className="max-w-190 mb-10 md:mb-12">
-          <span className="inline-block text-brand text-[0.72rem] font-bold tracking-widest uppercase mb-4">
-            {BLOG_ARTICLES.length} guides · sans blabla
-          </span>
           <h1 className="font-heading text-text text-[2.1rem] md:text-[3.1rem] font-extrabold tracking-tight leading-[1.08] mb-5">
             Faire une application <span className="text-brand">qui rapporte</span>
           </h1>
           <p className="text-grey text-[0.95rem] md:text-[1.05rem] leading-relaxed">
             Ce que j&apos;aurais voulu qu&apos;on me dise avant de lancer ma première application.
             Mobile ou web, budget réel, modèles de revenus, erreurs qui coûtent cher. Écrit par
-            quelqu&apos;un qui a conçu la première version d&apos;une application téléchargée <strong className="text-text font-semibold">plus d&apos;un million de fois</strong>.
+            quelqu&apos;un qui a conçu la première version d&apos;une application téléchargée <strong className="text-text font-semibold">plus de 1&nbsp;million de fois</strong>.
           </p>
         </div>
 
@@ -3468,17 +3477,10 @@ function BlogList({ onBack, onArticle, onBookCall, onNaviguer }) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <button
               onClick={onBookCall}
-              className="inline-flex justify-center items-center bg-brand text-surface font-semibold text-[0.92rem] px-7 py-3.5 rounded-full cursor-pointer hover:opacity-90 transition-opacity"
+              className="inline-flex justify-center items-center bg-[#0e1c3f] text-white font-semibold text-[0.92rem] px-7 py-3.5 rounded-full cursor-pointer hover:bg-[#16295a] transition-colors"
             >
               Réserver mon appel gratuit
             </button>
-            <a
-              href={lienInterne('/quiz')}
-              onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/quiz') } }}
-              className="inline-flex justify-center items-center bg-surface text-text border border-card-border font-semibold text-[0.92rem] px-7 py-3.5 rounded-full cursor-pointer hover:border-brand/40 transition-colors"
-            >
-              Voir les tests
-            </a>
           </div>
         </div>
       </div>

@@ -122,7 +122,8 @@ Barre finale comprise, sans renvoyer le sitemap, jamais une URL déjà indexée.
 
 - Tout en français, tutoiement, pas de tiret cadratin.
 - Jamais « site » pour une application web, jamais « SaaS » seul, jamais « le web coûte moins cher » (le périmètre fait le prix).
-- **Le prix, depuis le 27/11/2026 (offre du Drive)** : un seul chiffre, « autour de 10 000 € », agence « autour de 30 000 € ». Jamais « à partir de », jamais une fourchette, jamais un palier, jamais un prix par support. Délai « 1 à 2 mois », plus jamais « 45 jours ». La maquette se « voit avant de payer », elle n'est jamais « gratuite ». L'appel dure 30 minutes. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
+- **Le prix, depuis le 27/11/2026 (offre du Drive)** : un seul chiffre, « autour de 10 000 € », agence « 30 000 à 60 000 € » (Noé, 20/12/2026). Jamais « à partir de », jamais une fourchette, jamais un palier, jamais un prix par support. Délai « 1 à 2 mois », plus jamais « 45 jours ». La maquette se « voit avant de payer », elle n'est jamais « gratuite ». L'appel dure 30 minutes. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
+- **Le développeur qui exécute** (Noé, 20/12/2026) : il code ce qu'on lui demande, pas ce qui fait payer et revenir. Une phrase au plus par article, avec un lien vers `/#pourquoi-avec-moi` ; l'explication complète vit dans « Choisir son expert » et sur l'accueil.
 - Aucun chiffre qui n'est pas déjà sur le site ou dans `positionnement.md`.
 - Jamais le nom de l'application confidentielle (voir la mémoire du 09/11).
 - Ne pas renommer un slug indexé. Ne pas créer de page par ville.

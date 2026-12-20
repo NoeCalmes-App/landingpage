@@ -218,7 +218,7 @@ export function PageAPropos({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           <ul>
             <li><strong>Plus de 20 applications</strong> conçues et publiées, les miennes et celles de mes clients.</li>
             <li><strong>1,3 million de téléchargements</strong> cumulés.</li>
-            <li><strong>Plus d'un million de téléchargements</strong> pour une application dont j'ai conçu la première version.</li>
+            <li><strong>Plus de 1&nbsp;million de téléchargements</strong> pour une application dont j'ai conçu la première version.</li>
             <li>Des applications récentes en ligne : SmoothRide, une navigation GPS qui évite les dos-d'âne avec CarPlay et Android Auto, et Bailora, la gestion locative sur téléphone.</li>
           </ul>
           <p>Le détail de chaque projet est dans <a href="/projets/">mes réalisations</a>, et les chiffres, avec ce qu'ils mesurent vraiment, dans <a href="/blog/ce-que-j-ai-appris-20-applications/">ce que j'ai appris en publiant plus de 20 applications</a>.</p>
@@ -296,7 +296,7 @@ export function PageExpertise({ onAccueil, onBookCall, onAuditApp, onNaviguer })
 
         <Corps>
           <p>La plupart des applications ne rapportent rien. Ce n'est presque jamais un problème de code : elles sont bien développées, elles fonctionnent, elles sont en ligne. Elles n'ont simplement jamais été pensées pour encaisser quoi que ce soit.</p>
-          <p>Je m'appelle Noé Calmes, je suis expert en applications mobiles et web. J'ai publié plus de 20 applications sur l'App Store et Google Play, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>le million de téléchargements</strong>. Mon métier ne s'arrête pas au développement : je conçois ton application comme un actif, pas comme une livraison technique.</p>
+          <p>Je m'appelle Noé Calmes, je suis expert en applications mobiles et web. J'ai publié plus de 20 applications sur l'App Store et Google Play, et j'ai conçu la première version d'une application qui dépasse aujourd'hui <strong>1&nbsp;million de téléchargements</strong>. Mon métier ne s'arrête pas au développement : je conçois ton application comme un actif, pas comme une livraison technique.</p>
 
           <h2>Ce que je fais qu'un développeur ne fait pas</h2>
           <p>Un développeur exécute ce que tu lui demandes. C'est utile quand tu sais déjà exactement quoi demander. Le problème, c'est que la question qui décide des revenus se pose avant : qu'est-ce qui sera payant, pourquoi quelqu'un accepterait de payer, et à quel moment il comprend que ça vaut le coup.</p>
@@ -325,7 +325,7 @@ export function PageExpertise({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           </ul>
 
           <h2>Expert indépendant, agence ou intelligence artificielle</h2>
-          <p>Une agence te livre une application et passe au projet suivant. Tu parles à un chef de projet, rarement à la personne qui conçoit, et le budget tourne plutôt autour de 30 000 €. De mon côté il y a un seul interlocuteur, joignable directement 6j/7, et un prix fixe écrit avant de commencer, autour de 10 000 €.</p>
+          <p>Une agence te livre une application et passe au projet suivant. Tu parles à un chef de projet, rarement à la personne qui conçoit, et le budget tourne plutôt entre 30 000 et 60 000 €. De mon côté il y a un seul interlocuteur, joignable directement 6j/7, et un prix fixe écrit avant de commencer, autour de 10 000 €.</p>
           <p>Quant à l'intelligence artificielle, je l'utilise moi-même. Aujourd'hui, tout le monde peut écrire du code avec une IA. Ce qui fait qu'une application marche, ce n'est pas le code : c'est que ses utilisateurs restent, reviennent et paient chaque mois. L'IA ne décide pas ce qui est payant, ni où placer l'offre, ni à quel prix, ni pourquoi quelqu'un reviendrait demain. Elle te permet surtout d'arriver plus vite à une application qui ne rapporte rien. C'est développé dans <a href={lienInterne('/blog/creer-application-avec-ia')} onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/blog/creer-application-avec-ia') } }}>créer une application avec l'IA</a>.</p>
 
           <h2>Les trois situations dans lesquelles j'interviens</h2>
@@ -501,7 +501,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           <p>Sur mesure ne veut pas dire mobile à tout prix. Si ton produit se sert au bureau, sur un écran, avec plusieurs profils et une administration, c'est une application web qu'il te faut, et je te le dis avant le devis : son offre est sur {lien('/application-web-sur-mesure', 'la page application web sur mesure')}. Le support se décide sur l'usage, et {lien('/quiz/application-ou-site-web', 'le test application mobile ou web')} tranche en deux minutes.</p>
 
           <h2>Le prix d'une application mobile sur mesure</h2>
-          <p>Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €, parce qu'elle fait payer une équipe, un chef de projet et des processus. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, avant de signer.</p>
+          <p>Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt 30 000 à 60 000 €, parce qu'elle fait payer une équipe, un chef de projet et des processus. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, avant de signer.</p>
           <p>Le prix ne dépend presque pas de la technologie. Il dépend de ce que l'application fait : le nombre de types d'utilisateurs (tes clients seuls, ou tes clients et ton équipe), le paiement, une fonction en direct comme une messagerie, et une application web à côté pour tout gérer depuis l'ordinateur. Le détail de ce qui fait monter un devis est dans {lien('/blog/combien-coute-application-mobile', "l'article sur le prix d'une application mobile")}.</p>
           <p>Le prix est fixe : il est écrit dans le devis, et il ne bouge pas en cours de route. Un ajout passe par un nouveau devis, que tu acceptes ou non. Pas de compteur horaire. Les corrections sont incluses pendant 30 jours après la mise en ligne.</p>
           <p>Tu as déjà reçu un devis ailleurs ? Montre-le-moi pendant l'appel, je te donne {lien('/second-avis-devis-application-mobile', 'un second avis sur ton devis')}.</p>
@@ -538,7 +538,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
             <p>Pas pour toi si tu cherches le prix le plus bas, si tu veux juste un développeur qui exécute tes consignes, ou si ton budget n'est pas encore prêt. Pas pour un site vitrine, que je ne fais pas. Pas pour un projet sans réponse à la question « qui paie » : dans ce cas, on commence par y répondre, et {lien('/audit-app', 'le test de ton idée')} est fait pour ça.</p>
 
             <h2>Pourquoi un indépendant plutôt qu'une agence</h2>
-            <p>Tu parles directement à celui qui conçoit et qui construit, sans chef de projet entre nous. Pas de marge d'agence, pas de perte d'information. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Ma façon de travailler, étape par étape, est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
+            <p>Tu parles directement à celui qui conçoit et qui construit, sans chef de projet entre nous. Pas de marge d'agence, pas de perte d'information. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Ma façon de travailler, étape par étape, est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
           </Corps>
         </div>
 
@@ -626,7 +626,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
             <p>Si tu hésites entre le téléphone et l'ordinateur, {lien('/quiz/application-ou-site-web', 'le test application mobile ou web')} tranche en deux minutes, et je te donne mon avis avant le devis, gratuitement. Si ton produit est pour le grand public, sur téléphone, c'est {lien('/application-mobile-sur-mesure', "l'application mobile sur mesure")} qu'il te faut.</p>
 
             <h2>Le prix d'une application web sur mesure</h2>
-            <p>Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt autour de 30 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, avant de signer.</p>
+            <p>Autour de 10 000 €, selon la taille et la complexité de ton projet. En agence, c'est plutôt 30 000 à 60 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, avant de signer.</p>
             <p>Le prix ne dépend pas de la technologie. Il dépend de ce que l'application fait : le nombre de rôles, le paiement, l'espace d'administration, une connexion à un outil extérieur, et une application mobile à côté si tes clients en ont besoin sur leur téléphone.</p>
           </Corps>
         </div>
@@ -669,7 +669,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
             <p>Pas pour toi si tu cherches le prix le plus bas, ou si tu veux juste un développeur qui exécute tes consignes. Pas pour un site vitrine, que je ne fais pas. Pas pour un produit grand public qui vit sur le téléphone : dans ce cas, c'est une application mobile, et je te le dirai à l'appel.</p>
 
             <h2>Pourquoi un indépendant plutôt qu'une agence</h2>
-            <p>Tu parles directement à celui qui conçoit et qui construit, sans chef de projet entre nous. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Ma façon de travailler, étape par étape, est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
+            <p>Tu parles directement à celui qui conçoit et qui construit, sans chef de projet entre nous. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Ma façon de travailler, étape par étape, est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
           </Corps>
         </div>
 
@@ -792,7 +792,7 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
             <p>Pas pour une application sans accès au code ni aux comptes développeur : c'est le premier point à débloquer, et je t'aide à le faire avant tout le reste. Et si le code est irrécupérable, je te le dis clairement, avec les raisons, et on compare honnêtement une remise en état et une réécriture. Comment se passe une reprise, étape par étape : {lien('/blog/reprendre-application-mobile-existante', "reprendre une application mobile existante")}.</p>
 
             <h2>Pourquoi un indépendant plutôt qu'une agence</h2>
-            <p>Tu parles directement à celui qui lit le code et qui le reprend, sans chef de projet entre nous. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui le million de téléchargements. Ma façon de travailler est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
+            <p>Tu parles directement à celui qui lit le code et qui le reprend, sans chef de projet entre nous. Plus de 20 applications publiées, dont la première version d'une application qui dépasse aujourd'hui 1&nbsp;million de téléchargements. Ma façon de travailler est décrite dans {lien('/creation-application-mobile', 'ma méthode')}.</p>
           </Corps>
         </div>
 
@@ -907,7 +907,7 @@ export function PageSecondAvis({ onAccueil, onBookCall, onNaviguer }) {
           <p><strong>« Tu paies pour plus que ce dont tu as besoin. »</strong> Le devis couvre une application plus grosse que celle qui te permettrait de commencer. Je te dis ce que je garderais pour la première version, et ce que je demanderais pour la faire.</p>
 
           <h2>Pourquoi deux devis pour la même idée n'ont rien à voir</h2>
-          <p>Une application se situe autour de 10 000 € avec moi, et plutôt autour de 30 000 € en agence. L'écart a des raisons : une agence met plusieurs personnes sur ton projet, un chef de projet et des processus, et pour certains projets c'est justifié. Avec moi, tu parles directement à celui qui conçoit et qui construit, et je prends peu de projets à la fois.</p>
+          <p>Une application se situe autour de 10 000 € avec moi, et 30 000 à 60 000 € en agence. L'écart a des raisons : une agence met plusieurs personnes sur ton projet, un chef de projet et des processus, et pour certains projets c'est justifié. Avec moi, tu parles directement à celui qui conçoit et qui construit, et je prends peu de projets à la fois.</p>
           <p>Mais la première cause d'écart est ailleurs : deux devis chiffrent rarement le même travail. Sur une idée racontée en trois phrases, chacun remplit les trous à sa façon. Tout ce qui fait bouger un prix est détaillé dans {lien('/blog/combien-coute-application-mobile', "l'article sur le prix d'une application mobile")}.</p>
 
           <h2>Ce que tu me montres, et ce que tu gardes pour toi</h2>
