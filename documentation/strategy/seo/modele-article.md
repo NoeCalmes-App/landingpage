@@ -273,5 +273,6 @@ Elles complètent celles de `content-plan.md`, qui restent la référence.
 ## La couverture de l'article (depuis le 20/12/2026)
 
 Chaque article a une couverture dessinée en code. À la publication, ajouter une ligne dans `COUVERTURES`
-(`src/BlogVisuel.jsx`) : trois mots courts tirés de l'article (un chiffre, un mot-clé), une icône, une pastille de
-deux ou trois mots. Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.
+(`src/BlogVisuel.jsx`) : deux mots courts tirés de l'article, une couleur, une pastille de deux ou trois mots, et un
+objet fait de vraies choses : le logo de l'outil dont l'article parle, l'icône ou une capture d'une application de
+Noé, sinon une petite carte d'interface. Éviter les icônes génériques (Noé : « ça fait IA »). Sans ligne, l'article prend le dessin de son thème. Aucun chiffre qui n'est pas dans l'article.

@@ -561,7 +561,8 @@ function App() {
   )
   if (page === 'blog') return (
     <>
-    <Suspense fallback={null}>
+    {/* Hauteur réservée pendant le chargement : sans elle, le pied de page s'affichait seul un instant (Noé, 20/12/2026). */}
+    <Suspense fallback={<div className="min-h-screen bg-surface" />}>
     <BlogList
       onBack={goHome}
       onBookCall={goBookCall}
@@ -579,7 +580,7 @@ function App() {
   )
   if (page === 'blog-article' && currentSlug) return (
     <>
-    <Suspense fallback={null}>
+    <Suspense fallback={<div className="min-h-screen bg-surface" />}>
     <BlogArticleRoute
       slug={currentSlug}
       onBack={goBlog}

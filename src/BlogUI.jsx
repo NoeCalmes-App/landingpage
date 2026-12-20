@@ -26,7 +26,8 @@ import { Calendar, Clock, User, ListTree, ArrowUp, Check, X, HelpCircle, Sparkle
 import { SiOpenai, SiClaude, SiGooglegemini } from 'react-icons/si'
 import { lienInterne, urlPublique } from './seo.js'
 
-const mePhoto = '/assets/images/profile/me.webp'
+// La photo d'auteur du blog (choisie par Noé le 20/12/2026), la même que dans src/BlogVisuel.jsx.
+const mePhoto = '/assets/images/profile/noe-auteur.webp'
 
 export const LIENS_SOCIAUX = {
   linkedin: 'https://www.linkedin.com/in/noecalmes',
@@ -60,7 +61,9 @@ export function iconeTheme(categorie) {
 // il est, il peut remonter d'un cran, et Google recoit un chemin de navigation
 // coherent avec le BreadcrumbList declare dans le HTML.
 
-export function FilAriane({ titre, onAccueil, onBlog }) {
+// Depuis le 20/12/2026 : « Accueil / Blog », sans le titre de l'article à la suite (Noé : il se répète juste
+// au-dessus du vrai titre). Le fil complet reste dans les données lues par Google (BreadcrumbList).
+export function FilAriane({ onAccueil, onBlog }) {
   return (
     <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8rem] text-grey mb-5">
       <a href="/" onClick={(e) => { e.preventDefault(); onAccueil() }} className="text-brand font-medium hover:underline">
@@ -70,8 +73,6 @@ export function FilAriane({ titre, onAccueil, onBlog }) {
       <a href={lienInterne('/blog')} onClick={(e) => { e.preventDefault(); onBlog() }} className="text-brand font-medium hover:underline">
         Blog
       </a>
-      <span className="text-light-grey">/</span>
-      <span className="text-grey line-clamp-1">{titre}</span>
     </nav>
   )
 }
@@ -461,6 +462,13 @@ export function BlocAuteur({ onNaviguer }) {
             aujourd&apos;hui <strong className="text-text font-semibold">le million de téléchargements</strong>.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.84rem]">
+            <a
+              href={lienInterne('/mon-histoire')}
+              onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/mon-histoire') } }}
+              className="text-brand font-semibold hover:underline"
+            >
+              Mon histoire
+            </a>
             <a
               href={lienInterne('/projets')}
               onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/projets') } }}

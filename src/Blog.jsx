@@ -14,7 +14,7 @@ import {
   RetourEnHaut,
   BarreProgression,
 } from './BlogUI.jsx'
-import { CouvertureArticle, SignatureAuteur, AuteurCarte, SommaireLateral, CarteAppel, AppelFlottant, dateCourte } from './BlogVisuel.jsx'
+import { CouvertureArticle, MetaHaut, SignatureAuteur, AuteurCarte, SommaireLateral, CarteAppel, AppelFlottant, dateCourte } from './BlogVisuel.jsx'
 
 const mePhoto = '/assets/images/profile/me.webp'
 
@@ -3069,6 +3069,30 @@ export const ARTICLES_LIES = {
 
 // Articles lies d'un slug, resolus en objets complets et filtres des slugs
 // inconnus (un slug renomme ne doit pas casser le rendu).
+// LA CARTE D'UN ARTICLE (20/12/2026) : la couverture, puis le texte dessous, sans cadre autour, comme sur
+// firstapp.fr. La même carte sert sur l'accueil du blog et dans « À lire aussi ». Le lien reste un vrai <a href>.
+function carteArticle(article, auClic) {
+  return (
+    <li key={article.slug}>
+      <a href={lienInterne(`/blog/${article.slug}`)} onClick={auClic} className="group flex flex-col h-full">
+        <CouvertureArticle article={article} className="transition-transform duration-300 group-hover:-translate-y-1" />
+        <span className="mt-4 flex flex-wrap items-center gap-x-2 text-[0.68rem] font-semibold tracking-[0.12em] uppercase text-grey">
+          <span>{dateCourte(article.dateMaj || article.date)}</span>
+          <span aria-hidden="true">·</span>
+          <span>{article.readTime}</span>
+        </span>
+        <span className="mt-2 block font-heading text-text text-[1.1rem] md:text-[1.16rem] font-bold leading-snug group-hover:text-brand transition-colors">
+          {article.title}
+        </span>
+        <span className="mt-2 block text-grey text-[0.9rem] leading-relaxed">
+          {article.accroche || article.description}
+        </span>
+        <span className="mt-3.5"><AuteurCarte /></span>
+      </a>
+    </li>
+  )
+}
+
 export function articlesLies(slug) {
   return (ARTICLES_LIES[slug] || [])
     .map((s) => BLOG_ARTICLES.find((a) => a.slug === s))
@@ -3119,7 +3143,7 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
       <BarreProgression />
 
       <nav className="fixed inset-x-0 top-2.5 md:top-4.5 z-50 flex justify-center px-4 md:px-6">
-        <div className="w-full max-w-230">
+        <div className="w-full max-w-300">
           <div className="backdrop-blur-md border border-[#70707029] shadow-[0_1px_3px_#00000017] rounded-[40px] bg-[#fffefceb]">
             <div className="flex items-center justify-center min-[480px]:justify-between h-20 px-5 md:px-7">
               <a
@@ -3158,15 +3182,11 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
           signature avec la photo, une grande couverture, puis sur ordinateur deux colonnes : l'article à gauche, le
           sommaire et le bloc d'appel à droite, qui suivent la lecture. Sur téléphone, une seule colonne et le
           sommaire repliable d'avant. Composants : src/BlogVisuel.jsx. */}
-      <article className="max-w-160 lg:max-w-270 mx-auto px-5 pt-32 md:pt-36 pb-20">
-        <header className="lg:max-w-200">
-        <FilAriane titre={article.title} onAccueil={onAccueil || onBack} onBlog={onBack} />
+      <article className="max-w-160 lg:max-w-300 mx-auto px-5 lg:px-8 pt-32 md:pt-36 pb-20">
+        <header className="lg:max-w-215">
+        <FilAriane onAccueil={onAccueil || onBack} onBlog={onBack} />
 
-        {article.categorie && (
-          <span className="inline-block text-brand text-[0.72rem] font-bold tracking-widest uppercase mb-3">
-            {article.categorie}
-          </span>
-        )}
+        <MetaHaut categorie={article.categorie} date={article.date} dateMaj={article.dateMaj} readTime={article.readTime} />
 
         <h1 className="font-heading text-text text-[1.85rem] md:text-[2.4rem] lg:text-[2.8rem] font-extrabold tracking-tight leading-[1.13] mb-4">
           {article.title}
@@ -3176,12 +3196,12 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
           <p className="text-[#4b5a70] text-[1.02rem] md:text-[1.13rem] leading-relaxed mb-6">{article.accroche}</p>
         )}
 
-        <SignatureAuteur date={article.date} dateMaj={article.dateMaj} readTime={article.readTime} />
+        <div><SignatureAuteur onNaviguer={onNaviguer} /></div>
         </header>
 
         <CouvertureArticle article={article} grande className="mb-9 lg:mb-12" />
 
-        <div className="lg:grid lg:grid-cols-[minmax(0,42.5rem)_18.5rem] lg:justify-between lg:gap-12">
+        <div className="lg:grid lg:grid-cols-[minmax(0,45rem)_20rem] lg:justify-between lg:gap-16">
         <div className="min-w-0">
 
         <EnBref tldr={article.tldr} />
@@ -3273,32 +3293,8 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
             <h2 className="font-heading text-text text-xl md:text-2xl font-bold mb-6">
               À lire aussi
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {lies.map((lie) => (
-                <li key={lie.slug}>
-                  <a
-                    href={lienInterne(`/blog/${lie.slug}`)}
-                    onClick={(e) => { if (onArticle) { e.preventDefault(); onArticle(lie) } }}
-                    className="group flex flex-col h-full bg-surface border border-card-border rounded-[20px] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_14px_36px_rgba(3,52,117,0.08)]"
-                  >
-                    <CouvertureArticle article={lie} className="rounded-[14px]" />
-                    <span className="flex flex-col flex-1 px-2.5 pt-4 pb-2.5">
-                      {lie.categorie && (
-                        <span className="block text-brand text-[0.68rem] font-bold tracking-widest uppercase mb-2">
-                          {lie.categorie}
-                        </span>
-                      )}
-                      <span className="block font-heading text-text text-[1rem] font-bold leading-snug mb-2 group-hover:text-brand transition-colors">
-                        {lie.title}
-                      </span>
-                      <span className="block text-grey text-[0.85rem] leading-relaxed mb-4">
-                        {lie.accroche || lie.description}
-                      </span>
-                      <span className="mt-auto"><AuteurCarte readTime={lie.readTime} /></span>
-                    </span>
-                  </a>
-                </li>
-              ))}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+              {lies.map((lie) => carteArticle(lie, (e) => { if (onArticle) { e.preventDefault(); onArticle(lie) } }))}
             </ul>
           </nav>
         )}
@@ -3358,35 +3354,12 @@ function BlogList({ onBack, onArticle, onBookCall, onAuditApp, onNaviguer }) {
   // une carte elle produit un pavé que personne ne lit, et 17 pavés côte à
   // côte donnent une grille où rien ne ressort. L'accroche est écrite pour un
   // humain qui décide de cliquer.
-  const carte = (article) => (
-    <li key={article.slug}>
-      <a
-        href={lienInterne(`/blog/${article.slug}`)}
-        onClick={(e) => { e.preventDefault(); onArticle(article) }}
-        className="group flex flex-col h-full bg-surface border border-card-border rounded-[20px] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_14px_36px_rgba(3,52,117,0.08)]"
-      >
-        <CouvertureArticle article={article} className="rounded-[14px]" />
-        <span className="flex flex-col flex-1 px-2.5 pt-4 pb-2.5">
-          <span className="flex flex-wrap items-center gap-x-2 text-[0.68rem] font-bold tracking-widest uppercase mb-2">
-            <span className="text-brand">{article.categorie || 'Guide'}</span>
-            <span className="text-light-grey">· {dateCourte(article.dateMaj || article.date)}</span>
-          </span>
-          <span className="block font-heading text-text text-[1.02rem] md:text-[1.06rem] font-bold leading-snug mb-2 group-hover:text-brand transition-colors">
-            {article.title}
-          </span>
-          <span className="block text-grey text-[0.855rem] leading-relaxed mb-4">
-            {article.accroche || article.description}
-          </span>
-          <span className="mt-auto"><AuteurCarte readTime={article.readTime} /></span>
-        </span>
-      </a>
-    </li>
-  )
+  const carte = (article) => carteArticle(article, (e) => { e.preventDefault(); onArticle(article) })
 
   return (
     <div className="min-h-screen bg-surface">
       <nav className="fixed inset-x-0 top-2.5 md:top-4.5 z-50 flex justify-center px-4 md:px-6">
-        <div className="w-full max-w-230">
+        <div className="w-full max-w-300">
           <div className="backdrop-blur-md border border-[#70707029] shadow-[0_1px_3px_#00000017] rounded-[40px] bg-[#fffefceb]">
             <div className="flex items-center justify-center min-[480px]:justify-between h-20 px-5 md:px-7">
               <a
@@ -3415,13 +3388,13 @@ function BlogList({ onBack, onArticle, onBookCall, onAuditApp, onNaviguer }) {
         </div>
       </nav>
 
-      <div className="max-w-230 mx-auto px-5 pt-32 md:pt-36 pb-20">
-        {/* En-tete */}
-        <div className="text-center max-w-160 mx-auto mb-10">
+      <div className="max-w-300 mx-auto px-5 lg:px-8 pt-32 md:pt-36 pb-20">
+        {/* En-tete, aligne a gauche et page plus large depuis le 20/12/2026 (Noe : « tres reduit », modele firstapp). */}
+        <div className="max-w-190 mb-10 md:mb-12">
           <span className="inline-block text-brand text-[0.72rem] font-bold tracking-widest uppercase mb-4">
             {BLOG_ARTICLES.length} guides · sans blabla
           </span>
-          <h1 className="font-heading text-text text-[2rem] md:text-[2.7rem] font-extrabold tracking-tight leading-[1.12] mb-4">
+          <h1 className="font-heading text-text text-[2.1rem] md:text-[3.1rem] font-extrabold tracking-tight leading-[1.08] mb-5">
             Faire une application <span className="text-brand">qui rapporte</span>
           </h1>
           <p className="text-grey text-[0.95rem] md:text-[1.05rem] leading-relaxed">
@@ -3437,30 +3410,29 @@ function BlogList({ onBack, onArticle, onBookCall, onAuditApp, onNaviguer }) {
           <a
             href={lienInterne(`/blog/${pilier.slug}`)}
             onClick={(e) => { e.preventDefault(); onArticle(pilier) }}
-            className="group grid md:grid-cols-[1.12fr_1fr] gap-4 md:gap-9 items-center rounded-[24px] bg-card border border-card-border p-3.5 md:p-5 mb-10 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_44px_rgba(3,52,117,0.09)]"
+            className="group grid md:grid-cols-[1.45fr_1fr] gap-5 md:gap-12 items-center mb-12 md:mb-14"
           >
-            <CouvertureArticle article={pilier} className="rounded-[18px]" />
-            <span className="block px-2 pb-3 md:p-0 md:pr-5">
-              <span className="inline-block text-brand text-[0.68rem] font-bold tracking-widest uppercase mb-3">
-                À lire en premier
+            <CouvertureArticle article={pilier} className="md:rounded-[24px] transition-transform duration-300 group-hover:-translate-y-1" />
+            <span className="block">
+              <span className="flex flex-wrap items-center gap-x-2 text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-grey mb-3">
+                <span className="text-brand">À lire en premier</span>
+                <span aria-hidden="true">·</span>
+                <span>{pilier.readTime}</span>
               </span>
-              <span className="block font-heading text-text text-[1.4rem] md:text-[1.8rem] font-extrabold leading-[1.18] tracking-tight mb-3 group-hover:text-brand transition-colors">
+              <span className="block font-heading text-text text-[1.55rem] md:text-[2.15rem] font-extrabold leading-[1.14] tracking-tight mb-3 group-hover:text-brand transition-colors">
                 {pilier.title}
               </span>
-              <span className="block text-grey text-[0.95rem] md:text-[1.02rem] leading-relaxed mb-5">
+              <span className="block text-grey text-[0.98rem] md:text-[1.05rem] leading-relaxed mb-5">
                 {pilier.accroche || pilier.description}
               </span>
-              <span className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                <AuteurCarte readTime={pilier.readTime} />
-                <span className="text-brand font-semibold text-[0.9rem]">Lire le guide &rarr;</span>
-              </span>
+              <AuteurCarte />
             </span>
           </a>
         )}
 
         {/* Filtre par theme. Les valeurs viennent du champ `categorie` des
             articles : ajouter un article a un nouveau theme cree l'onglet. */}
-        <div className="flex flex-wrap gap-2 justify-center mb-8">
+        <div className="flex flex-wrap gap-2 mb-10 md:mb-12">
           {themes.map((t) => (
             <button
               key={t}
@@ -3478,9 +3450,26 @@ function BlogList({ onBack, onArticle, onBookCall, onAuditApp, onNaviguer }) {
           ))}
         </div>
 
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visibles.map(carte)}
-        </ul>
+        {/* « Tout » : une section par thème, tous les articles restent liés depuis cette page. Un thème choisi :
+            sa grille seule. */}
+        {theme === 'Tout' ? (
+          themes.slice(1).map((t) => {
+            const duTheme = autres.filter((a) => a.categorie === t)
+            if (!duTheme.length) return null
+            return (
+              <section key={t} className="mb-14 md:mb-16">
+                <h2 className="font-heading text-text text-[1.35rem] md:text-[1.65rem] font-bold tracking-tight mb-6">{t}</h2>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
+                  {duTheme.map(carte)}
+                </ul>
+              </section>
+            )
+          })
+        ) : (
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
+            {visibles.map(carte)}
+          </ul>
+        )}
 
         {/* Sortie vers l'audit : le blog est un canal d'acquisition, il doit
             mener quelque part. */}

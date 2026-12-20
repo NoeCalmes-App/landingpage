@@ -92,13 +92,24 @@ Trois regles en decoulent, toutes appliquees au build :
 Noé : « vraiment visuel c'est mieux », modèle firstapp.fr/blog, « écrit par Noé Calmes avec ma photo », un appel
 qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/BlogVisuel.jsx` et `src/blog-visuel.css`.
 
-- **Une couverture par article, dessinée en code** (`CouvertureArticle`) : trois mots fantômes, un objet de couleur
-  avec une icône, une pastille. Pas d'image à charger (2,8 Ko de styles pour tout le blog), mêmes couleurs que le
-  site, le même dessin sert sur les cartes et en tête d'article. Décorative (`aria-hidden`). **Pour un nouvel
-  article : ajouter une ligne à `COUVERTURES`** ; sans ligne, il prend le dessin de son thème. Les mots et chiffres
-  viennent de l'article, jamais inventés.
-- **L'article** : titre, accroche, « Écrit par Noé Calmes » avec sa photo et les dates (`SignatureAuteur`, qui
-  remplace `MetaArticle`), grande couverture, puis sur ordinateur (1024 px et plus) deux colonnes : l'article à
+- **Une couverture par article** (`CouvertureArticle`), refaite le soir même après le retour de Noé (« ça fait
+  généré, toutes la même couleur », puis « prends de vraies images ») : fond gris neutre, deux mots fantômes, et un
+  objet propre à l'article fait de vraies choses dès que possible : les vrais logos des outils cités (Claude,
+  App Store, Google Play…), les vraies icônes de ses applications, ou une vraie capture d'écran dans un téléphone
+  (`public/assets/images/blog/capture-*.webp`, 300 px de large). À défaut, une petite carte d'interface ou une
+  notification. Chaque article a sa couleur. Décorative (`aria-hidden`). **Pour un nouvel article : ajouter une ligne
+  à `COUVERTURES`** ; sans ligne, il prend le dessin de son thème. Jamais l'icône ni la capture de l'application
+  confidentielle ou de Calorie. Les chiffres viennent de l'article.
+- **La largeur** : le blog et ses articles vont jusqu'à 1 200 px sur ordinateur (920 avant, Noé : « très réduit »),
+  la barre du haut aussi sur ces pages. Cartes sans cadre, comme firstapp ; l'accueil du blog range les articles par
+  thème, tous restent liés depuis la page.
+- **En haut d'un article** : fil d'Ariane « Accueil / Blog » sans le titre répété ; au-dessus du titre, le thème, la
+  date (celle de mise à jour s'il y en a une) et le temps de lecture (`MetaHaut`) ; sous l'accroche, la photo et
+  « Noé Calmes · Applications mobiles et web » (`SignatureAuteur`), qui mène à `/mon-histoire`. Photo d'auteur du
+  blog : `public/assets/images/profile/noe-auteur.webp`, choisie par Noé.
+- **Le pied de page n'apparaît plus seul au chargement** : `App.jsx` réserve la hauteur de l'écran pendant que le
+  blog se charge.
+- **L'article** : titre, accroche, signature, grande couverture, puis sur ordinateur (1024 px et plus) deux colonnes : l'article à
   gauche, à droite le sommaire qui suit la lecture (`SommaireLateral`) et le bloc d'appel (`CarteAppel`), collés à
   l'écran. Sur téléphone : une colonne et le sommaire repliable. « À lire aussi » : trois cartes avec couverture.
 - **L'accueil du blog** : l'article mis en avant et les cartes ont leur couverture, la date et l'auteur avec sa photo.
