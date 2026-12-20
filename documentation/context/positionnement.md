@@ -2,6 +2,31 @@
 
 > **Mise à jour du 27/11/2026 : le site applique l'offre du Drive « Banger offre ».** Prix : un seul chiffre, « autour de 10 000 € » (agence : « autour de 30 000 € »), jamais « à partir de », jamais une fourchette ni un prix par support. Délai : « 1 à 2 mois » (environ 1 mois web, 2 mois mobile, 2 mois et demi les deux). Cible : le professionnel qui a déjà son activité et ses clients. Preuve : la messagerie au million de téléchargements, sans nom. Calorie retirée. L'appel dure 30 minutes. Les fourchettes, « 45 jours » et Calorie écrits plus bas sont l'ancien discours. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
 
+> **« Nouvelle offre » (document de Noé daté du 07/12/2026, remis le 20/12/2026 ; PDF sur son bureau).** C'est le
+> document de travail, il va plus loin que ce que le site affiche.
+> - **En une phrase** : « Je construis l'application des professionnels qui ont déjà des clients : mobile, web ou les
+>   deux, en ligne en 1 à 2 mois. »
+> - **La cible : le professionnel installé qui lance l'application de son métier.** Il a une activité (coach,
+>   restaurant, salon, formateur…), il a déjà des clients (ses futurs utilisateurs), il a le budget (6 000 € minimum),
+>   il veut lancer dans les trois mois. Pas la cible : pas de budget, pas prêt, ou veut coder lui-même avec une IA.
+>   Le 16/12, Noé a précisé à l'oral : aussi ceux qui ont une idée sans métier en rapport, s'ils ont le budget.
+> - **Pourquoi** : une application rapporte vite quand ses utilisateurs sont déjà là. « Je ne vends pas une idée à
+>   tester : je construis sur un marché qui existe déjà, ses propres clients. »
+> - **Exemples** : coach sportif (programmes et suivi des séances, abonnement) ; restaurant (commande à l'avance, carte
+>   de fidélité) ; salon et institut (réservation et rappels, cartes prépayées) ; formateur (cours et contenus
+>   réservés, mobile et web, abonnement). Le plus souvent mobile.
+> - **Elle peut rapporter deux fois** : avec ses clients, puis avec les autres professionnels de son métier à qui il
+>   la propose (le coach qui gère d'autres coachs, le gérant de plusieurs salles ou salons).
+> - **Le calcul de l'appel** : 200 clients, la moitié à 15 € par mois, 1 500 € par mois hors commission et taxes ; une
+>   application autour de 10 000 € remboursée en 7 mois environ. Un exemple, jamais une promesse.
+> - **Ce qu'il obtient** : prix fixe payé en trois fois (50 %, 25 %, 25 %), un point écrit chaque semaine, les premiers
+>   chiffres à 30 jours, des améliorations à 3 mois, l'application à lui une fois payée. Un seul nouveau projet par mois.
+> - **Les prix du document, par support** : web 6 000 à 12 000 € (1 mois), mobile 10 000 à 15 000 € (2 mois), les deux
+>   15 000 à 20 000 € (2 mois et demi). **Le site, lui, garde un seul chiffre, « autour de 10 000 € »** (règle du
+>   27/11, « Pour qui » de l'accueil du 17/12). Ne pas afficher ces fourchettes sur le site sans que Noé le demande.
+> - **Preuves** : plus de 20 applications ; la première version d'une application à plus d'un million de
+>   téléchargements, 30 000 € par mois ; des avis Trustpilot de fondateurs.
+
 > Funnel / canal de contact : **WhatsApp partout** (l'audit-app et tous les CTA mènent à WhatsApp ; Calendly retiré le 22/06/2026). Le positionnement ci-dessous ne change pas. Détail du funnel : `documentation/strategy/tunnel.md`.
 
 ---

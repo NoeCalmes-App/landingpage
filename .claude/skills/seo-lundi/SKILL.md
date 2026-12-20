@@ -112,6 +112,7 @@ Barre finale comprise, sans renvoyer le sitemap, jamais une URL déjà indexée.
 - Aucun chiffre qui n'est pas déjà sur le site ou dans `positionnement.md`.
 - Jamais le nom de l'application confidentielle (voir la mémoire du 09/11).
 - Ne pas renommer un slug indexé. Ne pas créer de page par ville.
+- **L'offre de référence** : encadré « Nouvelle offre » en tête de `documentation/context/positionnement.md` (document du 07/12/2026) : le professionnel installé qui a déjà des clients, quatre métiers d'exemple (coach sportif, restaurant, salon et institut, formateur), l'application qui « rapporte deux fois ». Les prix par support de ce document ne s'affichent pas sur le site.
 - **La cible se trie par le budget, pas par le métier** (Noé, 16/12/2026) : priorité aux requêtes de celui qui a un devis, une application à refaire, ou qui cherche « sur mesure ».
 - Le bouton d'appel mène au calendrier : il dit « Réserver mon appel gratuit », jamais « WhatsApp ».
 - Pas d'article « pour le volume » : chaque page vise quelqu'un qui peut acheter une application.
