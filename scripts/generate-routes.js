@@ -274,6 +274,18 @@ function texteDuComposant(source, nom) {
 
 // Les cinq etapes de /creation-application-mobile/ sont rendues par un .map(),
 // donc leur texte vit dans le tableau et non dans le JSX.
+// Lignes du devis de src/PagesSeo.jsx (LIGNES_DEVIS), pour /second-avis-devis-application-mobile : le tableau est
+// rendu par un .map(), que le lecteur de composant ne voit pas.
+function lireLignesDevis() {
+  const src = readFileSync(join(__dirname, '..', 'src', 'PagesSeo.jsx'), 'utf-8')
+  const bloc = src.match(/const LIGNES_DEVIS = \[([\s\S]*?)\n\]/)
+  if (!bloc) throw new Error('LIGNES_DEVIS introuvable dans src/PagesSeo.jsx')
+  const motif = /ligne: '((?:[^'\\]|\\.)*)', dit: '((?:[^'\\]|\\.)*)'/g
+  const lignes = [...bloc[1].matchAll(motif)].map((m) => ({ ligne: m[1].replace(/\\'/g, "'"), dit: m[2].replace(/\\'/g, "'") }))
+  if (!lignes.length) throw new Error('Aucune ligne lue dans LIGNES_DEVIS')
+  return lignes
+}
+
 function lireEtapes() {
   const src = readFileSync(join(__dirname, '..', 'src', 'PagesSeo.jsx'), 'utf-8')
   const bloc = src.match(/const ETAPES = \[([\s\S]*?)\n\]/)
@@ -374,7 +386,9 @@ const corpsSeoPages = {
   '/application-mobile-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageSurMesure'),
   '/application-web-sur-mesure': corpsDepuisComposant('PagesSeo.jsx', 'PageWebSurMesure'),
   '/refonte-application-mobile': corpsDepuisComposant('PagesSeo.jsx', 'PageRefonte'),
-  '/second-avis-devis-application-mobile': corpsDepuisComposant('PagesSeo.jsx', 'PageSecondAvis'),
+  '/second-avis-devis-application-mobile':
+    corpsDepuisComposant('PagesSeo.jsx', 'PageSecondAvis')
+    + `<ul>${lireLignesDevis().map((l) => `<li>${echapper(l.ligne)} : ${echapper(l.dit)}</li>`).join('')}</ul>`,
   '/faq':
     corpsDepuisComposant('PagesSeo.jsx', 'PageFaq')
     + lireFaq().map((f) => `<h2>${echapper(f.q)}</h2><p>${echapper(f.a)}</p>`).join(''),

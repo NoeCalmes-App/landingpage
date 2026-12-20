@@ -632,7 +632,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
         <Corps>
           <p>Le prix est fixe, écrit dans le devis, et il ne bouge pas en cours de route. Un ajout passe par un nouveau devis, que tu acceptes ou non. Les corrections sont incluses pendant 30 jours après la mise en ligne. Ce qui fait monter un devis est détaillé dans {lien('/blog/combien-coute-application-mobile', "l'article sur le prix d'une application")}.</p>
 
-          <h2>Le délai</h2>
+          <h2>Le délai de développement d'une application web</h2>
           <p>Environ 1 mois du cadrage à la mise en ligne, parce qu'il n'y a ni store ni validation à attendre. Avec une application mobile à côté, compte 2 mois et demi. Le développement ne prend pas de retard : ce qui peut allonger, c'est la création de ta société si elle n'existe pas encore. Ton délai est écrit dans ton devis, à côté du prix.</p>
 
           <h2>Comment obtenir un devis</h2>
@@ -831,6 +831,23 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
 // Regles : ne jamais denigrer une agence, ne pas demander qui a ecrit le devis,
 // pas de page par ville (Paris, Monaco, Luxembourg : une phrase suffit).
 
+// Les lignes d'un devis clair (20/12/2026) : les recherches « devis application mobile », « devis création
+// application mobile » et « exemple devis application mobile » montent (37, 10 et 2 affichages sur 28 jours), et
+// Google y montre des exemples de devis. Aucun montant par ligne : le prix de Noé reste un seul chiffre.
+const LIGNES_DEVIS = [
+  { ligne: 'Le cadrage et la maquette', dit: 'Les écrans de ton application, vus et validés avant le développement' },
+  { ligne: 'Le développement', dit: 'La liste des écrans et des fonctions, et pour qui : tes clients seuls, ou tes clients et ton équipe' },
+  { ligne: 'iPhone et Android', dit: 'Les deux, ou un seul, écrit en toutes lettres' },
+  { ligne: 'Les paiements', dit: 'Abonnement ou achat à l\'unité, et sur quel compte l\'argent arrive' },
+  { ligne: 'L\'espace pour gérer', dit: 'L\'endroit où tu vois tes inscrits et ce que tu encaisses' },
+  { ligne: 'Les tests', dit: 'Sur de vrais téléphones, avec une version que tu essaies toi-même' },
+  { ligne: 'La mise en ligne', dit: 'Les fiches App Store et Google Play, et qui s\'en occupe' },
+  { ligne: 'Après la mise en ligne', dit: 'La durée des corrections comprises, et comment se chiffre un ajout' },
+  { ligne: 'Le prix et les paiements', dit: 'Un prix fixe, et ce que tu reçois à chaque paiement' },
+  { ligne: 'La propriété', dit: 'Le code et les comptes à ton nom, une fois l\'application payée' },
+  { ligne: 'Ce qui reste à ta charge', dit: 'Les frais d\'Apple et de Google, l\'hébergement, les services que l\'application utilise' },
+]
+
 export function PageSecondAvis({ onAccueil, onBookCall, onNaviguer }) {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -860,14 +877,26 @@ export function PageSecondAvis({ onAccueil, onBookCall, onNaviguer }) {
           <p>Tu as une idée d'application, un budget, et un devis sur ton bureau. Parfois deux ou trois, qui vont du simple au triple pour la même chose. Avant de signer, montre-le-moi : pendant un appel gratuit de 30 minutes, je te dis ce que ce devis couvre, ce qui n'y est pas, et les questions à poser à celui qui l'a écrit.</p>
           <p>Je préfère te le dire tout de suite : je construis aussi des applications, donc je ne suis pas neutre. C'est pour ça que je te donne mon prix dans la même conversation, pour que tu puisses comparer les deux. Si ton devis est bon, je te dis de le signer.</p>
 
-          <h2>Ce que je regarde dans ton devis</h2>
+          <h2>Exemple : les lignes d'un devis d'application mobile clair</h2>
+          <p>Un devis d'application tient en une ou deux pages. Voici les lignes qu'on doit y trouver, et ce que chacune doit dire. S'il en manque une dans le tien, c'est la première question à poser.</p>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr><th>Ligne du devis</th><th>Ce qu'elle doit dire</th></tr>
+              </thead>
+              <tbody>
+                {LIGNES_DEVIS.map((l) => (
+                  <tr key={l.ligne}><td><strong>{l.ligne}</strong></td><td>{l.dit}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Ce que je regarde en premier dans ton devis</h2>
           <ul>
-            <li><strong>Ce qui sera fait, écrit noir sur blanc.</strong> Les écrans, les fonctions, les types d'utilisateurs. Si deux personnes peuvent lire la même ligne et imaginer deux applications différentes, la ligne ne protège personne.</li>
-            <li><strong>Ce qui n'est pas compris.</strong> Les tests sur de vrais téléphones, les fiches App Store et Google Play, la mise en ligne, l'espace pour gérer tes clients. Ce sont les postes qui manquent le plus souvent.</li>
+            <li><strong>Est-ce que chaque ligne se lit d'une seule façon.</strong> Si deux personnes peuvent lire la même ligne et imaginer deux applications différentes, la ligne ne protège personne.</li>
             <li><strong>Prix fixe ou temps passé.</strong> Au temps passé, le montant en bas de page est une estimation. Il faut savoir qui paie si ça dure plus longtemps.</li>
-            <li><strong>À qui appartient l'application.</strong> Le code, les comptes Apple et Google, l'hébergement. Tout doit être à ton nom une fois l'application payée.</li>
             <li><strong>Ce que tu as entre les mains à chaque paiement.</strong> Un bon échéancier te fait payer quand tu reçois quelque chose, pas seulement quand une date arrive.</li>
-            <li><strong>Ce qui se passe après la mise en ligne.</strong> Les corrections, combien de temps, et le prix d'une évolution.</li>
           </ul>
 
           <h2>Les trois réponses que je peux te donner</h2>

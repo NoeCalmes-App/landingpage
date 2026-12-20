@@ -84,6 +84,7 @@ Relever chaque mois le total du rapport « Liens » de Search Console
 | 09/11/2026 | 1 | 1 | smoothride.fr |
 | 07/12/2026 | **19** | 5 et plus | smoothride.fr 5, itsallwidgets.com 3, trustpilot.com 2, bailora-app.fr 1, flutterpro.dev 1 |
 | 16/12/2026 | **34** | 5 et plus | bailora-app.fr 11, trustpilot.com 7, smoothride.fr 6, itsallwidgets.com 4, clutchpilot.com 1 |
+| 20/12/2026 | 34 | inchangé | aucun nouveau site depuis le 16/12 |
 
 Les 19 viennent tous de sites que Noé contrôle ou de profils. La prochaine marche,
 ce sont les sites qui ne sont pas à lui : la chronique JDN (soumise le 09/11),

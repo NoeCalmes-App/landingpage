@@ -85,6 +85,36 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## Dimanche 20/12/2026 (le lundi 21 avancé) : les recherches « devis » montent
+
+Relevé Search Console, 28 jours au 18/12 : **9 clics, 1 370 impressions, CTR
+0,7 %, position 43** (8 clics, 1 040 impressions au 14/12). Liens externes : 34,
+inchangé.
+- **L'article prix : 644 impressions** (410 au 14/12, 112 au 05/12), position 65.
+  Il fait à lui seul près de la moitié des impressions du site.
+- **« devis application mobile » : 37 impressions** (9 avant), « devis création
+  application mobile » 10, « exemple devis application mobile » 2. La page second
+  avis, en ligne depuis quatre jours, est indexée : 26 impressions, position 44.
+  Google y montre des calculateurs et un « exemple de devis ».
+- **Les pages d'offre ont leurs premières impressions en première page** :
+  application web sur mesure 9 impressions en position 10, application mobile sur
+  mesure 6 en position 11,5. Refonte : 39 impressions, position 50 (57 avant).
+- **« délai développement application web »** : 13 impressions, position 12,8,
+  servie par l'article délai, qui n'avait pas de section web ni de lien vers la
+  page d'offre web.
+- L'article délai recule (97 impressions, position 17 ; 177 en position 12 avant
+  le changement de titre du 30/11 et la réécriture du 27/11) : mesure du CTR
+  prévue le 28/12, ne pas retoucher le titre avant.
+- Le guide « créer une application mobile » est à 1 impression. Les liens du
+  16/12 n'ont que quatre jours. À revoir le 04/01.
+
+Fait : sur la page second avis, « Exemple : les lignes d'un devis d'application
+mobile clair » (tableau de onze lignes, sans montant par ligne, aussi servi aux
+robots par `lireLignesDevis`) ; dans l'article délai, une section « Délai de
+développement d'une application web : environ 1 mois » avec un lien vers la page
+d'offre web, `dateMaj` ; sur la page web, le titre de section « Le délai de
+développement d'une application web ». **À mesurer le 18/01/2027.**
+
 ## 16/12/2026 : viser le budget, la page « second avis sur ton devis »
 
 Noé : la cible, ce sont les gens qui ont l'idée (dans leur métier ou non) **et

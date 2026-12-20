@@ -588,7 +588,9 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
    accueil (`src/Accueil.jsx`, offre du Drive, Cal.com) est cette page.
 
 6. ✅ `/second-avis-devis-application-mobile` (16/12/2026) : pour celui qui a déjà
-   un devis, donc un projet et un budget. **À mesurer le 18/01/2027.**
+   un devis, donc un projet et un budget. **À mesurer le 18/01/2027.** Le 20/12 :
+   26 impressions en quatre jours, position 44 ; ajout de l'exemple de devis ligne
+   par ligne, parce que Google montre des exemples sur « devis application mobile ».
 7. `idée` : un simulateur « ce que ton application peut te rapporter » (clients,
    prix par mois, mois pour se rembourser), le calcul de l'appel. À proposer à Noé
    après la mesure du point 6 ; vérifier d'abord la concurrence.

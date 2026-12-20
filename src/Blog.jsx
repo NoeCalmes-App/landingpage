@@ -717,7 +717,8 @@ export const BLOG_ARTICLES = [
     metaTitle: "Combien de temps pour créer une application mobile ? 2 mois",
     description: "Environ 2 mois sur mobile, 1 mois sur le web. Mais ce n'est pas le délai avant ton premier euro : ce qui allonge, et ce qui se prépare en parallèle.",
     date: '2026-09-21',
-    readTime: '8 min',
+    dateMaj: '2026-12-20',
+    readTime: '9 min',
     finalCta: 'audit',
     categorie: "Créer",
     accroche: "La vraie question n'est pas quand le code est fini, c'est quand tu encaisses.",
@@ -820,6 +821,15 @@ export const BLOG_ARTICLES = [
         <li><strong>Écrire ton périmètre en une page.</strong> Le problème résolu, pour qui, ce qui est payant. Pas un cahier des charges de trente pages, une page. C'est ce qui détermine si ton délai tient.</li>
         <li><strong>Décider de ton prix.</strong> Il conditionne la façon dont le paiement est construit, et il vaut mieux le trancher avant qu'après. Le calcul est dans <a href="/blog/combien-de-clients-pour-rentabiliser-application/">combien de clients pour rentabiliser ton application</a>.</li>
       </ul>
+
+      <h2>Délai de développement d'une application web : environ 1 mois</h2>
+      <p>Pour une application web, celle qu'on ouvre dans un navigateur, sur ordinateur comme sur téléphone, compte <strong>environ 1 mois</strong> du cadrage à la mise en ligne. Le développement avance au même rythme que sur mobile. Ce qui change, ce sont les attentes qui disparaissent.</p>
+      <ul>
+        <li><strong>Pas de comptes développeur à ouvrir.</strong> Sur mobile, il faut créer tes comptes chez Apple et Google et attendre leur validation. Sur le web, il n'y en a pas.</li>
+        <li><strong>Pas de validation avant la publication.</strong> Une application mobile est relue par chaque store avant d'être publiée. Une application web se met en ligne sur ton nom de domaine dès qu'elle est prête.</li>
+        <li><strong>Rien à installer pour tester.</strong> Tu essaies ton application avec un lien, sans version de test à installer sur ton téléphone.</li>
+      </ul>
+      <p>Les étapes restent les mêmes : le cadrage et ta maquette, le développement, tes tests, puis la mise en ligne. Ce qui peut encore allonger, c'est la création de ta société si elle n'existe pas, et le temps que tu mets à répondre. Avec une application mobile à côté, compte environ 2 mois et demi pour les deux. Ce que je construis est détaillé sur la page <a href="/application-web-sur-mesure/">application web sur mesure</a>.</p>
 
       <h2>Et une plateforme plus lourde ?</h2>
       <p>Elle se compte en mois, et c'est précisément pour ça qu'il ne faut pas commencer par là.</p>
