@@ -189,18 +189,17 @@
     }
     </script>
 
-    <!-- BreadcrumbList Structured Data -->
+    <!-- BreadcrumbList Structured Data. L'accueil n'a qu'un niveau : l'ancien fil
+         (Accueil > Expertise > Méthode > Avis > FAQ > Rendez-vous) faisait afficher
+         « noecalmes.fr › ... › Avis › FAQ › Rendez-vous » sous le résultat Google (20/12/2026).
+         Ce bloc sert aussi de point d'accroche : scripts/generate-routes.js le remplace
+         par le vrai fil de chaque page. Ne pas le supprimer. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noecalmes.fr/" },
-        { "@type": "ListItem", "position": 2, "name": "Expertise", "item": "https://noecalmes.fr/expertise" },
-        { "@type": "ListItem", "position": 3, "name": "Méthode", "item": "https://noecalmes.fr/creation-application-mobile" },
-        { "@type": "ListItem", "position": 4, "name": "Avis", "item": "https://noecalmes.fr/avis" },
-        { "@type": "ListItem", "position": 5, "name": "FAQ", "item": "https://noecalmes.fr/faq" },
-        { "@type": "ListItem", "position": 6, "name": "Rendez-vous", "item": "https://noecalmes.fr/rendez-vous" }
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://noecalmes.fr/" }
       ]
     }
     </script>
