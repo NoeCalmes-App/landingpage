@@ -402,7 +402,7 @@ export function PageMethode({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
         </h1>
 
         <Corps>
-          <p>Créer une application mobile n'est pas un problème technique. C'est une suite de décisions, prises dans un ordre précis, dont la plupart n'ont rien à voir avec le code. Voici comment je travaille, du premier message au suivi après la mise en ligne. Si tu cherches d'abord à comprendre les étapes elles-mêmes, avant de choisir avec qui les faire, lis <a href={lienInterne('/blog/creer-application-mobile-guide')} onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/blog/creer-application-mobile-guide') } }}>comment créer une application mobile : les étapes, dans le bon ordre</a>.</p>
+          <p>Créer une application mobile n'est pas un problème technique. C'est une suite de décisions, prises dans un ordre précis, dont la plupart n'ont rien à voir avec le code. Voici comment je travaille, du premier message au suivi après la mise en ligne. Si tu cherches d'abord à comprendre les étapes elles-mêmes, avant de choisir avec qui les faire, lis <a href={lienInterne('/blog/creer-application-mobile-guide')} onClick={(e) => { if (onNaviguer) { e.preventDefault(); onNaviguer('/blog/creer-application-mobile-guide') } }}>faire développer une application mobile : les étapes, dans le bon ordre</a>.</p>
         </Corps>
 
         <ol className="mt-10 flex flex-col gap-4 list-none p-0">

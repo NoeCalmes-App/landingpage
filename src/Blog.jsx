@@ -2224,7 +2224,7 @@ export const BLOG_ARTICLES = [
       <p>Pour être clair sur mon périmètre : je conçois et développe une application qui transforme tes utilisateurs en clients. Je ne fais pas la publicité qui amène les utilisateurs. Toi tu amènes les gens, moi je les transforme en clients.</p>
 
       <h2>Ma méthode, de l'idée au lancement</h2>
-      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de t'engager : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne. Les étapes elles-mêmes, dans l'ordre où je les mène, sont détaillées dans <a href="/blog/creer-application-mobile-guide/">comment créer une application mobile : les étapes</a>.</p>
+      <p>On commence par cadrer ton projet et ton modèle économique. Tu vois ton application avant de t'engager : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix fixe. Ensuite je développe, avec des points réguliers, et je publie sur l'App Store et Google Play. Compte 1 à 2 mois, du cadrage à la mise en ligne. Les étapes elles-mêmes, dans l'ordre où je les mène, sont détaillées dans <a href="/blog/creer-application-mobile-guide/">faire développer une application mobile : les étapes</a>.</p>
 
 
       <h2>Combien coûte une application à Toulouse</h2>
@@ -2494,18 +2494,19 @@ export const BLOG_ARTICLES = [
   },
   {
     slug: 'creer-application-mobile-guide',
-    title: "Comment créer une application mobile : les étapes, dans le bon ordre",
-    metaTitle: "Comment créer une application mobile : les étapes | Noé Calmes",
-    description: "Tu as une idée et aucune compétence technique ? Les étapes pour créer une application qui rapporte, dans l'ordre, avec le prix et le délai réels.",
+    title: "Faire développer une application mobile : les étapes, dans le bon ordre",
+    metaTitle: "Faire développer une application mobile : les étapes | Noé Calmes",
+    description: "Tu veux faire développer ton application sans rien connaître à la technique ? Les étapes dans l'ordre, à qui la confier, le prix et le délai réels.",
     date: '2026-11-02',
+    dateMaj: '2026-12-20',
     readTime: '9 min',
     finalCta: 'audit',
     categorie: "Créer",
     accroche: "Le déroulé réel, dans l'ordre où les décisions se prennent.",
     tldr: {
-      verdict: "Créer une application commence par deux décisions que personne ne te demande : qui va s'en servir et où, ce qui décide si elle vit sur un téléphone ou sur un ordinateur, et comment elle rapportera. Le développement vient après, et c'est la partie la plus courte : 1 à 2 mois du cadrage à la mise en ligne, et un prix autour de 10 000 €.",
+      verdict: "Faire développer une application commence par deux décisions que personne ne te demande : qui va s'en servir et où, ce qui décide si elle vit sur un téléphone ou sur un ordinateur, et comment elle rapportera. Le développement vient après, et c'est la partie la plus courte : 1 à 2 mois du cadrage à la mise en ligne, et un prix autour de 10 000 €.",
       points: [
-        { label: "Le sujet", valeur: "Les étapes pour créer une application, de l'idée à la mise en ligne" },
+        { label: "Le sujet", valeur: "Les étapes pour faire développer une application, de l'idée à la mise en ligne" },
         { label: "Pour qui", valeur: "Tu as une idée, pas de compétence technique, et tu veux savoir comment ça se passe" },
         { label: "Le repère", valeur: "1 à 2 mois, et autour de 10 000 €" },
         { label: "À retenir", valeur: "Les échecs se décident avant le code, pas pendant" },
@@ -2517,19 +2518,20 @@ export const BLOG_ARTICLES = [
       "Tu veux comprendre le déroulé avant de demander un devis",
     ],
     pasPourQui: [
-      "Tu veux apprendre à coder toi-même : ce guide parle de faire créer, pas de programmer",
+      "Tu veux la coder toi-même, seul ou avec une IA : ce guide parle de la faire développer, pas de programmer",
       "Tu as déjà un cahier des charges figé et tu cherches seulement quelqu'un pour l'exécuter",
       "Ton seul critère est le prix : ce n'est pas mon métier",
     ],
     faq: [
+      { q: "Quel prix pour faire développer une application ?", a: "Autour de 10 000 € avec un expert indépendant, selon la taille et la complexité de ton projet, et plutôt autour de 30 000 € en agence. Le prix dépend de ce que fait l'application et du nombre de types d'utilisateurs, presque pas de la technologie. Ton prix fixe est écrit dans ton devis, avant que tu signes." },
       { q: "Je n'y connais rien en technique, je peux quand même créer une application ?", a: "Oui, et c'est le cas de presque tous les gens qui m'appellent. On n'attend pas de toi que tu saches comment une application se construit, on attend que tu connaisses ton idée, ton marché et ce que tu veux en tirer. Sur tout le projet, tu as quelques décisions à prendre, et je te dis lesquelles et quand. Le reste, tu n'as pas à t'en occuper." },
       { q: "Faut-il développer une version iPhone et une version Android ?", a: "Non. Une seule application couvre les deux, avec le même rendu sur chaque téléphone. C'est ce qui permet de ne pas payer deux fois le même travail. Et si ton projet relève d'une application web, la question ne se pose même pas : elle s'ouvre dans le navigateur de n'importe quel appareil." },
       { q: "Combien de temps prend la validation d'Apple et de Google pour une application mobile ?", a: "En général quelques jours. Un refus peut ajouter une à deux semaines, et c'est la principale source de retard imprévu sur un projet mobile. C'est pour ça que je prépare la publication et que je gère les échanges avec les stores, plutôt que de te laisser découvrir leurs règles au dernier moment." },
       { q: "À qui appartient l'application une fois créée ?", a: "À toi. Le code, les comptes et les données doivent être à ton nom, et c'est une question à poser avant de signer avec qui que ce soit. Si un jour tu veux confier la suite à quelqu'un d'autre, tu dois pouvoir le faire sans rien racheter." },
     ],
     content: `
-      <p>Tu as une idée d'application. Tu ne sais pas coder, tu ne connais pas le métier, et tu ne sais pas par où commencer. C'est normal : presque tous les gens qui m'appellent sont exactement là.</p>
-      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois, et j'en ai publié plus de 20. Voici les étapes pour créer une application, dans l'ordre où les décisions se prennent vraiment. Tu verras que le développement arrive tard, et que c'est voulu.</p>
+      <p>Tu veux faire développer une application. Tu ne sais pas coder, tu ne connais pas ce métier, et tu ne sais pas par où commencer. C'est normal : presque tous les gens qui m'appellent sont exactement là.</p>
+      <p>Je m'appelle Noé Calmes, je conçois des applications mobiles et web pensées pour que leurs utilisateurs restent, reviennent et paient chaque mois, et j'en ai publié plus de 20. Voici les étapes pour faire développer ton application, dans l'ordre où les décisions se prennent vraiment, que tu la confies à moi ou à quelqu'un d'autre. Tu verras que le développement arrive tard, et que c'est voulu.</p>
 
       <h2>Étape 1 : décider qui va s'en servir, et où</h2>
       <p>C'est la question que personne ne te pose, et c'est elle qui décide de tout le reste, y compris du support.</p>
@@ -2574,6 +2576,10 @@ export const BLOG_ARTICLES = [
         <li><strong>Une application web</strong> se met en ligne sur ton nom de domaine, le jour où tu veux, sans personne à qui demander la permission.</li>
       </ul>
       <p>Dans les deux cas, cette étape ne doit pas reposer sur toi. C'est la plus administrative du projet, et elle peut bloquer une mise en ligne si elle est mal préparée.</p>
+
+      <h2>À qui faire développer ton application</h2>
+      <p>Trois possibilités : une agence, un développeur qui exécute ce que tu lui écris, ou un expert indépendant qui conçoit l'application avec toi et la construit. Le bon choix dépend de la taille de ton projet et de ce que tu veux déléguer. Les critères, les questions à poser et les signaux d'alerte sont dans <a href="/blog/choisir-expert-application-mobile/">comment choisir son expert</a>.</p>
+      <p>Si tu as déjà reçu un devis, je le relis avec toi avant que tu signes : <a href="/second-avis-devis-application-mobile/">un second avis sur ton devis</a>, pendant un appel gratuit de 30 minutes.</p>
 
       <h2>Combien ça coûte, et combien de temps ça prend</h2>
       <p>Les deux questions qu'on me pose en premier. Une application se situe autour de 10 000 €, selon la taille et la complexité de ton projet, et ton prix fixe est écrit dans ton devis. Ce qui fait le prix, c'est le périmètre : les paiements, un espace d'administration, davantage d'écrans, et surtout deux profils distincts, par exemple tes clients et ton équipe.</p>

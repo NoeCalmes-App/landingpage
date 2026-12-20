@@ -664,7 +664,7 @@ function patchHtml(html, {
   // Liens internes en forme finale (barre comprise) : chaque lien sans barre
   // coûte une redirection 301 à chaque passage de robot, et un maillage qui
   // pointe partout sur des redirections brouille la version canonique.
-  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Comment créer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/audit-app')}">Tester ton idée</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
+  const siteNav = `<nav aria-label="Pages du site"><a href="https://noecalmes.fr/">Accueil</a> · <a href="${urlPublique('/expertise')}">Concevoir une application qui rapporte</a> · <a href="${urlPublique('/blog/creer-application-mobile-guide')}">Faire développer une application mobile</a> · <a href="${urlPublique('/creation-application-mobile')}">Ma méthode</a> · <a href="${urlPublique('/application-mobile-sur-mesure')}">Application mobile sur mesure</a> · <a href="${urlPublique('/application-web-sur-mesure')}">Application web sur mesure</a> · <a href="${urlPublique('/second-avis-devis-application-mobile')}">Second avis sur ton devis</a> · <a href="${urlPublique('/refonte-application-mobile')}">Refonte ou reprise</a> · <a href="${urlPublique('/blog')}">Blog</a> · <a href="${urlPublique('/audit-app')}">Tester ton idée</a> · <a href="${urlPublique('/faq')}">FAQ</a></nav>`
   // Maillage du cluster dans le HTML brut : Google explore d'abord le HTML
   // servi, avant tout rendu JavaScript. Les liens « A lire aussi » doivent donc
   // exister ici aussi, pas seulement dans le DOM rendu par React.
@@ -972,8 +972,8 @@ const blogRoutes = [
   },
   {
     path: '/blog/creer-application-mobile-guide',
-    heading: "Comment créer une application mobile : les étapes, dans le bon ordre",
-    content: "Les étapes pour créer une application quand on n'a aucune compétence technique, dans l'ordre où les décisions se prennent. Un : décider qui va s'en servir et où, ce qui tranche entre une application mobile (des gens en déplacement, du grand public) et une application web (des gens assis devant un écran, plusieurs profils), ou les deux. Deux : décider comment elle rapportera avant le code, où et quand l'utilisateur paie. Trois : garder le strict nécessaire, le MVP. Quatre : un cahier des charges court. Cinq : voir les écrans en maquette avant de développer. Six : développer en voyant l'avancement. Sept : mettre en ligne, sur l'App Store et Google Play pour une application mobile, sur son nom de domaine pour une application web. Budget : autour de 10 000 euros, selon la taille et la complexité de l'application ; 1 à 2 mois du cadrage à la mise en ligne.",
+    heading: "Faire développer une application mobile : les étapes, dans le bon ordre",
+    content: "Les étapes pour faire développer une application quand on n'a aucune compétence technique, dans l'ordre où les décisions se prennent. Un : décider qui va s'en servir et où, ce qui tranche entre une application mobile (des gens en déplacement, du grand public) et une application web (des gens assis devant un écran, plusieurs profils), ou les deux. Deux : décider comment elle rapportera avant le code, où et quand l'utilisateur paie. Trois : garder le strict nécessaire, le MVP. Quatre : un cahier des charges court. Cinq : voir les écrans en maquette avant de développer. Six : développer en voyant l'avancement. Sept : mettre en ligne, sur l'App Store et Google Play pour une application mobile, sur son nom de domaine pour une application web. Budget : autour de 10 000 euros, selon la taille et la complexité de l'application ; 1 à 2 mois du cadrage à la mise en ligne.",
   },
   {
     path: '/blog/reprendre-application-mobile-existante',
@@ -1444,7 +1444,7 @@ const libelles = {
   '/creation-application-mobile': 'Ma méthode',
   '/application-mobile-sur-mesure': 'Application mobile sur mesure',
   '/application-web-sur-mesure': 'Application web sur mesure',
-  '/blog/creer-application-mobile-guide': 'Comment créer une application mobile : les étapes',
+  '/blog/creer-application-mobile-guide': 'Faire développer une application mobile : les étapes',
   '/refonte-application-mobile': 'Refonte ou reprise d\'une application',
   '/second-avis-devis-application-mobile': 'Un second avis sur ton devis',
   '/projets': 'Réalisations et méthode',

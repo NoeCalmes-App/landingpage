@@ -601,6 +601,12 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
 
 ## Idées à ne PAS écrire
 
+> **20/12/2026 : pas de pages par métier pour le SEO** (coach, restaurant, salon,
+> formateur), malgré la « Nouvelle offre ». Vérifié : aucune suggestion Google ni
+> requête Search Console du côté du professionnel qui veut son application ; les
+> recherches par métier viennent de particuliers ou de gens qui cherchent un
+> logiciel tout fait. À rouvrir seulement si Search Console montre une requête.
+
 Elles reviennent régulièrement à l'esprit, et elles sont mauvaises.
 
 - **Tout ce qui contient** paywall, onboarding, churn, MRR, ARPU, rétention

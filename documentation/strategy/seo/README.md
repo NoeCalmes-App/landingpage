@@ -85,6 +85,33 @@ n'est plus le frein, l'autorité l'est (un seul lien externe). Donc :
   Les clients rapides viennent de la prospection, des pubs, des recommandations
   des clients livrés et des apporteurs d'affaires (voir `strategie-commerciale.md`).
 
+## 20/12/2026, après la « Nouvelle offre » : pas de pages par métier, le guide passe à « faire développer »
+
+Noé a remis son document « Nouvelle offre » (cible : le professionnel installé,
+coach, restaurant, salon, formateur). Vérification de la demande avant d'écrire :
+- **Aucune recherche mesurable par métier.** Suggestions Google vides pour « créer
+  une application pour coach / restaurant / salon / mes clients » ; « application
+  coach sportif » est tapé par des particuliers qui cherchent une application à
+  utiliser ; zéro requête coach, restaurant, salon ou formation sur les 226 requêtes
+  de Search Console en trois mois. **Donc pas de pages par métier pour le SEO** :
+  cet angle sert LinkedIn et les pubs (la page `/linkedin/application-coach-sportif`
+  existe pour ça).
+- **La demande qui existe, c'est le verbe d'achat** : Google suggère « faire
+  développer une application », « comment faire développer une application »,
+  « prix pour faire développer une application ». Sa première page y montre des
+  outils pour créer soi-même (GoodBarber, Canva, Base44) : presque personne ne
+  répond à celui qui veut payer quelqu'un.
+- **Le guide `creer-application-mobile-guide` est repositionné** : « Faire
+  développer une application mobile : les étapes, dans le bon ordre » (slug
+  inchangé, `dateMaj`). Il avait perdu « création application mobile » au profit de
+  l'accueil, et « comment créer » attire ceux qui veulent coder eux-mêmes, que
+  l'offre écarte. Ajouts : section « À qui faire développer ton application »
+  (liens vers `choisir-expert` et le second avis), FAQ sur le prix.
+- **Où est le volume** : prix et devis (près de 700 impressions sur 1 370), en
+  position 44 à 65. Le passage en première page dépend des liens externes vers
+  l'article prix et la page second avis, pas d'une page de plus.
+- **À mesurer le 18/01/2027** : impressions du guide sur « faire développer ».
+
 ## Dimanche 20/12/2026 (le lundi 21 avancé) : les recherches « devis » montent
 
 Relevé Search Console, 28 jours au 18/12 : **9 clics, 1 370 impressions, CTR
