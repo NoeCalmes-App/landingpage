@@ -86,6 +86,10 @@ Relever chaque mois le total du rapport « Liens » de Search Console
 | 16/12/2026 | **34** | 5 et plus | bailora-app.fr 11, trustpilot.com 7, smoothride.fr 6, itsallwidgets.com 4, clutchpilot.com 1 |
 | 20/12/2026 | 34 | inchangé | aucun nouveau site depuis le 16/12 |
 
+Le 20/12 : la chronique JDN est en ligne depuis le 12/11 et le profil auteur renvoie vers noecalmes.fr (lien
+réel). journaldunet.com n'apparaît pas encore dans les cinq premiers sites d'origine de Search Console : à
+relever au prochain passage (bouton « Plus »). Rythme visé : une chronique par mois.
+
 Les 19 viennent tous de sites que Noé contrôle ou de profils. La prochaine marche,
 ce sont les sites qui ne sont pas à lui : la chronique JDN (soumise le 09/11),
 la presse éco toulousaine, un podcast, un article invité.

@@ -10,6 +10,14 @@
 
 ## État
 
+- **PUBLIÉE le 12/11/2026** (constaté le 20/12/2026 seulement : la page publique du profil n'avait pas été
+  relue, et Noé a été relancé à tort pendant cinq semaines) :
+  https://www.journaldunet.com/start-up/1557785-la-question-que-personne-ne-pose-avant-de-construire-une-application-ou-et-quand-l-utilisateur-paie/
+  La chronique elle-même ne porte aucun lien vers noecalmes.fr ; **le profil auteur, lui, porte un vrai lien**
+  (`/account/noe-calmes-243620`). Profil ajouté le 20/12 aux profils de la page À propos et au `sameAs`.
+  Pour vérifier l'état d'une chronique sans se connecter : ouvrir le profil public.
+- **Deuxième chronique** rédigée le 20/12/2026 : `tribune-jdn-2.md`, à soumettre par Noé.
+
 - **09/11/2026** : compte auteur créé par Noé (profil public `/account/noe-calmes-243620`,
   poste « Indépendant », biographie et lien noecalmes.fr renseignés). Chronique
   n° 1557786 soumise, **en attente de validation** par la rédaction. Rubrique
