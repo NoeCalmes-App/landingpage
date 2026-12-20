@@ -1336,6 +1336,39 @@ for (const path of mockupRoutes) {
   console.log(`✓ Generated ${path}/index.html (mockup noindex, aperçu maquette)`)
 }
 
+// ─── Ressources LinkedIn — /linkedin/{nom}, noindex (20/12/2026) ─────────────
+//
+// Une page par lead magnet de Noe sur LinkedIn : la personne commente sous son
+// post, Noe lui envoie le lien en message prive. Ce ne sont pas des pages
+// d'acquisition : noindex, hors sitemap, comme les maquettes. La liste vient de
+// src/App.jsx (chaque adresse '/linkedin/...' du routeur) ; l'apercu de partage
+// de chacune est ici, car c'est lui que LinkedIn affiche dans le message. Le
+// titre doit rester celui que la page pose elle-meme (appliquerMeta).
+const LINKEDIN_PARTAGE = {
+  '/linkedin/application-coach-sportif': {
+    title: "L'application que je ferais pour un coach sportif | Noé Calmes",
+    description: 'La maquette complète, côté client et côté coach, avec ce qui fait revenir et payer à chaque écran.',
+    image: 'https://noecalmes.fr/assets/images/meta/linkedin-coach-sportif-og.png',
+    imageAlt: "L'application que je ferais pour un coach sportif : la séance du jour, la réservation, l'abonnement",
+  },
+}
+{
+  const src = readFileSync(join(__dirname, '..', 'src', 'App.jsx'), 'utf-8')
+  const routes = [...new Set([...src.matchAll(/'(\/linkedin\/[a-z0-9-]+)'/g)].map((m) => m[1]))]
+  for (const path of routes) {
+    const apercu = LINKEDIN_PARTAGE[path]
+    if (!apercu) throw new Error(`${path} est dans src/App.jsx sans apercu dans LINKEDIN_PARTAGE (scripts/generate-routes.js)`)
+    let html = retirerFaqPage(baseHtml)
+    html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />')
+    html = poserApercuPartage(html, path, apercu)
+    const routeDir = join(distDir, path)
+    mkdirSync(routeDir, { recursive: true })
+    writeFileSync(join(routeDir, 'index.html'), html)
+    pagesGenerees.push(join(routeDir, 'index.html'))
+    console.log(`✓ Generated ${path}/index.html (ressource LinkedIn, noindex)`)
+  }
+}
+
 // L'espace client a son propre apercu (decision du 10/10/2026) : devis,
 // factures, echanges. Sans pronom, le client pouvant etre vouvoye.
 const ESPACE_CLIENT_PARTAGE = {

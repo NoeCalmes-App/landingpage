@@ -29,7 +29,8 @@ function preparerCal() {
   return window.Cal
 }
 
-export default function ReserverAppel() {
+// `source` : d'où vient la réservation dans la mesure Meta ('accueil' par défaut ; les ressources LinkedIn passent la leur).
+export default function ReserverAppel({ source = 'accueil' }) {
   const carte = useRef(null)
 
   useEffect(() => {
@@ -42,16 +43,16 @@ export default function ReserverAppel() {
     })
     Cal.ns[CAL_ESPACE]('ui', UI_CAL)
     // Les étapes mesurées pour Meta (metaTracking.js).
-    Cal.ns[CAL_ESPACE]('on', { action: 'rescheduleBookingSuccessfulV2', callback: () => trackBookingStep('deplace', 'accueil') })
-    Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', 'accueil') })
+    Cal.ns[CAL_ESPACE]('on', { action: 'rescheduleBookingSuccessfulV2', callback: () => trackBookingStep('deplace', source) })
+    Cal.ns[CAL_ESPACE]('on', { action: 'bookingCancelled', callback: () => trackBookingStep('annule', source) })
     Cal.ns[CAL_ESPACE]('on', {
       action: 'bookingSuccessfulV2',
       callback: () => {
-        trackCallBooked('accueil')
+        trackCallBooked(source)
         carte.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       },
     })
-  }, [])
+  }, [source])
 
   // Le calendrier est « vu » quand son haut a dépassé le tiers bas de l'écran. Pas « la moitié du bloc à l'écran » :
   // sur téléphone le calendrier fait 2 400 px de haut, plus de trois écrans, et la moitié n'y est jamais visible
@@ -61,12 +62,12 @@ export default function ReserverAppel() {
     if (!bloc || typeof IntersectionObserver === 'undefined') return undefined
     const observateur = new IntersectionObserver((entrees) => {
       if (!entrees.some((entree) => entree.isIntersecting)) return
-      trackBookingStep('calendrier', 'accueil')
+      trackBookingStep('calendrier', source)
       observateur.disconnect()
     }, { threshold: 0, rootMargin: '0px 0px -33% 0px' })
     observateur.observe(bloc)
     return () => observateur.disconnect()
-  }, [])
+  }, [source])
 
   // « Calendrier utilisé » = un vrai clic DANS le calendrier (un jour, un mois, un créneau). La page ne voit pas ce
   // qui se passe dans le cadre de Cal.com, mais elle sait quand il prend la main : la fenêtre perd le focus et
@@ -77,12 +78,12 @@ export default function ReserverAppel() {
     const surPerteDeFocus = () => {
       const actif = document.activeElement
       if (actif?.tagName !== 'IFRAME' || !carte.current?.contains(actif)) return
-      trackBookingStep('usage', 'accueil')
+      trackBookingStep('usage', source)
       window.removeEventListener('blur', surPerteDeFocus)
     }
     window.addEventListener('blur', surPerteDeFocus)
     return () => window.removeEventListener('blur', surPerteDeFocus)
-  }, [])
+  }, [source])
 
   return (
     <div ref={carte} className="ra-bloc" id="reserver">

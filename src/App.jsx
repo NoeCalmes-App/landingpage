@@ -46,6 +46,9 @@ const SmoothRideMockups = lazy(() => import('./SmoothRideMockups.jsx'))
 const ArethaMockups = lazy(() => import('./ArethaMockups.jsx'))
 const PacAssistMockups = lazy(() => import('./PacAssistMockups.jsx'))
 const CoachAppMockups = lazy(() => import('./CoachAppMockups.jsx'))
+// Ressources LinkedIn (20/12/2026) : une page par lead magnet, sous /linkedin/{nom}, envoyée en message privé.
+// Pages noindex : scripts/generate-routes.js lit ici chaque adresse /linkedin/ du routeur et leur écrit leur dossier dans dist.
+const RessourceCoachSportif = lazy(() => import('./RessourceCoachSportif.jsx'))
 const BlushMockups = lazy(() => import('./BlushMockups.jsx'))
 const MoovYeMockups = lazy(() => import('./MoovYeMockups.jsx'))
 const ConvoiPiloteMockups = lazy(() => import('./ConvoiPiloteMockups.jsx'))
@@ -212,6 +215,7 @@ function App() {
     if (path === '/faq') return 'page-faq'
     if (path === '/a-propos') return 'page-a-propos'
     if (path === '/mon-histoire') return 'page-mon-histoire'
+    if (path.toLowerCase() === '/linkedin/application-coach-sportif') return 'linkedin-coach-sportif'
     if (path === '/quiz') return 'quiz-hub'
     if (path.startsWith('/quiz/')) return 'quiz'
     if (path === '/blog') return 'blog'
@@ -603,6 +607,7 @@ function App() {
   if (page === 'oui-mockups') return <Suspense fallback={null}><OuiMockups /></Suspense>
   if (page === 'pac-assist-mockups') return <Suspense fallback={null}><PacAssistMockups /></Suspense>
   if (page === 'coach-app-mockups') return <Suspense fallback={null}><CoachAppMockups /></Suspense>
+  if (page === 'linkedin-coach-sportif') return <Suspense fallback={null}><RessourceCoachSportif onAccueil={goHome} /></Suspense>
   if (page === 'blush-mockups') return <Suspense fallback={null}><BlushMockups /></Suspense>
   if (page === 'moovye-mockups') return <Suspense fallback={null}><MoovYeMockups /></Suspense>
   if (page === 'convoipilote-mockups') return <Suspense fallback={null}><ConvoiPiloteMockups /></Suspense>
