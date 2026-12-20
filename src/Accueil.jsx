@@ -418,6 +418,9 @@ export default function Accueil() {
         </div>
       </nav>
 
+      {/* <main> : le contenu de la page, entre la barre du haut et le pied de page (21/12/2026, repère demandé par
+          les lecteurs d'écran et par le contrôle d'accessibilité de Google). Un bloc simple, sans style. */}
+      <main>
       {/* ========== HAUT DE PAGE ========== */}
       {/* LE HAUT DE PAGE. Le visiteur arrive le plus souvent d'une pub ou d'Instagram, sur téléphone : il doit
           comprendre tout de suite ce que Noé fait, se dire « il cible mon profil » et voir que ce n'est pas un
@@ -896,6 +899,7 @@ export default function Accueil() {
           peut-être plus tard je rajoute ». Le bloc est dans AccueilAudit.jsx ; pour le remettre, l'importer et poser
           <AccueilAudit /> ici. */}
 
+      </main>
 
       <Footer allerVers={allerVers} onLegal={ouvrirLegal} />
       {/* PAS DE BOUTON WHATSAPP FLOTTANT ICI (Noé, 26/11/2026) : il faisait concurrence au calendrier. WhatsApp

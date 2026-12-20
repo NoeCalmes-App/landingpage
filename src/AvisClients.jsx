@@ -39,7 +39,7 @@ import avisTrustpilot from './avisTrustpilot.json'
 // facultatif, carré webp dans public/assets/images/people/ ; `alt` vide, le prénom est écrit à côté. Le lien « Lire les avis sur Trustpilot » prouve que c'est vérifiable.
 function EtoilesTrustpilot() {
   return (
-    <span className="inline-flex gap-[2px]" aria-label="5 étoiles sur 5">
+    <span className="inline-flex gap-[2px]" role="img" aria-label="5 étoiles sur 5">
       {[0, 1, 2, 3, 4].map((i) => (
         <span key={i} className="inline-flex items-center justify-center w-[18px] h-[18px] bg-[#00B67A]" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="w-[13px] h-[13px]" fill="#fff"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.8L12 17.7 6 21l1.3-6.8-5-4.7 6.8-.8z"/></svg>
