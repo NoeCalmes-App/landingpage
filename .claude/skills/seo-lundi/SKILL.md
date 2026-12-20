@@ -92,15 +92,20 @@ obtenir côté Noé (`liens-entrants.md`), sa partie du lundi.
 
 ## Étape 3 : publier de bout en bout
 
-Pour une page d'offre, les six endroits à câbler (voir le commit de
-`/application-mobile-sur-mesure` du 16/11/2026 comme modèle) :
+Avant d'écrire : les six points à cocher en tête de `publier-un-article.md` (requête
+d'acheteur, lisible par Google, elle vend, Google comprend, local, mesure). Ils valent
+pour une page d'offre comme pour un article.
 
-1. `src/PagesSeo.jsx` : le composant, `appliquerMeta` (title 65, description 155), `LIENS_MAILLAGE`.
+Pour une page d'offre, les endroits à câbler (modèle le plus récent : `/refonte-application-web`,
+commit du 20/12/2026) :
+
+1. `src/PagesSeo.jsx` : le composant, `appliquerMeta` (title 65, description 155 ; **aucun commentaire entre `path` et `title`**, le générateur les lit par expression régulière), `LIENS_MAILLAGE`.
 2. `src/App.jsx` : import `lazy`, résolution du chemin, `allerVers`, rendu, liste `pagesDeVente`.
 3. `src/Footer.jsx` : le lien.
-4. `scripts/generate-routes.js` : `corpsSeoPages`, `sectionRoutes`, `siteNav`, `navHome` + `libelles`, llms.txt.
-5. `npm run build` puis `npm test` : six garde-fous au vert, sinon corriger avant de commiter (le build qui échoue ne bloque pas `git push`, donc vérifier la sortie).
-6. Push, attendre `gh run watch`, vérifier en ligne (`curl` du `<title>`).
+4. `scripts/generate-routes.js` : `corpsSeoPages`, `sectionRoutes`, `siteNav`, `navHome` + `libelles`, llms.txt, **et `SERVICES_PAR_PAGE`** (le service que vend la page, balisé pour Google).
+5. Des liens depuis au moins trois pages qui ont déjà des impressions sur le sujet (articles, pages d'offre voisines).
+6. `npm run build`, `node scripts/photographier-pages.mjs`, puis `npm test` : garde-fous au vert et « N sur N » photographiées (le build qui échoue ne bloque pas `git push`, donc lire la sortie). Montrer la page à Noé sur l'aperçu `landing-page-dist` et attendre son « ok ».
+7. Push de mes seuls fichiers, attendre `gh run watch`, vérifier en ligne : `<title>`, un seul `<h1>`, `data-photo` présent, bloc `#service`.
 
 Pour un article : phases 0 à 8 du runbook, sans exception.
 

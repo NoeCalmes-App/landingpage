@@ -65,7 +65,7 @@ la cause.
 | Pages dans Google | Search Console, Pages, « Dans l'index » | 39 (5 « explorées, non indexées ») |
 | Sites qui renvoient vers noecalmes.fr | Search Console, Liens, « Sites les plus liés » | 34 |
 | Avis sur la fiche Google | La fiche Google, ou `avis-trustpilot.md` | 0 |
-| Vitesse mobile de l'article prix (contenu principal) | Lighthouse, mobile (commande dans la routine) | 3,9 à 6,2 s avant la photo des pages |
+| Vitesse mobile de l'article prix (contenu principal) | Lighthouse, mobile (commande dans la routine) | 3,8 s, aucun saut (3,9 à 6,2 s avant la photo des pages) |
 | Appels venus de Google | La question « comment tu m'as trouvé ? » à l'appel, notée sur la fiche Nowork | à noter dès maintenant |
 
 **Les 5 pages « explorées, actuellement non indexées » au 20/12** : `choisir-expert-application-mobile`

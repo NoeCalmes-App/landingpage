@@ -29,6 +29,30 @@ non négociable.**
 
 ---
 
+## Les six points à cocher pour toute nouvelle page (audit du 20/12/2026)
+
+Tirés du cours « SEO Engine » que Noé a suivi, et de l'audit qui l'a appliqué au
+site. Ils valent pour un article **et** pour une page d'offre. Chaque point dit
+où il se vérifie dans ce runbook.
+
+| # | Le point | Ce qu'on vérifie | Où |
+|---|---|---|---|
+| 1 | **Viser une requête d'acheteur** | Quelqu'un qui tape ces mots peut payer une application (« prix », « devis », « sur mesure », « refonte », « faire développer »). Le chiffre vient de Search Console, pas d'une intuition. Pas de page par ville ni par métier. | Phase 0 |
+| 2 | **Google peut la lire** | 200 avec la barre finale, canonique vers elle-même, un seul H1, pas de noindex, dans le sitemap, et **arrivée déjà dessinée** (photo des pages, automatique au déploiement). | Phases 4, 5, 6 |
+| 3 | **Elle vend** | Réponse exacte dans la première phrase (le prix, le délai), le prix du site en un seul chiffre, un bouton « Réserver mon appel gratuit », des liens vers une page d'offre. Le title porte le chiffre ou le mot tapé. | Phase 2 |
+| 4 | **Google comprend de quoi elle parle** | Fil d'Ariane et auteur (automatiques), FAQ balisée pour un article, **un `Service` propre pour une page d'offre** (`SERVICES_PAR_PAGE` dans `scripts/generate-routes.js`). Reliée depuis au moins trois pages qui ont déjà des impressions, et pas seulement depuis le maillage du bas. | Phase 3 |
+| 5 | **Le local** | Pas de page par ville. Une phrase « près de Toulouse, partout en France à distance » suffit. Le levier local est la fiche Google et ses avis, rappelés à Noé chaque lundi. | Phase 2 |
+| 6 | **Elle se mesure** | Une ligne « à mesurer le » (un mois plus tard) dans `idees-articles.md`, la ligne d'indexation donnée à Noé, et le contrôle « dans l'index ? » le lundi suivant (tableau de bord en tête du README SEO). | Phases 7, 8, 9 |
+
+> **Pourquoi le point 2 a pesé si lourd.** Jusqu'au 20/12/2026, chaque page
+> arrivait blanche : le texte était caché hors de l'écran jusqu'à la fin du
+> chargement du code. Google l'acceptait, mais la page mettait 4 à 6 secondes à
+> s'afficher sur téléphone. Et quatre articles sont restés « explorés, non
+> indexés » pendant trois mois parce que personne ne lisait ce rapport. Les deux
+> sont maintenant surveillés chaque lundi.
+
+---
+
 ## Phase 0 — Vérifier que le territoire est libre
 
 ### 0.1 Prendre le brief
@@ -347,6 +371,15 @@ Ce qu'on attend : **un seul h1**, canonical **avec** la barre finale,
 `prerenderRestant` à zéro, `sansSlash` vide, et le CTA de milieu entre 30 et
 45 %.
 
+Puis la photo des pages, en local (elle tourne seule au déploiement) :
+
+```bash
+npm run build && node scripts/photographier-pages.mjs   # attendu : « N sur N »
+```
+
+et ouvrir la page sur l'aperçu `landing-page-dist` (port 4790) : le texte doit
+apparaître tout de suite, sans saut quand le code arrive.
+
 > **Pourquoi ces contrôles précis.** Le HTML servi peut être parfait et le DOM
 > rendu cassé : c'est exactement le bug d'août 2026, où React réécrivait le
 > canonical sans la barre finale après le chargement. Google lit le DOM rendu.
@@ -357,8 +390,10 @@ Ce qu'on attend : **un seul h1**, canonical **avec** la barre finale,
 ## Phase 6 — Publier
 
 ```bash
-git add -A && git commit && git push origin main
+git add <les fichiers de la page, un par un> && git commit && git push origin main
 ```
+
+Jamais `git add -A` : d'autres sessions travaillent dans le même dossier.
 
 Le message de commit dit **l'angle et l'arbitrage**, pas la liste des fichiers.
 Si la rédaction a révélé quelque chose, ou si un brief a été abandonné, ça se
@@ -375,6 +410,10 @@ curl -sS -o /dev/null -w 'sans barre: %{http_code} -> %{redirect_url}\n' https:/
 ```
 
 Attendu : **200** avec la barre, **301** vers la version avec barre sans elle.
+
+Et la photo : `curl -s https://noecalmes.fr/blog/SLUG/ | grep -c data-photo` doit
+valoir 1. Si c'est 0, l'étape « Photo des pages » du déploiement a échoué (elle
+laisse partir le site quand même) : lire son journal avec `gh run view --log`.
 
 ---
 
@@ -418,6 +457,19 @@ Trois précisions à rappeler avec :
 
 ---
 
+## Phase 9 — Le lundi suivant, puis un mois après
+
+- **Le lundi suivant** : Search Console, « Inspecter une URL ». Si la page est
+  « Explorée, actuellement non indexée », Google la juge trop proche d'une autre
+  page du site : ajouter ce qu'elle seule dit, la relier depuis une page qui a
+  des impressions, redemander l'indexation.
+- **Un mois après** (la date « à mesurer le ») : impressions, position, clics
+  sur la requête visée. Toujours hors de Google : la fusionner dans sa voisine
+  (le site n'a pas de vraie redirection 301, donc on garde l'adresse la plus
+  forte et on réécrit l'autre en renvoi).
+
+---
+
 ## Le récapitulatif, en une page
 
 | Phase | Action | Ce qui échoue si tu sautes |
@@ -431,3 +483,4 @@ Trois précisions à rappeler avec :
 | 6 | Push et vérification en ligne | Tu annonces publié ce qui ne l'est pas |
 | 7 | Mettre la file à jour | Le même brief est réécrit dans un mois |
 | 8 | **Donner la ligne d'indexation** | L'article attend des semaines |
+| 9 | Contrôler l'indexation, puis mesurer | La page reste hors de Google des mois sans que personne le voie |
