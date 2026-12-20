@@ -17,7 +17,7 @@ export default function PolitiqueConfidentialite({ onBack }) {
           Politique de confidentialit&eacute;
         </h1>
         <p className="text-grey text-sm mb-10">
-          Derni&egrave;re mise &agrave; jour : 6 f&eacute;vrier 2026
+          Derni&egrave;re mise &agrave; jour : 20 d&eacute;cembre 2026
         </p>
 
         <div className="space-y-10 text-text text-[0.93rem] md:text-[0.95rem] leading-relaxed">
@@ -66,6 +66,7 @@ export default function PolitiqueConfidentialite({ onBack }) {
             <p>Vos donn&eacute;es sont collect&eacute;es pour les finalit&eacute;s suivantes :</p>
             <ul className="mt-3 space-y-1.5 list-disc list-inside text-grey">
               <li>R&eacute;pondre &agrave; vos demandes de contact</li>
+              <li>Vous envoyer la newsletter, si vous vous y &ecirc;tes inscrit en bas d&rsquo;un article du blog (un email par mois, d&eacute;sinscription en un clic depuis chaque email)</li>
               <li>&Eacute;tablir des devis et propositions commerciales</li>
               <li>Assurer le suivi de la relation client</li>
               <li>Am&eacute;liorer l&rsquo;exp&eacute;rience utilisateur du site</li>
@@ -78,7 +79,7 @@ export default function PolitiqueConfidentialite({ onBack }) {
             <h2 className="font-heading text-lg font-bold mb-3">Base l&eacute;gale du traitement</h2>
             <p>Le traitement de vos donn&eacute;es repose sur :</p>
             <ul className="mt-3 space-y-1.5 list-disc list-inside text-grey">
-              <li><strong>Votre consentement</strong> (article 6.1.a du RGPD) lors de la prise de contact</li>
+              <li><strong>Votre consentement</strong> (article 6.1.a du RGPD) lors de la prise de contact et de l&rsquo;inscription &agrave; la newsletter</li>
               <li><strong>L&rsquo;ex&eacute;cution de mesures pr&eacute;contractuelles</strong> (article 6.1.b du RGPD) pour l&rsquo;&eacute;tablissement de devis</li>
               <li><strong>L&rsquo;int&eacute;r&ecirc;t l&eacute;gitime</strong> (article 6.1.f du RGPD) pour l&rsquo;am&eacute;lioration du site</li>
             </ul>
@@ -92,6 +93,7 @@ export default function PolitiqueConfidentialite({ onBack }) {
               <li><strong>3 ans</strong> &agrave; compter du dernier contact pour les donn&eacute;es de prospects</li>
               <li><strong>5 ans</strong> apr&egrave;s la fin de la relation commerciale pour les donn&eacute;es clients (obligations comptables)</li>
               <li><strong>13 mois</strong> pour les cookies et traceurs</li>
+              <li>Pour la newsletter : jusqu&rsquo;&agrave; votre d&eacute;sinscription. La date d&rsquo;inscription et la page d&rsquo;o&ugrave; elle vient sont gard&eacute;es comme preuve de votre accord</li>
             </ul>
           </section>
 
@@ -102,7 +104,7 @@ export default function PolitiqueConfidentialite({ onBack }) {
               Vos donn&eacute;es sont destin&eacute;es uniquement &agrave; No&eacute; Calmes. Elles ne sont ni vendues, ni c&eacute;d&eacute;es &agrave; des tiers.
             </p>
             <p className="mt-2">
-              Elles peuvent &ecirc;tre transmises &agrave; des sous-traitants techniques (h&eacute;bergement, messagerie WhatsApp) dans le respect du RGPD.
+              Elles peuvent &ecirc;tre transmises &agrave; des sous-traitants techniques (h&eacute;bergement, messagerie WhatsApp, envoi des emails) dans le respect du RGPD.
             </p>
           </section>
 

@@ -130,6 +130,15 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   (`src/PagesSeo.jsx`). Sur un article vu sur ordinateur, pas de bouton flottant : le bloc de droite le remplace.
   Pas sur l'accueil du site. Tous mènent au calendrier (`/rendez-vous`).
 
+## La newsletter du blog (20/12/2026)
+
+Un formulaire en bas de chaque article (`src/NewsletterBlog.jsx`, placé dans `src/Blog.jsx` avant « Pour qui »), et nulle part ailleurs : ni l'accueil, ni la liste `/blog`.
+
+- **Promesse** (constante `CONSENTEMENT`, copiée mot pour mot dans Nowork `functions/newsletter/coeur.cjs`, un test Nowork compare les deux) : un email par mois, des conseils pour créer une application qui a du sens et qui rapporte vraiment, désinscription en un clic. La changer ici = la changer là-bas.
+- **Envoi** vers la fonction Nowork `inscriptionNewsletter` (`https://europe-west1-devis-app-8e216.cloudfunctions.net/inscriptionNewsletter`), remplaçable par `VITE_NEWSLETTER_URL` pour tester sur le banc d'essai de Nowork. Aucun secret dans le site : la fonction n'accepte que les origines noecalmes.fr et localhost, limite par connexion et par jour, et ignore le champ piège `site`.
+- **Ce que ça fait dans Nowork** : fiche « Newsletter » avec badge, liste « Newsletter » d'Emailing, désabonnement qui retire le badge. Détail : `nowork/documentation/systems/emailing.md`, « La newsletter du blog ».
+- **Données** : `src/PolitiqueConfidentialite.jsx` (mise à jour du 20/12/2026) décrit la finalité, la base (consentement) et la durée (jusqu'à la désinscription).
+
 ## « Mon histoire » (16/12/2026)
 
 Deux choses, ajoutées le même jour après le module Branding de l'accompagnement (le « WHO » de Noé) :

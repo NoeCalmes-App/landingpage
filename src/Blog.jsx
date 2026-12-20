@@ -14,6 +14,7 @@ import {
   RetourEnHaut,
   BarreProgression,
 } from './BlogUI.jsx'
+import NewsletterBlog from './NewsletterBlog.jsx'
 import { CouvertureArticle, MetaHaut, AuteurCarte, SommaireLateral, CarteAppel, AppelFlottant, dateCourte, useBarreCachee } from './BlogVisuel.jsx'
 
 const mePhoto = '/assets/images/profile/me.webp'
@@ -3231,6 +3232,9 @@ function BlogArticlePage({ article, onBack, onBookCall, onAuditApp, onArticle, o
             dangerouslySetInnerHTML={{ __html: apres }}
           />
         )}
+
+        {/* La newsletter (Noé, 20/12/2026) : juste après le texte, le lecteur vient d'aller au bout. */}
+        <NewsletterBlog />
 
         <PourQui pourQui={article.pourQui} pasPourQui={article.pasPourQui} />
 
