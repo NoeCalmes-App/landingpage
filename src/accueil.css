@@ -524,14 +524,14 @@
 /* LE BAS DU HAUT DE PAGE : bouton et film. Sur téléphone, le film d'abord, puis le bouton ; à partir de 768 px, le
    bouton est au-dessus du film, comme chez Ikovaline (Noé, 26/11/2026, confirmé le 02/12/2026 après un essai de
    vingt minutes avec le bouton dessous). La phrase « Regarde la vidéo avant de réserver ton appel. » qui se tenait
-   entre les deux est retirée le 02/12/2026. Sur ordinateur, le bouton n'a pas de flèche (Noé, même jour). */
+   entre les deux est retirée le 02/12/2026. La flèche vers le bas, cachée sur ordinateur le 02/12/2026, y revient
+   le 21/12/2026 (Noé : « mets la flèche vers le bas sur ordi, à droite du texte »). */
 .at-hero-bas { display: flex; flex-direction: column; }
 .at-hero-film { order: 1; }
 .at-hero-bouton { order: 3; }
 @media (min-width: 768px) {
   .at-hero-bouton { order: 1; }
   .at-hero-film { order: 2; }
-  .at-hero-bouton a > svg { display: none; }
 }
 
 /* LE HAUT DE PAGE SUR TÉLÉPHONE (Noé, 26/11/2026). Deux demandes : « trop de marge » et bouton coupé sur le plus
