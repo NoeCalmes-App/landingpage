@@ -166,7 +166,7 @@ function Corps({ children }) {
 // doivent rester alignes sur le sameAs de index.html.
 
 const PROFILS = [
-  { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/noecalmes' },
+  { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/noecalmes-app/' },
   { nom: 'Trustpilot', url: 'https://fr.trustpilot.com/review/noecalmes.fr' },
   { nom: 'Fiche Google', url: 'https://maps.google.com/?cid=6454620900217807874' },
   { nom: 'Journal du Net (chroniques)', url: 'https://www.journaldunet.com/account/noe-calmes-243620' },

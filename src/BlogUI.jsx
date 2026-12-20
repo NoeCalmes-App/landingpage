@@ -30,7 +30,7 @@ import { lienInterne, urlPublique } from './seo.js'
 const mePhoto = '/assets/images/profile/me.webp'
 
 export const LIENS_SOCIAUX = {
-  linkedin: 'https://www.linkedin.com/in/noecalmes',
+  linkedin: 'https://www.linkedin.com/in/noecalmes-app/',
   instagram: 'https://www.instagram.com/noecalmes.app/',
 }
 
