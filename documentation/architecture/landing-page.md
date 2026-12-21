@@ -509,6 +509,40 @@ Decision de Noe : un seul agenda pour le site et la pub Meta. **En ligne sur l'a
 - **30 minutes partout sur le site (26/11/2026)** : la page test et les trois pages d'offre (`PagesSeo.jsx`, « On s'appelle 30 minutes »). Dans Nowork, l'appel 1 apres un formulaire Meta reste a 15 minutes : le modele Meta valide promet « une quinzaine de minutes ».
 - **Le webhook Cal.com vers Nowork est en service depuis le 27/11/2026** (fiche du prospect avec ses reponses, dans le CRM au jour du rendez-vous ; doc de Nowork : `documentation/systems/lead-auto-import.md`). Sans formulaire sur la page, celui qui ne reserve pas ne laisse aucune trace.
 
+### Le formulaire court, en réserve (21/12/2026)
+
+**Il n'est pas en ligne. Le site garde le calendrier Cal.com** (décision de Noé du 21/12/2026, après le retour de
+Clément et un essai en local). Le formulaire reste dans le code « si on veut basculer ».
+
+- **Pourquoi le calendrier reste** : Noé est seul. Celui qui choisit son créneau décroche ; un formulaire l'oblige à
+  rappeler et à courir après les gens, alors qu'il ne rappelle ni le soir ni le dimanche. Les concurrents qui
+  prennent un formulaire (Appstronaute, Le Backyard) sont des agences, avec une équipe pour rappeler vite. Les pubs
+  Meta, elles, passent par le formulaire de Meta et ne renvoient pas vers le site : le site reçoit ceux qui viennent
+  de LinkedIn et d'Instagram, déjà convaincus, qui réservent.
+- **Quand basculer** : si Google amène des visiteurs qui comparent des prestataires (ils ont l'habitude du
+  formulaire « demander un devis »), ou si les mesures du calendrier (`BookingClick`, `CalendarViewed`,
+  `CalendarUsed`, « Schedule ») montrent beaucoup de calendriers ouverts sans réservation. Dans le premier cas, le
+  formulaire va sur les pages qui viennent de Google, pas sur l'accueil.
+- **Ce qu'il est** (`src/DemandeAppel.jsx`, règles `src/demandeAppel.js`, styles `src/demande-appel.css`, préfixe
+  `da-`) : le panneau bleu nuit du site (`.at-nuit`). À gauche « 30 minutes avec Noé. Pas un commercial. », le
+  programme de l'appel (les trois lignes de l'événement Cal.com) et « Je prends un seul nouveau projet par mois. ».
+  À droite une carte blanche : deux questions en pastilles (quand lancer, quel budget : les réponses de Cal.com,
+  mot pour mot), prénom, téléphone, e-mail, bouton « Réserver mon appel gratuit », puis « C'est noté, je t'appelle
+  sous 24 h, hors dimanche ». Il REMPLACE le calendrier, il ne s'y ajoute pas.
+- **Ce que Noé a écarté le 21/12** : un formulaire en trois étapes, puis sur une page avec six questions (« trop de
+  questions, ça donne pas envie ») ; le calendrier proposé après l'envoi (« pas laisser le choix »). À retenir de
+  cet essai : Cal.com s'ouvre déjà rempli quand le `config` du widget reçoit `name`, `email`,
+  `attendeePhoneNumber` et chaque réponse sous l'identifiant de sa question (vérifié sur le vrai calendrier).
+- **Le voir sans rien basculer** : en local seulement (`npm run dev`), l'accueil avec `?formulaire=1`. Rien n'est
+  envoyé, l'écran de fin le dit.
+- **Basculer**, dans cet ordre : 1. côté Nowork, une fonction publique qui reçoit la demande (modèle :
+  `inscriptionNewsletter` ; fiche créée ou retrouvée par le téléphone puis l'e-mail, comme `calcomWebhook`), à
+  déployer à la main : elle n'existe pas encore ; 2. son adresse dans `VITE_DEMANDE_APPEL_URL` ; 3.
+  `DEMANDE_EN_LIGNE` à vrai dans `src/demandeAppel.js`. L'envoi déclenche l'événement Meta « Lead »
+  (`trackCallRequest`).
+- **Éteint, il ne pèse rien** : le composant est chargé à part (`lazy` dans `Accueil.jsx`), le visiteur ne le
+  télécharge pas.
+
 ## Tracking Meta
 
 Le Pixel Meta est initialise dans `index.html`. Les evenements frontend sont centralises dans `src/metaTracking.js` et dedupliques par session :

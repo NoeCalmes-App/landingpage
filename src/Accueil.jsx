@@ -28,7 +28,7 @@
 // Noé (25/11/2026 : « c'est un schéma, il le sait »). C'est ce qui les garde honnêtes : ils doivent RESTER des
 // schémas. Une capture réaliste d'un tableau de bord avec de gros revenus inventés n'a pas sa place sur cette page :
 // elle se lirait comme le résultat d'un client. « Réalisations » ne montre que du vrai.
-import { createElement, useEffect, useRef, useState } from 'react'
+import { createElement, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Bell, Eye, FileCheck2, KeyRound, MessageCircle, Rocket, Timer, UserRound, Wallet } from 'lucide-react'
 import './App.css'
 import './accueil.css'
@@ -38,6 +38,7 @@ import HeroVideo from './HeroVideo.jsx'
 import { trackBookingStep, trackDirectWhatsAppLead } from './metaTracking.js'
 import Footer from './Footer.jsx'
 import ReserverAppel from './ReserverAppel.jsx'
+import { DEMANDE_EN_LIGNE } from './demandeAppel.js'
 import { lienInterne } from './seo.js'
 
 // « Ce que rapporte l'application d'un client » : MASQUÉ depuis le 27/11/2026 au soir (Noé : « masque, on réactive
@@ -45,6 +46,15 @@ import { lienInterne } from './seo.js'
 // AFFICHER_RESULTAT à true. Voir ApercuResultat.jsx.
 import ApercuResultat from './ApercuResultat.jsx'
 const AFFICHER_RESULTAT = false
+
+// LE FORMULAIRE COURT, EN RÉSERVE (21/12/2026, DemandeAppel.jsx). Décision de Noé ce jour-là : le site GARDE le
+// calendrier Cal.com. Le formulaire reste dans le code pour pouvoir basculer : passer `DEMANDE_EN_LIGNE` à vrai
+// (demandeAppel.js), une fois que Nowork sait recevoir la demande. Pour le VOIR sans rien basculer : en local
+// seulement (`npm run dev`), l'adresse avec `?formulaire=1`. Il est chargé à part (`lazy`) : tant qu'il est éteint,
+// le visiteur ne télécharge rien de lui.
+const DemandeAppel = lazy(() => import('./DemandeAppel.jsx'))
+const FORMULAIRE_A_LA_PLACE_DU_CALENDRIER = DEMANDE_EN_LIGNE
+  || (import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('formulaire'))
 
 const mePhoto = '/assets/images/profile/me.webp'
 // La photo de « Mon histoire » (16/12/2026) : Noé enfant devant ses ordinateurs, telle qu'elle est dans son Canva,
@@ -773,6 +783,15 @@ export default function Accueil() {
           30 minutes, directement ; les questions sont posées par Cal.com, après le choix du créneau
           (ReserverAppel.jsx). La réservation et le clic WhatsApp sont mesurés (Meta, depuis le 26/11/2026 au soir) ; aucune fiche ne part à Nowork : seule la
           réservation arrive chez Noé, par Calendly. */}
+      {/* LE FORMULAIRE COURT, EN RÉSERVE (21/12/2026) : éteint tant que `DEMANDE_EN_LIGNE` est faux (demandeAppel.js).
+          Allumé, il REMPLACE la section du calendrier (un seul chemin, jamais les deux) et son panneau porte
+          lui-même le titre du bloc. Éteint, la section d'avant, juste dessous, sans un mot de changé. */}
+      {FORMULAIRE_A_LA_PLACE_DU_CALENDRIER && (
+        <section className="py-12 md:py-24 da-section" id="contact">
+          <div className="reveal"><Suspense fallback={null}><DemandeAppel /></Suspense></div>
+        </section>
+      )}
+      {!FORMULAIRE_A_LA_PLACE_DU_CALENDRIER && (
       <section className="py-16 md:py-28 px-5" id="contact">
         <div className="max-w-275 mx-auto text-center">
           {/* Le titre est la question de la leçon 2.10 (« une question plutôt qu'un reproche : c'est lui qui fait le
@@ -804,6 +823,7 @@ export default function Accueil() {
 
         </div>
       </section>
+      )}
 
       {/* ========== QUESTIONS FRÉQUENTES ========== */}
       {/* Refaite le 25/11/2026 sur le modèle d'Ikovaline (Noé : « tellement mieux ») : pas de sur-titre, pas de cases.

@@ -6,6 +6,7 @@ import {
   trackAuditWhatsAppClick,
   trackBookingStep,
   trackCallBooked,
+  trackCallRequest,
   trackDirectWhatsAppLead,
 } from './metaTracking.js'
 
@@ -82,5 +83,17 @@ test('chaque etape avant la reservation part une fois, sans toucher a « Schedul
     ['trackCustom', 'BookingClick'],
     ['trackCustom', 'CalendarViewed'],
     ['trackCustom', 'CalendarUsed'],
+  ])
+})
+
+test('une demande d appel envoyee part une seule fois, en « Lead », sans donnee du visiteur', () => {
+  const calls = createTrackingWindow()
+  trackCallRequest('accueil')
+  trackCallRequest('accueil')
+  trackCallBooked('accueil')
+
+  assert.deepEqual(calls, [
+    ['track', 'Lead', { channel: 'formulaire', source: 'accueil' }],
+    ['track', 'Schedule', { channel: 'calcom', source: 'accueil' }],
   ])
 })

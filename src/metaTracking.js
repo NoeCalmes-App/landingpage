@@ -120,6 +120,13 @@ export function trackCallBooked(source) {
   trackStandardOnce('Schedule', { channel: 'calcom', source }, 'call-booked')
 }
 
+// LA DEMANDE D'APPEL ENVOYÉE (le formulaire court en réserve, 21/12/2026, DemandeAppel.jsx : éteint tant que
+// `DEMANDE_EN_LIGNE` est faux). C'est l'événement standard « Lead » de Meta, une seule fois par visite, quand le
+// formulaire est parti. Aucune donnée du visiteur ne part.
+export function trackCallRequest(source) {
+  trackStandardOnce('Lead', { channel: 'formulaire', source }, 'call-request')
+}
+
 // LES ÉTAPES AVANT LA RÉSERVATION (26/11/2026) : pour que Meta sache où les visiteurs s'arrêtent, et pour pouvoir
 // régler une campagne sur une étape plus fréquente tant que les réservations sont rares. Des événements
 // personnalisés, chacun une fois par visite, sans aucune donnée du visiteur :

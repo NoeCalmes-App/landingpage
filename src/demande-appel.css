@@ -1,0 +1,78 @@
+/* LA DEMANDE D'APPEL (DemandeAppel.jsx, essai du 21/12/2026, en local seulement). Préfixe « da- » partout.
+   Le panneau bleu nuit du site (`.at-nuit`, accueil.css) : à gauche ce qu'il obtient, à droite la carte blanche du
+   formulaire. Sur téléphone (90 % des visiteurs), l'un sous l'autre. Deux couleurs, comme partout : violet et bleu
+   nuit. */
+
+.da-section { padding-left: 12px; padding-right: 12px; }
+.at-nuit.da-nuit { display: grid; gap: 30px; padding: 44px 16px 18px; text-align: left; }
+@media (min-width: 900px) {
+  .at-nuit.da-nuit { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 56px; max-width: 1100px; padding: 64px 56px; }
+}
+
+/* ===== À gauche : à qui il parle, ce qu'il obtient ===== */
+.da-cote { text-align: center; }
+.da-cote h2 { margin: 0; font-size: clamp(1.6rem, 6.6vw, 2.5rem); line-height: 1.14; }
+.at-nuit.da-nuit h2 span { margin-top: .12em; }
+.da-programme { display: inline-grid; gap: 11px; margin: 24px 0 0; padding: 0; list-style: none; text-align: left; }
+.da-programme li { display: flex; align-items: flex-start; gap: 11px; font-size: 1rem; line-height: 1.4; color: rgba(255, 255, 255, .92); }
+.da-programme li span { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: rgba(183, 177, 255, .2); color: #b7b1ff; }
+.da-rare { margin: 22px 0 0; font-size: .92rem; line-height: 1.45; color: rgba(255, 255, 255, .66); }
+@media (min-width: 900px) {
+  .da-cote { text-align: left; }
+  .da-programme { margin-top: 30px; gap: 14px; }
+  .da-programme li { font-size: 1.1rem; }
+  .da-rare { margin-top: 30px; font-size: 1rem; }
+}
+
+/* ===== À droite : la carte du formulaire ===== */
+.da-carte { width: 100%; max-width: 440px; margin: 0 auto; padding: 4px 18px 20px; background: #fff; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65); color: #033475; scroll-margin-top: 100px; }
+@media (min-width: 640px) { .da-carte { padding: 10px 28px 26px; } }
+
+.da-question { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.da-question legend { display: block; padding: 0; margin: 0 0 10px; font-size: .97rem; font-weight: 700; line-height: 1.35; color: #033475; text-wrap: balance; }
+
+/* Les pastilles : chacune prend la place de son texte, plus sa part du reste. Pas de rond à cocher, le cadre
+   violet suffit. */
+.da-pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
+.da-choix { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 9px 12px; border: 1.5px solid #dcdaf3; border-radius: 14px; background: #fff; text-align: center; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.da-choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.da-choix-texte { font-size: .92rem; line-height: 1.3; color: #1f2a44; white-space: nowrap; }
+.da-choix:has(input:checked) { border-color: #665dff; background: #f3f2ff; box-shadow: inset 0 0 0 1px #665dff; }
+.da-choix:has(input:checked) .da-choix-texte { color: #033475; font-weight: 700; }
+.da-choix:has(input:focus-visible) { outline: 2px solid #665dff; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .da-choix:hover { border-color: #b3adff; } }
+/* Les tranches de budget : deux par ligne, chacune sur deux lignes (« De 10 000 » / « à 15 000 € »). */
+.da-pastilles-2 { display: grid; grid-template-columns: 1fr 1fr; }
+.da-pastilles-2 .da-choix { min-height: 62px; padding: 8px 6px; }
+.da-ligne { display: block; }
+@media (max-width: 359px) { .da-choix { padding-left: 8px; padding-right: 8px; } .da-choix-texte { font-size: .86rem; } }
+
+/* Les trois champs. 16 px au moins : en dessous, l'iPhone zoome dans la page au toucher. */
+.da-coordonnees { display: grid; gap: 10px; margin-top: 22px; }
+.da-champ input { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid #dcdaf3; border-radius: 14px; background: #fff; font: inherit; font-size: 1rem; line-height: 1.35; color: #033475; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.da-champ input::placeholder { color: #7d8799; }
+.da-champ input:focus { border-color: #665dff; box-shadow: 0 0 0 3px rgba(102, 93, 255, .16); }
+.da-champ [aria-invalid='true'] { border-color: #c62828; }
+.da-piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.da-erreur { margin: 7px 0 0; font-size: .85rem; font-weight: 600; line-height: 1.35; color: #c62828; }
+.da-erreur-envoi { margin-top: 16px; }
+
+.da-suite { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 56px; margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 99px; background: #665dff; font: inherit; font-size: 1.05rem; font-weight: 700; color: #fffefc; white-space: nowrap; cursor: pointer; box-shadow: 0 12px 28px -10px rgba(102, 93, 255, .7); transition: background-color .15s ease; }
+.da-suite:hover { background: #5a50f5; }
+.da-suite:disabled { opacity: .7; cursor: default; }
+.da-suite:focus-visible { outline: 2px solid #665dff; outline-offset: 3px; }
+@media (max-width: 359px) { .da-suite { font-size: .96rem; padding-left: 10px; padding-right: 10px; } }
+
+.da-pied { margin: 12px 0 0; font-size: .82rem; line-height: 1.5; color: #6b6b6b; text-align: center; }
+.da-pied a { color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+/* ===== Après l'envoi : c'est noté ===== */
+.da-merci { padding-top: 34px; padding-bottom: 32px; text-align: center; }
+.da-merci-coche { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-bottom: 14px; border-radius: 50%; background: #e8f5e9; color: #2e7d32; }
+.da-merci h3 { margin: 0; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; color: #033475; }
+.da-merci p { margin: 10px 0 0; font-size: 1.02rem; line-height: 1.5; color: #4b5565; text-wrap: balance; }
+.da-merci strong { color: #033475; white-space: nowrap; }
+.da-merci .da-local { margin-top: 16px; padding: 8px 12px; border-radius: 10px; background: #fff7e0; font-size: .82rem; color: #7a5600; }
+
+@media (prefers-reduced-motion: reduce) { .da-choix, .da-champ input, .da-suite { transition: none; } }
