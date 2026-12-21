@@ -4,6 +4,9 @@
    rien toucher ailleurs. */
 
 /* ===== La ligne sous le nom, dans la barre du haut ===== */
+/* Son gris est un cran plus foncé que « text-grey » (21/12/2026) : à cette taille (11 px), le gris du site donnait un
+   contraste de 3,9 sur le fond clair, sous le seuil de 4,5 du contrôle d'accessibilité de Google. Celui-ci donne 5,3. */
+.at-page .at-sous-nom { color: #6b6b6b; }
 /* Sur les petits téléphones, elle rétrécit un peu, puis passe sur deux lignes, au lieu d'être coupée par « … ». */
 @media (max-width: 374px) { .at-page .at-sous-nom { font-size: .63rem; } }
 @media (max-width: 349px) { .at-page .at-sous-nom { white-space: normal; overflow: visible; line-height: 1.2; max-width: 12em; } }
