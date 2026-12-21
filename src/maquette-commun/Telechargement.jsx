@@ -15,83 +15,21 @@
 //
 // Le style des boutons est neutre (gris, sans couleur de marque) : il se pose
 // sur n'importe quelle charte. Une page peut le changer par `className`.
+//
+// Une page qui dessine son PROPRE bouton d'écran (une icône dans l'en-tête de
+// sa carte) se passe de `<Ecran>` : elle pose `data-ecran="Nom"` sur la carte,
+// `data-ecran-cadre` autour du téléphone, et son bouton appelle
+// `useTelechargerEcran()` (dans `capture.js`). `facteur` (2 par défaut) règle
+// la finesse de l'image.
 import { useState } from 'react'
-import { getFontEmbedCSS, toBlob } from 'html-to-image'
 import JSZip from 'jszip'
-import { famillesDe, nomArchive, nomsDesImages, policesUtiles } from './telechargement.js'
+import { nomArchive } from './telechargement.js'
+import { FACTEUR, ecransDeLaPage, imageDe, enregistrer, policesDesEcrans, useTelechargerEcran } from './capture.js'
 import './telechargement.css'
-
-const FACTEUR = 2
-// Une photo qu'un autre site refuse de laisser copier (avatar, banque
-// d'images) : un gris clair à sa place, et l'image de l'écran part quand même.
-// Les photos d'une maquette se rangent dans le site, pour que ça n'arrive pas.
-const GRIS = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMB/6Xb3gAAAABJRU5ErkJggg=='
-
-function cible(enveloppe) {
-  return enveloppe.querySelector(':scope > [data-ecran-cadre] > *') || enveloppe
-}
-
-async function imageDe(enveloppe, fontEmbedCSS) {
-  const noeud = cible(enveloppe)
-  const blob = await toBlob(noeud, { pixelRatio: FACTEUR, fontEmbedCSS, imagePlaceholder: GRIS })
-  if (!blob) throw new Error('image vide')
-  return blob
-}
-
-function enregistrer(blob, nom) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nom
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 4000)
-}
-
-/**
- * Les polices des écrans, préparées UNE fois pour toutes les images : seules
- * celles que les écrans utilisent, en latin (`policesUtiles`).
- */
-async function policesDesEcrans(enveloppes) {
-  const valeurs = [], graisses = new Set()
-  let caracteres = ''
-  for (const e of enveloppes) {
-    caracteres += e.textContent
-    for (const el of [e, ...e.querySelectorAll('*')]) {
-      const style = getComputedStyle(el)
-      valeurs.push(style.fontFamily)
-      graisses.add(style.fontWeight)
-      if (el.placeholder) caracteres += el.placeholder
-      if (el.value) caracteres += el.value
-    }
-  }
-  const css = await getFontEmbedCSS(document.body).catch(() => '')
-  return policesUtiles(css, famillesDe(valeurs), { caracteres, graisses })
-}
-
-/** Tous les écrans de la page, dans l'ordre, avec le nom de fichier de chacun. */
-function ecransDeLaPage() {
-  const enveloppes = [...document.querySelectorAll('[data-ecran]')]
-  const noms = nomsDesImages(enveloppes.map(e => e.getAttribute('data-ecran')))
-  return enveloppes.map((enveloppe, i) => ({ enveloppe, fichier: noms[i] }))
-}
 
 /** Un écran de la maquette, et son bouton « Télécharger l'image » dessous. */
 export function Ecran({ nom, children, className = '' }) {
-  const [etat, setEtat] = useState('pret')
-  async function telecharger(e) {
-    const enveloppe = e.currentTarget.closest('[data-ecran]')
-    setEtat('encours')
-    try {
-      const { fichier } = ecransDeLaPage().find(x => x.enveloppe === enveloppe)
-      enregistrer(await imageDe(enveloppe, await policesDesEcrans([enveloppe])), fichier)
-      setEtat('pret')
-    } catch (erreur) {
-      console.error('[maquette] image', erreur)
-      setEtat('erreur')
-    }
-  }
+  const { etat, telecharger } = useTelechargerEcran()
   return (
     <div data-ecran={nom} className={`mc-ecran ${className}`}>
       <div data-ecran-cadre className="mc-ecran-cadre">{children}</div>
@@ -103,7 +41,7 @@ export function Ecran({ nom, children, className = '' }) {
 }
 
 /** « Tout télécharger » : toutes les images de la page, dans l'ordre, en un .zip. */
-export function TelechargerTout({ nomProjet, className = '' }) {
+export function TelechargerTout({ nomProjet, className = '', facteur = FACTEUR }) {
   const [etat, setEtat] = useState({ phase: 'pret', fait: 0, total: 0 })
   async function toutTelecharger() {
     const ecrans = ecransDeLaPage()
@@ -113,7 +51,7 @@ export function TelechargerTout({ nomProjet, className = '' }) {
       const fontEmbedCSS = await policesDesEcrans(ecrans.map(e => e.enveloppe))
       const zip = new JSZip()
       for (let i = 0; i < ecrans.length; i++) {
-        zip.file(ecrans[i].fichier, await imageDe(ecrans[i].enveloppe, fontEmbedCSS))
+        zip.file(ecrans[i].fichier, await imageDe(ecrans[i].enveloppe, fontEmbedCSS, facteur))
         setEtat({ phase: 'encours', fait: i + 1, total: ecrans.length })
       }
       enregistrer(await zip.generateAsync({ type: 'blob' }), nomArchive(nomProjet))

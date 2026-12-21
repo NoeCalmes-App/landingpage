@@ -63,6 +63,9 @@ const GuestRideMockups = lazy(() => import('./GuestRideMockups.jsx'))
 const ImmoMatchMockups = lazy(() => import('./ImmoMatchMockups.jsx'))
 const VietCollabMockups = lazy(() => import('./VietCollabMockups.jsx'))
 const PulsoMockups = lazy(() => import('./PulsoMockups.jsx'))
+// Nalyko (ex-Pulso), maquette V2 de l'application mobile : en préparation sur sa propre adresse.
+// À la publication, '/maquette/pulso' basculera sur cette page (même lien que la V1).
+const NalykoMockups = lazy(() => import('./NalykoMockups.jsx'))
 const PortierMockups = lazy(() => import('./PortierMockups.jsx'))
 const OuiMockups = lazy(() => import('./OuiMockups.jsx'))
 const AuditApp = lazy(() => import('./audit-app/AuditApp.jsx'))
@@ -241,6 +244,7 @@ function App() {
     if (path.toLowerCase() === '/maquette/aretha') return 'aretha-mockups'
     if (path.toLowerCase() === '/maquette/vietcollab') return 'vietcollab-mockups'
     if (path.toLowerCase() === '/maquette/pulso') return 'pulso-mockups'
+    if (path.toLowerCase() === '/maquette/nalyko') return 'nalyko-mockups'
     if (path.toLowerCase() === '/maquette/portier') return 'portier-mockups'
     if (path.toLowerCase() === '/maquette/oui') return 'oui-mockups'
     if (['/maquette/pac-assist', '/maquette/cvc-assist', '/maquette/pacassist', '/maquette/cvcassist'].includes(path.toLowerCase())) return 'pac-assist-mockups'
@@ -618,6 +622,7 @@ function App() {
   if (page === 'aretha-mockups') return <Suspense fallback={null}><ArethaMockups /></Suspense>
   if (page === 'vietcollab-mockups') return <Suspense fallback={null}><VietCollabMockups /></Suspense>
   if (page === 'pulso-mockups') return <Suspense fallback={null}><PulsoMockups /></Suspense>
+  if (page === 'nalyko-mockups') return <Suspense fallback={null}><NalykoMockups /></Suspense>
   if (page === 'portier-mockups') return <Suspense fallback={null}><PortierMockups /></Suspense>
   if (page === 'oui-mockups') return <Suspense fallback={null}><OuiMockups /></Suspense>
   if (page === 'pac-assist-mockups') return <Suspense fallback={null}><PacAssistMockups /></Suspense>
