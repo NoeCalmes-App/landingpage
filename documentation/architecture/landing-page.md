@@ -150,6 +150,12 @@ Mesurer : `npm run build && node scripts/photographier-pages.mjs`, servir `dist/
 `npx lighthouse@12 http://localhost:PORT/ --only-categories=performance --form-factor=mobile`. Ce qui reste : les
 scripts de mesure Meta et Google (0,3 s de blocage), gardés tels quels pour ne perdre aucune visite des pubs.
 
+Résultat sur PageSpeed le 21/12/2026 (accueil, téléphone et ordinateur) : vitesse 99, accessibilité 100, bonnes
+pratiques 100, SEO 100. L'accessibilité a demandé trois retouches : le repère `<main>` autour du contenu
+(`src/Accueil.jsx`), `role="img"` sur les étoiles des avis (`src/AvisClients.jsx`), et un gris plus foncé pour
+« Expert en applications » (`.at-sous-nom`, `#6b6b6b`, contraste 5,3). Remesuré chaque lundi (commande `seo-lundi`,
+étape 3 bis) ; les autres pages n'ont pas été remesurées ce jour-là.
+
 ## La photo des pages (20/12/2026)
 
 Le site est une application React : le HTML envoyé contenait le texte pour Google, caché hors de

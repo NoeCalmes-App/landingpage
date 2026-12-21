@@ -122,6 +122,13 @@ Noé veut que tout soit prêt, il ne lui reste qu'à cliquer ou à coller.
 - **Avis** : rappeler le message et le lien Google (`avis-trustpilot.md`, section 5) tant que la fiche Google a
   moins de cinq avis. Noé envoie lui-même, je n'écris jamais à ses clients.
 - **Nouvel article** : sa ligne dans `COUVERTURES` (`src/BlogVisuel.jsx`).
+- **Vitesse et accessibilité** (Noé, 21/12/2026) : une mesure par lundi, après la publication, sur l'accueil et
+  sur la page travaillée dans la semaine : `npx lighthouse@12 URL --only-categories=performance,accessibility
+  --form-factor=mobile`. Repère du 21/12/2026 sur PageSpeed (accueil, téléphone et ordinateur) : vitesse 99,
+  accessibilité 100, bonnes pratiques 100, SEO 100. La vitesse varie de quelques points d'un test à l'autre : on ne
+  corrige que sous 90, ou si un point d'accessibilité passe en échec. Les réglages à ne pas défaire sont dans
+  `documentation/architecture/landing-page.md`, « La vitesse de l'accueil ». Les scripts de mesure Meta et Google ne
+  se retardent pas davantage.
 
 ## Étape 4 : consigner et terminer
 
