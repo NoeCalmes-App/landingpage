@@ -312,23 +312,23 @@ export default function DemandeAppel({ source = 'accueil' }) {
           {programme.map((ligne) => (
             <li key={ligne}>
               <span aria-hidden="true"><Check size={14} strokeWidth={3.2} /></span>
-              {ligne}
+              <p>{ligne.split('|')[0]}{ligne.includes('|') && <i>{ligne.split('|')[1]}</i>}</p>
             </li>
           ))}
         </ul>
       </div>
 
       <div ref={carte} className="da-carte">
-        <div className="da-entete">
-          <p>{ecran < etapes ? "Réponds à ces questions, c'est rapide" : 'Dernière étape'}</p>
+        {/* Noé, 23/12/2026 : rien au-dessus de la première question ; ensuite la barre seule, sans texte. */}
+        {ecran > 0 && (
           <div className="da-barre" role="progressbar" aria-label="Avancement du formulaire" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(avancee * 100)}>
             <span style={{ width: `${avancee * 100}%` }} />
           </div>
-        </div>
+        )}
         {ecran === 0 && (
           <fieldset className="da-ecran" key="besoin">
             <legend ref={titre} tabIndex={-1}>Quel est ton projet&nbsp;?</legend>
-            <div className="da-choix-liste">
+            <div className="da-choix-liste da-besoins">
               {BESOINS.map((choix) => (
                   <button
                     key={choix.cle} type="button" className="da-choix da-choix-besoin" aria-pressed={reponses.besoin === choix.cle}

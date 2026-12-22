@@ -35,14 +35,14 @@ const TITRE_BUDGET = 'Quel budget as-tu prévu pour ton projet ?'
 const IDEE = { cle: 'idee', titre: 'Ton projet en une phrase (facultatif)', exemple: 'Réserver mes cours en ligne', obligatoire: false }
 
 // Les trois besoins. `questions` : trois, une par écran, le budget toujours en dernier. `champ` : le quatrième champ des
-// coordonnées. `programme` : les trois lignes à gauche du panneau. ⚠️ PROPOSÉS, à valider par Noé à l'écran : le
+// coordonnées. `programme` : les trois lignes à gauche du panneau (après « | » : sur ordinateur seulement). ⚠️ PROPOSÉS, à valider par Noé à l'écran : le
 // programme de la refonte et de la maquette, et leur première question (`objectif`).
 export const BESOINS = [
   {
     cle: 'application',
     titre: 'Créer une application',
-    detail: 'À télécharger ou sur internet.',
-    programme: ["Tu me racontes ton projet d'application", "Je te donne mes conseils d'expert pour qu'elle marche", 'Tu repars avec une fourchette de prix'],
+    detail: 'À télécharger, sur internet, ou\u00a0les\u00a0deux.',
+    programme: ["Tu me racontes ton projet| d'application", "Je te donne mes conseils d'expert", 'Et tu repars avec une fourchette de prix'],
     questions: [
       {
         cle: 'activite',
@@ -60,9 +60,9 @@ export const BESOINS = [
   },
   {
     cle: 'refonte',
-    titre: 'Refonte de mon application',
-    detail: "Elle existe déjà. Tu veux la refaire ou l'améliorer.",
-    programme: ['Tu me montres ton application', 'Je te dis ce que je changerais', 'Tu repars avec une fourchette de prix'],
+    titre: 'Améliorer mon application',
+    detail: 'Refonte complète ou partielle.',
+    programme: ['Tu me montres ton application', 'Je te dis ce que je changerais', 'Et tu repars avec une fourchette de prix'],
     questions: [
       {
         cle: 'objectif',
@@ -76,9 +76,9 @@ export const BESOINS = [
   },
   {
     cle: 'maquette',
-    titre: 'Maquette et identité de marque',
-    detail: 'Tes écrans dessinés, tes couleurs, ton style. Sans le développement.',
-    programme: ['Tu me racontes ton projet', 'Je te dis comment je la dessinerais', 'Tu repars avec un prix'],
+    titre: 'Créer une maquette',
+    detail: 'Les écrans et la charte graphique.',
+    programme: ['Tu me racontes ton projet', 'Je te dis comment je la dessinerais', 'Et tu repars avec un prix'],
     questions: [
       {
         cle: 'objectif',

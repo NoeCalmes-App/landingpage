@@ -523,8 +523,12 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
   les coordonnées, puis « Parfait, c'est envoyé ». Une question à la fois ; toucher une réponse avance ; « Retour » garde
   tout. Sur téléphone, le programme de l'appel passe sous la carte, pour que les trois choix tiennent à l'écran.
 - **Ça doit se voir que c'est un formulaire** (premier dessin refusé : « on dirait pas que c'est un formulaire ») :
-  « Réponds à ces questions, c'est rapide », une barre fine qui part déjà à 40 %, un rond à cocher devant chaque réponse. Pas de
+  un rond à cocher devant chaque réponse. Première question : rien au-dessus. Dès la première réponse, une barre fine, déjà bien
+  avancée (55 %), sans texte (Noé, 23/12/2026 : « réponds à ces questions, c'est rapide » et « dernière étape » enlevés). Pas de
   « étape 2 sur 4 » (refusé le 21/12).
+- **Les trois premiers choix sont neutres**, ni « tu » ni « vous » (Noé, 23/12/2026), et commencent par un verbe :
+  « Créer une application », « Améliorer mon application », « Créer une maquette ». Écartés par Noé : « Refaire » (« ça fait enfant »),
+  « Refonte » en titre et « identité de marque » (mots de métier).
 - **Les coordonnées à la fin** : Instapage a testé cette forme contre un formulaire d'une page (test A/B, 25 500 visites
   par variante, environ +20 % de demandes). Aucun chiffre trouvé sur l'ordre seul.
 - **Les règles** (`src/demandeAppel.js`, testées) : questions et tranches par besoin, contrôles, ce qui part à Nowork
