@@ -336,7 +336,7 @@
 .nk-poster-date { color: var(--accent); font-size: var(--type-meta); line-height: 1; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .nk-poster-title { margin-top: 6px; font-size: var(--type-heading); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
 .nk-poster-meta { margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--on-brand-soft); font-size: var(--type-label); line-height: 1.25; }
-.nk-poster-meta b { color: var(--on-brand); font-size: var(--type-body); font-weight: 800; font-variant-numeric: tabular-nums; }
+.nk-poster-meta b { color: var(--on-brand); font-size: var(--type-body); font-weight: 800; font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
 .nk-poster-off > img { filter: grayscale(0.7); opacity: 0.7; }
 .nk-carousel { margin-right: calc(var(--edge-side) * -1); display: flex; gap: 8px; overflow: hidden; }
 .nk-carousel .nk-poster { width: 216px; height: 148px; flex: 0 0 auto; margin-top: 0; }
@@ -1180,6 +1180,32 @@ button.nw-item:focus-visible, .nw-rowcard:focus-visible, .nw-more:focus-visible,
 .nw-tel-url span { display: block; padding: 0 12px; line-height: 30px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nw-field .nk-input > .nw-muted { flex: 0 0 auto; }
 
+/* L'accueil : un en-tête lagon, la couleur de l'ouverture, puis la page claire. */
+.nk-statusbar-brand { background: var(--brand-deep); }
+.nk-home-head { margin: -48px calc(var(--edge-side) * -1) 0; padding: 48px var(--edge-side) 20px; display: flex; flex-direction: column; border-radius: 0 0 28px 28px; color: var(--on-brand); background: radial-gradient(70% 90% at 100% 0%, rgba(255, 106, 69, 0.26), rgba(255, 106, 69, 0) 70%), linear-gradient(180deg, var(--brand-deep), var(--brand) 120%); }
+.nk-home-head-lap { padding-bottom: 56px; }
+.nk-home-head .nk-city { color: var(--on-brand); }
+.nk-home-head .nk-h1 { color: var(--on-brand); }
+.nk-home-head .nk-search { box-shadow: 0 8px 20px rgba(4, 22, 27, 0.28); }
+.nk-home-head .nk-next { background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.nk-home-head .nk-offline { margin: -4px 0 8px; border-radius: var(--radius-inner); background: rgba(255, 255, 255, 0.14); }
+.nk-home-head + * { margin-top: 16px; }
+.nk-home-head + .nk-cats-lap { margin-top: -40px; position: relative; z-index: 1; }
+.nk-cats-lap .nk-cat > img { height: 76px; box-shadow: 0 0 0 3px var(--surface), var(--shadow-raised); }
+.nk-cats-lap .nk-cat-on > img { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--brand); }
+.nk-skeleton-solid { background-color: var(--surface-sunken); box-shadow: 0 0 0 3px var(--surface); }
+
+/* L'interrupteur du site : ordinateur ou téléphone. Il suit le défilement. */
+.nw-site { position: relative; }
+.nw-switch-bar { position: sticky; z-index: 90; top: calc(100vh - 68px); top: calc(100dvh - 68px); height: 0; display: flex; justify-content: center; pointer-events: none; }
+.nw-switch { height: 44px; padding: 4px; display: inline-flex; gap: 2px; border: 1px solid var(--line-strong); border-radius: 99px; background: rgba(255, 255, 255, 0.94); box-shadow: var(--shadow-float); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
+.nw-switch button { height: 34px; padding: 0 16px; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 99px; color: var(--text-secondary); background: none; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.nw-switch button:hover { color: var(--text-primary); }
+.nw-switch button[aria-pressed='true'] { color: var(--on-brand); background: var(--brand); }
+.nw-switch button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Seule dans sa carte, la fenêtre d'ordinateur prend la largeur : grossie, pas redessinée. */
+@media (min-width: 1240px) { .nw-wide .nw-cadre-desk { zoom: 1.25; overflow: visible; } }
+
 /* Après les mesures : zones cliquables (24 px à la souris, 44 px au doigt), longueur des lignes, contraste */
 .nw-d .nw-link, .nw-d .nw-checkline { min-height: 17px; }
 .nw-d .nw-checkline { align-items: center; }
@@ -1195,6 +1221,7 @@ button.nw-item:focus-visible, .nw-rowcard:focus-visible, .nw-more:focus-visible,
 .nw-apercu .nk-verified { color: var(--positive); }
 
 @media (max-width: 760px) {
+  .nw-switch-bar { display: none; }
   .nw-duo { flex-direction: column; }
   .nw-part h2 { font-size: 34px; }
 }

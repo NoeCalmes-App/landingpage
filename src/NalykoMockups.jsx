@@ -100,7 +100,7 @@ const PHOTO = {
   run: U('1552674605-db6ffd4facb5', 900),
 }
 const FACE = {
-  clara: VISAGE('1580489944761-15a19d654956'),
+  clara: VISAGE('1548142813-c348350df52b'),
   marco: VISAGE('1507003211169-0a1dd7228f2d'),
   ines: VISAGE('1508214751196-bcfd4ca60f91'),
   thomas: VISAGE('1506794778202-cad84cf45f1d'),
@@ -154,7 +154,7 @@ const MESSAGE_DUREE = { neutral: 3000, success: 2000, warning: 4000, danger: 600
 
 function StatusBar({ tone = 'dark' }) {
   return (
-    <div className={`nk-statusbar${tone === 'light' ? ' nk-statusbar-light' : ''}${tone === 'solid' ? ' nk-statusbar-solid' : ''}`}>
+    <div className={`nk-statusbar${tone === 'light' ? ' nk-statusbar-light' : ''}${tone === 'solid' ? ' nk-statusbar-solid' : ''}${tone === 'brand' ? ' nk-statusbar-light nk-statusbar-brand' : ''}`}>
       <span>9:41</span>
       <div className="nk-status-icons"><StatusBarIcons /></div>
     </div>
@@ -616,9 +616,13 @@ function AccueilScreen({ etat }) {
   const [univers, setUnivers] = useState(null)
   const choisi = UNIVERS.find((u) => u.id === univers)
   const liste = Object.keys(COACHS).filter((id) => (univers ? COACHS[id].univers === univers : id !== 'thomas'))
+  const avecUnivers = !['vide', 'zone'].includes(etat)
   return (
     <>
       <div className="nk-body nk-body-scroll nk-body-tab">
+        {/* L'en-tête reprend le lagon de l'ouverture (Noé, 22 décembre 2026 : l'accueil
+            crème paraissait fade juste après). Le reste de la page reste clair, pour lire. */}
+        <div className={`nk-home-head${avecUnivers ? ' nk-home-head-lap' : ''}`}>
         {etat === 'hors-ligne' && <Offline />}
         <button className="nk-city" {...go('ville')}><MapPin size={14} />{etat === 'zone' ? 'Nice' : 'Monaco'}<ChevronDown size={14} /></button>
         <h1 className="nk-h1">{habitue ? 'Bonjour Camille' : 'Trouvez votre coach'}</h1>
@@ -640,11 +644,12 @@ function AccueilScreen({ etat }) {
           <Search size={16} /><span className="nk-search-label">Yoga, massage, un coach…</span>
           <span className="nk-icon-btn nk-icon-btn-soft"><SlidersHorizontal size={16} /></span>
         </button>
+        </div>
 
         {etat === 'chargement' && (
           <>
-            <div className="nk-cats" style={{ marginTop: 12 }}>
-              {[0, 1, 2].map((k) => <div key={k}><div className="nk-skeleton" style={{ height: 64, borderRadius: 16 }} /><div className="nk-skeleton" style={{ width: 48, height: 10, margin: '8px auto 0' }} /></div>)}
+            <div className="nk-cats nk-cats-lap">
+              {[0, 1, 2].map((k) => <div key={k}><div className="nk-skeleton nk-skeleton-solid" style={{ height: 76, borderRadius: 16 }} /><div className="nk-skeleton" style={{ width: 48, height: 10, margin: '8px auto 0' }} /></div>)}
             </div>
             <div className="nk-skeleton" style={{ width: 148, height: 16, margin: '12px 0 8px' }} />
             {[0, 1].map((i) => (
@@ -684,7 +689,7 @@ function AccueilScreen({ etat }) {
 
         {!['chargement', 'vide', 'zone'].includes(etat) && (
           <>
-            <div className="nk-cats" style={{ marginTop: 12 }}>
+            <div className="nk-cats nk-cats-lap">
               {UNIVERS.map((u) => (
                 <button key={u.id} className={`nk-cat${univers === u.id ? ' nk-cat-on' : ''}`} aria-pressed={univers === u.id} onClick={() => setUnivers(univers === u.id ? null : u.id)}>
                   <img src={u.photo} alt="" style={u.pos ? { objectPosition: u.pos } : undefined} />
@@ -1982,8 +1987,8 @@ const FLOWS = [
       { id: 'ouverture-1', title: 'Ouverture, 1 sur 3', subtitle: 'Ce que fait l’application, en une phrase', screen: <OuvertureScreen n={0} />, bar: 'light', home: 'light', notes: ['On peut passer à tout moment', 'Aucune question'] },
       { id: 'ouverture-2', title: 'Ouverture, 2 sur 3', subtitle: 'Un créneau libre, c’est réservé', screen: <OuvertureScreen n={1} />, bar: 'light', home: 'light', notes: ['Un coach, ses créneaux libres'] },
       { id: 'ouverture-3', title: 'Ouverture, 3 sur 3', subtitle: 'Les événements et leurs billets', screen: <OuvertureScreen n={2} />, bar: 'light', home: 'light', notes: ['Un lien pour les coachs'] },
-      { id: 'accueil', title: 'Accueil', subtitle: 'Les coachs de votre ville, leurs prochains créneaux', screen: <AccueilScreen />, bar: 'solid', scroll: true, notes: ['Un créneau se réserve d’un geste'] },
-      { id: 'ville', title: 'Choisir sa ville', subtitle: 'Depuis l’en-tête de l’accueil', screen: <VilleScreen />, notes: ['Jamais d’accès à la position'] },
+      { id: 'accueil', title: 'Accueil', subtitle: 'Les coachs de votre ville, leurs prochains créneaux', screen: <AccueilScreen />, bar: 'brand', scroll: true, notes: ['Un créneau se réserve d’un geste'] },
+      { id: 'ville', title: 'Choisir sa ville', subtitle: 'Depuis l’en-tête de l’accueil', screen: <VilleScreen />, bar: 'light', notes: ['Jamais d’accès à la position'] },
       { id: 'filtres', title: 'Filtres', subtitle: 'Type, prix, date, quartier, lieu', screen: <FiltresScreen />, bar: 'solid', scroll: true, notes: ['Le nombre de coachs se met à jour'] },
       { id: 'fiche-coach', title: 'Fiche coach', subtitle: AVIS ? 'L’affiche du coach : avis, tarif, créneaux libres' : 'L’affiche du coach : tarif, lieux, créneaux libres', screen: <FicheCoachScreen />, bar: 'light', scroll: true, notes: ['Le bouton reste en bas'] },
     ],
@@ -2010,7 +2015,7 @@ const FLOWS = [
     title: 'Mes séances',
     note: 'Ce qui fait revenir : la prochaine séance dès l’accueil, tout au même endroit, et « Réserver à nouveau » en un geste.',
     mockups: [
-      { id: 'accueil-habitue', title: 'Accueil d’un habitué', subtitle: 'Sa prochaine séance, puis ses coachs', screen: <AccueilScreen etat="habitue" />, bar: 'solid', scroll: true, notes: ['Ses coachs en premier'] },
+      { id: 'accueil-habitue', title: 'Accueil d’un habitué', subtitle: 'Sa prochaine séance, puis ses coachs', screen: <AccueilScreen etat="habitue" />, bar: 'brand', scroll: true, notes: ['Ses coachs en premier'] },
       { id: 'reservations', title: 'Réservations', subtitle: 'Séances à venir et passées, billets à côté', screen: <ReservationsScreen />, bar: 'solid', notes: ['L’état de chaque séance'] },
       { id: 'reservation', title: 'Séance à venir', subtitle: 'Le coach joignable, l’annulation claire', screen: <ReservationScreen />, bar: 'solid', notes: ['Cliquable : Annuler la séance'] },
       { id: 'reservation-passee', title: 'Séance passée', subtitle: 'Réserver à nouveau, ou signaler un problème', screen: <ReservationScreen etat="passee" />, bar: 'solid', notes: ['Retrouver son coach en un geste'] },
@@ -2029,7 +2034,7 @@ const FLOWS = [
       { id: 'achat', title: 'Achat de places', subtitle: 'Un nom par billet, possible sans compte', screen: <AchatScreen />, bar: 'solid', scroll: true, notes: ['Non remboursable : dit avant'] },
       { id: 'billets', title: 'Vos billets', subtitle: 'Le pass, prêt à être présenté à l’entrée', screen: <BilletsScreen />, bar: 'light', home: 'light', notes: ['Un QR code par personne'] },
       { id: 'mes-billets', title: 'Mes billets', subtitle: 'À venir et passés, dans Réservations', screen: <ReservationsScreen onglet="billets" />, bar: 'solid', notes: ['Disponibles sans connexion'] },
-      { id: 'accueil-jour-j', title: 'Le jour de l’événement', subtitle: 'Le billet remonte tout seul en haut de l’accueil', screen: <AccueilScreen etat="jour-j" />, bar: 'solid', scroll: true, notes: ['Rien à chercher à l’entrée'] },
+      { id: 'accueil-jour-j', title: 'Le jour de l’événement', subtitle: 'Le billet remonte tout seul en haut de l’accueil', screen: <AccueilScreen etat="jour-j" />, bar: 'brand', scroll: true, notes: ['Rien à chercher à l’entrée'] },
     ],
   },
   {
@@ -2055,10 +2060,10 @@ const FLOWS = [
     title: 'Quand ça ne se passe pas comme prévu',
     note: 'Aucun écran blanc, aucun message technique : chaque cas dit ce qui se passe et quoi faire.',
     mockups: [
-      { id: 'etat-chargement', title: 'Ça charge', subtitle: 'La forme de la page, avant son contenu', screen: <AccueilScreen etat="chargement" />, bar: 'solid', notes: ['Jamais de page vide'] },
-      { id: 'etat-hors-ligne', title: 'Sans connexion', subtitle: 'Un bandeau en haut, la page reste lisible', screen: <AccueilScreen etat="hors-ligne" />, bar: 'solid', scroll: true, notes: ['Il part seul au retour du réseau'] },
-      { id: 'etat-vide', title: 'Aucun coach pour ces filtres', subtitle: 'Une explication et une sortie', screen: <AccueilScreen etat="vide" />, bar: 'solid', notes: ['Cliquable : Modifier les filtres'] },
-      { id: 'etat-zone', title: 'Ville pas encore ouverte', subtitle: 'Les réservations en cours restent valables', screen: <AccueilScreen etat="zone" />, bar: 'solid', notes: ['Retour à Monaco en un geste'] },
+      { id: 'etat-chargement', title: 'Ça charge', subtitle: 'La forme de la page, avant son contenu', screen: <AccueilScreen etat="chargement" />, bar: 'brand', notes: ['Jamais de page vide'] },
+      { id: 'etat-hors-ligne', title: 'Sans connexion', subtitle: 'Un bandeau en haut, la page reste lisible', screen: <AccueilScreen etat="hors-ligne" />, bar: 'brand', scroll: true, notes: ['Il part seul au retour du réseau'] },
+      { id: 'etat-vide', title: 'Aucun coach pour ces filtres', subtitle: 'Une explication et une sortie', screen: <AccueilScreen etat="vide" />, bar: 'brand', notes: ['Cliquable : Modifier les filtres'] },
+      { id: 'etat-zone', title: 'Ville pas encore ouverte', subtitle: 'Les réservations en cours restent valables', screen: <AccueilScreen etat="zone" />, bar: 'brand', notes: ['Retour à Monaco en un geste'] },
       { id: 'etat-creneau', title: 'Créneau pris par un autre', subtitle: 'Non débité, un autre horaire proposé', screen: <CreneauScreen etat="pris" />, bar: 'solid', scroll: true, notes: ['Les autres créneaux restent là'] },
       { id: 'etat-carte', title: 'Carte refusée', subtitle: 'La feuille reste ouverte, on réessaie', screen: <PaiementCarteScreen etat="refuse" />, notes: ['Rien n’est réservé ni débité'] },
       { id: 'etat-banque', title: 'Validation par la banque', subtitle: 'Son écran s’ouvre et se referme tout seul', screen: <BanqueScreen />, notes: ['Écran de la banque, pas le nôtre'] },
@@ -2080,7 +2085,7 @@ const COMMUNS = [
     title: 'Les messages de l’application',
     note: 'Un seul endroit, quatre tons. Ils passent en bas de l’écran et s’effacent seuls, sauf l’erreur.',
     mockups: [
-      { id: 'message-info', title: 'Information', subtitle: 'Un simple constat', screen: <AvecMessage tone="neutral" text="Filtres réinitialisés."><AccueilScreen /></AvecMessage>, bar: 'solid', scroll: true },
+      { id: 'message-info', title: 'Information', subtitle: 'Un simple constat', screen: <AvecMessage tone="neutral" text="Filtres réinitialisés."><AccueilScreen /></AvecMessage>, bar: 'brand', scroll: true },
       { id: 'message-succes', title: 'C’est fait', subtitle: 'Le geste a réussi', screen: <AvecMessage tone="success" text="Séance annulée. Remboursement lancé."><ReservationsScreen /></AvecMessage>, bar: 'solid', notes: ['Il disparaît seul'] },
       { id: 'message-attention', title: 'À savoir', subtitle: 'Une conséquence, avant de continuer', screen: <AvecMessage tone="warning" place="cta" text="Séance dans moins de 24 h : elle ne sera pas remboursable."><CreneauScreen /></AvecMessage>, bar: 'solid', scroll: true },
       { id: 'message-erreur', title: 'Ça n’a pas marché', subtitle: 'Il reste jusqu’à ce qu’on le ferme', screen: <AvecMessage tone="danger" place="cta" action="Réessayer" text="Téléchargement impossible. Vérifiez votre connexion."><BilletsScreen /></AvecMessage>, bar: 'light', home: 'light', notes: ['Réessayer, ou fermer'] },
@@ -4088,34 +4093,13 @@ function AdminReglages({ etat }) {
 // ---------- La planche : une page, ses deux supports côte à côte ----------
 
 const page = (id, title, subtitle, path, render, extra = {}) => ({ id, title, subtitle, path, render, ...extra })
-const TEL = { only: 'tel' }
+// TEL : un état d'une page (il se rend sur les deux supports, comme sa page).
+// MOBILE : une page qui n'existe que sur téléphone (le scanner, les menus du téléphone).
+const TEL = { etat: true }
+const MOBILE = { only: 'tel' }
 const WEB = [
   {
-    n: 'A', id: 'web-billetterie', title: 'Billetterie',
-    note: 'Ouverte à tous, avec ou sans compte. Pensée d’abord pour le téléphone : on y arrive par un lien partagé.',
-    pages: [
-      page('w-evenements', 'Événements', 'Les prochaines dates, en affiches', '/evenements', () => <EvenementsPage />),
-      page('w-evenements-vide', 'Aucun événement', 'Rien n’est en vente', '/evenements', () => <EvenementsPage etat="vide" />, TEL),
-      page('w-evenements-chargement', 'Chargement', 'La page se dessine avant ses images', '/evenements', () => <EvenementsPage etat="chargement" />, TEL),
-      page('w-menu', 'Menu', 'Sur téléphone, le menu s’ouvre en page', '/evenements', () => <MenuTelPage />, TEL),
-      page('w-evenement', 'Fiche d’un événement', 'Tout pour décider, le prix toujours visible', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage />),
-      page('w-evenement-complet', 'Événement complet', 'On renvoie vers les autres dates', '/evenements/atelier-respiration', () => <EvenementPage etat="complet" />, TEL),
-      page('w-evenement-termine', 'Événement passé', 'La page reste, la vente est fermée', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="termine" />, TEL),
-      page('w-evenement-annule', 'Événement annulé', 'Le remboursement est dit tout de suite', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="annule" />, TEL),
-      page('w-achat', 'Achat de places', 'Un nom par billet, vos coordonnées, puis le paiement', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage />),
-      page('w-achat-erreur', 'Achat, champs à corriger', 'Le récapitulatif en tête, l’erreur redite contre le champ', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="erreur" />),
-      page('w-stripe-billets', 'Paiement des billets', 'Page de Stripe, à nos couleurs', '', () => <StripeCheckout />, { url: 'checkout.stripe.com' }),
-      page('w-achat-places', 'Plus assez de places', 'Quelqu’un a été plus rapide', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="places" />, TEL),
-      page('w-stripe-refuse', 'Carte refusée', 'Stripe le dit dans sa page, rien n’est débité', '', () => <StripeCheckout etat="refuse" />, { ...TEL, url: 'checkout.stripe.com' }),
-      page('w-billet-confirme', 'Billet confirmé', 'Les billets, leur QR code, le PDF', '/billets/confirmation', () => <BilletConfirmePage />),
-      page('w-mes-billets', 'Mes billets', 'Achetés avec un compte, retrouvés à tout moment', '/mes-billets', () => <MesBilletsPage />),
-      page('w-mes-billets-vide', 'Mes billets, vide', 'Aucun achat pour l’instant', '/mes-billets', () => <MesBilletsPage etat="vide" />, TEL),
-      page('w-mes-billets-compte', 'Mes billets, sans compte', 'Les billets restent dans l’e-mail', '/mes-billets', () => <MesBilletsPage etat="sans-compte" />, TEL),
-      page('w-introuvable', 'Page introuvable', 'Un lien ancien ou mal recopié', '/page-inconnue', () => <IntrouvablePage />, TEL),
-    ],
-  },
-  {
-    n: 'B', id: 'web-coach', title: 'Devenir coach',
+    n: 'A', id: 'web-coach', title: 'Devenir coach',
     note: 'La page qui donne envie, puis un compte créé en une minute. Un seul compte pour l’application et le site.',
     pages: [
       page('w-devenir-coach', 'Devenir coach', 'La promesse, la preuve par le produit, le prix, les questions', '/devenir-coach', () => <DevenirCoachPage />),
@@ -4132,7 +4116,7 @@ const WEB = [
     ],
   },
   {
-    n: 'C', id: 'web-mise-en-route', title: 'Mise en route du coach',
+    n: 'B', id: 'web-mise-en-route', title: 'Mise en route du coach',
     note: 'Trois étapes, puis la validation par l’équipe. Le coach sait toujours où il en est, et peut s’arrêter pour reprendre plus tard.',
     pages: [
       page('w-profil', 'Étape 1, profil et tarifs', 'L’aperçu montre ce que verront les clients', '/mise-en-route/profil', () => <ProfilPage />),
@@ -4150,13 +4134,13 @@ const WEB = [
     ],
   },
   {
-    n: 'D', id: 'web-espace-coach', title: 'Espace coach',
+    n: 'C', id: 'web-espace-coach', title: 'Espace coach',
     note: 'Chaque écran répond à une question : qui vient aujourd’hui, qu’est-ce qui m’attend, quand suis-je payé.',
     pages: [
       page('w-coach-tableau', 'Tableau de bord', 'D’abord ce qui attend une réponse, puis la journée', '/coach', () => <CoachTableau />),
       page('w-coach-premier', 'Premier jour', 'Rien encore, mais quoi faire', '/coach', () => <CoachTableau etat="premier" />, TEL),
       page('w-coach-impaye', 'Abonnement impayé', 'Le profil est masqué, la marche à suivre est là', '/coach', () => <CoachTableau etat="impaye" />, TEL),
-      page('w-coach-compte', 'Menu du compte', 'Profil, billets, abonnement, aide', '/coach', () => <CompteCoachTel />, TEL),
+      page('w-coach-compte', 'Menu du compte', 'Profil, billets, abonnement, aide', '/coach', () => <CompteCoachTel />, MOBILE),
       page('w-coach-planning', 'Planning et disponibilités', 'La semaine type, les exceptions, les absences', '/coach/planning', () => <CoachPlanning />),
       page('w-coach-planning-vide', 'Aucun créneau', 'Sans créneau, pas de réservation', '/coach/planning', () => <CoachPlanning etat="vide" />, TEL),
       page('w-coach-absence', 'Ajouter une absence', 'Une période, deux dates', '/coach/planning', () => <CoachPlanning etat="absence" />, TEL),
@@ -4175,22 +4159,46 @@ const WEB = [
     ],
   },
   {
+    n: 'D', id: 'web-billetterie', title: 'Billetterie',
+    note: 'Ouverte à tous, avec ou sans compte. Pensée d’abord pour le téléphone : on y arrive par un lien partagé.',
+    pages: [
+      page('w-evenements', 'Événements', 'Les prochaines dates, en affiches', '/evenements', () => <EvenementsPage />),
+      page('w-evenements-vide', 'Aucun événement', 'Rien n’est en vente', '/evenements', () => <EvenementsPage etat="vide" />, TEL),
+      page('w-evenements-chargement', 'Chargement', 'La page se dessine avant ses images', '/evenements', () => <EvenementsPage etat="chargement" />, TEL),
+      page('w-menu', 'Menu', 'Sur téléphone, le menu s’ouvre en page', '/evenements', () => <MenuTelPage />, MOBILE),
+      page('w-evenement', 'Fiche d’un événement', 'Tout pour décider, le prix toujours visible', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage />),
+      page('w-evenement-complet', 'Événement complet', 'On renvoie vers les autres dates', '/evenements/atelier-respiration', () => <EvenementPage etat="complet" />, TEL),
+      page('w-evenement-termine', 'Événement passé', 'La page reste, la vente est fermée', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="termine" />, TEL),
+      page('w-evenement-annule', 'Événement annulé', 'Le remboursement est dit tout de suite', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="annule" />, TEL),
+      page('w-achat', 'Achat de places', 'Un nom par billet, vos coordonnées, puis le paiement', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage />),
+      page('w-achat-erreur', 'Achat, champs à corriger', 'Le récapitulatif en tête, l’erreur redite contre le champ', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="erreur" />),
+      page('w-stripe-billets', 'Paiement des billets', 'Page de Stripe, à nos couleurs', '', () => <StripeCheckout />, { url: 'checkout.stripe.com' }),
+      page('w-achat-places', 'Plus assez de places', 'Quelqu’un a été plus rapide', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="places" />, TEL),
+      page('w-stripe-refuse', 'Carte refusée', 'Stripe le dit dans sa page, rien n’est débité', '', () => <StripeCheckout etat="refuse" />, { ...TEL, url: 'checkout.stripe.com' }),
+      page('w-billet-confirme', 'Billet confirmé', 'Les billets, leur QR code, le PDF', '/billets/confirmation', () => <BilletConfirmePage />),
+      page('w-mes-billets', 'Mes billets', 'Achetés avec un compte, retrouvés à tout moment', '/mes-billets', () => <MesBilletsPage />),
+      page('w-mes-billets-vide', 'Mes billets, vide', 'Aucun achat pour l’instant', '/mes-billets', () => <MesBilletsPage etat="vide" />, TEL),
+      page('w-mes-billets-compte', 'Mes billets, sans compte', 'Les billets restent dans l’e-mail', '/mes-billets', () => <MesBilletsPage etat="sans-compte" />, TEL),
+      page('w-introuvable', 'Page introuvable', 'Un lien ancien ou mal recopié', '/page-inconnue', () => <IntrouvablePage />, TEL),
+    ],
+  },
+  {
     n: 'E', id: 'web-scanner', title: 'Scanner de billets',
     note: 'Dans le navigateur du téléphone, sans compte ni application. Le résultat se lit à un mètre.',
     pages: [
-      page('w-scan-code', 'Code d’accès', 'Six chiffres, donnés par l’organisateur', '/scanner', () => <ScanCodePage />, TEL),
-      page('w-scan-reconnu', 'Code reconnu', 'L’événement s’affiche avant de commencer', '/scanner', () => <ScanCodePage etat="reconnu" />, TEL),
-      page('w-scan-faux', 'Code incorrect', 'Le nombre d’essais restants est dit', '/scanner', () => <ScanCodePage etat="faux" />, TEL),
-      page('w-scan-bloque', 'Trop d’essais', 'Le scanner se ferme un moment', '/scanner', () => <ScanCodePage etat="bloque" />, TEL),
-      page('w-scan-tot', 'Code pas encore valable', 'Il ouvre la veille de l’événement', '/scanner', () => <ScanCodePage etat="tot" />, TEL),
-      page('w-scan-expire', 'Code expiré', 'Après le jour de l’événement', '/scanner', () => <ScanCodePage etat="expire" />, TEL),
-      page('w-scan-autorisation', 'Autorisation de l’appareil photo', 'Fenêtre du téléphone, non modifiable', '/scanner', () => <ScanPage etat="autorisation" />, TEL),
-      page('w-scan', 'Scan', 'Le viseur, et le dernier billet lu', '/scanner', () => <ScanPage />, TEL),
-      page('w-scan-valide', 'Billet valide', 'Le nom en grand', '/scanner', () => <ScanPage etat="valide" />, { ...TEL, tone: 'ok' }),
-      page('w-scan-deja', 'Billet déjà scanné', 'L’heure du premier passage', '/scanner', () => <ScanPage etat="deja" />, { ...TEL, tone: 'used' }),
-      page('w-scan-inconnu', 'Billet inconnu', 'Pas un billet de cet événement', '/scanner', () => <ScanPage etat="inconnu" />, { ...TEL, tone: 'bad' }),
-      page('w-scan-photo', 'Appareil photo bloqué', 'Comment le rouvrir, en trois gestes', '/scanner', () => <ScanPage etat="photo" />, TEL),
-      page('w-scan-horsligne', 'Pas de connexion', 'Le scan a besoin d’internet', '/scanner', () => <ScanPage etat="horsligne" />, TEL),
+      page('w-scan-code', 'Code d’accès', 'Six chiffres, donnés par l’organisateur', '/scanner', () => <ScanCodePage />, MOBILE),
+      page('w-scan-reconnu', 'Code reconnu', 'L’événement s’affiche avant de commencer', '/scanner', () => <ScanCodePage etat="reconnu" />, MOBILE),
+      page('w-scan-faux', 'Code incorrect', 'Le nombre d’essais restants est dit', '/scanner', () => <ScanCodePage etat="faux" />, MOBILE),
+      page('w-scan-bloque', 'Trop d’essais', 'Le scanner se ferme un moment', '/scanner', () => <ScanCodePage etat="bloque" />, MOBILE),
+      page('w-scan-tot', 'Code pas encore valable', 'Il ouvre la veille de l’événement', '/scanner', () => <ScanCodePage etat="tot" />, MOBILE),
+      page('w-scan-expire', 'Code expiré', 'Après le jour de l’événement', '/scanner', () => <ScanCodePage etat="expire" />, MOBILE),
+      page('w-scan-autorisation', 'Autorisation de l’appareil photo', 'Fenêtre du téléphone, non modifiable', '/scanner', () => <ScanPage etat="autorisation" />, MOBILE),
+      page('w-scan', 'Scan', 'Le viseur, et le dernier billet lu', '/scanner', () => <ScanPage />, MOBILE),
+      page('w-scan-valide', 'Billet valide', 'Le nom en grand', '/scanner', () => <ScanPage etat="valide" />, { ...MOBILE, tone: 'ok' }),
+      page('w-scan-deja', 'Billet déjà scanné', 'L’heure du premier passage', '/scanner', () => <ScanPage etat="deja" />, { ...MOBILE, tone: 'used' }),
+      page('w-scan-inconnu', 'Billet inconnu', 'Pas un billet de cet événement', '/scanner', () => <ScanPage etat="inconnu" />, { ...MOBILE, tone: 'bad' }),
+      page('w-scan-photo', 'Appareil photo bloqué', 'Comment le rouvrir, en trois gestes', '/scanner', () => <ScanPage etat="photo" />, MOBILE),
+      page('w-scan-horsligne', 'Pas de connexion', 'Le scan a besoin d’internet', '/scanner', () => <ScanPage etat="horsligne" />, MOBILE),
     ],
   },
   {
@@ -4232,25 +4240,63 @@ function Vue({ nom, tel = false, children }) {
     </div>
   )
 }
-function WebCard({ page: p }) {
-  const desk = p.only !== 'tel'
+function WebCard({ page: p, support }) {
+  // Une page se montre sur UN support à la fois (Noé, 22 décembre 2026) : la
+  // version ordinateur d'abord, l'interrupteur passe à la version téléphone.
+  // Une page réservée au téléphone (scanner, menus) reste un téléphone.
+  const tel = support === 'tel' || p.only === 'tel'
   const url = p.url || `${DOMAINE}${p.path}`
   return (
-    <article id={`mk-${p.id}`} className={`nk-mockup-card nw-card-page${desk ? ' nw-wide' : ''}`}>
+    <article id={`mk-${p.id}`} className={`nk-mockup-card nw-card-page${tel ? '' : ' nw-wide'}`}>
       <div className="nk-card-head"><h3>{p.title}</h3><p>{p.subtitle}</p></div>
       <div className="nw-duo">
-        {desk && <Vue nom={`${p.title} (ordinateur)`}><DeskFrame url={url}>{p.render()}</DeskFrame></Vue>}
-        <Vue nom={desk ? `${p.title} (téléphone)` : p.title} tel><TelFrame url={url} tone={p.tone}>{p.render()}</TelFrame></Vue>
+        {tel
+          ? <Vue nom={p.only === 'tel' ? p.title : `${p.title} (téléphone)`} tel><TelFrame url={url} tone={p.tone}>{p.render()}</TelFrame></Vue>
+          : <Vue nom={`${p.title} (ordinateur)`}><DeskFrame url={url}>{p.render()}</DeskFrame></Vue>}
       </div>
     </article>
   )
 }
-function WebFlow({ flow }) {
+function WebFlow({ flow, support }) {
   return (
     <section className="nk-flow" id={flow.id}>
       <div className="nk-flow-head"><span>{flow.n}</span><h2>{flow.title}</h2><p>{flow.note}</p></div>
-      <div className="nk-gallery">{flow.pages.map((p) => <WebCard key={p.id} page={p} />)}</div>
+      <div className="nk-gallery">{flow.pages.map((p) => <WebCard key={p.id} page={p} support={support} />)}</div>
     </section>
+  )
+}
+
+// L'interrupteur du site : ordinateur ou téléphone. Sur un petit écran, la
+// version téléphone s'impose et l'interrupteur disparaît.
+const PETIT_ECRAN = '(max-width: 760px)'
+function useSupportDuSite() {
+  const petit = () => typeof window !== 'undefined' && window.matchMedia(PETIT_ECRAN).matches
+  const [choix, setChoix] = useState('ordi')
+  const [etroit, setEtroit] = useState(petit)
+  useEffect(() => {
+    const mq = window.matchMedia(PETIT_ECRAN)
+    const suivre = () => setEtroit(mq.matches)
+    mq.addEventListener('change', suivre)
+    return () => mq.removeEventListener('change', suivre)
+  }, [])
+  return [etroit ? 'tel' : choix, setChoix]
+}
+function Interrupteur({ support, choisir }) {
+  // On garde sous les yeux la page qu'on regardait : la hauteur de la planche change du tout au tout.
+  function basculer(vers) {
+    if (vers === support) return
+    const cartes = [...document.querySelectorAll('.nw-card-page')]
+    const vue = cartes.find((c) => c.getBoundingClientRect().bottom > 120)
+    choisir(vers)
+    if (vue) requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(vue.id)?.scrollIntoView({ block: 'start' })))
+  }
+  return (
+    <div className="nw-switch-bar">
+      <div className="nw-switch" role="group" aria-label="Version du site">
+        <button type="button" aria-pressed={support === 'ordi'} onClick={() => basculer('ordi')}><Monitor size={14} />Ordinateur</button>
+        <button type="button" aria-pressed={support === 'tel'} onClick={() => basculer('tel')}><Smartphone size={14} />Téléphone</button>
+      </div>
+    </div>
   )
 }
 
@@ -4299,6 +4345,7 @@ function Flow({ flow }) {
 }
 
 export default function NalykoMockupsPage() {
+  const [support, choisirSupport] = useSupportDuSite()
   return (
     <main className="nalyko-mockups-page">
       <section className="nk-landing-hero">
@@ -4323,12 +4370,15 @@ export default function NalykoMockupsPage() {
       <section className="nw-part" id="site-web">
         <p className="nk-eyebrow">Deuxième partie</p>
         <h2>Le site web</h2>
-        <p>Les 23 pages du cahier, chacune sur ordinateur et, à côté, sur téléphone. Billetterie, coachs, scanner de billets et administration.</p>
+        <p>Les 23 pages du cahier : coachs, billetterie, scanner de billets et administration. La version ordinateur d’abord ; l’interrupteur montre la même page sur téléphone.</p>
         <nav className="nk-hero-nav" aria-label="Parcours du site">
           {WEB.map((flow) => <a key={flow.id} href={`#${flow.id}`}>{flow.title}</a>)}
         </nav>
       </section>
-      {WEB.map((flow) => <WebFlow key={flow.id} flow={flow} />)}
+      <div className="nw-site">
+        <Interrupteur support={support} choisir={choisirSupport} />
+        {WEB.map((flow) => <WebFlow key={flow.id} flow={flow} support={support} />)}
+      </div>
     </main>
   )
 }
