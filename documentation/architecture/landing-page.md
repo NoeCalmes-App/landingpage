@@ -510,39 +510,71 @@ Decision de Noe : un seul agenda pour le site et la pub Meta. **En ligne sur l'a
 - **30 minutes partout sur le site (26/11/2026)** : la page test et les trois pages d'offre (`PagesSeo.jsx`, « On s'appelle 30 minutes »). Dans Nowork, l'appel 1 apres un formulaire Meta reste a 15 minutes : le modele Meta valide promet « une quinzaine de minutes ».
 - **Le webhook Cal.com vers Nowork est en service depuis le 27/11/2026** (fiche du prospect avec ses reponses, dans le CRM au jour du rendez-vous ; doc de Nowork : `documentation/systems/lead-auto-import.md`). Sans formulaire sur la page, celui qui ne reserve pas ne laisse aucune trace.
 
-### Le formulaire court, en réserve (21/12/2026)
+### Le formulaire à trois besoins, puis l'appel en option (22/12/2026)
 
-**Il n'est pas en ligne. Le site garde le calendrier Cal.com** (décision de Noé du 21/12/2026, après le retour de
-Clément et un essai en local). Le formulaire reste dans le code « si on veut basculer ».
+**En ligne depuis le 23/12/2026** (`DEMANDE_EN_LIGNE` à vrai), à la place du calendrier Cal.com, gardé dans le code. Demande de Noé du
+22/12/2026 ; elle remplace sa décision de la veille (garder le calendrier seul) et le formulaire court du 21/12
+(historique git). Brief : « Formulaire du site - brief pour Claude Code », sur son bureau, corrigé par ses retours du
+même jour (allure de formulaire, trois questions à chaque fois, appel facultatif, notre propre calendrier).
 
-- **Pourquoi le calendrier reste** : Noé est seul. Celui qui choisit son créneau décroche ; un formulaire l'oblige à
-  rappeler et à courir après les gens, alors qu'il ne rappelle ni le soir ni le dimanche. Les concurrents qui
-  prennent un formulaire (Appstronaute, Le Backyard) sont des agences, avec une équipe pour rappeler vite. Les pubs
-  Meta, elles, passent par le formulaire de Meta et ne renvoient pas vers le site : le site reçoit ceux qui viennent
-  de LinkedIn et d'Instagram, déjà convaincus, qui réservent.
-- **Quand basculer** : si Google amène des visiteurs qui comparent des prestataires (ils ont l'habitude du
-  formulaire « demander un devis »), ou si les mesures du calendrier (`BookingClick`, `CalendarViewed`,
-  `CalendarUsed`, « Schedule ») montrent beaucoup de calendriers ouverts sans réservation. Dans le premier cas, le
-  formulaire va sur les pages qui viennent de Google, pas sur l'accueil.
-- **Ce qu'il est** (`src/DemandeAppel.jsx`, règles `src/demandeAppel.js`, styles `src/demande-appel.css`, préfixe
-  `da-`) : le panneau bleu nuit du site (`.at-nuit`). À gauche « 30 minutes avec Noé. Pas un commercial. », le
-  programme de l'appel (les trois lignes de l'événement Cal.com) et « Je prends un seul nouveau projet par mois. ».
-  À droite une carte blanche : deux questions en pastilles (quand lancer, quel budget : les réponses de Cal.com,
-  mot pour mot), prénom, téléphone, e-mail, bouton « Réserver mon appel gratuit », puis « C'est noté, je t'appelle
-  sous 24 h, hors dimanche ». Il REMPLACE le calendrier, il ne s'y ajoute pas.
-- **Ce que Noé a écarté le 21/12** : un formulaire en trois étapes, puis sur une page avec six questions (« trop de
-  questions, ça donne pas envie ») ; le calendrier proposé après l'envoi (« pas laisser le choix »). À retenir de
-  cet essai : Cal.com s'ouvre déjà rempli quand le `config` du widget reçoit `name`, `email`,
-  `attendeePhoneNumber` et chaque réponse sous l'identifiant de sa question (vérifié sur le vrai calendrier).
-- **Le voir sans rien basculer** : en local seulement (`npm run dev`), l'accueil avec `?formulaire=1`. Rien n'est
-  envoyé, l'écran de fin le dit.
-- **Basculer**, dans cet ordre : 1. côté Nowork, une fonction publique qui reçoit la demande (modèle :
-  `inscriptionNewsletter` ; fiche créée ou retrouvée par le téléphone puis l'e-mail, comme `calcomWebhook`), à
-  déployer à la main : elle n'existe pas encore ; 2. son adresse dans `VITE_DEMANDE_APPEL_URL` ; 3.
-  `DEMANDE_EN_LIGNE` à vrai dans `src/demandeAppel.js`. L'envoi déclenche l'événement Meta « Lead »
-  (`trackCallRequest`).
-- **Éteint, il ne pèse rien** : le composant est chargé à part (`lazy` dans `Accueil.jsx`), le visiteur ne le
-  télécharge pas.
+- **Pourquoi** : trois sortes de visiteurs (créer une application, refaire la sienne, une maquette). Celui qui veut une
+  maquette partait en voyant « De 5 000 à 10 000 € ». Et Noé veut les coordonnées même sans rendez-vous pris.
+- **Le parcours** (`src/DemandeAppel.jsx`, styles `src/demande-appel.css`, préfixe `da-`) : le besoin, trois questions,
+  les coordonnées, puis « Parfait, c'est envoyé ». Une question à la fois ; toucher une réponse avance ; « Retour » garde
+  tout. Sur téléphone, le programme de l'appel passe sous la carte, pour que les trois choix tiennent à l'écran.
+- **Ça doit se voir que c'est un formulaire** (premier dessin refusé : « on dirait pas que c'est un formulaire ») :
+  « Réponds à ces questions, c'est rapide », une barre fine qui part déjà à 40 %, un rond à cocher devant chaque réponse. Pas de
+  « étape 2 sur 4 » (refusé le 21/12).
+- **Les coordonnées à la fin** : Instapage a testé cette forme contre un formulaire d'une page (test A/B, 25 500 visites
+  par variante, environ +20 % de demandes). Aucun chiffre trouvé sur l'ordre seul.
+- **Les règles** (`src/demandeAppel.js`, testées) : questions et tranches par besoin, contrôles, ce qui part à Nowork
+  (la phrase entière, mot pour mot). Changer de besoin oublie les réponses qui n'existent plus, garde le reste.
+- **Le téléphone, pays par pays** : un choix d'indicatif avec drapeau (pays francophones, plus « Autre pays »), proposé
+  d'après le fuseau du visiteur. « 0470 12 34 56 » (Belgique) était refusé avant. Un mobile d'outre-mer écrit « 0692… »
+  prend son vrai indicatif. **En France, l'indicatif ne se voit pas** (Noé : « juste ton numéro ») : le choix du pays
+  n'apparaît que pour un visiteur d'un autre pays, ou quand le numéro n'est pas compris.
+- **L'appel est un plus** : la demande est déjà partie, Noé rappelle sous 24 à 48 h. « Réserver mon appel » ouvre **notre calendrier**
+  (`src/ChoisirCreneau.jsx`, règles testées dans `src/creneauxAppel.js`) : le jour, l'heure, téléphone ou visio. Rien
+  n'est redemandé. Un seul créneau par demi-heure, à l'heure du visiteur, entre 7 h et 22 h chez lui. Une heure prise est
+  barrée, un jour où tout est pris est grisé (jamais caché). S'il ne reste rien, ou si l'agenda ne répond pas : « je
+  t'appelle quand même ». L'heure qu'il a choisie est prise entre-temps : c'est dit, elle se barre, il reste sur son jour.
+- **Noé peut couper les réservations** (22/12/2026) : l'interrupteur « Proposer un rendez-vous après le formulaire », dans
+  Nowork › Réglages › Mes disponibilités, sans remettre le site en ligne. Coupé : l'écran de fin dit seulement « Je t'appelle
+  sous 24 à 48 h », sans bouton. Un calendrier déjà ouvert refuse la réservation et le dit. Un appel déjà réservé reste.
+- **Jamais le jour même** (Noé, 22/12/2026) : interrupteur « À partir du lendemain » de Nowork, activé d'office. L'aperçu local fait pareil.
+- **Un mauvais numéro se voit dès qu'il le quitte** (Noé, 22/12/2026) : incomplet, ou inexistant en France (070, 071, 072 et 08,
+  `numeroInexistant`). Une faute qui donne le vrai numéro d'un autre ne se voit pas : l'écran de fin le lui fait relire.
+  L'indicatif (+33) reste caché : la France est prise d'office. Il ne sort que pour un téléphone réglé ailleurs, un numéro qui ne
+  commence pas par 06 ou 07, ou un numéro encore faux à l'envoi (Noé : « friction en plus »).
+- **Numéro que Cal.com ne reconnaît pas quand même** (`numero`, vu en vrai le 22/12/2026 avec un 07 12…) : le site dit « Ton numéro n'est pas
+  reconnu », grise le téléphone et choisit la visio, qui passe. Il ne dit pas « cette heure vient d'être prise ».
+  Il ne coupe PAS `/rendez-vous`, qui montre encore la page Cal.com.
+- **Le fuseau** du visiteur est trouvé tout seul et se change (« Heure de Paris », `FUSEAUX` dans `creneauxAppel.js`). L'heure
+  réservée reste la même : 10 h à Montréal, c'est 16 h chez Noé.
+- **« Ajouter à mon agenda »**, une fois l'appel réservé (`src/AjouterAgenda.jsx`, règles testées dans
+  `src/agendaVisiteur.js`) : Google par un lien, Apple, Outlook et les autres par un fichier `.ics` fabriqué dans la page.
+  Essayé sur iPhone (iOS 26, Safari) : la fenêtre « Ajouter » du téléphone s'ouvre, rappel 15 minutes avant. Le bouton Apple
+  n'apparaît que sur un appareil Apple ; dans le navigateur d'Instagram, Facebook, LinkedIn ou TikTok, seulement Google.
+- **Les heures viennent de Nowork** (`demandeSite/creneaux`), qui croise l'agenda de Noé (par Cal.com), les rendez-vous de
+  Nowork, la pause de 30 minutes et **Réglages › Mes disponibilités**. Elles sont relues à chaque ouverture : un rendez-vous
+  ajouté ou retiré se voit dès que la page est actualisée, quand le visiteur revient sur l'onglet, et **tout seul en une minute
+  au plus** si la page est restée ouverte (60 relectures au plus). Son jour, sa page et l'heure touchée ne bougent pas. Détail : `nowork/documentation/systems/lead-auto-import.md`.
+- **Il revient plus tard** : l'écran de fin et le calendrier reviennent, sans rien redemander. Gardé dans son navigateur
+  (`localStorage`) 48 heures, ou jusqu'à son appel s'il a réservé ; « Faire une autre demande » repart d'un formulaire neuf.
+  Page rechargée en plein formulaire : ses réponses et sa question sont gardées dans l'onglet (`sessionStorage`), jusqu'à l'envoi.
+  Le bouton de l'e-mail « merci » (`/?appel=<demande>#contact`) ouvre le calendrier sur n'importe quel appareil. À l'arrivée,
+  Nowork dit où en est la demande (`/suivi`) : réservée ailleurs, déplacée ou annulée, l'écran suit, et la page ne bouge pas.
+- **Essayé pour de vrai le 22/12/2026** (vrai Nowork, vrai Cal.com, événement masqué `noecalmes-app/appel-site`) : demande,
+  fiche, notification sur l'iPhone de Noé, rendez-vous, e-mails, annulation qui libère l'heure.
+- **L'e-mail « merci »** part 30 minutes après l'envoi, compté pour chaque personne, seulement si elle n'a pas réservé.
+- **Ce qui garde le calendrier Cal.com** : `/rendez-vous` (donc les boutons des autres pages, `goBookCall` dans
+  `App.jsx`) et la page ressource LinkedIn.
+- **Le voir** : `npm run dev`, l'accueil. Les vrais créneaux sont lus (les heures prises y sont
+  devinées, `prisDevines` : en ligne, Nowork les donne) ; rien n'est envoyé, réservé ni mesuré.
+- **L'adresse d'envoi** est `VITE_DEMANDE_APPEL_URL`, dans `.env.production` : le site en ligne envoie, l'aperçu local jamais.
+  ⚠️ `npm run build` puis `npm run preview` envoie pour de vrai. Sans adresse, le calendrier d'avant reste affiché.
+  L'envoi déclenche « Lead » (`trackCallRequest`), la réservation « Schedule » (`trackCallBooked`).
+- **Revenir en arrière** : `DEMANDE_EN_LIGNE` à faux, rien d'autre.
 
 ## Tracking Meta
 

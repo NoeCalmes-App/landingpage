@@ -1,78 +1,145 @@
-/* LA DEMANDE D'APPEL (DemandeAppel.jsx, essai du 21/12/2026, en local seulement). Préfixe « da- » partout.
-   Le panneau bleu nuit du site (`.at-nuit`, accueil.css) : à gauche ce qu'il obtient, à droite la carte blanche du
-   formulaire. Sur téléphone (90 % des visiteurs), l'un sous l'autre. Deux couleurs, comme partout : violet et bleu
-   nuit. */
+/* LE FORMULAIRE À TROIS BESOINS (DemandeAppel.jsx, 22/12/2026, pas encore en ligne). Préfixe « da- » partout.
+   Le panneau bleu nuit du site (`.at-nuit`, accueil.css) et une carte blanche où une seule question se voit à la fois.
+   Sur téléphone (90 % des visiteurs) : le titre, la carte, puis le programme dessous, pour que les trois choix soient à
+   l'écran sans défiler. Sur ordinateur : le texte à gauche, la carte à droite. Deux couleurs : violet et bleu nuit. */
 
 .da-section { padding-left: 12px; padding-right: 12px; }
-.at-nuit.da-nuit { display: grid; gap: 30px; padding: 44px 16px 18px; text-align: left; }
+.at-nuit.da-nuit { display: grid; gap: 24px; padding: 38px 14px 34px; text-align: left; scroll-margin-top: 84px; }
 @media (min-width: 900px) {
-  .at-nuit.da-nuit { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 56px; max-width: 1100px; padding: 64px 56px; }
+  .at-nuit.da-nuit { grid-template-columns: minmax(0, 1fr) minmax(0, 452px); grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 30px; max-width: 1100px; padding: 60px 56px; }
+  /* Le texte part du haut : il ne bouge pas quand la carte grandit pour les coordonnées. */
+  .da-titre { grid-column: 1; grid-row: 1; padding-top: 44px; }
+  .da-cote { grid-column: 1; grid-row: 2; }
+  .da-carte { grid-column: 2; grid-row: 1 / -1; align-self: start; }
 }
 
-/* ===== À gauche : à qui il parle, ce qu'il obtient ===== */
-.da-cote { text-align: center; }
-.da-cote h2 { margin: 0; font-size: clamp(1.6rem, 6.6vw, 2.5rem); line-height: 1.14; }
+.da-titre { margin: 0; font-size: clamp(1.6rem, 6.6vw, 2.5rem); line-height: 1.14; text-align: center; }
 .at-nuit.da-nuit h2 span { margin-top: .12em; }
-.da-programme { display: inline-grid; gap: 11px; margin: 24px 0 0; padding: 0; list-style: none; text-align: left; }
+.da-cote { text-align: center; }
+@media (max-width: 899px) { .da-cote { order: 1; padding: 4px 6px 0; } }
+.da-programme { display: inline-grid; gap: 11px; margin: 0; padding: 0; list-style: none; text-align: left; }
 .da-programme li { display: flex; align-items: flex-start; gap: 11px; font-size: 1rem; line-height: 1.4; color: rgba(255, 255, 255, .92); }
 .da-programme li span { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: rgba(183, 177, 255, .2); color: #b7b1ff; }
-.da-rare { margin: 22px 0 0; font-size: .92rem; line-height: 1.45; color: rgba(255, 255, 255, .66); }
 @media (min-width: 900px) {
-  .da-cote { text-align: left; }
-  .da-programme { margin-top: 30px; gap: 14px; }
+  .da-titre, .da-cote { text-align: left; }
+  .da-programme { gap: 14px; }
   .da-programme li { font-size: 1.1rem; }
-  .da-rare { margin-top: 30px; font-size: 1rem; }
 }
 
-/* ===== À droite : la carte du formulaire ===== */
-.da-carte { width: 100%; max-width: 440px; margin: 0 auto; padding: 4px 18px 20px; background: #fff; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65); color: #033475; scroll-margin-top: 100px; }
-@media (min-width: 640px) { .da-carte { padding: 10px 28px 26px; } }
+/* ===== La carte ===== */
+/* Une hauteur de départ : d'une question à l'autre, la carte ne saute pas. */
+/* Un formulaire, au premier regard : l'en-tête, la barre qui avance, les ronds à cocher. */
+.da-carte { display: flex; flex-direction: column; width: 100%; max-width: 452px; min-height: 430px; margin: 0 auto; padding: 24px 18px 18px; background: #fff; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65); color: #033475; scroll-margin-top: 92px; }
+@media (min-width: 640px) { .da-carte { min-height: 440px; padding: 26px 28px 20px; } }
+.da-entete { margin-bottom: 20px; }
+.da-entete p { margin: 0 0 9px; font-size: .92rem; font-weight: 700; line-height: 1.35; color: #5a50f5; }
+.da-barre { height: 6px; border-radius: 99px; background: #ecebfb; overflow: hidden; }
+.da-barre span { display: block; height: 100%; border-radius: 99px; background: #665dff; transition: width .3s ease; }
+.da-ecran { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; animation: da-arrive .24s ease both; }
+@keyframes da-arrive { from { opacity: 0; transform: translateX(10px); } }
+.da-ecran legend, .da-ecran h3 { display: block; width: 100%; margin: 0 0 18px; padding: 0; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: #033475; text-wrap: balance; outline: none; }
 
-.da-question { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
-.da-question legend { display: block; padding: 0; margin: 0 0 10px; font-size: .97rem; font-weight: 700; line-height: 1.35; color: #033475; text-wrap: balance; }
+.da-choix-liste { display: grid; gap: 10px; }
+.da-choix { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 56px; padding: 12px 16px; border: 1.5px solid #dcdaf3; border-radius: 15px; background: #fff; font: inherit; font-size: 1rem; line-height: 1.35; color: #1f2a44; text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
+.da-choix[aria-pressed='true'] { border-color: #665dff; background: #f3f2ff; box-shadow: inset 0 0 0 1px #665dff; color: #033475; }
+.da-choix:disabled { opacity: .45; cursor: not-allowed; }
+.da-choix:focus-visible, .da-retour:focus-visible { outline: 2px solid #665dff; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .da-choix:hover { border-color: #a29bff; } }
+.da-rond { flex-shrink: 0; width: 22px; height: 22px; border: 2px solid #b9b5e6; border-radius: 50%; background: #fff; transition: border .12s ease; }
+.da-choix[aria-pressed='true'] .da-rond { border: 7px solid #665dff; }
+.da-choix > svg { flex-shrink: 0; margin-left: auto; color: #5a50f5; }
+.da-choix-besoin { min-height: 74px; }
+.da-choix-besoin strong { display: block; font-size: 1.03rem; font-weight: 700; color: #033475; }
+.da-choix-besoin small { display: block; margin-top: 2px; font-size: .86rem; line-height: 1.38; color: #5b6577; }
 
-/* Les pastilles : chacune prend la place de son texte, plus sa part du reste. Pas de rond à cocher, le cadre
-   violet suffit. */
-.da-pastilles { display: flex; flex-wrap: wrap; gap: 8px; }
-.da-choix { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 9px 12px; border: 1.5px solid #dcdaf3; border-radius: 14px; background: #fff; text-align: center; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; -webkit-tap-highlight-color: transparent; }
-.da-choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.da-choix-texte { font-size: .92rem; line-height: 1.3; color: #1f2a44; white-space: nowrap; }
-.da-choix:has(input:checked) { border-color: #665dff; background: #f3f2ff; box-shadow: inset 0 0 0 1px #665dff; }
-.da-choix:has(input:checked) .da-choix-texte { color: #033475; font-weight: 700; }
-.da-choix:has(input:focus-visible) { outline: 2px solid #665dff; outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .da-choix:hover { border-color: #b3adff; } }
-/* Les tranches de budget : deux par ligne, chacune sur deux lignes (« De 10 000 » / « à 15 000 € »). */
-.da-pastilles-2 { display: grid; grid-template-columns: 1fr 1fr; }
-.da-pastilles-2 .da-choix { min-height: 62px; padding: 8px 6px; }
-.da-ligne { display: block; }
-@media (max-width: 359px) { .da-choix { padding-left: 8px; padding-right: 8px; } .da-choix-texte { font-size: .86rem; } }
+.da-retour { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin: auto 0 -6px -8px; padding: 6px 10px 6px 8px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: .92rem; font-weight: 600; color: #5b6577; cursor: pointer; }
+.da-retour:hover { color: #033475; }
 
-/* Les trois champs. 16 px au moins : en dessous, l'iPhone zoome dans la page au toucher. */
-.da-coordonnees { display: grid; gap: 10px; margin-top: 22px; }
-.da-champ input { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid #dcdaf3; border-radius: 14px; background: #fff; font: inherit; font-size: 1rem; line-height: 1.35; color: #033475; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+/* ===== Les coordonnées ===== */
+/* 16 px au moins dans les champs : en dessous, l'iPhone zoome dans la page au toucher. */
+.da-coordonnees { display: grid; gap: 13px; }
+.da-champ label { display: block; margin: 0 0 5px; font-size: .88rem; font-weight: 600; line-height: 1.35; color: #033475; }
+.da-etoile { color: #d92d20; }
+.da-champ input { display: block; width: 100%; min-width: 0; padding: 12px 14px; border: 1.5px solid #cfcdea; border-radius: 13px; background: #fff; font: inherit; font-size: 1rem; line-height: 1.35; color: #033475; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
 .da-champ input::placeholder { color: #7d8799; }
-.da-champ input:focus { border-color: #665dff; box-shadow: 0 0 0 3px rgba(102, 93, 255, .16); }
+.da-champ input:focus, .da-pays:focus-within { border-color: #665dff; box-shadow: 0 0 0 3px rgba(102, 93, 255, .16); }
 .da-champ [aria-invalid='true'] { border-color: #c62828; }
+.da-tel { display: flex; gap: 8px; }
+.da-pays { position: relative; flex-shrink: 0; display: flex; border: 1.5px solid #cfcdea; border-radius: 13px; background: #fff; }
+.da-pays > span { display: flex; align-items: center; gap: 4px; padding: 0 9px 0 12px; font-size: 1rem; color: #033475; pointer-events: none; }
+.da-pays select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
 .da-piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-.da-erreur { margin: 7px 0 0; font-size: .85rem; font-weight: 600; line-height: 1.35; color: #c62828; }
+.da-erreur { margin: 6px 0 0; font-size: .85rem; font-weight: 600; line-height: 1.35; color: #c62828; }
 .da-erreur-envoi { margin-top: 16px; }
 
 .da-suite { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 56px; margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 99px; background: #665dff; font: inherit; font-size: 1.05rem; font-weight: 700; color: #fffefc; white-space: nowrap; cursor: pointer; box-shadow: 0 12px 28px -10px rgba(102, 93, 255, .7); transition: background-color .15s ease; }
 .da-suite:hover { background: #5a50f5; }
 .da-suite:disabled { opacity: .7; cursor: default; }
 .da-suite:focus-visible { outline: 2px solid #665dff; outline-offset: 3px; }
-@media (max-width: 359px) { .da-suite { font-size: .96rem; padding-left: 10px; padding-right: 10px; } }
-
-.da-pied { margin: 12px 0 0; font-size: .82rem; line-height: 1.5; color: #6b6b6b; text-align: center; }
+.da-pied { margin: 12px 0 6px; font-size: .82rem; line-height: 1.5; color: #5f6675; text-align: center; }
 .da-pied a { color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
-/* ===== Après l'envoi : c'est noté ===== */
-.da-merci { padding-top: 34px; padding-bottom: 32px; text-align: center; }
-.da-merci-coche { display: inline-grid; place-items: center; width: 50px; height: 50px; margin-bottom: 14px; border-radius: 50%; background: #e8f5e9; color: #2e7d32; }
-.da-merci h3 { margin: 0; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; color: #033475; }
-.da-merci p { margin: 10px 0 0; font-size: 1.02rem; line-height: 1.5; color: #4b5565; text-wrap: balance; }
-.da-merci strong { color: #033475; white-space: nowrap; }
-.da-merci .da-local { margin-top: 16px; padding: 8px 12px; border-radius: 10px; background: #fff7e0; font-size: .82rem; color: #7a5600; }
+/* ===== La fin : c'est envoyé. Réserver l'heure est un plus, plus discret. ===== */
+.at-nuit.da-nuit.da-fin { display: block; padding-top: 46px; padding-bottom: 44px; text-align: center; }
+.da-fait { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; background: #665dff; color: #fff; }
+.da-fin h2 { margin: 0; font-size: clamp(1.6rem, 6.6vw, 2.4rem); line-height: 1.16; outline: none; text-wrap: balance; }
+.da-suite-texte { max-width: 30em; margin: 14px auto 0; font-size: 1.08rem; line-height: 1.5; color: rgba(255, 255, 255, .86); text-wrap: balance; }
+.da-suite-texte strong { display: block; margin-bottom: 4px; font-size: 1.15rem; font-weight: 700; color: #fff; }
+.da-suite-texte strong::first-letter { text-transform: uppercase; }
+.da-option { max-width: 400px; margin: 36px auto 0; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.da-option p { margin: 0 0 14px; font-size: 1rem; color: rgba(255, 255, 255, .8); }
+.da-option button { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 12px 24px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 99px; background: none; font: inherit; font-size: 1.02rem; font-weight: 700; color: #fff; cursor: pointer; transition: background-color .15s ease; }
+.da-option button:hover { background: rgba(255, 255, 255, .1); }
+.da-option button:focus-visible { outline: 2px solid #b7b1ff; outline-offset: 3px; }
+/* « Ajouter à mon agenda », une fois l'appel réservé. */
+.da-ajouter { max-width: 340px; margin: 34px auto 0; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.da-ajouter p { margin: 0 0 14px; font-size: 1rem; color: rgba(255, 255, 255, .8); }
+.da-ajouter ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.da-ajouter a { display: grid; grid-template-columns: 24px 1fr 24px; align-items: center; justify-items: center; min-height: 52px; padding: 10px 18px; border-radius: 14px; background: #fff; font-size: 1.02rem; font-weight: 600; color: #033475; text-decoration: none; transition: background-color .15s ease; }
+.da-ajouter a:focus-visible { outline: 2px solid #b7b1ff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .da-ajouter a:hover { background: #ecebff; } }
+@media (min-width: 760px) {
+  .da-ajouter { max-width: 640px; }
+  .da-ajouter ul { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .da-ajouter a { display: flex; justify-content: center; gap: 10px; padding: 10px 12px; }
+}
+.da-autre { display: block; min-height: 44px; margin: 18px auto -8px; padding: 8px 14px; border: 0; background: none; font: inherit; font-size: .92rem; color: #d5d3f7; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.da-local { max-width: 40em; margin: 22px auto 0; padding: 9px 14px; border-radius: 10px; background: #fff7e0; font-size: .82rem; line-height: 1.45; color: #7a5600; }
 
-@media (prefers-reduced-motion: reduce) { .da-choix, .da-champ input, .da-suite { transition: none; } }
+/* ===== Notre calendrier ===== */
+.da-agenda { max-width: 480px; margin: 28px auto 0; padding: 22px 18px 20px; border-radius: 22px; background: #fff; color: #033475; text-align: left; outline: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .65); scroll-margin-top: 92px; animation: da-arrive .24s ease both; }
+@media (min-width: 640px) { .da-agenda { padding: 28px; } }
+.da-attente { margin: 0; padding: 18px 0; font-size: 1rem; line-height: 1.5; color: #45506a; text-align: center; }
+.da-agenda h3 { margin: 0 0 12px; font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', 'Inter', sans-serif; font-size: 1.12rem; font-weight: 800; letter-spacing: -.015em; line-height: 1.3; color: #033475; }
+.da-heure-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; }
+.da-heure-tete h3 { margin: 0; }
+.da-fuseau { position: relative; display: inline-flex; border-radius: 8px; }
+.da-fuseau > span { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; font-size: .84rem; font-weight: 500; color: #5b6577; pointer-events: none; }
+.da-fuseau select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
+.da-fuseau:focus-within { outline: 2px solid #665dff; outline-offset: 2px; }
+.da-agenda > .da-erreur { margin: 0 0 16px; }
+.da-jours-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.da-jours-tete h3 { margin: 0; }
+.da-jours-tete button { width: 44px; height: 40px; display: inline-grid; place-items: center; border: 0; border-radius: 10px; background: none; color: #5a50f5; cursor: pointer; }
+.da-jours-tete button:disabled { color: #c9c7dd; cursor: default; }
+.da-jours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 24px; }
+.da-jour, .da-heure { border: 1.5px solid #dcdaf3; border-radius: 13px; background: #fff; font: inherit; color: #033475; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s ease, background-color .15s ease; }
+.da-jour { padding: 9px 2px 8px; }
+.da-jour small { display: block; font-size: .76rem; line-height: 1.3; color: #5b6577; }
+.da-jour strong { display: block; font-size: 1.22rem; font-weight: 700; line-height: 1.25; }
+.da-moment + .da-moment { margin-top: 14px; }
+.da-moment p { margin: 0 0 7px; font-size: .84rem; font-weight: 600; color: #5b6577; }
+.da-heures { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 7px; }
+.da-heure { min-height: 44px; padding: 8px 4px; font-size: .98rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.da-jour[aria-pressed='true'], .da-heure[aria-pressed='true'] { border-color: #665dff; background: #665dff; color: #fff; }
+.da-jour[aria-pressed='true'] small { color: rgba(255, 255, 255, .9); }
+.da-jour:focus-visible, .da-heure:focus-visible, .da-jours-tete button:focus-visible { outline: 2px solid #665dff; outline-offset: 2px; }
+.da-jour:disabled { border-color: transparent; background: #f1f1f6; cursor: not-allowed; }
+.da-jour:disabled strong { font-weight: 600; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.da-jour:disabled strong, .da-jour:disabled small { color: #757b8a; }
+.da-heure:disabled { border-color: transparent; background: #f1f1f6; color: #757b8a; font-weight: 500; text-decoration: line-through; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) { .da-jour:not(:disabled):hover, .da-heure:not(:disabled):hover { border-color: #a29bff; } }
+.da-lieu { margin-top: 24px; padding-top: 22px; border-top: 1px solid #ecebf7; scroll-margin-bottom: 16px; }
+
+@media (prefers-reduced-motion: reduce) { .da-ecran, .da-agenda { animation: none; } .da-choix, .da-rond, .da-barre span, .da-champ input, .da-suite, .da-jour, .da-heure { transition: none; } }
