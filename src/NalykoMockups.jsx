@@ -551,10 +551,14 @@ function Days({ on = 0, onPick }) {
 
 // Trois écrans, une phrase et une photo chacun, passables à tout moment.
 // Aucune question, aucune demande d'autorisation : on arrive sur l'accueil.
+// Une seule idée par écran (Noé, 22 décembre 2026 : « on est perdu ») : le logo
+// et « Move. Feel. Connect. » ne se montrent qu'une fois, sur le premier ; les
+// univers se lisent dans la phrase, pas en étiquettes sur les photos ; le lien
+// des coachs attend le dernier écran.
 const OUVERTURES = [
-  { titre: <>Votre séance,<br />à votre rythme.</>, texte: 'Bien-être, sport, médecine douce : les coachs près de chez vous, réservés en quelques gestes.', cta: 'Continuer', vers: 'ouverture-2' },
-  { photo: PHOTO.coaching, pos: '28% 40%', titre: <>Un créneau libre,<br />c’est réservé.</>, texte: 'Les horaires disponibles s’affichent tout de suite. Vous choisissez, vous payez, c’est confirmé.', cta: 'Continuer', vers: 'ouverture-3' },
-  { photo: PHOTO.course, pos: '62% 40%', titre: <>Des événements<br />à vivre ensemble.</>, texte: 'Stages, sorties, ateliers : prenez votre place et gardez votre billet dans l’application.', cta: 'Découvrir les coachs', vers: 'accueil' },
+  { titre: <>Votre coach,<br />près de chez vous.</>, texte: 'Bien-être, sport, médecine douce.', cta: 'Continuer', vers: 'ouverture-2' },
+  { photo: PHOTO.coaching, pos: '28% 40%', titre: <>Un créneau libre,<br />c’est réservé.</>, texte: 'Vous choisissez l’heure, vous payez, c’est confirmé.', cta: 'Continuer', vers: 'ouverture-3' },
+  { photo: PHOTO.course, pos: '62% 40%', titre: <>Des événements<br />à vivre ensemble.</>, texte: 'Prenez votre place, votre billet reste dans l’application.', cta: 'Découvrir les coachs', vers: 'accueil' },
 ]
 function OuvertureScreen({ n }) {
   const o = OUVERTURES[n]
@@ -564,14 +568,14 @@ function OuvertureScreen({ n }) {
         {o.photo && <img className="nk-ouv-photo" src={o.photo} alt="" style={{ objectPosition: o.pos }} />}
         {o.photo && <div className="nk-ouv-fade" />}
         <div className="nk-ouv-top">
-          <Logo />
+          {n === 0 ? <Logo /> : <span />}
           {n < 2 && <LinkBtn tone="on-brand" goto="accueil">Passer</LinkBtn>}
         </div>
         {n === 0 && (
           <div className="nk-ouv-bento">
-            <figure className="nk-ouv-tile nk-ouv-tile-tall"><img src={PHOTO.corde} alt="" /><figcaption><Pill tone="photo">Sport</Pill></figcaption></figure>
-            <figure className="nk-ouv-tile"><img src={PHOTO.pierres} alt="" /><figcaption><Pill tone="photo">Bien-être</Pill></figcaption></figure>
-            <figure className="nk-ouv-tile"><img src={PHOTO.bol} alt="" /><figcaption><Pill tone="photo">Médecine douce</Pill></figcaption></figure>
+            <figure className="nk-ouv-tile nk-ouv-tile-tall"><img src={PHOTO.corde} alt="" /></figure>
+            <figure className="nk-ouv-tile"><img src={PHOTO.pierres} alt="" /></figure>
+            <figure className="nk-ouv-tile"><img src={PHOTO.bol} alt="" /></figure>
           </div>
         )}
         {n === 1 && (
@@ -591,13 +595,13 @@ function OuvertureScreen({ n }) {
           </div>
         )}
         <div className="nk-ouv-copy">
-          <p>Move. Feel. Connect.</p>
+          {n === 0 && <p>Move. Feel. Connect.</p>}
           <h1 className="nk-display">{o.titre}</h1>
           <span>{o.texte}</span>
         </div>
         <div className="nk-ouv-foot">
           <div className="nk-dots">{[0, 1, 2].map((i) => <i key={i} className={i === n ? 'nk-dot-on' : ''} />)}</div>
-          {n === 0 && <LinkBtn tone="on-brand">Vous êtes coach ?&nbsp;<u>Rejoindre Nalyko</u></LinkBtn>}
+          {n === 2 && <LinkBtn tone="on-brand">Vous êtes coach ?&nbsp;<u>Rejoindre Nalyko</u></LinkBtn>}
         </div>
       </div>
       <div className="nk-bottom"><Btn goto={o.vers}>{o.cta} <ArrowRight size={15} /></Btn></div>
@@ -1975,9 +1979,9 @@ const FLOWS = [
     title: 'Découvrir',
     note: 'Trois écrans d’ouverture, puis l’accueil : on voit les coachs et leurs créneaux sans créer de compte.',
     mockups: [
-      { id: 'ouverture-1', title: 'Ouverture, 1 sur 3', subtitle: 'Les trois univers, d’un coup d’œil', screen: <OuvertureScreen n={0} />, bar: 'light', home: 'light', notes: ['On peut passer à tout moment', 'Un lien pour les coachs'] },
+      { id: 'ouverture-1', title: 'Ouverture, 1 sur 3', subtitle: 'Ce que fait l’application, en une phrase', screen: <OuvertureScreen n={0} />, bar: 'light', home: 'light', notes: ['On peut passer à tout moment', 'Aucune question'] },
       { id: 'ouverture-2', title: 'Ouverture, 2 sur 3', subtitle: 'Un créneau libre, c’est réservé', screen: <OuvertureScreen n={1} />, bar: 'light', home: 'light', notes: ['Un coach, ses créneaux libres'] },
-      { id: 'ouverture-3', title: 'Ouverture, 3 sur 3', subtitle: 'Les événements et leurs billets', screen: <OuvertureScreen n={2} />, bar: 'light', home: 'light', notes: ['Aucune question, aucune autorisation'] },
+      { id: 'ouverture-3', title: 'Ouverture, 3 sur 3', subtitle: 'Les événements et leurs billets', screen: <OuvertureScreen n={2} />, bar: 'light', home: 'light', notes: ['Un lien pour les coachs'] },
       { id: 'accueil', title: 'Accueil', subtitle: 'Les coachs de votre ville, leurs prochains créneaux', screen: <AccueilScreen />, bar: 'solid', scroll: true, notes: ['Un créneau se réserve d’un geste'] },
       { id: 'ville', title: 'Choisir sa ville', subtitle: 'Depuis l’en-tête de l’accueil', screen: <VilleScreen />, notes: ['Jamais d’accès à la position'] },
       { id: 'filtres', title: 'Filtres', subtitle: 'Type, prix, date, quartier, lieu', screen: <FiltresScreen />, bar: 'solid', scroll: true, notes: ['Le nombre de coachs se met à jour'] },

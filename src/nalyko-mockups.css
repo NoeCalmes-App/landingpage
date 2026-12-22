@@ -551,7 +551,7 @@
 .nk-ouv-copy { margin-top: auto; }
 .nk-ouv-glass + .nk-ouv-copy { margin-top: 20px; }
 .nk-ouv-copy > p { margin: 0 0 12px; color: var(--accent); font-size: var(--type-meta); line-height: 1; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-.nk-ouv-copy > span { display: block; max-width: 248px; min-height: 53px; margin-top: 12px; color: var(--on-brand-soft); font-size: var(--type-body); line-height: 1.45; }
+.nk-ouv-copy > span { display: block; max-width: 248px; min-height: 35px; text-wrap: balance; margin-top: 12px; color: var(--on-brand-soft); font-size: var(--type-body); line-height: 1.45; }
 .nk-ouv-foot { min-height: var(--control-inline); margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .nk-dots { display: flex; gap: 4px; }
 .nk-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.36); }
