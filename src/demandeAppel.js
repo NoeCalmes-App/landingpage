@@ -42,7 +42,7 @@ export const BESOINS = [
     cle: 'application',
     titre: 'Créer une application',
     detail: 'À télécharger ou sur internet.',
-    programme: ["Tu me racontes ton projet d'application", "Je te donne mes conseils pour qu'elle marche", 'Tu repars avec une fourchette de prix'],
+    programme: ["Tu me racontes ton projet d'application", "Je te donne mes conseils d'expert pour qu'elle marche", 'Tu repars avec une fourchette de prix'],
     questions: [
       {
         cle: 'activite',

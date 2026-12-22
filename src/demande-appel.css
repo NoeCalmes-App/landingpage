@@ -18,12 +18,12 @@
 .da-cote { text-align: center; }
 @media (max-width: 899px) { .da-cote { order: 1; padding: 4px 6px 0; } }
 .da-programme { display: inline-grid; gap: 11px; margin: 0; padding: 0; list-style: none; text-align: left; }
-.da-programme li { display: flex; align-items: flex-start; gap: 11px; font-size: 1rem; line-height: 1.4; color: rgba(255, 255, 255, .92); }
+.da-programme li { display: flex; align-items: flex-start; gap: 11px; font-size: 1rem; line-height: 1.4; text-wrap: balance; color: rgba(255, 255, 255, .92); }
 .da-programme li span { flex-shrink: 0; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: rgba(183, 177, 255, .2); color: #b7b1ff; }
 @media (min-width: 900px) {
   .da-titre, .da-cote { text-align: left; }
   .da-programme { gap: 14px; }
-  .da-programme li { font-size: 1.1rem; }
+  .da-programme li { font-size: 1.06rem; }
 }
 
 /* ===== La carte ===== */
