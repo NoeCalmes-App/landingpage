@@ -22,7 +22,11 @@ export async function imageDe(enveloppe, fontEmbedCSS, facteur = FACTEUR) {
   const noeud = cible(enveloppe)
   // L'image est l'élément lui-même, pas sa place dans la page : un téléphone
   // réduit ou décalé par la mise en page (petit écran) sort droit et entier.
-  const blob = await toBlob(noeud, { pixelRatio: facteur, fontEmbedCSS, imagePlaceholder: GRIS, style: { transform: 'none', margin: '0' } })
+  // Un écran large (une fenêtre d'ordinateur) peut demander une finesse à lui
+  // par `data-ecran-facteur` : à la finesse d'un téléphone, une longue page
+  // dépasserait la taille d'image que Safari accepte.
+  const finesse = Number(enveloppe.getAttribute('data-ecran-facteur')) || facteur
+  const blob = await toBlob(noeud, { pixelRatio: finesse, fontEmbedCSS, imagePlaceholder: GRIS, style: { transform: 'none', margin: '0' } })
   if (!blob) throw new Error('image vide')
   return blob
 }

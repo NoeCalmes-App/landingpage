@@ -1,11 +1,14 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
 import {
   ArrowRight,
   Bell,
   Building2,
   CalendarCheck,
+  CalendarClock,
   CalendarDays,
+  CalendarOff,
   CalendarPlus,
+  CameraOff,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -14,6 +17,7 @@ import {
   CircleCheck,
   CircleHelp,
   Clock3,
+  Copy,
   CreditCard,
   Download,
   ExternalLink,
@@ -24,16 +28,22 @@ import {
   House,
   Info,
   Landmark,
+  LayoutDashboard,
   Lock,
   LogIn,
   LogOut,
   Mail,
   MapPin,
+  Menu,
   Minus,
+  Monitor,
+  Pencil,
   Phone,
   Plus,
+  RefreshCw,
   RotateCcw,
   Search,
+  Settings,
   ShieldCheck,
   SlidersHorizontal,
   Smartphone,
@@ -44,6 +54,7 @@ import {
   Trees,
   TriangleAlert,
   UserRound,
+  Users,
   WifiOff,
   X,
 } from 'lucide-react'
@@ -53,10 +64,11 @@ import { TelechargerTout } from './maquette-commun/Telechargement.jsx'
 import { useTelechargerEcran } from './maquette-commun/capture.js'
 
 // ============================================================
-// NALYKO, MAQUETTE V2 · application mobile · APP-2026-209
-// Charte « Lagon et corail » en clair. Brief validé par Noé le 21/12/2026.
+// NALYKO, MAQUETTE V2 · application mobile et site web · APP-2026-209
+// Charte « Lagon et corail » en clair. Briefs validés par Noé : le mobile
+// le 21/12/2026, le site le 22/12/2026.
 // Les 20 écrans mobiles du cahier, leurs états, les éléments du modèle.
-// Le site web (23 pages) viendra dans ce même fichier, à la suite.
+// Puis les 23 pages du site, en ordinateur et en téléphone (« LE SITE WEB »).
 // Guide : nowork/documentation/guides/creation-maquette-v2.md
 // Base : architecture de BailoraMockups.jsx (cadre, FLOWS, goTo).
 //
@@ -92,6 +104,10 @@ const FACE = {
   marco: VISAGE('1507003211169-0a1dd7228f2d'),
   ines: VISAGE('1508214751196-bcfd4ca60f91'),
   thomas: VISAGE('1506794778202-cad84cf45f1d'),
+  hugo: VISAGE('1500648767791-00dcc994a43e'),
+  sarah: VISAGE('1494790108377-be9c29b29330'),
+  paul: VISAGE('1472099645785-5658abf4ff4e'),
+  lea: VISAGE('1438761681033-6461ffad8d80'),
 }
 
 // Les avis des coachs. Faux : aucune note ni aucun avis dans la maquette.
@@ -123,7 +139,8 @@ const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`
 // Prototype cliquable : les vrais boutons mènent à la carte de l'écran suivant.
 function goTo(id) {
   const el = document.getElementById(`mk-${id}`)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  // Une carte plus haute que la fenêtre (une page du site) se prend par le haut.
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: el.offsetHeight > window.innerHeight ? 'start' : 'center' })
 }
 const go = (id) => (id ? { onClick: () => goTo(id) } : {})
 
@@ -2085,6 +2102,2154 @@ const COMMUNS = [
 
 // L'image d'un écran : le téléphone tel qu'il est affiché, trois fois plus fin.
 const FINESSE = 3
+// ============================================================
+// LE SITE WEB · les 23 pages du cahier, sur ordinateur ET sur téléphone
+// Brief validé par Noé le 22/12/2026 (« Lance les écrans »).
+//
+// Chaque page est UN composant, rendu deux fois : dans la fenêtre
+// d'ordinateur (.nw-d, 1280 dessiné en 870) et dans le téléphone (.nw-m,
+// 390 dessiné en 304). Les tokens par rôle changent de valeur selon le
+// cadre : une page s'écrit une seule fois. Quand la STRUCTURE change (un
+// tableau devient des cartes, le détail devient une page), le composant
+// lit `useTel()`.
+//
+// Carte bancaire, pièce d'identité, abonnement : ce sont des pages de
+// Stripe, à nos couleurs. Rien d'inventé : ni chiffres de preuve, ni
+// témoignages, ni prix d'abonnement (« XX € » tant que le client n'a pas
+// répondu). Aucune fonction hors cahier.
+// ============================================================
+
+// PROVISOIRE : le nom de domaine du site reste à choisir par le client.
+const DOMAINE = 'nalyko.com'
+const Support = createContext('d')
+const useTel = () => useContext(Support) === 'm'
+const act = ({ goto, onClick }) => (onClick ? { onClick } : go(goto))
+
+function DeskFrame({ url, children }) {
+  return (
+    <div className="nw-desk nw-d">
+      <div className="nw-chrome"><i /><i /><i /><span className="nw-url">{url}</span></div>
+      <div className="nw-page"><Support.Provider value="d">{children}</Support.Provider></div>
+    </div>
+  )
+}
+// La même page sur téléphone : la barre d'adresse du navigateur est en bas.
+function TelFrame({ url, tone, children }) {
+  return (
+    <div className="nk-phone-export">
+      <div className="nw-tel-screen nw-m">
+        <div className={`nw-tel-status${tone ? ` nw-tel-status-${tone}` : ''}`}><span>9:41</span><div className="nk-status-icons"><StatusBarIcons /></div></div>
+        <div className="nw-page"><Support.Provider value="m">{children}</Support.Provider></div>
+        <div className="nw-tel-url"><span>{url}</span><i /></div>
+      </div>
+    </div>
+  )
+}
+
+// ---------- Les briques du site ----------
+
+function WBtn({ children, tone = '', sm = false, wide = false, goto, onClick, disabled = false, label }) {
+  return (
+    <button className={`nw-btn${tone ? ` nw-btn-${tone}` : ''}${sm ? ' nw-btn-sm' : ''}${wide ? ' nw-btn-wide' : ''}`} aria-label={label} onClick={onClick || (goto ? () => goTo(goto) : undefined)} disabled={disabled}>
+      {children}
+    </button>
+  )
+}
+function WLink({ children, tone = '', goto, onClick }) {
+  return <button className={`nw-link${tone ? ` nw-link-${tone}` : ''}`} onClick={onClick || (goto ? () => goTo(goto) : undefined)}>{children}</button>
+}
+function WField({ label, optional = false, value, placeholder, error, help, focus = false, area = false, select = false, icon, trailing }) {
+  return (
+    <div className="nw-field">
+      <span className="nw-label">{label}{optional && <em> (facultatif)</em>}</span>
+      <div className={`nk-input${value ? '' : ' nk-input-empty'}${focus ? ' nk-input-focus' : ''}${error ? ' nk-input-error' : ''}${area ? ' nk-input-area' : ''}`}>
+        {icon}
+        <span>{value || placeholder}</span>
+        {focus && <i className="nk-caret" />}
+        {select && <ChevronDown size={14} />}
+        {trailing}
+      </div>
+      {error ? <span className="nk-field-error"><CircleAlert size={12} />{error}</span> : help && <span className="nw-help">{help}</span>}
+    </div>
+  )
+}
+function WCheck({ on = false, radio = false, children, onClick }) {
+  return (
+    <button className="nw-checkline" role={radio ? 'radio' : 'checkbox'} aria-checked={on} onClick={onClick}>
+      {radio ? <span className={`nk-radio${on ? ' nk-radio-on' : ''}`} /> : <span className={`nk-checkbox${on ? ' nk-checkbox-on' : ''}`}>{on && <Check size={11} strokeWidth={3} />}</span>}
+      <span>{children}</span>
+    </button>
+  )
+}
+function Stepper({ n, setN, max = 8 }) {
+  return (
+    <span className="nw-stepper">
+      <button className="nw-iconbtn" aria-label="Une place de moins" onClick={() => setN(Math.max(1, n - 1))} disabled={n <= 1}><Minus size={13} /></button>
+      <b>{n}</b>
+      <button className="nw-iconbtn" aria-label="Une place de plus" onClick={() => setN(Math.min(max, n + 1))} disabled={n >= max}><Plus size={13} /></button>
+    </span>
+  )
+}
+// Long formulaire en erreur : le récapitulatif en tête, chaque erreur redite contre son champ.
+function ErrorSummary({ items }) {
+  return (
+    <div className="nw-errors" role="alert">
+      <strong><CircleAlert size={14} />{items.length > 1 ? `${items.length} champs à corriger` : 'Un champ à corriger'}</strong>
+      <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
+    </div>
+  )
+}
+function Item({ icon, time, title, sub, right, goto, onClick }) {
+  const Tag = goto || onClick ? 'button' : 'div'
+  return (
+    <Tag className="nw-item" {...act({ goto, onClick })}>
+      {time && <span className="nw-time">{time}</span>}
+      {icon && <span className="nw-item-icon">{icon}</span>}
+      <span className="nw-grow"><strong>{title}</strong>{sub && <small>{sub}</small>}</span>
+      {right}
+    </Tag>
+  )
+}
+function Stat({ label, value, sub }) {
+  return <div className="nw-card nw-stat"><small>{label}</small><strong>{value}</strong>{sub && <span>{sub}</span>}</div>
+}
+function KV({ rows }) {
+  return <div className="nw-kv">{rows.filter(Boolean).map(([k, v, total]) => <div key={k} className={total ? 'nw-total' : ''}><span>{k}</span><b className="nw-num">{v}</b></div>)}</div>
+}
+function WEmpty({ icon, title, text, children }) {
+  return (
+    <div className="nw-empty">
+      <div className="nw-empty-mark">{icon}</div>
+      <h2 className="nw-h2">{title}</h2>
+      <p>{text}</p>
+      {children}
+    </div>
+  )
+}
+function Tabs({ items, on = 0 }) {
+  const tel = useTel()
+  // Sur téléphone, plus de trois onglets ne tiennent pas dans la largeur :
+  // ils deviennent une liste déroulante, comme les rubriques de l'administration.
+  if (tel && items.length > 3) {
+    const [nom, n] = items[on]
+    return <button className="nw-section-select nw-tabs-select" aria-label="Changer de vue"><span className="nw-line">{nom}{n != null && <b className="nw-count">{n}</b>}</span><ChevronDown size={14} /></button>
+  }
+  return (
+    <div className="nw-tabs" role="tablist">
+      {items.map(([nom, n, goto], i) => (
+        <button key={nom} role="tab" aria-selected={i === on} className={`nw-tab${i === on ? ' nw-tab-on' : ''}`} {...go(goto)}>{nom}{n != null && <b>{n}</b>}</button>
+      ))}
+    </div>
+  )
+}
+function Toolbar({ search, filters = [], children }) {
+  return (
+    <div className="nw-toolbar">
+      <div className="nw-search"><Search size={13} />{search}</div>
+      {filters.map((f) => <button key={f} className="nw-filter">{f}<ChevronDown size={12} /></button>)}
+      {children}
+    </div>
+  )
+}
+function Pager({ texte }) {
+  return (
+    <div className="nw-pager">
+      <span>{texte}</span>
+      <span><WBtn tone="ghost" sm disabled>Précédent</WBtn><WBtn tone="ghost" sm>Suivant</WBtn></span>
+    </div>
+  )
+}
+// Un tableau sur ordinateur, les MÊMES lignes en cartes sur téléphone : rien
+// ne défile de côté. `badge` est la colonne qui monte à droite du titre.
+function Table({ head, grid, rows, badge, right = [] }) {
+  const tel = useTel()
+  if (tel) {
+    return (
+      <div className="nw-cards">
+        {rows.map((r) => {
+          const Tag = r.goto || r.onClick ? 'button' : 'div'
+          return (
+            <Tag key={r.key} className={`nw-rowcard${r.on ? ' nw-rowcard-on' : ''}`} {...act(r)}>
+              <span className="nw-rowcard-top"><span>{r.cells[0]}</span>{badge != null && r.cells[badge]}</span>
+              <span className="nw-rowcard-meta">
+                {r.cells.map((c, i) => (i === 0 || i === badge || !head[i] || c == null ? null : <span key={head[i]}><small>{head[i]}</small>{c}</span>))}
+              </span>
+            </Tag>
+          )
+        })}
+      </div>
+    )
+  }
+  return (
+    <div className="nw-table" role="table">
+      <div className="nw-tr nw-th" style={{ gridTemplateColumns: grid }}>{head.map((h, i) => <span key={h || i} className={right.includes(i) ? 'nw-right' : ''}>{h}</span>)}</div>
+      {rows.map((r) => {
+        const Tag = r.goto || r.onClick ? 'button' : 'div'
+        return (
+          <Tag key={r.key} className={`nw-tr${r.on ? ' nw-tr-on' : ''}`} style={{ gridTemplateColumns: grid }} {...act(r)}>
+            {r.cells.map((c, i) => <span key={head[i] || i} className={`${right.includes(i) ? 'nw-right' : ''}${i === 0 ? ' nw-cell-strong' : ''}`}>{c}</span>)}
+          </Tag>
+        )
+      })}
+    </div>
+  )
+}
+const Ouvrir = <ChevronRight size={13} />
+// La liste et, à côté, le détail de la ligne ouverte. Sur téléphone, le
+// détail est une page : on y arrive par la ligne, on en revient par le lien.
+function ListDetail({ list, panel, back, backTo }) {
+  const tel = useTel()
+  if (!panel) return list
+  if (tel) return <><WLink goto={backTo}><ChevronLeft size={13} />{back}</WLink>{panel}</>
+  return <div className="nw-cols nw-cols-panel">{list}{panel}</div>
+}
+function Panel({ title, badge, close, children, foot }) {
+  const tel = useTel()
+  return (
+    <aside className="nw-panel">
+      <div className="nw-panel-head">
+        <strong className="nw-h2">{title}</strong>
+        <span className="nw-line">{badge}{!tel && close && <button className="nw-more" aria-label="Fermer le détail" {...go(close)}><X size={13} /></button>}</span>
+      </div>
+      <div className="nw-panel-body">{children}</div>
+      {foot && <div className="nw-panel-foot">{foot}</div>}
+    </aside>
+  )
+}
+function Modal({ title, text, children, actions }) {
+  return (
+    <>
+      <div className="nw-scrim" />
+      <div className="nw-modal" role="dialog" aria-modal="true" aria-label={title}>
+        <h2 className="nw-h2">{title}</h2>
+        {text && <p className="nw-small nw-muted nw-modal-text">{text}</p>}
+        {children}
+        <div className="nw-modal-actions">{actions}</div>
+      </div>
+    </>
+  )
+}
+// Message du site : il vient du bas, se ferme par sa croix. Une erreur ne part pas seule.
+function WToast({ tone = 'success', children }) {
+  return (
+    <div className={`nw-toast nw-toast-${tone}`} role={tone === 'danger' ? 'alert' : 'status'}>
+      {tone === 'danger' ? <CircleAlert size={14} /> : <CircleCheck size={14} />}
+      <p>{children}</p>
+      <button aria-label="Fermer le message"><X size={13} /></button>
+    </div>
+  )
+}
+
+// ---------- A. Billetterie : public, pensée pour le téléphone ----------
+
+function PublicTop({ on, compte = false, slim = false }) {
+  const tel = useTel()
+  return (
+    <header className="nw-top">
+      <button className="nk-logo" aria-label="Nalyko, les événements" {...go('w-evenements')}><Sign size={tel ? 24 : 20} />nalyko</button>
+      {!tel && !slim && (
+        <nav aria-label="Navigation principale">
+          <button className={on === 'evenements' ? 'nw-on' : ''} {...go('w-evenements')}>Événements</button>
+          {compte && <button className={on === 'billets' ? 'nw-on' : ''} {...go('w-mes-billets')}>Mes billets</button>}
+          <button className={on === 'coach' ? 'nw-on' : ''} {...go('w-devenir-coach')}>Devenir coach</button>
+        </nav>
+      )}
+      <div className="nw-top-right">
+        {slim && <span className="nw-line nw-small nw-muted"><Lock size={12} />Paiement sécurisé</span>}
+        {!slim && compte && <button className="nw-me" aria-label="Mon compte, Camille Laurent" {...go('w-mes-billets')}><i>CL</i>{!tel && 'Camille'}</button>}
+        {!slim && !compte && !tel && <WBtn tone="ghost" sm goto="w-connexion">Se connecter</WBtn>}
+        {!slim && tel && <button className="nw-iconbtn" aria-label="Ouvrir le menu" {...go('w-menu')}><Menu size={16} /></button>}
+      </div>
+    </header>
+  )
+}
+function PublicFoot() {
+  return (
+    <footer className="nw-foot">
+      <span className="nk-logo"><Sign size={16} />nalyko</span>
+      <nav aria-label="Informations">
+        <WLink>Conditions d’utilisation</WLink>
+        <WLink>Confidentialité</WLink>
+        <WLink>Mentions légales</WLink>
+        <WLink>Nous écrire</WLink>
+      </nav>
+    </footer>
+  )
+}
+
+function EvenementsPage({ etat }) {
+  return (
+    <>
+      <PublicTop on="evenements" />
+      <div className="nw-content">
+        <section className="nw-hero">
+          <div className="nw-wrap nw-hero-intro">
+            <p className="nw-kicker">Événements</p>
+            <h1 className="nw-display">Bougez, respirez, rencontrez.</h1>
+            <p className="nw-lead">Stages, ateliers et sorties à Monaco. Prenez votre place en une minute, avec ou sans compte.</p>
+          </div>
+        </section>
+        <section className="nw-wrap nw-sec nw-stack">
+          {etat === 'vide' ? (
+            <WEmpty icon={<CalendarDays size={20} />} title="Aucun événement pour le moment" text="Les prochaines dates s’affichent ici dès qu’elles sont ouvertes à la vente." />
+          ) : (
+            <>
+              <div className="nw-line nw-between"><h2 className="nw-h2">Prochaines dates</h2>{etat !== 'chargement' && <span className="nw-small nw-muted">3 événements</span>}</div>
+              {etat === 'chargement' ? (
+                <div className="nw-posters" aria-busy="true"><span className="nw-skel nw-skel-poster" /><span className="nw-skel nw-skel-poster" /><span className="nw-skel nw-skel-poster" /></div>
+              ) : (
+                <div className="nw-posters">
+                  <Poster id="yoga" etat="Dernières places" goto="w-evenement" />
+                  <Poster id="run" goto="w-evenement" />
+                  <Poster id="souffle" etat="Complet" off goto="w-evenement-complet" />
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+function BuyCard({ etat }) {
+  const [n, setN] = useState(2)
+  const e = EVENTS.yoga
+  const ferme = ['complet', 'termine', 'annule'].includes(etat)
+  return (
+    <div className="nw-card nw-stack nw-buy">
+      <div className="nw-line nw-between">
+        <span><strong className="nw-h1 nw-num">{euros(e.prix)}</strong> <span className="nw-small nw-muted">par place</span></span>
+        {etat === 'complet' && <Pill tone="neutral">Complet</Pill>}
+        {etat === 'termine' && <Pill tone="neutral">Terminé</Pill>}
+        {etat === 'annule' && <Pill tone="danger"><CircleAlert size={10} />Annulé</Pill>}
+        {!ferme && <Pill tone="warning"><Clock3 size={10} />8 places restantes</Pill>}
+      </div>
+      {!ferme && (
+        <>
+          <div className="nw-line nw-between"><span className="nw-label">Nombre de places</span><Stepper n={n} setN={setN} /></div>
+          <KV rows={[['Total', euros(n * e.prix), true]]} />
+          <WBtn wide goto="w-achat">{n > 1 ? `Prendre mes ${n} places` : 'Prendre ma place'}</WBtn>
+          <p className="nw-meta nw-muted">Billets nominatifs, non remboursables. Si l’événement est annulé, vous êtes remboursé.</p>
+        </>
+      )}
+      {etat === 'complet' && <><Note tone="plain" icon={<Info size={14} />} title="Toutes les places sont prises" text="D’autres dates sont ouvertes à la vente." /><WBtn tone="ghost" wide goto="w-evenements">Voir les autres événements</WBtn></>}
+      {etat === 'termine' && <><Note tone="plain" icon={<Info size={14} />} title="Cet événement est passé" text="Les prochaines dates sont dans la liste des événements." /><WBtn tone="ghost" wide goto="w-evenements">Voir les prochains événements</WBtn></>}
+      {etat === 'annule' && <Note tone="danger" icon={<CircleAlert size={14} />} title="Cet événement est annulé" text="Tous les billets ont été remboursés. L’argent revient sur la carte sous 5 à 10 jours." />}
+    </div>
+  )
+}
+
+function EvenementPage({ etat }) {
+  const tel = useTel()
+  const e = EVENTS.yoga
+  const c = COACHS[e.coach]
+  return (
+    <>
+      <PublicTop on="evenements" />
+      <div className="nw-content">
+        <div className={`nw-cover${etat === 'termine' || etat === 'annule' ? ' nw-cover-off' : ''}`}>
+          <img src={e.photo} alt="" />
+          <div className="nw-wrap nw-stack nw-stack-sm">
+            <p className="nw-kicker nw-kicker-accent">Dimanche 17 janvier · 7:30</p>
+            <h1 className="nw-display">{e.titre}</h1>
+            <p className="nw-line nw-small"><MapPin size={12} />{e.lieu}, Monaco</p>
+          </div>
+        </div>
+        <div className="nw-wrap nw-sec">
+          <div className="nw-cols nw-cols-main">
+            {tel && <BuyCard etat={etat} />}
+            <div className="nw-stack">
+              <h2 className="nw-h2">À propos</h2>
+              <p className="nw-text nw-measure">Une heure de yoga doux face à la mer, au moment où le soleil se lève sur le Larvotto. Tous niveaux. Venez avec votre tapis, nous nous occupons du thé.</p>
+              <div className="nw-card nw-list">
+                <Item icon={<CalendarDays size={14} />} title="Dimanche 17 janvier 2027" sub="De 7:30 à 8:30. Ouverture 15 minutes avant." />
+                <Item icon={<MapPin size={14} />} title="Plage du Larvotto" sub="Avenue Princesse Grace, Monaco" />
+                <Item icon={<Ticket size={14} />} title="Billet nominatif" sub="Un prénom et un nom par place, vérifiés à l’entrée." />
+              </div>
+              <h2 className="nw-h2">Avec</h2>
+              <div className="nw-card nw-line">
+                <Avatar src={c.face} size="lg" />
+                <div className="nw-grow"><strong className="nw-h3">{c.nom}</strong><span className="nw-small nw-muted nw-block">{c.metier}</span></div>
+              </div>
+              <WLink goto="w-evenements"><ChevronLeft size={13} />Tous les événements</WLink>
+            </div>
+            {!tel && <BuyCard etat={etat} />}
+          </div>
+        </div>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+function AchatPage({ etat }) {
+  const tel = useTel()
+  const err = etat === 'erreur'
+  const juste = etat === 'places'
+  const [n, setN] = useState(juste ? 1 : 2)
+  const e = EVENTS.yoga
+  const recap = (
+    <div className="nw-card nw-stack nw-buy">
+      <div className="nw-line">
+        <span className="nw-thumb"><img src={e.photo} alt="" /></span>
+        <div className="nw-grow"><strong className="nw-h3">{e.titre}</strong><span className="nw-small nw-muted nw-block">Dim. 17 janv. · 7:30 · {e.lieu}</span></div>
+      </div>
+      <KV rows={[[`${n} place${n > 1 ? 's' : ''} × ${euros(e.prix)}`, euros(n * e.prix)], ['Total', euros(n * e.prix), true]]} />
+      <Note tone="warning" icon={<TriangleAlert size={14} />} title="Billets non remboursables" text="Sauf si l’événement est annulé : vous êtes alors remboursé automatiquement." />
+      <WBtn wide goto={err ? undefined : 'w-stripe-billets'}>Payer {euros(n * e.prix)}</WBtn>
+      <p className="nw-meta nw-muted">Le paiement se fait sur une page sécurisée de Stripe. En payant, vous acceptez les conditions de vente.</p>
+    </div>
+  )
+  return (
+    <>
+      <PublicTop slim />
+      <div className="nw-content">
+        <div className="nw-wrap nw-sec">
+          <div className="nw-cols nw-cols-main">
+            <div className="nw-stack">
+              <WLink goto="w-evenement"><ChevronLeft size={13} />Retour à l’événement</WLink>
+              <h1 className="nw-h1">Vos places</h1>
+              {err && <ErrorSummary items={['Billet 2 : indiquez le nom.', 'E-mail : il manque le « @ ».']} />}
+              {juste && <Note tone="warning" icon={<TriangleAlert size={14} />} title="Il ne reste qu’une place" text="Quelqu’un vient de prendre les autres. Vous pouvez continuer avec 1 place." />}
+              <div className="nw-card nw-line nw-between">
+                <div><h2 className="nw-h2">Nombre de places</h2><p className="nw-small nw-muted nw-p0">{juste ? '1 place restante' : '8 places restantes'}</p></div>
+                <Stepper n={n} setN={setN} max={juste ? 1 : 8} />
+              </div>
+              <div className="nw-card nw-form">
+                <div><h2 className="nw-h2">Un nom par billet</h2><p className="nw-small nw-muted nw-p0">Il s’affiche à l’entrée, au moment du scan.</p></div>
+                <div className="nw-cols nw-cols-2"><WField label="Billet 1, prénom" value="Camille" /><WField label="Billet 1, nom" value="Laurent" /></div>
+                {n > 1 && <div className="nw-cols nw-cols-2"><WField label="Billet 2, prénom" value="Hugo" /><WField label="Billet 2, nom" placeholder="Nom" value={err ? '' : 'Laurent'} error={err && 'Indiquez le nom de cette personne.'} /></div>}
+              </div>
+              <div className="nw-card nw-form">
+                <div className="nw-line nw-between nw-wrapline"><h2 className="nw-h2">Vos coordonnées</h2><span className="nw-small">Déjà un compte ? <WLink goto="w-connexion">Se connecter</WLink></span></div>
+                <div className="nw-cols nw-cols-2"><WField label="Prénom" value="Camille" /><WField label="Nom" value="Laurent" /></div>
+                <WField label="E-mail" value={err ? 'camille.laurentexemple.fr' : 'camille.laurent@exemple.fr'} error={err && 'Il manque le « @ ». Exemple : prenom@exemple.fr'} help="Vos billets sont envoyés à cette adresse." />
+                <WField label="Téléphone" value="06 12 34 56 78" help="Pour vous prévenir si l’événement change." />
+              </div>
+              {tel && recap}
+            </div>
+            {!tel && recap}
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+// Page de paiement hébergée par Stripe (Checkout). Réglables : logo, couleur
+// de fond, couleur du bouton, police. Disposition et textes : ceux de Stripe.
+function StripeCheckout({ mode = 'billets', etat }) {
+  const tel = useTel()
+  const abo = mode === 'abonnement'
+  const refuse = etat === 'refuse'
+  return (
+    <div className="nw-stripe">
+      <div className="nw-stripe-side">
+        <div className="nw-stack">
+          <button className="nw-line nw-stripe-back" aria-label="Revenir sur Nalyko" {...go(abo ? 'w-abonnement' : 'w-achat')}><ChevronLeft size={14} /><span className="nw-stripe-logo"><Sign size={14} wave="#fff8f3" /></span><b>Nalyko</b></button>
+          <div>
+            <p className="nw-small nw-muted nw-p0">{abo ? 'S’abonner à Abonnement coach' : 'Yoga au lever du soleil, 2 places'}</p>
+            <p className="nw-display nw-num nw-p0">{abo ? 'XX,00 €' : '50,00 €'}{abo && <span className="nw-small nw-muted"> par mois</span>}</p>
+          </div>
+          {!abo && !tel && <div className="nw-kv nw-kv-onbrand"><div><span>Place × 2</span><b className="nw-num">50,00 €</b></div><div><span>Total dû</span><b className="nw-num">50,00 €</b></div></div>}
+        </div>
+      </div>
+      <div className="nw-stripe-main">
+        <div className="nw-form nw-stripe-form">
+          {tel && <><WBtn tone="dark" wide label="Payer avec Apple Pay"><PayMark /></WBtn><div className="nw-or">Ou payer par carte</div></>}
+          {!tel && <h2 className="nw-h2">Payer par carte</h2>}
+          <WField label="E-mail" value={abo ? 'clara.morel@exemple.fr' : 'camille.laurent@exemple.fr'} />
+          <div className="nw-field">
+            <span className="nw-label">Informations de la carte</span>
+            <div className={`nk-stripe-card${refuse ? ' nk-stripe-card-error' : ''}`}>
+              <div><CreditCard size={14} /><span className="nk-stripe-num">{refuse ? '4000 0000 0000 0002' : '1234 1234 1234 1234'}</span><CarteMark /></div>
+              <div className="nk-stripe-split"><span>MM / AA</span><span>CVC</span></div>
+            </div>
+            {refuse && <span className="nk-field-error"><CircleAlert size={12} />Votre carte a été refusée.</span>}
+          </div>
+          <WField label="Nom du titulaire de la carte" placeholder="Nom complet" />
+          <WField label="Pays ou région" value="Monaco" select />
+          <WBtn wide goto={refuse ? undefined : abo ? 'w-attente' : 'w-billet-confirme'}>{abo ? 'S’abonner' : 'Payer'}</WBtn>
+          <p className="nw-meta nw-muted nw-center">Propulsé par Stripe · Conditions · Confidentialité</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function BilletConfirmePage() {
+  return (
+    <>
+      <PublicTop on="evenements" />
+      <div className="nw-content">
+        <section className="nw-done">
+          <div className="nw-wrap">
+            <div className="nk-check"><Check size={22} strokeWidth={3} /></div>
+            <h1 className="nw-display">C’est réservé.</h1>
+            <p className="nw-lead">Vos 2 billets sont aussi partis par e-mail, à camille.laurent@exemple.fr.</p>
+            <div className="nw-tickets"><TicketCard n={1} total={2} nom="Camille Laurent" /><TicketCard n={2} total={2} nom="Hugo Laurent" /></div>
+            <div className="nw-done-actions"><WBtn wide><Download size={14} />Télécharger les billets en PDF</WBtn></div>
+          </div>
+        </section>
+        <section className="nw-wrap nw-sec">
+          <div className="nw-card nw-line nw-between nw-wrapline">
+            <div className="nw-grow"><h2 className="nw-h2">Retrouvez vos billets à tout moment</h2><p className="nw-small nw-muted nw-p0">Créez un compte dans l’application Nalyko avec la même adresse e-mail : vos billets s’y ajoutent tout seuls.</p></div>
+            <WBtn tone="ghost" goto="w-connexion">J’ai déjà un compte</WBtn>
+          </div>
+        </section>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+function BilletLigne({ id, n, noms }) {
+  const e = EVENTS[id]
+  return (
+    <div className="nw-card nw-line nw-wrapline">
+      <span className="nw-thumb nw-thumb-lg"><img src={e.photo} alt="" /></span>
+      <div className="nw-grow">
+        <p className="nw-kicker">{e.date}</p>
+        <strong className="nw-h2 nw-block">{e.titre}</strong>
+        <span className="nw-small nw-muted nw-block">{e.lieu} · {n} billet{n > 1 ? 's' : ''} · {noms}</span>
+      </div>
+      <span className="nw-actions"><WBtn tone="ghost" sm goto="w-billet-confirme"><Eye size={12} />Voir</WBtn><WBtn tone="ghost" sm><Download size={12} />PDF</WBtn></span>
+    </div>
+  )
+}
+function MesBilletsPage({ etat }) {
+  if (etat === 'sans-compte') {
+    return (
+      <>
+        <PublicTop on="billets" />
+        <div className="nw-content">
+          <div className="nw-wrap nw-narrow nw-sec nw-stack">
+            <WEmpty icon={<Ticket size={20} />} title="Connectez-vous pour voir vos billets" text="Vos billets achetés avec un compte sont rangés ici, avec leur PDF.">
+              <WBtn tone="brand" goto="w-connexion">Se connecter</WBtn>
+            </WEmpty>
+            <Note tone="plain" icon={<Mail size={14} />} title="Acheté sans compte ?" text="Vos billets sont dans l’e-mail de confirmation. Créez un compte avec la même adresse : ils s’ajouteront ici." />
+          </div>
+        </div>
+        <PublicFoot />
+      </>
+    )
+  }
+  return (
+    <>
+      <PublicTop on="billets" compte />
+      <div className="nw-content">
+        <div className="nw-wrap nw-sec nw-stack">
+          <h1 className="nw-h1">Mes billets</h1>
+          <Tabs items={[['À venir', etat === 'vide' ? 0 : 2], ['Passés']]} />
+          {etat === 'vide' ? (
+            <WEmpty icon={<Ticket size={20} />} title="Aucun billet à venir" text="Vos prochains billets s’affichent ici dès votre achat.">
+              <WBtn tone="brand" goto="w-evenements">Voir les événements</WBtn>
+            </WEmpty>
+          ) : (
+            <div className="nw-stack">
+              <BilletLigne id="yoga" n={2} noms="Camille Laurent, Hugo Laurent" />
+              <BilletLigne id="run" n={1} noms="Camille Laurent" />
+            </div>
+          )}
+        </div>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+function MenuTelPage() {
+  return (
+    <>
+      <header className="nw-top">
+        <span className="nk-logo"><Sign size={24} />nalyko</span>
+        <div className="nw-top-right"><button className="nw-iconbtn" aria-label="Fermer le menu" {...go('w-evenements')}><X size={16} /></button></div>
+      </header>
+      <nav className="nw-wrap nw-sec nw-stack" aria-label="Menu">
+        <div className="nw-card nw-list">
+          <Item icon={<CalendarDays size={15} />} title="Événements" right={Ouvrir} goto="w-evenements" />
+          <Item icon={<Ticket size={15} />} title="Mes billets" right={Ouvrir} goto="w-mes-billets" />
+          <Item icon={<Sparkles size={15} />} title="Devenir coach" right={Ouvrir} goto="w-devenir-coach" />
+        </div>
+        <WBtn tone="brand" wide goto="w-connexion">Se connecter</WBtn>
+      </nav>
+    </>
+  )
+}
+function IntrouvablePage() {
+  return (
+    <>
+      <PublicTop />
+      <div className="nw-content">
+        <div className="nw-wrap nw-sec">
+          <WEmpty icon={<Search size={20} />} title="Cette page n’existe pas" text="Le lien est peut-être ancien, ou l’adresse mal recopiée.">
+            <WBtn tone="brand" goto="w-evenements">Voir les événements</WBtn>
+          </WEmpty>
+        </div>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+// ---------- B. Devenir coach, inscription, connexion ----------
+
+// La fiche du coach telle que l'application la montre : la preuve, c'est le produit.
+function FicheApercu({ id = 'clara', photo = PHOTO.posture }) {
+  const c = COACHS[id]
+  return (
+    <div className="nw-apercu">
+      <span className="nw-apercu-photo"><img src={photo} alt="" /></span>
+      <div className="nw-apercu-body">
+        <div className="nw-line"><Avatar src={c.face} size="md" /><div className="nw-grow"><strong className="nw-h3">{c.nom}</strong><span className="nw-meta nw-muted nw-block">{c.metier} · {c.quartier}</span></div><span className="nk-verified"><ShieldCheck size={11} />Vérifié</span></div>
+        <div className="nw-line nw-between"><span className="nw-meta nw-muted">Prochains créneaux</span><strong className="nw-small nw-num">{c.prix} € l’heure</strong></div>
+        <div className="nw-chips">{c.slots.map(([j, h]) => <span key={j + h} className="nw-chip">{j} {h}</span>)}</div>
+      </div>
+    </div>
+  )
+}
+
+function DevenirCoachPage() {
+  const tel = useTel()
+  const [ouverte, setOuverte] = useState(0)
+  const questions = [
+    ['Quand suis-je payé ?', '48 heures après la fin de la séance, par virement sur votre compte bancaire. Les frais bancaires de Stripe sont déduits du versement.'],
+    ['Que se passe-t-il si un client annule ?', 'Plus de 24 heures avant, il est remboursé et votre créneau se libère. Moins de 24 heures avant, ou s’il ne vient pas, vous êtes payé.'],
+    ['Puis-je me déplacer à domicile ?', 'Oui, si vous le proposez. Pour chaque demande à domicile, vous avez 24 heures pour accepter ou refuser.'],
+    ['Qui peut s’inscrire ?', 'Les professionnels du bien-être, du sport et de la médecine douce. Chaque profil est vérifié par notre équipe avant d’apparaître dans l’application.'],
+    ['Comment arrêter ?', 'Depuis votre espace, à tout moment. L’abonnement s’arrête à la fin du mois payé, et vos séances déjà réservées sont maintenues.'],
+  ]
+  return (
+    <>
+      <PublicTop on="coach" />
+      <div className="nw-content">
+        <section className="nw-hero">
+          <div className="nw-wrap nw-hero-grid">
+            <div className="nw-stack">
+              <p className="nw-kicker">Pour les coachs</p>
+              <h1 className="nw-display">Des clients près de chez vous. Un paiement garanti.</h1>
+              <p className="nw-lead">Nalyko montre votre profil aux personnes qui cherchent un coach à Monaco. Elles réservent et paient dans l’application. Vous êtes payé après chaque séance.</p>
+              <div className="nw-line nw-wrapline"><WBtn wide goto="w-inscription">Créer mon profil coach<ArrowRight size={14} /></WBtn><WBtn tone="onbrand" wide goto="w-devenir-coach">Voir comment ça marche</WBtn></div>
+              <p className="nw-meta nw-hero-meta">Sans engagement. Résiliable à tout moment.</p>
+            </div>
+            <div className="nw-hero-art">
+              <img src={PHOTO.coaching} alt="" />
+              <div className="nw-float nw-float-a"><span className="nw-item-icon"><CalendarCheck size={14} /></span><div><strong>Nouvelle réservation</strong><small>Camille L. · demain à 9:00</small></div></div>
+              <div className="nw-float nw-float-b"><span className="nw-item-icon"><Landmark size={14} /></span><div><strong>Versement en route</strong><small>Séance de lundi · jeudi sur votre compte</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="nw-wrap nw-sec nw-stack">
+          <div className="nw-cols nw-cols-3">
+            {[
+              [<UserRound key="i" size={15} />, 'Des clients près de chez vous', 'Votre profil apparaît dans l’application, dans votre univers : bien-être, sport ou médecine douce.'],
+              [<CalendarDays key="i" size={15} />, 'Un agenda qui se remplit seul', 'Vous donnez vos disponibilités. Vos clients choisissent un créneau libre, sans échange de messages.'],
+              [<ShieldCheck key="i" size={15} />, 'Un paiement garanti', 'Le client paie à la réservation. Vous recevez votre argent 48 heures après la séance.'],
+            ].map(([icon, titre, texte]) => (
+              <div key={titre} className="nw-card nw-stack nw-stack-sm"><span className="nw-item-icon">{icon}</span><h2 className="nw-h2">{titre}</h2><p className="nw-small nw-muted nw-p0">{texte}</p></div>
+            ))}
+          </div>
+        </section>
+
+        <section className="nw-band-soft">
+          <div className="nw-wrap nw-sec">
+            <div className="nw-cols nw-cols-main nw-cols-mid">
+              <div className="nw-stack">
+                <p className="nw-kicker">Comment ça marche</p>
+                <h2 className="nw-h1">En ligne en trois étapes</h2>
+                <div className="nw-list">
+                  {[
+                    ['Créez votre profil', 'Photos, présentation, spécialités, tarif et lieux de séance.'],
+                    ['Recevez les réservations', 'Chaque séance arrive dans votre espace et par e-mail, déjà payée.'],
+                    ['Soyez payé', '48 heures après la séance, sur votre compte bancaire.'],
+                  ].map(([titre, texte], i) => <Item key={titre} icon={<b>{i + 1}</b>} title={titre} sub={texte} />)}
+                </div>
+              </div>
+              <div className="nw-stack nw-stack-sm">
+                <p className="nw-meta nw-muted nw-p0">Votre fiche, telle que vos clients la voient</p>
+                <FicheApercu />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="nw-wrap nw-sec">
+          <div className="nw-cols nw-cols-2 nw-cols-mid">
+            <div className="nw-stack">
+              <p className="nw-kicker">L’abonnement</p>
+              <h2 className="nw-h1">Un seul abonnement, tout compris</h2>
+              <p className="nw-lead">Vous gardez le prix de vos séances. Seuls les frais bancaires de Stripe sont déduits de chaque versement.</p>
+            </div>
+            <div className="nw-card nw-card-brand nw-stack">
+              <div><p className="nw-small nw-muted nw-p0">Abonnement coach</p><p className="nw-display nw-num nw-p0">XX € <span className="nw-small nw-muted">par mois</span></p></div>
+              <ul className="nw-bullets">
+                <li><Check size={12} strokeWidth={3} />Votre profil visible dans l’application</li>
+                <li><Check size={12} strokeWidth={3} />Réservations et paiements en ligne</li>
+                <li><Check size={12} strokeWidth={3} />Planning, disponibilités et absences</li>
+                <li><Check size={12} strokeWidth={3} />Vos clients et leur historique</li>
+                <li><Check size={12} strokeWidth={3} />Sans engagement, résiliable à tout moment</li>
+              </ul>
+              <WBtn wide goto="w-inscription">Créer mon profil coach</WBtn>
+            </div>
+          </div>
+        </section>
+
+        <section className="nw-wrap nw-narrow nw-sec nw-stack">
+          <h2 className="nw-h1">Questions fréquentes</h2>
+          <div className="nw-faq">
+            {questions.map(([q, r], i) => (
+              <div key={q} className="nw-faq-item">
+                <button aria-expanded={ouverte === i} onClick={() => setOuverte(ouverte === i ? -1 : i)}>{q}{ouverte === i ? <Minus size={13} /> : <Plus size={13} />}</button>
+                {ouverte === i && <p>{r}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="nw-wrap nw-sec">
+          <div className="nw-band">
+            <div><h2 className="nw-h1">Prêt à recevoir vos premiers clients ?</h2><p className="nw-lead">Créez votre compte, puis laissez-vous guider.</p></div>
+            <WBtn wide goto="w-inscription">Créer mon profil coach{!tel && <ArrowRight size={14} />}</WBtn>
+          </div>
+        </section>
+      </div>
+      <PublicFoot />
+    </>
+  )
+}
+
+function AuthShell({ children, photo = PHOTO.pilates, titre, texte }) {
+  const tel = useTel()
+  return (
+    <>
+      <header className="nw-top">
+        <button className="nk-logo" aria-label="Nalyko" {...go('w-devenir-coach')}><Sign size={tel ? 24 : 20} />nalyko</button>
+      </header>
+      <div className="nw-auth">
+        <div className="nw-wrap nw-auth-form"><div className="nw-auth-col nw-stack">{children}</div></div>
+        {!tel && (
+          <div className="nw-auth-side">
+            <img src={photo} alt="" />
+            <h2 className="nw-h1">{titre}</h2>
+            <p className="nw-small nw-p0">{texte}</p>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+function Sociaux({ verbe = 'Continuer' }) {
+  return (
+    <>
+      <div className="nw-stack nw-stack-sm">
+        <WBtn tone="dark" wide><AppleMark size={13} />{verbe} avec Apple</WBtn>
+        <WBtn tone="ghost" wide><GoogleMark />{verbe} avec Google</WBtn>
+      </div>
+      <div className="nw-or">ou avec votre e-mail</div>
+    </>
+  )
+}
+
+function InscriptionPage({ etat }) {
+  const err = etat === 'erreur'
+  const deja = etat === 'deja'
+  const zone = etat === 'zone'
+  return (
+    <AuthShell titre="Votre profil devant ceux qui cherchent un coach." texte="Trois étapes après votre compte : votre profil, vos paiements, votre abonnement. Vous pouvez vous arrêter et reprendre.">
+      <div><h1 className="nw-h1">Créez votre compte coach</h1><p className="nw-small nw-muted nw-p0">Déjà un compte ? <WLink goto="w-connexion">Se connecter</WLink></p></div>
+      {err && <ErrorSummary items={['Nom : indiquez votre nom.', 'Téléphone : il manque des chiffres.', 'Mot de passe : 8 caractères au moins.']} />}
+      {!err && !deja && !zone && <Sociaux />}
+      <div className="nw-form">
+        <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Prénom" value="Clara" /><WField label="Nom" placeholder="Nom" value={err ? '' : 'Morel'} error={err && 'Indiquez votre nom.'} /></div>
+        <WField label="E-mail" value="clara.morel@exemple.fr" error={deja && 'Un compte existe déjà avec cette adresse.'} />
+        {deja && <div className="nw-line nw-wrapline"><WBtn tone="brand" sm goto="w-connexion">Me connecter</WBtn><WLink goto="w-mdp-oublie">Mot de passe oublié ?</WLink></div>}
+        <WField label="Téléphone" value={err ? '06 12 34' : '06 12 34 56 78'} error={err && 'Il manque des chiffres. Exemple : 06 12 34 56 78'} help="Vos clients le voient après avoir réservé." />
+        <WField label="Où exercez-vous ?" value={zone ? 'France' : 'Monaco'} select />
+        {zone && <Note tone="plain" icon={<Globe size={14} />} title="Bientôt disponible dans votre région" text="Pour l’instant, Nalyko est ouvert aux coachs de Monaco. L’inscription ouvrira en France plus tard." />}
+        <WField label="Mot de passe" value={err ? '••••••' : '••••••••••'} error={err && '8 caractères au moins.'} help="8 caractères au moins." trailing={<Eye size={14} />} />
+        <WBtn wide goto={err || deja ? undefined : 'w-email'} disabled={zone}>Créer mon compte</WBtn>
+        <p className="nw-meta nw-muted nw-p0">En créant un compte, vous acceptez les <u>conditions d’utilisation</u> et la <u>politique de confidentialité</u>.</p>
+      </div>
+    </AuthShell>
+  )
+}
+
+function ConnexionPage({ etat }) {
+  const faux = etat === 'faux'
+  return (
+    <AuthShell photo={PHOTO.mer} titre="Content de vous revoir." texte="Un seul compte pour l’application et le site.">
+      <div><h1 className="nw-h1">Connexion</h1><p className="nw-small nw-muted nw-p0">Vous êtes coach et n’avez pas de compte ? <WLink goto="w-inscription">Créer mon profil</WLink></p></div>
+      {etat === 'expiree' && <Note tone="warning" icon={<Clock3 size={14} />} title="Votre session a expiré" text="Reconnectez-vous pour reprendre où vous en étiez. Rien n’est perdu." />}
+      {faux && <div className="nw-errors" role="alert"><strong><CircleAlert size={14} />E-mail ou mot de passe incorrect</strong></div>}
+      <Sociaux verbe="Se connecter" />
+      <div className="nw-form">
+        <WField label="E-mail" value="clara.morel@exemple.fr" />
+        <WField label="Mot de passe" value={faux ? '' : '••••••••••'} placeholder="Votre mot de passe" focus={faux} trailing={<Eye size={14} />} />
+        <div className="nw-line nw-between"><span /><WLink goto="w-mdp-oublie">Mot de passe oublié ?</WLink></div>
+        <WBtn wide goto={faux ? undefined : 'w-coach-tableau'}>Se connecter</WBtn>
+      </div>
+    </AuthShell>
+  )
+}
+
+function MotDePasseOubliePage({ etat }) {
+  const envoye = etat === 'envoye'
+  return (
+    <AuthShell photo={PHOTO.mer} titre="Un lien, et c’est reparti." texte="Pensez à regarder aussi vos courriers indésirables.">
+      <WLink goto="w-connexion"><ChevronLeft size={13} />Retour à la connexion</WLink>
+      {envoye ? (
+        <WEmpty icon={<Mail size={20} />} title="Regardez vos e-mails" text="Si un compte existe avec clara.morel@exemple.fr, un lien pour choisir un nouveau mot de passe vient de partir.">
+          <WLink>Renvoyer le lien</WLink>
+        </WEmpty>
+      ) : (
+        <>
+          <div><h1 className="nw-h1">Mot de passe oublié</h1><p className="nw-small nw-muted nw-p0">Indiquez votre adresse : nous vous envoyons un lien pour en choisir un nouveau.</p></div>
+          <div className="nw-form"><WField label="E-mail" value="clara.morel@exemple.fr" focus /><WBtn wide goto="w-mdp-envoye">Recevoir le lien</WBtn></div>
+        </>
+      )}
+    </AuthShell>
+  )
+}
+
+function EmailAConfirmerPage() {
+  return (
+    <AuthShell titre="Plus qu’un clic." texte="Ensuite : votre profil, vos paiements, votre abonnement.">
+      <WEmpty icon={<Mail size={20} />} title="Confirmez votre adresse e-mail" text="Nous venons d’envoyer un lien à clara.morel@exemple.fr. Ouvrez-le pour continuer.">
+        <WBtn tone="brand" goto="w-profil">J’ai cliqué sur le lien</WBtn>
+        <WLink>Renvoyer l’e-mail</WLink>
+        <WLink goto="w-inscription">Modifier mon adresse</WLink>
+      </WEmpty>
+    </AuthShell>
+  )
+}
+
+// ---------- C. Mise en route du coach : 3 étapes, puis la validation ----------
+
+const ETAPES = ['Profil et tarifs', 'Paiements', 'Abonnement']
+function MiseEnRoute({ etape, fait = etape - 1, children, etroit = false }) {
+  const tel = useTel()
+  return (
+    <>
+      <header className="nw-top">
+        <span className="nk-logo"><Sign size={tel ? 24 : 20} />nalyko</span>
+        <div className="nw-top-right"><span className="nw-line nw-small nw-muted"><CircleCheck size={12} />{tel ? 'Enregistré' : 'Tout est enregistré'}</span>{!tel && <WBtn tone="ghost" sm>Reprendre plus tard</WBtn>}</div>
+      </header>
+      <div className="nw-content">
+        <div className={`nw-wrap nw-sec nw-stack${etroit ? ' nw-narrow' : ''}`}>
+          <ol className="nw-steps" aria-label="Étapes de la mise en route">
+            {ETAPES.map((nom, i) => {
+              const done = i < fait
+              const on = i === etape - 1 && !done
+              return <li key={nom} className={`nw-step${done ? ' nw-step-done' : on ? ' nw-step-on' : ''}`} aria-current={on ? 'step' : undefined}><i>{done ? <Check size={10} strokeWidth={3} /> : i + 1}</i>{nom}</li>
+            })}
+          </ol>
+          {children}
+        </div>
+      </div>
+    </>
+  )
+}
+
+function ProfilPage({ etat }) {
+  const tel = useTel()
+  const lourde = etat === 'photo'
+  const [domicile, setDomicile] = useState(true)
+  const [univers, setUnivers] = useState('Bien-être')
+  const apercu = (
+    <div className="nw-stack nw-stack-sm nw-buy">
+      <p className="nw-meta nw-muted nw-p0">Ce que verront vos clients</p>
+      <FicheApercu />
+      <p className="nw-meta nw-muted nw-p0">L’aperçu suit ce que vous écrivez.</p>
+    </div>
+  )
+  return (
+    <MiseEnRoute etape={1}>
+      <div><h1 className="nw-h1">Votre profil et vos tarifs</h1><p className="nw-small nw-muted nw-p0">C’est ce que vos clients voient avant de réserver. Vous pourrez tout modifier ensuite.</p></div>
+      <div className="nw-cols nw-cols-main">
+        <div className="nw-stack">
+          <div className="nw-card nw-form">
+            <div><h2 className="nw-h2">Photos</h2><p className="nw-small nw-muted nw-p0">La première est votre photo principale. Montrez-vous en séance.</p></div>
+            <div className="nw-photos">
+              <span><img src={PHOTO.posture} alt="" /></span>
+              <span><img src={PHOTO.pilates} alt="" /></span>
+              <span><img src={PHOTO.mer} alt="" /></span>
+              <button className="nw-photo-add"><Plus size={16} />Ajouter</button>
+            </div>
+            {lourde && <span className="nk-field-error"><CircleAlert size={12} />« seance-plage.heic » dépasse 10 Mo. Choisissez une photo plus légère.</span>}
+          </div>
+          <div className="nw-card nw-form">
+            <h2 className="nw-h2">Présentation</h2>
+            <WField label="Quelques lignes sur vous" area value="Professeure de yoga et de Pilates depuis 9 ans. Je travaille le souffle, la posture et la détente, à votre rythme, que vous débutiez ou non." help="Votre parcours, votre façon de travailler, pour qui." />
+            <div className="nw-field">
+              <span className="nw-label">Votre univers</span>
+              <div className="nw-chips" role="radiogroup" aria-label="Votre univers">{['Bien-être', 'Sport', 'Médecine douce'].map((u) => <button key={u} role="radio" aria-checked={univers === u} className={`nw-chip${univers === u ? ' nw-chip-on' : ''}`} onClick={() => setUnivers(u)}>{u}</button>)}</div>
+            </div>
+            <div className="nw-field">
+              <span className="nw-label">Vos spécialités</span>
+              <div className="nw-chips"><span className="nw-chip nw-chip-on">Yoga<X size={11} /></span><span className="nw-chip nw-chip-on">Pilates<X size={11} /></span><button className="nw-chip"><Plus size={11} />Ajouter</button></div>
+            </div>
+          </div>
+          <div className="nw-card nw-form">
+            <h2 className="nw-h2">Tarif</h2>
+            <WField label="Tarif pour une heure" value="80" trailing={<span className="nw-muted">€ TTC</span>} help="Une séance dure 1 heure au moins, puis par tranches de 30 minutes. Le prix se calcule tout seul." />
+          </div>
+          <div className="nw-card nw-form">
+            <h2 className="nw-h2">Lieux de séance</h2>
+            <WField label="Adresse ou salle" value="Studio Larvotto, av. Princesse Grace" /><WField label="Quartier" value="Larvotto" select />
+            <WCheck on={domicile} onClick={() => setDomicile(!domicile)}>Je me déplace aussi au domicile de mes clients</WCheck>
+            {domicile && <WField label="Zone de déplacement" optional value="Monaco, Beausoleil, Cap-d’Ail" help="Pour chaque demande à domicile, vous acceptez ou refusez." />}
+          </div>
+          {tel && apercu}
+          <div className="nw-line nw-between"><WLink goto="w-email"><ChevronLeft size={13} />Retour</WLink><WBtn wide goto="w-paiements">Continuer</WBtn></div>
+        </div>
+        {!tel && apercu}
+      </div>
+    </MiseEnRoute>
+  )
+}
+
+const STRIPE_ETATS = {
+  rien: { pill: ['neutral', 'Pas commencé'], titre: 'Activez vos paiements', texte: 'Vous allez sur une page de Stripe, puis vous revenez ici.', bouton: 'Continuer chez Stripe' },
+  incomplet: { pill: ['warning', 'À compléter'], titre: 'Il manque une information', texte: 'Stripe attend encore votre pièce d’identité. Vos réponses déjà données sont gardées.', bouton: 'Reprendre chez Stripe' },
+  verification: { pill: ['brand', 'En cours de vérification'], titre: 'Stripe vérifie vos documents', texte: 'Cela peut prendre quelques jours. Nous vous prévenons par e-mail. En attendant, continuez votre mise en route.' },
+  valide: { pill: ['positive', 'Activé'], titre: 'Vos paiements sont activés', texte: 'Vos versements arriveront sur le compte se terminant par 4821.' },
+}
+function PaiementsPage({ etat = 'rien' }) {
+  const s = STRIPE_ETATS[etat]
+  const icones = { rien: <Landmark size={16} />, incomplet: <TriangleAlert size={16} />, verification: <Clock3 size={16} />, valide: <CircleCheck size={16} /> }
+  return (
+    <MiseEnRoute etape={2} fait={etat === 'valide' ? 2 : 1} etroit>
+      <div><h1 className="nw-h1">Recevoir vos paiements</h1><p className="nw-small nw-muted nw-p0 nw-measure">Vos clients paient par carte. Notre partenaire Stripe vérifie votre identité, puis verse votre argent sur votre compte bancaire, 48 heures après chaque séance.</p></div>
+      <div className={`nw-card nw-stack${etat === 'valide' ? ' nw-card-ok' : ''}`}>
+        <div className="nw-line nw-between nw-statehead"><span className="nw-line"><span className="nw-item-icon">{icones[etat]}</span><h2 className="nw-h2">{s.titre}</h2></span><Pill tone={s.pill[0]}>{s.pill[1]}</Pill></div>
+        <p className="nw-small nw-muted nw-p0">{s.texte}</p>
+        {s.bouton && <WBtn wide goto="w-stripe-connect">{s.bouton}<ExternalLink size={13} /></WBtn>}
+      </div>
+      {(etat === 'rien' || etat === 'incomplet') && (
+        <div className="nw-card nw-stack nw-stack-sm">
+          <h2 className="nw-h2">À préparer</h2>
+          <ul className="nw-bullets">
+            <li><Check size={12} strokeWidth={3} />Une pièce d’identité (carte ou passeport)</li>
+            <li><Check size={12} strokeWidth={3} />L’IBAN du compte qui recevra vos versements</li>
+            <li><Check size={12} strokeWidth={3} />L’adresse de votre activité</li>
+            <li><Check size={12} strokeWidth={3} />En société : son numéro d’immatriculation</li>
+          </ul>
+          <p className="nw-meta nw-muted nw-p0">Nalyko ne voit ni votre pièce d’identité ni votre IBAN : ils restent chez Stripe.</p>
+        </div>
+      )}
+      <div className="nw-line nw-between">
+        <WLink goto="w-profil"><ChevronLeft size={13} />Retour</WLink>
+        {etat === 'rien' || etat === 'incomplet' ? <WLink goto="w-abonnement">Continuer et y revenir plus tard</WLink> : <WBtn wide tone={etat === 'valide' ? '' : 'brand'} goto="w-abonnement">Continuer</WBtn>}
+      </div>
+    </MiseEnRoute>
+  )
+}
+
+// Inscription du coach chez Stripe (Connect), page hébergée : nom, couleur et
+// icône de Nalyko. L'ordre des questions et les textes sont ceux de Stripe.
+function StripeConnectPage() {
+  const tel = useTel()
+  return (
+    <div className="nw-stripe">
+      <div className="nw-stripe-side">
+        <div className="nw-stack">
+          <span className="nw-line"><span className="nw-stripe-logo"><Sign size={14} wave="#fff8f3" /></span><b>Nalyko</b></span>
+          <p className="nw-h1 nw-p0">Nalyko fait appel à Stripe pour vous verser vos paiements.</p>
+          {!tel && <ul className="nw-bullets"><li><Check size={12} strokeWidth={3} />Vos informations personnelles</li><li><span className="nw-dot" />Votre activité</li><li><span className="nw-dot" />Votre compte bancaire</li><li><span className="nw-dot" />Vérification</li></ul>}
+        </div>
+      </div>
+      <div className="nw-stripe-main">
+        <div className="nw-form nw-stripe-form">
+          <div><h2 className="nw-h2">Vérifiez vos informations personnelles</h2><p className="nw-small nw-muted nw-p0">Ces informations servent à confirmer votre identité.</p></div>
+          <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Prénom" value="Clara" /><WField label="Nom" value="Morel" /></div>
+          <WField label="Date de naissance" placeholder="JJ / MM / AAAA" />
+          <WField label="Adresse du domicile" placeholder="Adresse" />
+          <WField label="Numéro de téléphone" value="06 12 34 56 78" />
+          <WBtn wide goto="w-paiements-verification">Continuer</WBtn>
+          <WLink goto="w-paiements-incomplet">Enregistrer pour plus tard</WLink>
+          <p className="nw-meta nw-muted nw-center">Propulsé par Stripe · Conditions · Confidentialité</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AbonnementPage() {
+  return (
+    <MiseEnRoute etape={3} fait={2} etroit>
+      <div><h1 className="nw-h1">Votre abonnement</h1><p className="nw-small nw-muted nw-p0">Dernière étape. Ensuite, notre équipe valide votre profil et il apparaît dans l’application.</p></div>
+      <div className="nw-card nw-card-brand nw-stack">
+        <div className="nw-line nw-between"><div><p className="nw-small nw-muted nw-p0">Abonnement coach</p><p className="nw-display nw-num nw-p0">XX € <span className="nw-small nw-muted">par mois</span></p></div><span className="nk-pill nw-pill-onbrand">Essai gratuit : XX jours</span></div>
+        <ul className="nw-bullets">
+          <li><Check size={12} strokeWidth={3} />Votre profil visible dans l’application</li>
+          <li><Check size={12} strokeWidth={3} />Réservations et paiements en ligne</li>
+          <li><Check size={12} strokeWidth={3} />Planning, disponibilités et absences</li>
+          <li><Check size={12} strokeWidth={3} />Vos clients et leur historique</li>
+        </ul>
+      </div>
+      <div className="nw-card nw-list">
+        <Item icon={<RotateCcw size={14} />} title="Sans engagement" sub="Vous résiliez quand vous voulez, depuis votre espace. L’abonnement s’arrête à la fin du mois payé." />
+        <Item icon={<CreditCard size={14} />} title="Paiement par carte, chaque mois" sub="Sur une page sécurisée de Stripe. Vos factures sont dans votre espace." />
+      </div>
+      <div className="nw-line nw-between"><WLink goto="w-paiements"><ChevronLeft size={13} />Retour</WLink><WBtn wide goto="w-stripe-abonnement">Continuer vers le paiement<ExternalLink size={13} /></WBtn></div>
+    </MiseEnRoute>
+  )
+}
+
+function AttentePage({ etat = 'attente' }) {
+  const E = {
+    attente: { icon: <Clock3 size={22} />, pill: ['brand', 'En cours de validation'], titre: 'Votre profil est en cours de validation', texte: 'Notre équipe vérifie chaque profil avant de le montrer dans l’application. Nous vous écrivons dès que c’est fait.' },
+    valide: { icon: <Check size={22} strokeWidth={3} />, pill: ['positive', 'En ligne'], titre: 'Votre profil est en ligne', texte: 'Vos clients peuvent vous trouver et réserver. Chaque réservation arrive dans votre espace et par e-mail.' },
+    corriger: { icon: <TriangleAlert size={22} />, pill: ['warning', 'À corriger'], titre: 'Un point à corriger avant la mise en ligne', texte: 'Corrigez-le, puis renvoyez votre profil : nous le regardons à nouveau.' },
+  }[etat]
+  return (
+    <MiseEnRoute etape={3} fait={3} etroit>
+      <div className="nw-card nw-stack nw-center nw-statut">
+        <span className={`nw-statut-mark nw-statut-${etat}`}>{E.icon}</span>
+        <Pill tone={E.pill[0]}>{E.pill[1]}</Pill>
+        <h1 className="nw-h1">{E.titre}</h1>
+        <p className="nw-small nw-muted nw-p0">{E.texte}</p>
+        {etat === 'corriger' && <blockquote className="nw-quote"><small>Message de l’équipe Nalyko</small>Votre photo principale est floue. Remplacez-la par un portrait net, pris de face.</blockquote>}
+        {etat === 'attente' && <WBtn tone="brand" wide goto="w-coach-planning">Préparer mon planning</WBtn>}
+        {etat === 'valide' && <WBtn wide goto="w-coach-tableau">Ouvrir mon espace</WBtn>}
+        {etat === 'corriger' && <WBtn wide goto="w-profil">Corriger mon profil</WBtn>}
+      </div>
+      {etat === 'attente' && (
+        <div className="nw-card nw-list">
+          <Item icon={<CalendarDays size={14} />} title="Réglez vos disponibilités" sub="Vos créneaux seront prêts le jour où votre profil passe en ligne." right={Ouvrir} goto="w-coach-planning" />
+          <Item icon={<UserRound size={14} />} title="Relisez votre profil" sub="Vous pouvez encore le modifier." right={Ouvrir} goto="w-profil" />
+        </div>
+      )}
+    </MiseEnRoute>
+  )
+}
+
+// ---------- D. Espace coach : chaque écran répond à une question ----------
+
+const NAV_COACH = [
+  ['tableau', 'Tableau de bord', LayoutDashboard, 'w-coach-tableau', 'Accueil'],
+  ['planning', 'Planning', CalendarDays, 'w-coach-planning'],
+  ['reservations', 'Réservations', CalendarCheck, 'w-coach-reservations', null, 2],
+  ['clients', 'Clients', Users, 'w-coach-clients'],
+]
+const NAV_ADMIN = [
+  ['tableau', 'Tableau de bord', LayoutDashboard, 'w-admin-tableau'],
+  ['coachs', 'Coachs', Users, 'w-admin-coachs', null, 3],
+  ['particuliers', 'Particuliers', UserRound, 'w-admin-particuliers'],
+  ['reservations', 'Réservations', CalendarCheck, 'w-admin-reservations', null, 2],
+  ['evenements', 'Événements', Ticket, 'w-admin-evenements'],
+  ['paiements', 'Paiements', Landmark, 'w-admin-paiements'],
+  ['reglages', 'Réglages', Settings, 'w-admin-reglages'],
+]
+// Navigation persistante : la rubrique ouverte est marquée, le compte et le rôle restent visibles.
+function Espace({ role = 'coach', on, banner, children }) {
+  const tel = useTel()
+  const admin = role === 'admin'
+  const nav = admin ? NAV_ADMIN : NAV_COACH
+  if (tel) {
+    const [, nom, Icon] = nav.find((x) => x[0] === on) || nav[0]
+    return (
+      <>
+        <div className="nw-appbar">
+          <span className="nk-logo"><Sign size={22} />nalyko</span>
+          <Pill tone="brand">{admin ? 'Administration' : 'Coach'}</Pill>
+          <span className="nw-grow" />
+          <button className="nw-me" aria-label={admin ? 'Mon compte, administrateur' : 'Mon compte, Clara Morel'} {...go(admin ? undefined : 'w-coach-compte')}><i>{admin ? 'AD' : 'CM'}</i><ChevronDown size={12} /></button>
+        </div>
+        {admin ? (
+          <button className="nw-section-select" aria-label="Changer de rubrique"><span className="nw-line"><Icon size={15} />{nom}</span><ChevronDown size={14} /></button>
+        ) : (
+          <nav className="nw-appnav" aria-label="Espace coach">
+            {nav.map((x) => {
+              const Icone = x[2]
+              return <button key={x[0]} className={x[0] === on ? 'nw-on' : ''} aria-current={x[0] === on ? 'page' : undefined} {...go(x[3])}><Icone size={16} />{x[4] || x[1]}</button>
+            })}
+          </nav>
+        )}
+        {banner}
+        <main className="nw-main">{children}</main>
+      </>
+    )
+  }
+  return (
+    <div className="nw-app">
+      <aside className="nw-side">
+        <span className="nk-logo"><Sign size={20} />nalyko</span>
+        <nav className="nw-nav" aria-label={admin ? 'Administration' : 'Espace coach'}>
+          {nav.map((x) => {
+            const Icone = x[2]
+            return <button key={x[0]} className={x[0] === on ? 'nw-on' : ''} aria-current={x[0] === on ? 'page' : undefined} {...go(x[3])}><Icone size={13} />{x[1]}{x[5] && <b>{x[5]}</b>}</button>
+          })}
+        </nav>
+        <div className="nw-side-foot">
+          {!admin && (
+            <nav className="nw-nav" aria-label="Mon compte">
+              <button {...go('w-profil')}><UserRound size={13} />Mon profil</button>
+              <button {...go('w-mes-billets')}><Ticket size={13} />Mes billets</button>
+              <button {...go('w-stripe-portail')}><CreditCard size={13} />Mon abonnement<ExternalLink size={10} /></button>
+              <button><CircleHelp size={13} />Aide</button>
+            </nav>
+          )}
+          <div className="nw-account">
+            {admin ? <span className="nw-ini">AD</span> : <Avatar src={FACE.clara} size="md" />}
+            <div><strong>{admin ? 'Équipe Nalyko' : 'Clara Morel'}</strong><small>{admin ? 'Administrateur' : 'Coach · profil en ligne'}</small></div>
+          </div>
+          <nav className="nw-nav"><button {...go('w-connexion')}><LogOut size={13} />Se déconnecter</button></nav>
+        </div>
+      </aside>
+      <div className="nw-app-body">{banner}<main className="nw-main">{children}</main></div>
+    </div>
+  )
+}
+function Tete({ titre, sous, children }) {
+  return <div className="nw-main-head"><div><h1 className="nw-h1">{titre}</h1>{sous && <p>{sous}</p>}</div>{children && <div className="nw-actions">{children}</div>}</div>
+}
+function Bloc({ titre, n, lien, goto, children, flush = false }) {
+  return (
+    <section className={`nw-card${flush ? ' nw-card-flush' : ''}`}>
+      <div className="nw-card-head"><h2 className="nw-h2 nw-line">{titre}{n != null && <span className="nw-count">{n}</span>}</h2>{lien && <WLink goto={goto}>{lien}</WLink>}</div>
+      {children}
+    </section>
+  )
+}
+
+function CoachTableau({ etat }) {
+  const premier = etat === 'premier'
+  const banner = etat === 'impaye' && (
+    <div className="nw-banner" role="alert">
+      <CircleAlert size={15} />
+      <span><strong>Le paiement de votre abonnement n’est pas passé.</strong> Votre profil n’est plus visible dans l’application. Vos séances déjà réservées sont maintenues.</span>
+      <WBtn tone="brand" sm goto="w-stripe-portail">Mettre à jour ma carte</WBtn>
+    </div>
+  )
+  return (
+    <Espace on="tableau" banner={banner}>
+      <Tete titre="Bonjour Clara" sous="Mardi 12 janvier" />
+      {premier ? (
+        <>
+          <div className="nw-card nw-card-brand nw-stack nw-stack-sm">
+            <span className="nk-pill nw-pill-onbrand"><CircleCheck size={10} />Profil en ligne</span>
+            <h2 className="nw-h1">Vos clients peuvent maintenant vous trouver</h2>
+            <p className="nw-small nw-muted nw-p0">Vos premières réservations arriveront ici, et par e-mail.</p>
+          </div>
+          <Bloc titre="Pour bien démarrer">
+            <div className="nw-list">
+              <Item icon={<CalendarDays size={14} />} title="Vérifiez vos disponibilités" sub="Sans créneau ouvert, personne ne peut réserver." right={Ouvrir} goto="w-coach-planning" />
+              <Item icon={<UserRound size={14} />} title="Relisez votre profil" sub="C’est lui qui donne envie de réserver." right={Ouvrir} goto="w-profil" />
+            </div>
+          </Bloc>
+        </>
+      ) : (
+        <>
+          <section className="nw-stack nw-stack-sm">
+            <h2 className="nw-h2 nw-line">À traiter<span className="nw-count">2</span></h2>
+            <div className="nw-cols nw-cols-2">
+              <div className="nw-card nw-stack nw-stack-sm">
+                <div className="nw-line nw-between nw-wrapline"><Pill tone="danger"><Flag size={10} />Signalement</Pill><span className="nw-meta nw-strong">Répondre avant aujourd’hui 14:00</span></div>
+                <div><strong className="nw-h3">Julien Marchand</strong><span className="nw-small nw-muted nw-block">Séance du samedi 9 janvier. Votre versement est suspendu.</span></div>
+                <div><WBtn tone="brand" sm goto="w-coach-signalement">Répondre</WBtn></div>
+              </div>
+              <div className="nw-card nw-stack nw-stack-sm">
+                <div className="nw-line nw-between nw-wrapline"><Pill tone="warning"><House size={10} />Demande à domicile</Pill><span className="nw-meta nw-strong">Répondre avant mercredi 18:00</span></div>
+                <div><strong className="nw-h3">Camille Laurent</strong><span className="nw-small nw-muted nw-block">Jeudi 14 janvier, 18:00 à 19:00, à Monte-Carlo.</span></div>
+                <div><WBtn tone="brand" sm goto="w-coach-demande">Voir la demande</WBtn></div>
+              </div>
+            </div>
+          </section>
+          <div className="nw-cols nw-cols-main">
+            <Bloc titre="Aujourd’hui" lien="Voir le planning" goto="w-coach-planning">
+              <div className="nw-list">
+                <Item time="9:00" title="Sophie Lemaire" sub="1 h · Studio Larvotto" right={<Pill tone="positive">Confirmée</Pill>} goto="w-coach-reservation" />
+                <Item time="12:30" title="Nadia Benali" sub="1 h 30 · à domicile, Fontvieille" right={<Pill tone="positive">Confirmée</Pill>} goto="w-coach-reservation" />
+                <Item time="18:00" title="Paul Girard" sub="1 h · Studio Larvotto" right={<Pill tone="positive">Confirmée</Pill>} goto="w-coach-reservation" />
+              </div>
+            </Bloc>
+            <div className="nw-stack">
+              <div className="nw-card nw-card-brand nw-stat">
+                <small>À recevoir</small>
+                <strong>196,50 €</strong>
+                <span>2 séances. Prochain versement jeudi 14 janvier.</span>
+              </div>
+              <div className="nw-cols nw-cols-2 nw-cols-keep">
+                <Stat label="Versé ce mois-ci" value="628,40 €" />
+                <Stat label="Séances à venir" value="6" />
+              </div>
+            </div>
+          </div>
+          <Bloc titre="Dernières réservations" lien="Toutes les réservations" goto="w-coach-reservations">
+            <Table
+              head={['Client', 'Séance', 'Lieu', 'Montant', 'État']}
+              grid="1.3fr 1.2fr 1fr 80px 110px"
+              badge={4}
+              right={[3]}
+              rows={[
+                { key: 'lea', cells: ['Léa Fontaine', 'Sam. 16 janv. · 10:00', 'Studio Larvotto', '120,00 €', <Pill key="p" tone="positive">Confirmée</Pill>], goto: 'w-coach-reservation' },
+                { key: 'paul', cells: ['Paul Girard', 'Ven. 15 janv. · 9:00', 'Studio Larvotto', '80,00 €', <Pill key="p" tone="positive">Confirmée</Pill>], goto: 'w-coach-reservation' },
+                { key: 'camille', cells: ['Camille Laurent', 'Jeu. 14 janv. · 18:00', 'À domicile', '80,00 €', <Pill key="p" tone="warning">Demande</Pill>], goto: 'w-coach-demande' },
+              ]}
+            />
+          </Bloc>
+        </>
+      )}
+    </Espace>
+  )
+}
+
+const SEMAINE = [
+  ['Lundi', ['9:00 à 12:00', '14:00 à 19:00']],
+  ['Mardi', ['9:00 à 13:00', '17:00 à 20:00']],
+  ['Mercredi', []],
+  ['Jeudi', ['9:00 à 12:00', '14:00 à 19:00']],
+  ['Vendredi', ['9:00 à 13:00']],
+  ['Samedi', ['9:00 à 12:00']],
+  ['Dimanche', []],
+]
+function CoachPlanning({ etat }) {
+  const tel = useTel()
+  const vide = etat === 'vide'
+  return (
+    <Espace on="planning">
+      <Tete titre="Planning et disponibilités" sous="Vos clients ne peuvent réserver que dans ces créneaux.">
+        {!tel && <WBtn goto="w-coach-planning">Enregistrer</WBtn>}
+      </Tete>
+      {vide && <Note tone="warning" icon={<TriangleAlert size={14} />} title="Aucun créneau ouvert" text="Tant que vous n’ouvrez aucun jour, personne ne peut réserver de séance avec vous." />}
+      <div className="nw-cols nw-cols-main">
+        <div className="nw-stack">
+          <Bloc titre="Semaine type">
+            <div className="nw-list">
+              {SEMAINE.map(([jour, plages]) => {
+                const ouvert = !vide && plages.length > 0
+                return (
+                  <div key={jour} className="nw-day-row">
+                    <span><span className={`nk-toggle${ouvert ? ' nk-toggle-on' : ''}`} role="switch" aria-checked={ouvert} aria-label={jour} />{jour}</span>
+                    <span className="nw-ranges">
+                      {ouvert ? plages.map((p) => <span key={p} className="nw-range">{p}<X size={10} /></span>) : <span className="nw-range nw-range-off">Fermé</span>}
+                      {ouvert && (tel
+                        ? <button className="nw-range nw-range-add" aria-label={`Ajouter une plage le ${jour.toLowerCase()}`}><Plus size={12} />Ajouter</button>
+                        : <button className="nw-more" aria-label={`Ajouter une plage le ${jour.toLowerCase()}`}><Plus size={13} /></button>)}
+                    </span>
+                    {ouvert ? <button className="nw-more" aria-label={`Copier le ${jour.toLowerCase()} vers d’autres jours`}><Copy size={12} /></button> : <span />}
+                  </div>
+                )
+              })}
+            </div>
+          </Bloc>
+          <Bloc titre="Exceptions et absences">
+            <div className="nw-list">
+              <Item icon={<CalendarClock size={14} />} title="Samedi 16 janvier" sub="Ouvert de 9:00 à 11:00 seulement" right={<button className="nw-more" aria-label="Modifier l’exception du 16 janvier"><Pencil size={12} /></button>} />
+              <Item icon={<CalendarOff size={14} />} title="Du 8 au 14 février" sub="Absent. Aucune réservation possible." right={<button className="nw-more" aria-label="Modifier l’absence du 8 au 14 février"><Pencil size={12} /></button>} />
+            </div>
+            <div className="nw-line nw-wrapline nw-top-gap"><WBtn tone="ghost" sm><Plus size={12} />Une exception</WBtn><WBtn tone="ghost" sm goto="w-coach-absence"><Plus size={12} />Une absence</WBtn></div>
+          </Bloc>
+          {tel && <WBtn wide>Enregistrer</WBtn>}
+        </div>
+        <Bloc titre="Séances réservées">
+          {vide ? <p className="nw-small nw-muted nw-p0">Aucune séance réservée pour l’instant.</p> : (
+            <>
+              <div className="nw-list">
+                <Item time="Mar." title="9:00 · Sophie Lemaire" sub="Studio Larvotto" right={<Lock size={12} />} />
+                <Item time="Mar." title="12:30 · Nadia Benali" sub="À domicile" right={<Lock size={12} />} />
+                <Item time="Mar." title="18:00 · Paul Girard" sub="Studio Larvotto" right={<Lock size={12} />} />
+                <Item time="Ven." title="9:00 · Paul Girard" sub="Studio Larvotto" right={<Lock size={12} />} />
+                <Item time="Sam." title="10:00 · Léa Fontaine" sub="Studio Larvotto" right={<Lock size={12} />} />
+              </div>
+              <p className="nw-meta nw-muted nw-top-gap">Une séance réservée reste prévue, même si vous fermez son créneau. Pour l’annuler, passez par Réservations.</p>
+            </>
+          )}
+        </Bloc>
+      </div>
+      {etat === 'absence' && (
+        <Modal title="Ajouter une absence" text="Pendant ces jours, vos créneaux sont fermés. Les séances déjà réservées restent prévues." actions={<><WBtn tone="ghost" goto="w-coach-planning">Annuler</WBtn><WBtn tone="brand" goto="w-coach-planning">Ajouter l’absence</WBtn></>}>
+          <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Du" value="8 févr. 2027" icon={<CalendarDays size={13} />} /><WField label="Au" value="14 févr. 2027" icon={<CalendarDays size={13} />} /></div>
+        </Modal>
+      )}
+    </Espace>
+  )
+}
+
+const RESAS = {
+  camille: { client: 'Camille Laurent', date: 'Jeu. 14 janv. · 18:00', lieu: 'À domicile', montant: '80,00 €', etat: ['warning', 'Demande à domicile'], goto: 'w-coach-demande' },
+  julien: { client: 'Julien Marchand', date: 'Sam. 9 janv. · 10:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['danger', 'Signalement'], goto: 'w-coach-signalement' },
+  sophie: { client: 'Sophie Lemaire', date: 'Mar. 12 janv. · 9:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['positive', 'Confirmée'], goto: 'w-coach-reservation' },
+  nadia: { client: 'Nadia Benali', date: 'Mar. 12 janv. · 12:30', lieu: 'À domicile', montant: '120,00 €', etat: ['positive', 'Confirmée'], goto: 'w-coach-reservation' },
+  paul: { client: 'Paul Girard', date: 'Mar. 12 janv. · 18:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['positive', 'Confirmée'], goto: 'w-coach-reservation' },
+  paul2: { client: 'Paul Girard', date: 'Ven. 15 janv. · 9:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['positive', 'Confirmée'], goto: 'w-coach-reservation' },
+  lea: { client: 'Léa Fontaine', date: 'Sam. 16 janv. · 10:00', lieu: 'Studio Larvotto', montant: '120,00 €', etat: ['positive', 'Confirmée'], goto: 'w-coach-reservation' },
+  marc: { client: 'Marc Dupuis', date: 'Jeu. 7 janv. · 17:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['neutral', 'Versée le 11 janv.'], goto: 'w-coach-versee' },
+  anna: { client: 'Anna Rossi', date: 'Mer. 6 janv. · 9:00', lieu: 'À domicile', montant: '80,00 €', etat: ['neutral', 'Demande expirée'], goto: 'w-coach-expiree' },
+  sophie0: { client: 'Sophie Lemaire', date: 'Mar. 5 janv. · 9:00', lieu: 'Studio Larvotto', montant: '80,00 €', etat: ['neutral', 'Versée le 8 janv.'], goto: 'w-coach-versee' },
+}
+const VUES_RESA = {
+  liste: { tab: 1, lignes: ['sophie', 'nadia', 'paul', 'paul2', 'lea'] },
+  confirmee: { tab: 1, lignes: ['sophie', 'nadia', 'paul', 'paul2', 'lea'], ouverte: 'sophie' },
+  annuler: { tab: 1, lignes: ['sophie', 'nadia', 'paul', 'paul2', 'lea'], ouverte: 'sophie' },
+  rembourser: { tab: 1, lignes: ['sophie', 'nadia', 'paul', 'paul2', 'lea'], ouverte: 'sophie' },
+  demande: { tab: 0, lignes: ['julien', 'camille'], ouverte: 'camille' },
+  signalement: { tab: 0, lignes: ['julien', 'camille'], ouverte: 'julien' },
+  versee: { tab: 2, lignes: ['marc', 'anna', 'sophie0'], ouverte: 'marc' },
+  expiree: { tab: 2, lignes: ['marc', 'anna', 'sophie0'], ouverte: 'anna' },
+}
+function ResaPanel({ vue }) {
+  const [agenda, setAgenda] = useState(vue === 'confirmee')
+  const fermer = 'w-coach-reservations'
+  if (vue === 'demande') {
+    return (
+      <Panel title="Camille Laurent" badge={<Pill tone="warning">Demande à domicile</Pill>} close={fermer} foot={<><WBtn wide goto="w-coach-reservations">Accepter la demande</WBtn><WBtn tone="ghost" wide goto="w-coach-reservations">Refuser</WBtn></>}>
+        <KV rows={[['Séance', 'Jeu. 14 janv. · 18:00 à 19:00'], ['Adresse', '8 bd des Moulins, Monte-Carlo'], ['Téléphone', '06 12 34 56 78'], ['Prix', '80,00 €']]} />
+        <Note tone="warning" icon={<Clock3 size={14} />} title="Répondez avant mercredi 13 janvier, 18:00" text="Sans réponse, la demande s’annule et la carte de votre cliente n’est pas débitée." />
+        <p className="nw-meta nw-muted nw-p0">Le créneau est bloqué pour vos autres clients jusqu’à votre réponse. Vous pouvez refuser, même s’il est libre.</p>
+      </Panel>
+    )
+  }
+  if (vue === 'signalement') {
+    return (
+      <Panel title="Julien Marchand" badge={<Pill tone="danger">Signalement</Pill>} close={fermer} foot={<><WBtn tone="brand" wide goto="w-coach-reservations">Envoyer ma version</WBtn><WBtn tone="ghost" wide goto="w-coach-reservations">Accepter le remboursement</WBtn></>}>
+        <KV rows={[['Séance', 'Sam. 9 janv. · 10:00 à 11:00'], ['Prix', '80,00 €']]} />
+        <blockquote className="nw-quote"><small>Julien Marchand, dimanche 10 janvier</small>La séance a commencé avec 25 minutes de retard et s’est terminée à l’heure prévue.</blockquote>
+        <Note tone="warning" icon={<Clock3 size={14} />} title="Répondez avant aujourd’hui, 14:00" text="Votre versement de 78,55 € est suspendu. Sans réponse de votre part, notre équipe décide." />
+        <WField label="Votre version" area placeholder="Expliquez ce qui s’est passé. Notre équipe lit les deux versions avant de décider." />
+      </Panel>
+    )
+  }
+  if (vue === 'expiree') {
+    return (
+      <Panel title="Anna Rossi" badge={<Pill tone="neutral">Demande expirée</Pill>} close={fermer}>
+        <KV rows={[['Séance demandée', 'Mer. 6 janv. · 9:00 à 10:00'], ['Lieu', 'À domicile, Fontvieille']]} />
+        <Note tone="plain" icon={<Info size={14} />} title="Vous n’avez pas répondu à temps" text="La demande s’est annulée toute seule. La carte de votre cliente n’a pas été débitée, et le créneau est de nouveau libre." />
+      </Panel>
+    )
+  }
+  if (vue === 'versee') {
+    return (
+      <Panel title="Marc Dupuis" badge={<Pill tone="neutral">Versée le 11 janv.</Pill>} close={fermer} foot={<WBtn tone="ghost" wide disabled>Rembourser</WBtn>}>
+        <KV rows={[['Séance', 'Jeu. 7 janv. · 17:00 à 18:00'], ['Lieu', 'Studio Larvotto'], ['Téléphone', '06 45 67 89 01']]} />
+        <KV rows={[['Prix payé', '80,00 €'], ['Frais bancaires', '− 1,45 €'], ['Versé sur votre compte', '78,55 €', true]]} />
+        <Note tone="plain" icon={<Info size={14} />} title="Séance déjà versée" text="Le remboursement ne passe plus par Nalyko. Arrangez-vous directement avec votre client." />
+      </Panel>
+    )
+  }
+  return (
+    <Panel title="Sophie Lemaire" badge={<Pill tone="positive">Confirmée</Pill>} close={fermer}
+      foot={<>
+        <WBtn tone="ghost" wide onClick={() => setAgenda(!agenda)}><CalendarPlus size={13} />Ajouter à mon agenda<ChevronDown size={12} /></WBtn>
+        {agenda && <div className="nw-menu" role="menu"><button role="menuitem">Google Agenda</button><button role="menuitem">Apple (iPhone, Mac)</button><button role="menuitem">Outlook</button></div>}
+        <WBtn tone="ghost" wide goto="w-coach-rembourser">Rembourser</WBtn>
+        <WBtn tone="danger" wide goto="w-coach-annuler">Annuler la séance</WBtn>
+      </>}>
+      <KV rows={[['Séance', 'Mar. 12 janv. · 9:00 à 10:00'], ['Lieu', 'Studio Larvotto'], ['Téléphone', '06 23 45 67 89']]} />
+      <KV rows={[['Prix payé', '80,00 €'], ['Frais bancaires', '− 1,45 €'], ['Vous recevez', '78,55 €', true]]} />
+      <Note tone="plain" icon={<Landmark size={14} />} title="Versement prévu jeudi 14 janvier" text="48 heures après la séance, s’il n’y a pas de signalement." />
+    </Panel>
+  )
+}
+function CoachReservations({ vue = 'liste' }) {
+  const v = VUES_RESA[vue]
+  const list = (
+    <div className="nw-stack">
+      <Toolbar search="Rechercher un client" filters={['Tous les lieux']} />
+      <Table
+        head={v.ouverte ? ['Client', 'Séance', 'État', ''] : ['Client', 'Séance', 'Lieu', 'Montant', 'État', '']}
+        grid={v.ouverte ? '1fr 1.25fr 108px 14px' : '1.3fr 1.3fr 1.1fr 80px 130px 14px'}
+        badge={v.ouverte ? 2 : 4}
+        right={v.ouverte ? [] : [3]}
+        rows={v.lignes.map((k) => {
+          const r = RESAS[k]
+          const pill = <Pill key="p" tone={r.etat[0]}>{r.etat[1]}</Pill>
+          return { key: k, on: k === v.ouverte, goto: r.goto, cells: v.ouverte ? [r.client, r.date, pill, Ouvrir] : [r.client, r.date, r.lieu, r.montant, pill, Ouvrir] }
+        })}
+      />
+      <Pager texte={`${v.lignes.length} réservation${v.lignes.length > 1 ? 's' : ''}`} />
+    </div>
+  )
+  return (
+    <Espace on="reservations">
+      <Tete titre="Réservations" />
+      <Tabs on={v.tab} items={[['À traiter', 2, 'w-coach-demande'], ['À venir', 5, 'w-coach-reservations'], ['Passées', null, 'w-coach-versee']]} />
+      <ListDetail list={list} panel={v.ouverte && <ResaPanel vue={vue} />} back="Réservations" backTo="w-coach-reservations" />
+      {vue === 'annuler' && (
+        <Modal title="Annuler la séance de mardi 9:00 ?" text="Sophie Lemaire est remboursée en totalité et prévenue par e-mail. Votre créneau redevient libre." actions={<><WBtn tone="ghost" goto="w-coach-reservation">Garder la séance</WBtn><WBtn tone="danger" goto="w-coach-reservations">Annuler la séance</WBtn></>}>
+          <WField label="Motif, envoyé à votre cliente" area value="Je suis souffrante. Je vous propose de reporter à jeudi, même heure." />
+        </Modal>
+      )}
+      {vue === 'rembourser' && <RembourserModal qui="Sophie Lemaire" retour="w-coach-reservation" />}
+    </Espace>
+  )
+}
+function RembourserModal({ qui, montant = '80,00 €', retour }) {
+  const [partiel, setPartiel] = useState(false)
+  return (
+    <Modal title={`Rembourser ${qui}`} text="L’argent revient sur sa carte sous 5 à 10 jours. Elle est prévenue par e-mail." actions={<><WBtn tone="ghost" goto={retour}>Annuler</WBtn><WBtn tone="brand" goto={retour}>Rembourser {partiel ? '40,00 €' : montant}</WBtn></>}>
+      <div className="nw-stack nw-stack-sm" role="radiogroup" aria-label="Montant du remboursement">
+        <WCheck radio on={!partiel} onClick={() => setPartiel(false)}>En totalité, {montant}</WCheck>
+        <WCheck radio on={partiel} onClick={() => setPartiel(true)}>En partie</WCheck>
+        {partiel && <WField label="Montant à rembourser" value="40,00" trailing={<span className="nw-muted">€</span>} help={`${montant} au plus.`} />}
+      </div>
+    </Modal>
+  )
+}
+
+const CLIENTS = [
+  ['sophie', 'Sophie Lemaire', '06 23 45 67 89', '8', 'Mar. 12 janv.'],
+  ['paul', 'Paul Girard', '06 34 56 78 90', '5', 'Mar. 12 janv.'],
+  ['nadia', 'Nadia Benali', '06 56 78 90 12', '4', 'Mar. 12 janv.'],
+  ['julien', 'Julien Marchand', '06 67 89 01 23', '3', 'Sam. 9 janv.'],
+  ['marc', 'Marc Dupuis', '06 45 67 89 01', '2', 'Jeu. 7 janv.'],
+  ['lea', 'Léa Fontaine', '06 78 90 12 34', '1', 'Sam. 19 déc.'],
+]
+function CoachClients({ vue = 'liste' }) {
+  const fiche = vue === 'fiche'
+  const list = (
+    <div className="nw-stack">
+      <Toolbar search="Rechercher un client" />
+      <Table
+        head={fiche ? ['Client', 'Téléphone', 'Séances', ''] : ['Client', 'Téléphone', 'Séances', 'Dernière séance', '']}
+        grid={fiche ? '1.3fr 1.1fr 60px 14px' : '1.4fr 1.1fr 80px 1fr 14px'}
+        right={[2]}
+        rows={CLIENTS.map(([k, nom, tel, n, dernier]) => ({ key: k, on: fiche && k === 'sophie', goto: 'w-coach-client', cells: fiche ? [nom, tel, n, Ouvrir] : [nom, tel, n, dernier, Ouvrir] }))}
+      />
+      <Pager texte="6 clients" />
+    </div>
+  )
+  const panel = fiche && (
+    <Panel title="Sophie Lemaire" close="w-coach-clients" foot={<WBtn tone="ghost" wide><Phone size={13} />Appeler le 06 23 45 67 89</WBtn>}>
+      <KV rows={[['Téléphone', '06 23 45 67 89'], ['Première séance', '14 oct. 2026'], ['Séances', '8']]} />
+      <h3 className="nw-h3">Historique</h3>
+      <div className="nw-list">
+        <Item title="Mar. 12 janv. · 9:00" sub="Studio Larvotto · 80,00 €" right={<Pill tone="positive">Confirmée</Pill>} />
+        <Item title="Mar. 5 janv. · 9:00" sub="Studio Larvotto · 80,00 €" right={<Pill tone="neutral">Versée</Pill>} />
+        <Item title="Mar. 22 déc. · 9:00" sub="Studio Larvotto · 80,00 €" right={<Pill tone="neutral">Versée</Pill>} />
+        <Item title="Mar. 15 déc. · 9:00" sub="À domicile · 80,00 €" right={<Pill tone="neutral">Remboursée</Pill>} />
+      </div>
+    </Panel>
+  )
+  return (
+    <Espace on="clients">
+      <Tete titre="Clients" sous="Les personnes qui ont réservé une séance avec vous." />
+      {vue === 'vide' ? (
+        <div className="nw-card"><WEmpty icon={<Users size={20} />} title="Pas encore de client" text="Dès qu’une personne réserve une séance avec vous, elle apparaît ici avec son téléphone et son historique." /></div>
+      ) : <ListDetail list={list} panel={panel} back="Clients" backTo="w-coach-clients" />}
+    </Espace>
+  )
+}
+function CompteCoachTel() {
+  return (
+    <>
+      <div className="nw-appbar"><span className="nk-logo"><Sign size={22} />nalyko</span><span className="nw-grow" /><button className="nw-iconbtn" aria-label="Fermer le menu" {...go('w-coach-tableau')}><X size={16} /></button></div>
+      <main className="nw-main">
+        <div className="nw-account"><Avatar src={FACE.clara} size="lg" /><div><strong>Clara Morel</strong><small>Coach · profil en ligne</small></div></div>
+        <div className="nw-card nw-list">
+          <Item icon={<UserRound size={15} />} title="Mon profil" right={Ouvrir} goto="w-profil" />
+          <Item icon={<Ticket size={15} />} title="Mes billets" right={Ouvrir} goto="w-mes-billets" />
+          <Item icon={<CreditCard size={15} />} title="Mon abonnement" sub="Carte, factures, résiliation" right={<ExternalLink size={13} />} goto="w-stripe-portail" />
+          <Item icon={<CircleHelp size={15} />} title="Aide" sub="Écrire au support" right={Ouvrir} />
+        </div>
+        <WBtn tone="ghost" wide goto="w-connexion"><LogOut size={14} />Se déconnecter</WBtn>
+      </main>
+    </>
+  )
+}
+// L'espace client de Stripe : carte, factures, résiliation. Rien à développer.
+function StripePortailPage() {
+  return (
+    <div className="nw-stripe">
+      <div className="nw-stripe-side">
+        <div className="nw-stack">
+          <button className="nw-line nw-stripe-back" {...go('w-coach-tableau')}><ChevronLeft size={14} /><span className="nw-stripe-logo"><Sign size={14} wave="#fff8f3" /></span><b>Revenir sur Nalyko</b></button>
+          <p className="nw-h1 nw-p0">Nalyko fait appel à Stripe pour gérer votre abonnement.</p>
+        </div>
+      </div>
+      <div className="nw-stripe-main">
+        <div className="nw-form nw-stripe-form">
+          <div className="nw-stack nw-stack-sm">
+            <span className="nw-label nw-muted">Abonnement en cours</span>
+            <strong className="nw-h2">Abonnement coach</strong>
+            <span className="nw-h1 nw-num">XX,00 € <span className="nw-small nw-muted">par mois</span></span>
+            <span className="nw-small nw-muted">Prochaine échéance le 1 février 2027.</span>
+            <div><WBtn tone="ghost" sm>Annuler l’abonnement</WBtn></div>
+          </div>
+          <div className="nw-stack nw-stack-sm">
+            <span className="nw-label nw-muted">Moyen de paiement</span>
+            <div className="nw-line"><CarteMark /><span className="nw-grow nw-num">Visa ···· 4242</span><span className="nw-small nw-muted">Expire 12/2028</span></div>
+            <WLink><Plus size={12} />Ajouter un moyen de paiement</WLink>
+          </div>
+          <div className="nw-stack nw-stack-sm">
+            <span className="nw-label nw-muted">Historique de facturation</span>
+            <KV rows={[['1 janv. 2027', 'XX,00 € · Payée'], ['1 déc. 2026', 'XX,00 € · Payée'], ['1 nov. 2026', 'XX,00 € · Payée']]} />
+          </div>
+          <p className="nw-meta nw-muted nw-center">Propulsé par Stripe · Conditions · Confidentialité</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ---------- E. Scanner de billets : téléphone, sans compte, lisible à un mètre ----------
+
+const CODES = {
+  vide: { chiffres: '', aide: 'Six chiffres, donnés par l’organisateur.' },
+  reconnu: { chiffres: '482915' },
+  faux: { chiffres: '482951', erreur: 'Code incorrect. Il vous reste 3 essais.' },
+  bloque: { chiffres: '', erreur: 'Trop d’essais. Réessayez dans 15 minutes, ou demandez un nouveau code à l’organisateur.', ferme: true },
+  tot: { chiffres: '482915', erreur: 'Ce code ouvrira le scanner à partir de samedi 16 janvier.', ferme: true },
+  expire: { chiffres: '482915', erreur: 'Ce code n’est plus valable : l’événement est terminé.', ferme: true },
+}
+function ScanCodePage({ etat = 'vide' }) {
+  const c = CODES[etat]
+  const e = EVENTS.yoga
+  return (
+    <div className="nw-scan">
+      <span className="nk-logo nw-scan-logo"><Sign size={24} />nalyko</span>
+      <h1 className="nw-h1">Scanner de billets</h1>
+      <p className="nw-text nw-muted">Tapez le code d’accès de l’événement.</p>
+      <div className={`nw-code${c.erreur ? ' nw-code-error' : ''}`} role="group" aria-label="Code d’accès, six chiffres">
+        {[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className={!c.erreur && i === c.chiffres.length ? 'nw-code-focus' : ''}>{c.chiffres[i] || ''}</span>)}
+      </div>
+      {c.erreur ? <span className="nk-field-error nw-top-gap"><CircleAlert size={12} />{c.erreur}</span> : c.aide && <span className="nw-help nw-top-gap">{c.aide}</span>}
+      {etat === 'reconnu' && (
+        <div className="nw-card nw-line nw-top-gap">
+          <span className="nw-thumb"><img src={e.photo} alt="" /></span>
+          <div className="nw-grow"><strong className="nw-h3">{e.titre}</strong><span className="nw-small nw-muted nw-block">Dimanche 17 janvier · {e.lieu}</span></div>
+          <CircleCheck size={16} className="nw-ok" />
+        </div>
+      )}
+      <div className="nw-scan-foot">
+        <WBtn wide goto="w-scan" disabled={etat !== 'reconnu'}>{etat === 'reconnu' ? 'Commencer à scanner' : 'Ouvrir le scanner'}</WBtn>
+        <p className="nw-meta nw-muted nw-center nw-p0">Aucun compte, aucune application à installer.</p>
+      </div>
+    </div>
+  )
+}
+function ScanTete() {
+  return (
+    <div className="nw-scan-head">
+      <div className="nw-grow"><strong className="nw-h3">Yoga au lever du soleil</strong><span className="nw-meta nw-muted nw-block">Dimanche 17 janvier</span></div>
+      <WBtn tone="ghost" sm goto="w-scan-code">Quitter</WBtn>
+    </div>
+  )
+}
+function ScanPage({ etat = 'viseur' }) {
+  if (etat === 'valide' || etat === 'deja' || etat === 'inconnu') {
+    const R = {
+      valide: { cls: 'ok', icon: <Check size={44} strokeWidth={3} />, titre: 'Billet valide', nom: 'Camille Laurent', texte: 'Billet 1 sur 2' },
+      deja: { cls: 'used', icon: <TriangleAlert size={40} />, titre: 'Déjà scanné', nom: 'Camille Laurent', texte: 'Premier passage aujourd’hui à 7:12. Entrée refusée.' },
+      inconnu: { cls: 'bad', icon: <X size={44} strokeWidth={3} />, titre: 'Billet inconnu', texte: 'Ce QR code n’est pas un billet de cet événement.' },
+    }[etat]
+    return (
+      <div className={`nw-scan-result nw-scan-${R.cls}`} role="status">
+        <span className="nw-meta">Yoga au lever du soleil</span>
+        <span className="nw-scan-mark">{R.icon}</span>
+        <h4>{R.titre}</h4>
+        {R.nom && <p className="nw-scan-name">{R.nom}</p>}
+        <p>{R.texte}</p>
+        <WBtn wide goto="w-scan">Billet suivant</WBtn>
+      </div>
+    )
+  }
+  if (etat === 'photo' || etat === 'horsligne') {
+    return (
+      <div className="nw-scan">
+        <ScanTete />
+        {etat === 'photo' ? (
+          <WEmpty icon={<CameraOff size={20} />} title="L’appareil photo est bloqué" text="Le scanner en a besoin pour lire les QR codes.">
+            <ol className="nw-ol"><li>Touchez le bouton à gauche de l’adresse du site.</li><li>Ouvrez les réglages du site, puis autorisez l’appareil photo.</li><li>Revenez ici et touchez Réessayer.</li></ol>
+            <WBtn tone="brand" wide goto="w-scan">Réessayer</WBtn>
+          </WEmpty>
+        ) : (
+          <WEmpty icon={<WifiOff size={20} />} title="Pas de connexion" text="Le scanner a besoin d’internet pour vérifier chaque billet. Rapprochez-vous d’un endroit avec du réseau.">
+            <WBtn tone="brand" wide goto="w-scan">Réessayer</WBtn>
+          </WEmpty>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div className="nw-scan">
+      <ScanTete />
+      <div className="nw-viewfinder"><img src={PHOTO.mer} alt="" /><i /><span>Placez le QR code dans le cadre</span></div>
+      <div className="nw-card nw-line"><CircleCheck size={15} className="nw-ok" /><div className="nw-grow"><strong className="nw-h3">Camille Laurent</strong><span className="nw-meta nw-muted nw-block">Dernier billet scanné : valide</span></div></div>
+      {etat === 'autorisation' && (
+        <>
+          <div className="nw-scrim" />
+          <div className="nk-system-alert" role="alertdialog" aria-label="Autorisation de l’appareil photo">
+            <strong>« {DOMAINE} » souhaite accéder à l’appareil photo</strong>
+            <p />
+            <div><button>Annuler</button><button {...go('w-scan')}>Autoriser</button></div>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+// ---------- F. Administration : d'abord ce qui attend une décision ----------
+
+const Qui = ({ face, ini, nom }) => <>{face ? <Avatar src={face} size="sm" /> : <span className="nw-ini nw-ini-sm">{ini}</span>}{nom}</>
+const A_VALIDER = [
+  ['ines', <Qui key="q" face={FACE.ines} nom="Inès Ferrand" />, 'Sophrologie', 'Monaco', '10 janv.'],
+  ['thomas', <Qui key="q" face={FACE.thomas} nom="Thomas Leroy" />, 'Massage bien-être', 'Monaco', '9 janv.'],
+  ['hugo', <Qui key="q" face={FACE.hugo} nom="Hugo Bernard" />, 'Préparation physique', 'Monaco', '8 janv.'],
+]
+const EN_LIGNE = [
+  ['clara', <Qui key="q" face={FACE.clara} nom="Clara Morel" />, 'Yoga et Pilates', 'Monaco', '14 oct.'],
+  ['marco', <Qui key="q" face={FACE.marco} nom="Marco Valenti" />, 'Coach sportif, course à pied', 'Monaco', '20 oct.'],
+  ['sarah', <Qui key="q" face={FACE.sarah} nom="Sarah Cohen" />, 'Naturopathie', 'Monaco', '2 nov.'],
+  ['paul', <Qui key="q" face={FACE.paul} nom="Paul Mercier" />, 'Boxe', 'Monaco', '9 nov.'],
+  ['lea', <Qui key="q" face={FACE.lea} nom="Léa Martin" />, 'Réflexologie', 'Monaco', '23 nov.'],
+]
+
+function AdminTableau({ etat }) {
+  const calme = etat === 'calme'
+  return (
+    <Espace role="admin" on="tableau">
+      <Tete titre="Tableau de bord" sous="Mardi 12 janvier" />
+      {calme ? (
+        <div className="nw-card"><WEmpty icon={<CircleCheck size={20} />} title="Tout est à jour" text="Aucun coach à valider, aucun signalement à trancher. Vous êtes prévenu par e-mail dès qu’une décision vous attend." /></div>
+      ) : (
+        <section className="nw-stack nw-stack-sm">
+          <h2 className="nw-h2 nw-line">À traiter<span className="nw-count">5</span></h2>
+          <div className="nw-cols nw-cols-2">
+            <Bloc titre="Coachs à valider" n={3} lien="Tout voir" goto="w-admin-coachs">
+              <div className="nw-list">
+                <Item icon={<Avatar src={FACE.ines} size="md" />} title="Inès Ferrand" sub="Sophrologie · inscrite le 10 janv." right={Ouvrir} goto="w-admin-coach" />
+                <Item icon={<Avatar src={FACE.thomas} size="md" />} title="Thomas Leroy" sub="Massage bien-être · inscrit le 9 janv." right={Ouvrir} goto="w-admin-coach" />
+                <Item icon={<Avatar src={FACE.hugo} size="md" />} title="Hugo Bernard" sub="Préparation physique · inscrit le 8 janv." right={Ouvrir} goto="w-admin-coach" />
+              </div>
+            </Bloc>
+            <Bloc titre="Signalements à trancher" n={2} lien="Tout voir" goto="w-admin-reservations">
+              <div className="nw-list">
+                <Item icon={<Flag size={14} />} title="Élodie Roux et Marco Valenti" sub="Séance du 8 janv. Le coach conteste." right={Ouvrir} goto="w-admin-signalement" />
+                <Item icon={<Flag size={14} />} title="Pierre Blanc et Thomas Leroy" sub="Séance du 7 janv. Le coach n’a pas répondu." right={Ouvrir} goto="w-admin-signalement" />
+              </div>
+            </Bloc>
+          </div>
+        </section>
+      )}
+      <div className="nw-cols nw-cols-4 nw-cols-keep">
+        <Stat label="Coachs en ligne" value="12" />
+        <Stat label="Séances cette semaine" value="38" />
+        <Stat label="Billets vendus ce mois-ci" value="74" />
+        <Stat label="Encaissé ce mois-ci" value="6 480 €" />
+      </div>
+      <Bloc titre="Prochains événements" lien="Tous les événements" goto="w-admin-evenements">
+        <Table
+          head={['Événement', 'Date', 'Billets vendus', 'État']}
+          grid="1.5fr 1.1fr 1.1fr 110px"
+          badge={3}
+          rows={EVTS_ADMIN.map((r) => ({ key: r[0], goto: 'w-admin-evenement', cells: [r[1], r[2], r[4], r[5]] }))}
+        />
+      </Bloc>
+    </Espace>
+  )
+}
+const Jauge = ({ n, sur }) => <><span className="nw-bar"><i style={{ width: `${Math.round((n / sur) * 100)}%` }} /></span><span className="nw-num">{n} sur {sur}</span></>
+const EVTS_ADMIN = [
+  ['yoga', 'Yoga au lever du soleil', 'Dim. 17 janv. · 7:30', 'Plage du Larvotto', <Jauge key="j" n={32} sur={40} />, <Pill key="p" tone="warning">Dernières places</Pill>],
+  ['run', 'Run & Brunch', 'Sam. 23 janv. · 9:00', 'Port Hercule', <Jauge key="j" n={18} sur={30} />, <Pill key="p" tone="positive">En vente</Pill>],
+  ['souffle', 'Atelier respiration', 'Jeu. 28 janv. · 19:00', 'La Condamine', <Jauge key="j" n={24} sur={24} />, <Pill key="p" tone="neutral">Complet</Pill>],
+]
+
+function CoachFiche({ vue }) {
+  const marco = vue === 'suspendre'
+  const c = marco ? COACHS.marco : COACHS.ines
+  return (
+    <Panel
+      title={c.nom}
+      badge={marco ? <Pill tone="positive">En ligne</Pill> : <Pill tone="warning">À valider</Pill>}
+      close="w-admin-coachs"
+      foot={marco ? <WBtn tone="danger" wide goto="w-admin-suspendre">Suspendre ce coach</WBtn> : <><WBtn wide goto="w-admin-valide">Valider le profil</WBtn><WBtn tone="ghost" wide goto="w-admin-correction">Demander une correction</WBtn></>}
+    >
+      <div className="nw-photos nw-photos-3">
+        <span><img src={marco ? PHOTO.course : PHOTO.souffle} alt="" /></span>
+        <span><img src={marco ? PHOTO.coaching : PHOTO.bol} alt="" /></span>
+        <span><img src={marco ? PHOTO.run : PHOTO.pierres} alt="" /></span>
+      </div>
+      <blockquote className="nw-quote"><small>Présentation</small>{marco ? 'Coach sportif depuis 12 ans, spécialiste de la course à pied et de la préparation aux courses sur route.' : 'Sophrologue certifiée. J’accompagne le stress, le sommeil et la préparation mentale, en séance individuelle.'}</blockquote>
+      <KV rows={[['Spécialité', c.metier], ['Tarif', `${c.prix} € l’heure`], ['Lieu', c.quartier], ['À domicile', marco ? 'Non' : 'Oui, Monaco'], ['Téléphone', '06 89 01 23 45']]} />
+      <ul className="nw-bullets">
+        <li><Check size={12} strokeWidth={3} />Profil complet</li>
+        <li><Check size={12} strokeWidth={3} />Paiements activés chez Stripe</li>
+        <li><Check size={12} strokeWidth={3} />Abonnement actif</li>
+      </ul>
+    </Panel>
+  )
+}
+function AdminCoachs({ vue = 'liste' }) {
+  const enLigne = vue === 'liste' || vue === 'suspendre' || vue === 'valide'
+  const fiche = vue === 'fiche' || vue === 'correction' || vue === 'suspendre'
+  const lignes = enLigne ? EN_LIGNE : A_VALIDER
+  const ouverte = vue === 'suspendre' ? 'marco' : fiche ? 'ines' : null
+  const etat = enLigne ? <Pill key="p" tone="positive">En ligne</Pill> : <Pill key="p" tone="warning">À valider</Pill>
+  const list = (
+    <div className="nw-stack">
+      <Toolbar search="Rechercher un coach" filters={['Tous les univers']} />
+      <Table
+        head={fiche ? ['Coach', 'Inscrit le', 'État', ''] : ['Coach', 'Spécialité', 'Zone', 'Inscrit le', 'État', '']}
+        grid={fiche ? '1.5fr 80px 90px 14px' : '1.4fr 1.4fr 80px 90px 100px 14px'}
+        badge={fiche ? 2 : 4}
+        rows={lignes.map(([k, qui, metier, zone, date]) => ({ key: k, on: k === ouverte, goto: enLigne ? 'w-admin-suspendre' : 'w-admin-coach', cells: fiche ? [qui, date, etat, Ouvrir] : [qui, metier, zone, date, etat, Ouvrir] }))}
+      />
+      <Pager texte={enLigne ? '1 à 5 sur 12 coachs' : '3 coachs à valider'} />
+    </div>
+  )
+  return (
+    <Espace role="admin" on="coachs">
+      <Tete titre="Coachs" />
+      <Tabs on={enLigne ? 1 : 0} items={[['À valider', 3, 'w-admin-coach'], ['En ligne', 12, 'w-admin-coachs'], ['Suspendus', 1], ['Tous', 16]]} />
+      <ListDetail list={list} panel={fiche && <CoachFiche vue={vue} />} back="Coachs" backTo="w-admin-coachs" />
+      {vue === 'correction' && (
+        <Modal title="Demander une correction à Inès Ferrand" text="Elle reçoit ce message par e-mail et le voit dans son espace. Son profil reste hors ligne en attendant." actions={<><WBtn tone="ghost" goto="w-admin-coach">Annuler</WBtn><WBtn tone="brand" goto="w-attente-corriger">Envoyer la demande</WBtn></>}>
+          <WField label="Ce qu’il faut corriger" area value="Votre photo principale est floue. Remplacez-la par un portrait net, pris de face." />
+        </Modal>
+      )}
+      {vue === 'suspendre' && (
+        <Modal title="Suspendre Marco Valenti ?" text="Son profil disparaît de l’application. Ses 4 séances à venir sont annulées et remboursées aux clients. Il est prévenu par e-mail." actions={<><WBtn tone="ghost" goto="w-admin-coachs">Annuler</WBtn><WBtn tone="danger" goto="w-admin-coachs">Suspendre ce coach</WBtn></>} />
+      )}
+      {vue === 'valide' && <WToast>Profil validé. Inès Ferrand est en ligne et prévenue par e-mail.</WToast>}
+    </Espace>
+  )
+}
+
+const PARTICULIERS = [
+  ['camille', 'Camille Laurent', 'camille.laurent@exemple.fr', '06 12 34 56 78', '3 nov.', '4'],
+  ['sophie', 'Sophie Lemaire', 'sophie.lemaire@exemple.fr', '06 23 45 67 89', '14 oct.', '8'],
+  ['julien', 'Julien Marchand', 'julien.marchand@exemple.fr', '06 67 89 01 23', '2 déc.', '3'],
+  ['elodie', 'Élodie Roux', 'elodie.roux@exemple.fr', '06 90 12 34 56', '18 nov.', '2'],
+  ['pierre', 'Pierre Blanc', 'pierre.blanc@exemple.fr', '06 01 23 45 67', '5 janv.', '1'],
+  ['nadia', 'Nadia Benali', 'nadia.benali@exemple.fr', '06 56 78 90 12', '27 oct.', '4'],
+]
+function AdminParticuliers({ vue = 'liste' }) {
+  const fiche = vue === 'fiche'
+  const list = (
+    <div className="nw-stack">
+      <Toolbar search="Rechercher un nom ou un e-mail" />
+      <Table
+        head={fiche ? ['Nom', 'Inscrit le', 'Séances', ''] : ['Nom', 'E-mail', 'Téléphone', 'Inscrit le', 'Séances', '']}
+        grid={fiche ? '1.4fr 80px 60px 14px' : '1.2fr 1.6fr 1fr 80px 60px 14px'}
+        right={[fiche ? 2 : 4]}
+        rows={PARTICULIERS.map(([k, nom, mail, tel, date, n]) => ({ key: k, on: fiche && k === 'camille', goto: 'w-admin-particulier', cells: fiche ? [nom, date, n, Ouvrir] : [nom, mail, tel, date, n, Ouvrir] }))}
+      />
+      <Pager texte="1 à 6 sur 148 particuliers" />
+    </div>
+  )
+  const panel = fiche && (
+    <Panel title="Camille Laurent" close="w-admin-particuliers">
+      <KV rows={[['E-mail', 'camille.laurent@exemple.fr'], ['Téléphone', '06 12 34 56 78'], ['Inscrite le', '3 nov. 2026']]} />
+      <h3 className="nw-h3">Séances</h3>
+      <div className="nw-list">
+        <Item title="Jeu. 14 janv. · Clara Morel" sub="À domicile · 80,00 €" right={<Pill tone="warning">Demande</Pill>} />
+        <Item title="Mar. 22 déc. · Clara Morel" sub="Studio Larvotto · 80,00 €" right={<Pill tone="neutral">Terminée</Pill>} />
+        <Item title="Sam. 5 déc. · Marco Valenti" sub="Fontvieille · 90,00 €" right={<Pill tone="neutral">Terminée</Pill>} />
+      </div>
+      <h3 className="nw-h3">Billets</h3>
+      <div className="nw-list">
+        <Item title="Yoga au lever du soleil" sub="Dim. 17 janv. · 2 billets · 50,00 €" right={<Pill tone="positive">Valides</Pill>} />
+      </div>
+    </Panel>
+  )
+  return (
+    <Espace role="admin" on="particuliers">
+      <Tete titre="Particuliers" sous="Les personnes qui ont un compte dans l’application." />
+      <ListDetail list={list} panel={panel} back="Particuliers" backTo="w-admin-particuliers" />
+    </Espace>
+  )
+}
+
+const SIGNALEMENTS = [
+  ['elodie', 'Élodie Roux', 'Marco Valenti', 'Ven. 8 janv. · 18:00', '90,00 €', ['danger', 'À trancher']],
+  ['pierre', 'Pierre Blanc', 'Thomas Leroy', 'Jeu. 7 janv. · 11:00', '95,00 €', ['danger', 'À trancher']],
+  ['julien', 'Julien Marchand', 'Clara Morel', 'Sam. 9 janv. · 10:00', '80,00 €', ['warning', 'En attente du coach']],
+]
+const TOUTES = [
+  ['sophie', 'Sophie Lemaire', 'Clara Morel', 'Mar. 12 janv. · 9:00', '80,00 €', ['positive', 'Confirmée']],
+  ['camille', 'Camille Laurent', 'Clara Morel', 'Jeu. 14 janv. · 18:00', '80,00 €', ['warning', 'Demande à domicile']],
+  ['marc', 'Marc Dupuis', 'Clara Morel', 'Jeu. 7 janv. · 17:00', '80,00 €', ['neutral', 'Versée au coach']],
+  ['nina', 'Nina Faure', 'Marco Valenti', 'Mer. 6 janv. · 12:30', '90,00 €', ['neutral', 'Remboursée']],
+  ['louis', 'Louis Petit', 'Sarah Cohen', 'Mar. 5 janv. · 15:00', '75,00 €', ['neutral', 'Versée au coach']],
+]
+function AdminReservations({ vue = 'liste' }) {
+  const [choix, setChoix] = useState('total')
+  const versee = vue === 'versee'
+  const fiche = vue === 'signalement' || versee
+  const lignes = versee ? TOUTES : SIGNALEMENTS
+  const ouverte = versee ? 'marc' : fiche ? 'elodie' : null
+  const list = (
+    <div className="nw-stack">
+      <Toolbar search="Rechercher un client ou un coach" />
+      <Table
+        head={fiche ? ['Client', 'Coach', 'État', ''] : ['Client', 'Coach', 'Séance', 'Montant', 'État', '']}
+        grid={fiche ? '1fr 1fr 130px 14px' : '1.1fr 1.1fr 1.2fr 80px 170px 14px'}
+        badge={fiche ? 2 : 4}
+        right={fiche ? [] : [3]}
+        rows={lignes.map(([k, client, coach, date, montant, e]) => {
+          const pill = <Pill key="p" tone={e[0]}>{e[1]}</Pill>
+          return { key: k, on: k === ouverte, goto: versee ? 'w-admin-versee' : 'w-admin-signalement', cells: fiche ? [client, coach, pill, Ouvrir] : [client, coach, date, montant, pill, Ouvrir] }
+        })}
+      />
+      <Pager texte={versee ? '1 à 5 sur 212 réservations' : '3 signalements'} />
+    </div>
+  )
+  const panel = versee ? (
+    <Panel title="Marc Dupuis et Clara Morel" badge={<Pill tone="neutral">Versée au coach</Pill>} close="w-admin-reservations" foot={<WBtn tone="ghost" wide disabled>Rembourser</WBtn>}>
+      <KV rows={[['Séance', 'Jeu. 7 janv. · 17:00 à 18:00'], ['Prix payé', '80,00 €'], ['Versé au coach', '78,55 € le 11 janv.']]} />
+      <Note tone="plain" icon={<Info size={14} />} title="Le coach a déjà été payé" text="Le remboursement ne passe plus par Nalyko : le particulier s’arrange directement avec le coach." />
+    </Panel>
+  ) : fiche && (
+    <Panel title="Élodie Roux et Marco Valenti" badge={<Pill tone="danger">À trancher</Pill>} close="w-admin-reservations" foot={<WBtn wide goto="w-admin-reservations">Valider la décision</WBtn>}>
+      <KV rows={[['Séance', 'Ven. 8 janv. · 18:00 à 19:00'], ['Prix payé', '90,00 €'], ['Versement au coach', 'Suspendu']]} />
+      <blockquote className="nw-quote"><small>Élodie Roux, samedi 9 janvier</small>Le coach n’est pas venu au rendez-vous. J’ai attendu 30 minutes.</blockquote>
+      <blockquote className="nw-quote"><small>Marco Valenti, dimanche 10 janvier</small>J’étais sur place à l’heure, à l’entrée du stade. Nous ne nous sommes pas trouvés.</blockquote>
+      <div className="nw-stack nw-stack-sm" role="radiogroup" aria-label="Votre décision">
+        <h3 className="nw-h3">Votre décision</h3>
+        <WCheck radio on={choix === 'total'} onClick={() => setChoix('total')}>Remboursement total, 90,00 €</WCheck>
+        <WCheck radio on={choix === 'partiel'} onClick={() => setChoix('partiel')}>Remboursement partiel</WCheck>
+        {choix === 'partiel' && <WField label="Montant remboursé" value="45,00" trailing={<span className="nw-muted">€</span>} help="Le reste est versé au coach." />}
+        <WCheck radio on={choix === 'refus'} onClick={() => setChoix('refus')}>Refuser le signalement, le coach est payé</WCheck>
+      </div>
+      <p className="nw-meta nw-muted nw-p0">Le particulier et le coach reçoivent chacun la décision par e-mail.</p>
+    </Panel>
+  )
+  return (
+    <Espace role="admin" on="reservations">
+      <Tete titre="Réservations et signalements" />
+      <Tabs on={versee ? 1 : 0} items={[['Signalements', 3, 'w-admin-reservations'], ['Toutes les réservations', null, 'w-admin-versee']]} />
+      <ListDetail list={list} panel={panel} back="Réservations" backTo="w-admin-reservations" />
+    </Espace>
+  )
+}
+
+const BILLETS = [
+  ['b1', 'Camille Laurent', 'Camille Laurent', '4 janv.', ['positive', 'Valide']],
+  ['b2', 'Hugo Laurent', 'Camille Laurent', '4 janv.', ['positive', 'Valide']],
+  ['b3', 'Nadia Benali', 'Nadia Benali', '5 janv.', ['positive', 'Valide']],
+  ['b4', 'Louis Petit', 'Louis Petit', '6 janv.', ['positive', 'Valide']],
+  ['b5', 'Anna Rossi', 'Marc Dupuis', '7 janv.', ['positive', 'Valide']],
+]
+function AdminEvenements({ vue = 'liste' }) {
+  const tel = useTel()
+  if (vue === 'creer') {
+    const affiche = (
+      <div className="nw-stack nw-stack-sm nw-buy">
+        <p className="nw-meta nw-muted nw-p0">L’affiche, dans l’application et sur le site</p>
+        <div className="nw-posters nw-posters-1"><Poster id="yoga" goto="w-admin-evenement" /></div>
+      </div>
+    )
+    return (
+      <Espace role="admin" on="evenements">
+        <WLink goto="w-admin-evenements"><ChevronLeft size={13} />Événements</WLink>
+        <Tete titre="Nouvel événement">{!tel && <><WBtn tone="ghost" goto="w-admin-evenements">Annuler</WBtn><WBtn goto="w-admin-evenement">Publier l’événement</WBtn></>}</Tete>
+        <div className="nw-cols nw-cols-main">
+          <div className="nw-stack">
+            <div className="nw-card nw-form">
+              <h2 className="nw-h2">L’essentiel</h2>
+              <WField label="Titre" value="Yoga au lever du soleil" />
+              <WField label="Description" area value="Une heure de yoga doux face à la mer, au moment où le soleil se lève sur le Larvotto. Tous niveaux." />
+              <div className="nw-field"><span className="nw-label">Photos</span><div className="nw-photos"><span><img src={PHOTO.mer} alt="" /></span><span><img src={PHOTO.posture} alt="" /></span><button className="nw-photo-add"><Plus size={16} />Ajouter</button></div></div>
+            </div>
+            <div className="nw-card nw-form">
+              <h2 className="nw-h2">Date et lieu</h2>
+              <div className="nw-cols nw-cols-3"><WField label="Date" value="17 janv. 2027" icon={<CalendarDays size={13} />} /><WField label="Début" value="7:30" select /><WField label="Fin" value="8:30" select /></div>
+              <div className="nw-cols nw-cols-2"><WField label="Lieu" value="Plage du Larvotto" /><WField label="Zone" value="Monaco" select /></div>
+            </div>
+            <div className="nw-card nw-form">
+              <h2 className="nw-h2">Billets</h2>
+              <WField label="Coach en tête d’affiche" value="Clara Morel" icon={<Avatar src={FACE.clara} size="sm" />} select />
+              <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Prix d’une place" value="25" trailing={<span className="nw-muted">€ TTC</span>} /><WField label="Nombre de places" value="40" /></div>
+              <p className="nw-meta nw-muted nw-p0">Les billets sont nominatifs et non remboursables. Vous pouvez toujours rembourser un billet à la main.</p>
+            </div>
+            {tel && affiche}
+            {tel && <><WBtn wide goto="w-admin-evenement">Publier l’événement</WBtn><WBtn tone="ghost" wide goto="w-admin-evenements">Annuler</WBtn></>}
+          </div>
+          {!tel && affiche}
+        </div>
+      </Espace>
+    )
+  }
+  if (vue === 'liste') {
+    return (
+      <Espace role="admin" on="evenements">
+        <Tete titre="Événements"><WBtn wide goto="w-admin-creer"><Plus size={13} />Créer un événement</WBtn></Tete>
+        <Tabs on={0} items={[['À venir', 3], ['Passés', 5], ['Annulés', 1]]} />
+        <Table
+          head={['Événement', 'Date', 'Lieu', 'Billets vendus', 'État', '']}
+          grid="1.5fr 1.2fr 1fr 1.1fr 120px 14px"
+          badge={4}
+          rows={EVTS_ADMIN.map((r) => ({ key: r[0], goto: 'w-admin-evenement', cells: [...r.slice(1), Ouvrir] }))}
+        />
+        <Pager texte="3 événements" />
+      </Espace>
+    )
+  }
+  return (
+    <Espace role="admin" on="evenements">
+      <WLink goto="w-admin-evenements"><ChevronLeft size={13} />Événements</WLink>
+      <Tete titre="Yoga au lever du soleil" sous="Dimanche 17 janvier 2027 · 7:30 · Plage du Larvotto">
+        <WBtn tone="ghost" sm goto="w-admin-date"><Pencil size={12} />Modifier</WBtn><WBtn tone="danger" sm goto="w-admin-annuler-evenement">Annuler l’événement</WBtn>
+      </Tete>
+      <div className="nw-cols nw-cols-event">
+        <Stat label="Billets vendus" value="32 sur 40" /><Stat label="Encaissé" value="800 €" /><Stat label="Entrées" value="0" sub="Le jour J" />
+        <section className="nw-card nw-stack nw-stack-sm">
+          <div className="nw-line nw-between"><h2 className="nw-label nw-p0">Code du scanner</h2><WLink goto="w-admin-nouveau-code"><RefreshCw size={12} />Nouveau code</WLink></div>
+          <div className="nw-bigcode"><strong>482 915</strong><WBtn tone="ghost" sm><Copy size={12} />Copier</WBtn></div>
+          <p className="nw-meta nw-muted nw-p0">À saisir sur {DOMAINE}/scanner. Valable du samedi 16 au dimanche 17 janvier, 23:59.</p>
+        </section>
+      </div>
+      <Bloc titre="Billets" n={32}>
+        <Table
+          head={['Nom sur le billet', 'Acheteur', 'Acheté le', 'État', '']}
+          grid="1.2fr 1.2fr 90px 100px 80px"
+          badge={3}
+          rows={BILLETS.map(([k, nom, acheteur, date, e]) => ({ key: k, cells: [nom, acheteur, date, <Pill key="p" tone={e[0]}>{e[1]}</Pill>, e[1] === 'Valide' ? <WLink key="l" goto="w-admin-rembourser-billet">Rembourser</WLink> : null] }))}
+        />
+        <div className="nw-top-gap"><Pager texte="1 à 5 sur 32 billets" /></div>
+      </Bloc>
+      {vue === 'annuler' && <Modal title="Annuler « Yoga au lever du soleil » ?" text="Les 32 billets vendus sont remboursés automatiquement. Les acheteurs sont prévenus par e-mail." actions={<><WBtn tone="ghost" goto="w-admin-evenement">Garder l’événement</WBtn><WBtn tone="danger" goto="w-admin-evenements">Annuler l’événement</WBtn></>} />}
+      {vue === 'code' && <Modal title="Générer un nouveau code ?" text="L’ancien code cesse aussitôt de fonctionner. Pensez à donner le nouveau à votre équipe." actions={<><WBtn tone="ghost" goto="w-admin-evenement">Annuler</WBtn><WBtn tone="brand" goto="w-admin-evenement">Générer le code</WBtn></>} />}
+      {vue === 'billet' && <Modal title="Rembourser le billet de Hugo Laurent ?" text="25,00 € reviennent sur la carte de l’acheteur sous 5 à 10 jours. Ce billet ne sera plus accepté à l’entrée." actions={<><WBtn tone="ghost" goto="w-admin-evenement">Annuler</WBtn><WBtn tone="brand" goto="w-admin-evenement">Rembourser 25,00 €</WBtn></>} />}
+      {vue === 'date' && (
+        <Modal title="Changer la date ?" text="Les acheteurs des 32 billets sont prévenus par e-mail. Un billet déjà téléchargé en PDF garde l’ancienne date : l’e-mail fait foi." actions={<><WBtn tone="ghost" goto="w-admin-evenement">Annuler</WBtn><WBtn tone="brand" goto="w-admin-evenement">Enregistrer et prévenir</WBtn></>}>
+          <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Nouvelle date" value="24 janv. 2027" icon={<CalendarDays size={13} />} /><WField label="Début" value="7:30" select /></div>
+        </Modal>
+      )}
+    </Espace>
+  )
+}
+
+const VERSEMENTS = [
+  ['v1', <Qui key="q" face={FACE.clara} nom="Clara Morel" />, 'Sophie Lemaire · 12 janv.', '78,55 €', ['brand', 'À venir le 14 janv.']],
+  ['v2', <Qui key="q" face={FACE.clara} nom="Clara Morel" />, 'Julien Marchand · 9 janv.', '78,55 €', ['danger', 'Suspendu, signalement']],
+  ['v3', <Qui key="q" face={FACE.marco} nom="Marco Valenti" />, 'Élodie Roux · 8 janv.', '88,40 €', ['danger', 'Suspendu, signalement']],
+  ['v4', <Qui key="q" face={FACE.clara} nom="Clara Morel" />, 'Marc Dupuis · 7 janv.', '78,55 €', ['neutral', 'Versé le 11 janv.']],
+  ['v5', <Qui key="q" face={FACE.sarah} nom="Sarah Cohen" />, 'Louis Petit · 5 janv.', '73,62 €', ['neutral', 'Versé le 7 janv.']],
+]
+const ABONNEMENTS = [
+  ['a1', <Qui key="q" face={FACE.clara} nom="Clara Morel" />, '14 oct. 2026', '1 févr.', ['positive', 'Actif']],
+  ['a2', <Qui key="q" face={FACE.marco} nom="Marco Valenti" />, '20 oct. 2026', '1 févr.', ['positive', 'Actif']],
+  ['a3', <Qui key="q" face={FACE.ines} nom="Inès Ferrand" />, '10 janv. 2027', '1 févr.', ['brand', 'Essai gratuit']],
+  ['a4', <Qui key="q" face={FACE.paul} nom="Paul Mercier" />, '9 nov. 2026', '', ['danger', 'Impayé, profil masqué']],
+  ['a5', <Qui key="q" face={FACE.lea} nom="Léa Martin" />, '23 nov. 2026', '31 janv.', ['neutral', 'Résilié, actif jusqu’au 31 janv.']],
+]
+function AdminPaiements({ tab = 'versements' }) {
+  const abo = tab === 'abonnements'
+  return (
+    <Espace role="admin" on="paiements">
+      <Tete titre="Paiements" sous="Tout passe par Stripe. Aucune donnée bancaire n’est gardée par Nalyko." />
+      <div className="nw-cols nw-cols-3 nw-cols-keep">
+        <Stat label="Encaissé ce mois-ci" value="6 480 €" />
+        <Stat label="À verser aux coachs" value="1 964 €" />
+        <Stat label="Suspendu" value="166,95 €" sub="2 signalements" />
+      </div>
+      <Tabs on={abo ? 3 : 1} items={[['Encaissements'], ['Versements aux coachs', null, 'w-admin-paiements'], ['Remboursements'], ['Abonnements', null, 'w-admin-abonnements']]} />
+      <Toolbar search="Rechercher un coach" filters={[abo ? 'Tous les états' : 'Ce mois-ci']} />
+      {abo ? (
+        <Table head={['Coach', 'Abonné depuis', 'Prochaine échéance', 'État']} grid="1.4fr 1fr 1fr 210px" badge={3} rows={ABONNEMENTS.map(([k, ...cells]) => ({ key: k, cells: [cells[0], cells[1], cells[2], <Pill key="p" tone={cells[3][0]}>{cells[3][1]}</Pill>] }))} />
+      ) : (
+        <Table head={['Coach', 'Séance', 'Montant', 'Versement']} grid="1.3fr 1.4fr 80px 170px" badge={3} right={[2]} rows={VERSEMENTS.map(([k, ...cells]) => ({ key: k, cells: [cells[0], cells[1], cells[2], <Pill key="p" tone={cells[3][0]}>{cells[3][1]}</Pill>] }))} />
+      )}
+      <Pager texte={abo ? '1 à 5 sur 13 abonnements' : '1 à 5 sur 46 versements'} />
+    </Espace>
+  )
+}
+
+function AdminReglages({ etat }) {
+  const [france, setFrance] = useState(etat === 'fermer')
+  return (
+    <Espace role="admin" on="reglages">
+      <Tete titre="Réglages" />
+      <div className="nw-stack nw-reglages">
+        <div className="nw-card nw-form">
+          <div><h2 className="nw-h2">Zones ouvertes</h2><p className="nw-small nw-muted nw-p0">Dans une zone fermée, les coachs voient « Bientôt disponible dans votre région ».</p></div>
+          <div className="nw-list">
+            <Item title="Monaco" sub="Toujours ouverte" right={<span className="nk-toggle nk-toggle-on nk-toggle-locked" role="switch" aria-checked="true" aria-label="Monaco" aria-disabled="true" />} />
+            <Item title="France" sub={france ? 'Ouverte aux coachs et aux événements' : 'Fermée'} right={<button className={`nk-toggle${france ? ' nk-toggle-on' : ''}`} role="switch" aria-checked={france} aria-label="France" onClick={() => setFrance(!france)} />} />
+          </div>
+        </div>
+        <div className="nw-card nw-form">
+          <div><h2 className="nw-h2">Abonnement des coachs</h2><p className="nw-small nw-muted nw-p0">Un changement de prix vaut pour les nouveaux abonnés.</p></div>
+          <div className="nw-cols nw-cols-2 nw-cols-keep"><WField label="Prix par mois" value="XX" trailing={<span className="nw-muted">€ TTC</span>} /><WField label="Essai gratuit" value="XX" trailing={<span className="nw-muted">jours</span>} /></div>
+        </div>
+        <div className="nw-card nw-form">
+          <h2 className="nw-h2">Support</h2>
+          <WField label="Adresse e-mail du support" value={`support@${DOMAINE}`} help="Le bouton d’aide de l’application et du site ouvre un e-mail vers cette adresse." />
+        </div>
+        <div><WBtn wide>Enregistrer</WBtn></div>
+      </div>
+      {etat === 'fermer' && <Modal title="Fermer la zone France ?" text="Ses coachs et ses événements disparaissent de l’application. Les réservations et les billets en cours restent valables." actions={<><WBtn tone="ghost" goto="w-admin-reglages">Annuler</WBtn><WBtn tone="danger" goto="w-admin-reglages">Fermer la zone</WBtn></>} />}
+    </Espace>
+  )
+}
+
+// ---------- La planche : une page, ses deux supports côte à côte ----------
+
+const page = (id, title, subtitle, path, render, extra = {}) => ({ id, title, subtitle, path, render, ...extra })
+const TEL = { only: 'tel' }
+const WEB = [
+  {
+    n: 'A', id: 'web-billetterie', title: 'Billetterie',
+    note: 'Ouverte à tous, avec ou sans compte. Pensée d’abord pour le téléphone : on y arrive par un lien partagé.',
+    pages: [
+      page('w-evenements', 'Événements', 'Les prochaines dates, en affiches', '/evenements', () => <EvenementsPage />),
+      page('w-evenements-vide', 'Aucun événement', 'Rien n’est en vente', '/evenements', () => <EvenementsPage etat="vide" />, TEL),
+      page('w-evenements-chargement', 'Chargement', 'La page se dessine avant ses images', '/evenements', () => <EvenementsPage etat="chargement" />, TEL),
+      page('w-menu', 'Menu', 'Sur téléphone, le menu s’ouvre en page', '/evenements', () => <MenuTelPage />, TEL),
+      page('w-evenement', 'Fiche d’un événement', 'Tout pour décider, le prix toujours visible', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage />),
+      page('w-evenement-complet', 'Événement complet', 'On renvoie vers les autres dates', '/evenements/atelier-respiration', () => <EvenementPage etat="complet" />, TEL),
+      page('w-evenement-termine', 'Événement passé', 'La page reste, la vente est fermée', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="termine" />, TEL),
+      page('w-evenement-annule', 'Événement annulé', 'Le remboursement est dit tout de suite', '/evenements/yoga-au-lever-du-soleil', () => <EvenementPage etat="annule" />, TEL),
+      page('w-achat', 'Achat de places', 'Un nom par billet, vos coordonnées, puis le paiement', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage />),
+      page('w-achat-erreur', 'Achat, champs à corriger', 'Le récapitulatif en tête, l’erreur redite contre le champ', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="erreur" />),
+      page('w-stripe-billets', 'Paiement des billets', 'Page de Stripe, à nos couleurs', '', () => <StripeCheckout />, { url: 'checkout.stripe.com' }),
+      page('w-achat-places', 'Plus assez de places', 'Quelqu’un a été plus rapide', '/evenements/yoga-au-lever-du-soleil/places', () => <AchatPage etat="places" />, TEL),
+      page('w-stripe-refuse', 'Carte refusée', 'Stripe le dit dans sa page, rien n’est débité', '', () => <StripeCheckout etat="refuse" />, { ...TEL, url: 'checkout.stripe.com' }),
+      page('w-billet-confirme', 'Billet confirmé', 'Les billets, leur QR code, le PDF', '/billets/confirmation', () => <BilletConfirmePage />),
+      page('w-mes-billets', 'Mes billets', 'Achetés avec un compte, retrouvés à tout moment', '/mes-billets', () => <MesBilletsPage />),
+      page('w-mes-billets-vide', 'Mes billets, vide', 'Aucun achat pour l’instant', '/mes-billets', () => <MesBilletsPage etat="vide" />, TEL),
+      page('w-mes-billets-compte', 'Mes billets, sans compte', 'Les billets restent dans l’e-mail', '/mes-billets', () => <MesBilletsPage etat="sans-compte" />, TEL),
+      page('w-introuvable', 'Page introuvable', 'Un lien ancien ou mal recopié', '/page-inconnue', () => <IntrouvablePage />, TEL),
+    ],
+  },
+  {
+    n: 'B', id: 'web-coach', title: 'Devenir coach',
+    note: 'La page qui donne envie, puis un compte créé en une minute. Un seul compte pour l’application et le site.',
+    pages: [
+      page('w-devenir-coach', 'Devenir coach', 'La promesse, la preuve par le produit, le prix, les questions', '/devenir-coach', () => <DevenirCoachPage />),
+      page('w-inscription', 'Inscription', 'Six champs, ou Apple et Google', '/inscription', () => <InscriptionPage />),
+      page('w-inscription-erreur', 'Inscription, champs à corriger', 'Chaque erreur dit quoi faire', '/inscription', () => <InscriptionPage etat="erreur" />),
+      page('w-inscription-deja', 'E-mail déjà utilisé', 'On propose de se connecter', '/inscription', () => <InscriptionPage etat="deja" />, TEL),
+      page('w-inscription-zone', 'Zone pas encore ouverte', 'Le message du cahier, sans impasse', '/inscription', () => <InscriptionPage etat="zone" />, TEL),
+      page('w-email', 'E-mail à confirmer', 'Un lien à ouvrir avant de continuer', '/inscription/confirmer', () => <EmailAConfirmerPage />, TEL),
+      page('w-connexion', 'Connexion', 'Coachs, acheteurs et administrateur', '/connexion', () => <ConnexionPage />),
+      page('w-connexion-faux', 'Mot de passe incorrect', 'Sans dire lequel des deux est faux', '/connexion', () => <ConnexionPage etat="faux" />, TEL),
+      page('w-connexion-expiree', 'Session expirée', 'On revient où l’on était', '/connexion', () => <ConnexionPage etat="expiree" />, TEL),
+      page('w-mdp-oublie', 'Mot de passe oublié', 'Un lien par e-mail', '/mot-de-passe-oublie', () => <MotDePasseOubliePage />, TEL),
+      page('w-mdp-envoye', 'Lien envoyé', 'La même réponse, que le compte existe ou non', '/mot-de-passe-oublie', () => <MotDePasseOubliePage etat="envoye" />, TEL),
+    ],
+  },
+  {
+    n: 'C', id: 'web-mise-en-route', title: 'Mise en route du coach',
+    note: 'Trois étapes, puis la validation par l’équipe. Le coach sait toujours où il en est, et peut s’arrêter pour reprendre plus tard.',
+    pages: [
+      page('w-profil', 'Étape 1, profil et tarifs', 'L’aperçu montre ce que verront les clients', '/mise-en-route/profil', () => <ProfilPage />),
+      page('w-profil-photo', 'Photo trop lourde', 'L’erreur nomme le fichier et la limite', '/mise-en-route/profil', () => <ProfilPage etat="photo" />, TEL),
+      page('w-paiements', 'Étape 2, recevoir vos paiements', 'Ce que Stripe demande, dit avant d’y aller', '/mise-en-route/paiements', () => <PaiementsPage />),
+      page('w-stripe-connect', 'Inscription chez Stripe', 'Page de Stripe : ses questions, son ordre, nos couleurs', '', () => <StripeConnectPage />, { url: 'connect.stripe.com' }),
+      page('w-paiements-incomplet', 'Paiements, à compléter', 'Revenu de Stripe sans avoir fini', '/mise-en-route/paiements', () => <PaiementsPage etat="incomplet" />, TEL),
+      page('w-paiements-verification', 'Paiements, vérification en cours', 'On peut continuer sans attendre', '/mise-en-route/paiements', () => <PaiementsPage etat="verification" />, TEL),
+      page('w-paiements-valide', 'Paiements activés', 'Le compte bancaire est reconnu', '/mise-en-route/paiements', () => <PaiementsPage etat="valide" />, TEL),
+      page('w-abonnement', 'Étape 3, abonnement', 'Le prix, ce qui est compris, sans engagement', '/mise-en-route/abonnement', () => <AbonnementPage />),
+      page('w-stripe-abonnement', 'Paiement de l’abonnement', 'Page de Stripe, à nos couleurs', '', () => <StripeCheckout mode="abonnement" />, { url: 'checkout.stripe.com' }),
+      page('w-attente', 'Profil en cours de validation', 'Les trois étapes sont faites, l’équipe vérifie', '/mise-en-route/validation', () => <AttentePage />),
+      page('w-attente-corriger', 'Profil à corriger', 'Le motif, et un seul bouton', '/mise-en-route/validation', () => <AttentePage etat="corriger" />, TEL),
+      page('w-attente-valide', 'Profil en ligne', 'Le moment attendu', '/mise-en-route/validation', () => <AttentePage etat="valide" />, TEL),
+    ],
+  },
+  {
+    n: 'D', id: 'web-espace-coach', title: 'Espace coach',
+    note: 'Chaque écran répond à une question : qui vient aujourd’hui, qu’est-ce qui m’attend, quand suis-je payé.',
+    pages: [
+      page('w-coach-tableau', 'Tableau de bord', 'D’abord ce qui attend une réponse, puis la journée', '/coach', () => <CoachTableau />),
+      page('w-coach-premier', 'Premier jour', 'Rien encore, mais quoi faire', '/coach', () => <CoachTableau etat="premier" />, TEL),
+      page('w-coach-impaye', 'Abonnement impayé', 'Le profil est masqué, la marche à suivre est là', '/coach', () => <CoachTableau etat="impaye" />, TEL),
+      page('w-coach-compte', 'Menu du compte', 'Profil, billets, abonnement, aide', '/coach', () => <CompteCoachTel />, TEL),
+      page('w-coach-planning', 'Planning et disponibilités', 'La semaine type, les exceptions, les absences', '/coach/planning', () => <CoachPlanning />),
+      page('w-coach-planning-vide', 'Aucun créneau', 'Sans créneau, pas de réservation', '/coach/planning', () => <CoachPlanning etat="vide" />, TEL),
+      page('w-coach-absence', 'Ajouter une absence', 'Une période, deux dates', '/coach/planning', () => <CoachPlanning etat="absence" />, TEL),
+      page('w-coach-reservations', 'Réservations', 'À traiter, à venir, passées', '/coach/reservations', () => <CoachReservations />),
+      page('w-coach-reservation', 'Une réservation', 'Le détail à côté de la liste, l’agenda en un clic', '/coach/reservations', () => <CoachReservations vue="confirmee" />),
+      page('w-coach-demande', 'Demande à domicile', 'Accepter ou refuser, avec le délai', '/coach/reservations', () => <CoachReservations vue="demande" />),
+      page('w-coach-signalement', 'Répondre à un signalement', 'Donner sa version, ou accepter le remboursement', '/coach/reservations', () => <CoachReservations vue="signalement" />),
+      page('w-coach-annuler', 'Annuler une séance', 'Un motif, envoyé au client', '/coach/reservations', () => <CoachReservations vue="annuler" />, TEL),
+      page('w-coach-rembourser', 'Rembourser une séance', 'En totalité ou en partie', '/coach/reservations', () => <CoachReservations vue="rembourser" />, TEL),
+      page('w-coach-expiree', 'Demande expirée', 'Pas de réponse à temps', '/coach/reservations', () => <CoachReservations vue="expiree" />, TEL),
+      page('w-coach-versee', 'Séance déjà versée', 'Plus de remboursement depuis Nalyko', '/coach/reservations', () => <CoachReservations vue="versee" />, TEL),
+      page('w-coach-clients', 'Clients', 'La liste, avec recherche', '/coach/clients', () => <CoachClients />),
+      page('w-coach-client', 'Fiche d’un client', 'Son téléphone, son historique', '/coach/clients', () => <CoachClients vue="fiche" />),
+      page('w-coach-clients-vide', 'Aucun client', 'Avant la première réservation', '/coach/clients', () => <CoachClients vue="vide" />, TEL),
+      page('w-stripe-portail', 'Mon abonnement', 'Espace client de Stripe : carte, factures, résiliation', '', () => <StripePortailPage />, { url: 'billing.stripe.com' }),
+    ],
+  },
+  {
+    n: 'E', id: 'web-scanner', title: 'Scanner de billets',
+    note: 'Dans le navigateur du téléphone, sans compte ni application. Le résultat se lit à un mètre.',
+    pages: [
+      page('w-scan-code', 'Code d’accès', 'Six chiffres, donnés par l’organisateur', '/scanner', () => <ScanCodePage />, TEL),
+      page('w-scan-reconnu', 'Code reconnu', 'L’événement s’affiche avant de commencer', '/scanner', () => <ScanCodePage etat="reconnu" />, TEL),
+      page('w-scan-faux', 'Code incorrect', 'Le nombre d’essais restants est dit', '/scanner', () => <ScanCodePage etat="faux" />, TEL),
+      page('w-scan-bloque', 'Trop d’essais', 'Le scanner se ferme un moment', '/scanner', () => <ScanCodePage etat="bloque" />, TEL),
+      page('w-scan-tot', 'Code pas encore valable', 'Il ouvre la veille de l’événement', '/scanner', () => <ScanCodePage etat="tot" />, TEL),
+      page('w-scan-expire', 'Code expiré', 'Après le jour de l’événement', '/scanner', () => <ScanCodePage etat="expire" />, TEL),
+      page('w-scan-autorisation', 'Autorisation de l’appareil photo', 'Fenêtre du téléphone, non modifiable', '/scanner', () => <ScanPage etat="autorisation" />, TEL),
+      page('w-scan', 'Scan', 'Le viseur, et le dernier billet lu', '/scanner', () => <ScanPage />, TEL),
+      page('w-scan-valide', 'Billet valide', 'Le nom en grand', '/scanner', () => <ScanPage etat="valide" />, { ...TEL, tone: 'ok' }),
+      page('w-scan-deja', 'Billet déjà scanné', 'L’heure du premier passage', '/scanner', () => <ScanPage etat="deja" />, { ...TEL, tone: 'used' }),
+      page('w-scan-inconnu', 'Billet inconnu', 'Pas un billet de cet événement', '/scanner', () => <ScanPage etat="inconnu" />, { ...TEL, tone: 'bad' }),
+      page('w-scan-photo', 'Appareil photo bloqué', 'Comment le rouvrir, en trois gestes', '/scanner', () => <ScanPage etat="photo" />, TEL),
+      page('w-scan-horsligne', 'Pas de connexion', 'Le scan a besoin d’internet', '/scanner', () => <ScanPage etat="horsligne" />, TEL),
+    ],
+  },
+  {
+    n: 'F', id: 'web-administration', title: 'Administration',
+    note: 'Pensée pour l’ordinateur. Une liste par sujet, le détail à côté, la décision en bas.',
+    pages: [
+      page('w-admin-tableau', 'Tableau de bord', 'Ce qui attend une décision, puis l’activité', '/admin', () => <AdminTableau />),
+      page('w-admin-calme', 'Rien à traiter', 'Le tableau de bord quand tout est à jour', '/admin', () => <AdminTableau etat="calme" />, TEL),
+      page('w-admin-coachs', 'Coachs', 'Recherche, filtre, file « à valider »', '/admin/coachs', () => <AdminCoachs />),
+      page('w-admin-coach', 'Valider un coach', 'Sa fiche à côté de la file d’attente', '/admin/coachs', () => <AdminCoachs vue="fiche" />),
+      page('w-admin-correction', 'Demander une correction', 'Le motif part par e-mail', '/admin/coachs', () => <AdminCoachs vue="correction" />, TEL),
+      page('w-admin-valide', 'Profil validé', 'Le message de confirmation', '/admin/coachs', () => <AdminCoachs vue="valide" />, TEL),
+      page('w-admin-suspendre', 'Suspendre un coach', 'Ce que cela annule est dit avant', '/admin/coachs', () => <AdminCoachs vue="suspendre" />),
+      page('w-admin-particuliers', 'Particuliers', 'La liste des comptes', '/admin/particuliers', () => <AdminParticuliers />),
+      page('w-admin-particulier', 'Fiche d’un particulier', 'Ses séances, ses billets', '/admin/particuliers', () => <AdminParticuliers vue="fiche" />),
+      page('w-admin-reservations', 'Réservations et signalements', 'Les signalements d’abord', '/admin/reservations', () => <AdminReservations />),
+      page('w-admin-signalement', 'Trancher un signalement', 'Les deux versions, puis trois décisions possibles', '/admin/reservations', () => <AdminReservations vue="signalement" />),
+      page('w-admin-versee', 'Coach déjà payé', 'Plus de remboursement depuis la plateforme', '/admin/reservations', () => <AdminReservations vue="versee" />, TEL),
+      page('w-admin-evenements', 'Événements', 'Les ventes d’un coup d’œil', '/admin/evenements', () => <AdminEvenements />),
+      page('w-admin-creer', 'Créer un événement', 'L’affiche se construit à côté du formulaire', '/admin/evenements/nouveau', () => <AdminEvenements vue="creer" />),
+      page('w-admin-evenement', 'Un événement', 'Les billets vendus et le code du scanner', '/admin/evenements/yoga-au-lever-du-soleil', () => <AdminEvenements vue="fiche" />),
+      page('w-admin-nouveau-code', 'Nouveau code du scanner', 'L’ancien cesse de fonctionner', '/admin/evenements/yoga-au-lever-du-soleil', () => <AdminEvenements vue="code" />, TEL),
+      page('w-admin-rembourser-billet', 'Rembourser un billet', 'À la main, en un clic', '/admin/evenements/yoga-au-lever-du-soleil', () => <AdminEvenements vue="billet" />, TEL),
+      page('w-admin-date', 'Changer la date', 'Les acheteurs sont prévenus', '/admin/evenements/yoga-au-lever-du-soleil', () => <AdminEvenements vue="date" />, TEL),
+      page('w-admin-annuler-evenement', 'Annuler un événement', 'Tous les billets sont remboursés', '/admin/evenements/yoga-au-lever-du-soleil', () => <AdminEvenements vue="annuler" />, TEL),
+      page('w-admin-paiements', 'Paiements, versements', 'À venir, suspendus, versés', '/admin/paiements', () => <AdminPaiements />),
+      page('w-admin-abonnements', 'Paiements, abonnements', 'Actifs, en essai, impayés, résiliés', '/admin/paiements', () => <AdminPaiements tab="abonnements" />),
+      page('w-admin-reglages', 'Réglages', 'Zones, abonnement, support', '/admin/reglages', () => <AdminReglages />),
+      page('w-admin-fermer-zone', 'Fermer une zone', 'Ce qui disparaît, ce qui reste valable', '/admin/reglages', () => <AdminReglages etat="fermer" />, TEL),
+    ],
+  },
+]
+
+function Vue({ nom, tel = false, children }) {
+  return (
+    <div className="nw-vue" data-ecran={nom} data-ecran-facteur={tel ? undefined : 2}>
+      <div className="nw-vue-bar"><span>{tel ? <Smartphone size={14} /> : <Monitor size={14} />}{tel ? 'Téléphone' : 'Ordinateur'}</span><BoutonImage /></div>
+      <div className={`nw-cadre ${tel ? 'nw-cadre-tel' : 'nw-cadre-desk'}`} data-ecran-cadre>{children}</div>
+    </div>
+  )
+}
+function WebCard({ page: p }) {
+  const desk = p.only !== 'tel'
+  const url = p.url || `${DOMAINE}${p.path}`
+  return (
+    <article id={`mk-${p.id}`} className={`nk-mockup-card nw-card-page${desk ? ' nw-wide' : ''}`}>
+      <div className="nk-card-head"><h3>{p.title}</h3><p>{p.subtitle}</p></div>
+      <div className="nw-duo">
+        {desk && <Vue nom={`${p.title} (ordinateur)`}><DeskFrame url={url}>{p.render()}</DeskFrame></Vue>}
+        <Vue nom={desk ? `${p.title} (téléphone)` : p.title} tel><TelFrame url={url} tone={p.tone}>{p.render()}</TelFrame></Vue>
+      </div>
+    </article>
+  )
+}
+function WebFlow({ flow }) {
+  return (
+    <section className="nk-flow" id={flow.id}>
+      <div className="nk-flow-head"><span>{flow.n}</span><h2>{flow.title}</h2><p>{flow.note}</p></div>
+      <div className="nk-gallery">{flow.pages.map((p) => <WebCard key={p.id} page={p} />)}</div>
+    </section>
+  )
+}
+
 function BoutonImage() {
   const { etat, telecharger } = useTelechargerEcran({ facteur: FINESSE })
   const libelle = etat === 'erreur' ? 'Réessayer le téléchargement' : etat === 'encours' ? 'Préparation de l’image' : 'Télécharger l’image de cet écran'
@@ -2134,8 +4299,12 @@ export default function NalykoMockupsPage() {
     <main className="nalyko-mockups-page">
       <section className="nk-landing-hero">
         <p className="nk-eyebrow">Proposition design</p>
-        <h1>Nalyko, l’application mobile</h1>
+        <h1>Nalyko, l’application et le site</h1>
         <p className="nk-reference">Nalyko · APP-2026-209</p>
+        <nav className="nk-hero-nav" aria-label="Aller à">
+          <a href="#decouvrir"><Smartphone size={14} />Application mobile</a>
+          <a href="#site-web"><Monitor size={14} />Site web</a>
+        </nav>
         <div className="nk-hero-actions">
           <span className="nk-proto-note"><Sparkles size={14} /> Maquette interactive, touchez les boutons</span>
           <TelechargerTout nomProjet="Nalyko" facteur={FINESSE} className="nk-download-all" />
@@ -2146,6 +4315,16 @@ export default function NalykoMockupsPage() {
       {FLOWS.map((flow) => <Flow key={flow.n} flow={flow} />)}
       <ChoixDuProjet n="08" />
       {COMMUNS.map((flow) => <Flow key={flow.n} flow={flow} />)}
+
+      <section className="nw-part" id="site-web">
+        <p className="nk-eyebrow">Deuxième partie</p>
+        <h2>Le site web</h2>
+        <p>Les 23 pages du cahier, chacune sur ordinateur et, à côté, sur téléphone. Billetterie, coachs, scanner de billets et administration.</p>
+        <nav className="nk-hero-nav" aria-label="Parcours du site">
+          {WEB.map((flow) => <a key={flow.id} href={`#${flow.id}`}>{flow.title}</a>)}
+        </nav>
+      </section>
+      {WEB.map((flow) => <WebFlow key={flow.id} flow={flow} />)}
     </main>
   )
 }
