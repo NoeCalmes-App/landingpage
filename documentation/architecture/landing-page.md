@@ -529,6 +529,9 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
 - **Les trois premiers choix sont neutres**, ni « tu » ni « vous » (Noé, 23/12/2026), et commencent par un verbe :
   « Créer une application », « Améliorer mon application », « Créer une maquette ». Écartés par Noé : « Refaire » (« ça fait enfant »),
   « Refonte » en titre et « identité de marque » (mots de métier).
+- **Chaque réponse se comprend seule**, sans relire la question (Noé, 23/12/2026 : « avoir mon idée, on ne comprend rien ») :
+  pas de « À voir… », pas de « Le design, il a vieilli ». ⚠️ Changer une réponse : d'abord Nowork
+  (`functions/demandeSite/questions.cjs`, l'ancienne dans `anciens`) et ses fonctions déployées, PUIS le site.
 - **Les coordonnées à la fin** : Instapage a testé cette forme contre un formulaire d'une page (test A/B, 25 500 visites
   par variante, environ +20 % de demandes). Aucun chiffre trouvé sur l'ordre seul.
 - **Les règles** (`src/demandeAppel.js`, testées) : questions et tranches par besoin, contrôles, ce qui part à Nowork

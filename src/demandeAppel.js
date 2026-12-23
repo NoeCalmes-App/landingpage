@@ -66,10 +66,10 @@ export const BESOINS = [
     questions: [
       {
         cle: 'objectif',
-        titre: 'Que veux-tu améliorer en premier ?',
-        choix: ['Le design, il a vieilli', 'Les revenus, elle ne rapporte pas assez', 'Le fonctionnement, elle est lente ou elle a des bugs'],
+        titre: "Qu'est-ce qui ne va pas dans ton application ?",
+        choix: ['Son design est vieillissant', "Trop peu d'utilisateurs paient", 'Elle a des bugs ou des lenteurs', 'Il lui manque des fonctionnalités'],
       },
-      { cle: 'lancement', titre: 'Quand veux-tu démarrer la refonte ?', choix: DELAIS },
+      { cle: 'lancement', titre: 'Quand veux-tu commencer ?', choix: DELAIS },
       { cle: 'budget', titre: TITRE_BUDGET, choix: ['De 1 000 à 3 000 €', 'De 3 000 à 5 000 €', 'De 5 000 à 10 000 €', 'Plus de 10 000 €'] },
     ],
     champ: { cle: 'application', titre: 'Le nom de ton application, ou son lien', exemple: 'monapplication.fr', obligatoire: true },
@@ -83,7 +83,7 @@ export const BESOINS = [
       {
         cle: 'objectif',
         titre: 'À quoi va te servir ta maquette ?',
-        choix: ['À voir mon idée avant de me lancer', 'À la montrer à des clients ou à des investisseurs', "À la faire développer, par moi ou par quelqu'un d'autre"],
+        choix: ['Voir mon idée en images', 'La montrer à mes clients ou à des investisseurs', 'La faire développer ensuite'],
       },
       { cle: 'lancement', titre: 'Quand veux-tu démarrer ta maquette ?', choix: DELAIS },
       { cle: 'budget', titre: TITRE_BUDGET, choix: ['De 1 000 à 2 000 €', 'De 2 000 à 3 000 €', 'Plus de 3 000 €'] },
@@ -113,7 +113,7 @@ export function choisirBesoin(reponses, cle) {
   return suite
 }
 
-// À L'ÉCRAN SEULEMENT : les espaces qui ne doivent pas couper (« 10 000 € », le « ? » d'un titre).
+// À L'ÉCRAN SEULEMENT : les espaces qui ne doivent pas couper (« 10 000 € », le « ? » d'un titre, « ou à des… »).
 // La valeur gardée et envoyée reste le texte d'origine, à la lettre.
 const INSECABLE = '\u00a0'
 export function aLEcran(texte) {
@@ -121,6 +121,9 @@ export function aLEcran(texte) {
     .replace(/(\d) (?=\d{3})/g, `$1${INSECABLE}`)
     .replace(/ (?=[€?])/g, INSECABLE)
     .replace(/ à (?=\d)/g, ` à${INSECABLE}`)
+    .replace(/ ou à des /g, ` ou${INSECABLE}à${INSECABLE}des${INSECABLE}`)
+    .replace(/ ou des (?=lenteurs)/g, ` ou${INSECABLE}des${INSECABLE}`)
+    .replace(/ne va pas/g, `ne${INSECABLE}va${INSECABLE}pas`)
 }
 
 const propre = (texte) => String(texte ?? '').replace(/\s+/g, ' ').trim()

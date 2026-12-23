@@ -139,7 +139,7 @@ test('la demande part propre, avec les seules reponses de son besoin', () => {
   const contexte = { id: 'abc', page: '/', utm: { utm_source: 'site' }, piege: '' }
   const commun = { id: 'abc', nom: 'Julien Martin', telephone: '+33612345678', email: 'julien@exemple.fr', page: '/', utm: { utm_source: 'site' }, site: '' }
   assert.deepEqual(corpsDemande({ ...complete('refonte'), idee: 'reste d un autre choix' }, contexte), {
-    ...commun, besoin: 'refonte', objectif: 'Le design, il a vieilli', lancement: 'Dans le mois (sous 30 jours)', budget: 'De 1 000 à 3 000 €', application: 'MonAppli',
+    ...commun, besoin: 'refonte', objectif: 'Son design est vieillissant', lancement: 'Dans le mois (sous 30 jours)', budget: 'De 1 000 à 3 000 €', application: 'MonAppli',
   })
   const maquette = corpsDemande(complete('maquette'), contexte)
   assert.equal('activite' in maquette || 'application' in maquette || 'idee' in maquette, false)
