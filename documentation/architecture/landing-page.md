@@ -246,6 +246,18 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   `ETAPES`, `ENGAGEMENTS` et `QUESTIONS` (rendus par des `.map()`, lus par `lireTableauAccueil`, jamais recopiés),
   titre « Je transforme ton idée en application qui rapporte vraiment. ». La FAQ balisée de l'accueil reprend ses dix
   `QUESTIONS`.
+- **L'accueil parle aussi à celui qui a déjà une application et à celui qui veut une maquette (23/12/2026, accord de
+  Noé)**, parce que le formulaire propose les trois. Créer une application reste le message principal : le titre, la
+  phrase dessous et le film ne changent pas. Quatre changements dans `src/Accueil.jsx` :
+  - « Pour qui » : plus de montant (« autour de 10 000 € » faisait partir celui qui veut une maquette à partir de
+    1 000 €) : « Tu as un budget prêt pour ton projet. », et dans les « Non » « Tu n'as encore aucun budget. ». Un
+    « oui » en plus : « Tu as déjà une application, et elle ne te rapporte pas assez. »
+  - La FAQ : « J'ai déjà une application, on peut l'améliorer ? » et « Je veux seulement une maquette, c'est
+    possible ? » (pas de « Tu peux… ? » dans une question : c'est le visiteur qui parle). Retirées, la page y répond déjà :
+    « Je n'ai qu'une idée, c'est trop tôt pour t'appeler ? » et « Quelle différence avec une agence ? ».
+    **« Autour de 10 000 € » n'est plus écrit que là**, à « Combien coûte une application ? ».
+  - « Pourquoi avec moi » : « La différence ne vient pas du code, mais de la psychologie de tes utilisateurs. »
+  - Le bouton de la barre du haut : « J'ai un projet » (avant, « J'ai une idée »).
 - **La phrase sous le titre (depuis le 17/12/2026)** : « Tu as déjà une activité et des clients ? Il ne te manque plus
   que l'application. » C'est la phrase de Noé, la même que sur sa bannière LinkedIn. Elle dit à qui il parle sans fermer
   la porte à celui qui a seulement une idée : c'est une question, et la FAQ répond « oui » à l'idée sans rapport avec le
@@ -319,7 +331,8 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
   prospect) : voir `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».
 - **Accueil, 07/12/2026 (Noé)** : la carte d'engagement « Tu la vois avant de t'engager » est remplacée par « Tu suis
   tout, chaque semaine » (« Un point chaque semaine », sans dire écrit ou visio) : elle était fausse pour celui qui paie
-  sa maquette, et le site ne parle plus du tout de la maquette (offerte ou payante, Noé tranche à l'appel). La carte du
+  sa maquette, et le site ne parle plus du tout de la maquette (offerte ou payante, Noé tranche à l'appel). Depuis le
+  23/12/2026, la maquette SEULE est dans le formulaire et dans la FAQ de l'accueil ; la maquette offerte ne s'annonce toujours pas. La carte du
   prix ne parle plus des ajouts (« ça fait peur ») : « Tout ce qui est écrit dans ton devis est compris, jusqu'à
   l'application finie. » « Pour qui » : « Tu as une idée d'application. Encore mieux si tu as déjà des clients ou un
   réseau prêts à l'utiliser. » La ligne rouge reste le budget, pas le métier. L'étape 2 ne change pas.

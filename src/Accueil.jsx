@@ -187,14 +187,19 @@ const ENGAGEMENTS = [
 // LA FAQ DE LA PAGE TEST (25/11/2026, 21 h 45). Noé : « la FAQ d'Ikovaline est tellement mieux » : plus de questions,
 // des réponses courtes, pas de cases. Dix questions. L'ORDRE : le prix, puis « mon idée n'a pas de rapport avec mon
 // métier » (remontée à la demande de Noé : le titre de la page dit « ton métier », c'est le premier doute de celui
-// dont l'idée est ailleurs), le délai, le support, « je n'y connais rien », « ce n'est qu'une idée », la
-// concurrence, les deux comparaisons, et la suite. RÈGLES :
+// dont l'idée est ailleurs), l'application à améliorer, la maquette seule, le délai, le support, « je n'y connais
+// rien », la concurrence, le développeur moins cher, et la suite.
+// 23/12/2026 (Noé) : le formulaire propose trois besoins, la FAQ répond aux deux qui ne sont pas « créer une
+// application ». Ces deux questions se posent à la première personne, comme les autres : pas de « Tu peux… ? ».
+// Retirées le même jour, la page y répond déjà : « Je n'ai qu'une idée, c'est trop tôt pour t'appeler ? » (le titre,
+// « Pour qui ») et « Quelle différence avec une agence ? » (le prix d'une agence est dans la première réponse, « Pas un
+// commercial » au-dessus du formulaire). RÈGLES :
 //   - une réponse = deux ou trois phrases, avec ses mots. Pas de « SaaS », « MVP », « abonnement », « paywall »,
 //     ni « plateforme », « avatar », « solution applicative » (Noé doute lui-même que sa cible les comprenne).
 //   - rien qui ne le met pas en valeur : « Et pour trouver des utilisateurs ? » reste retirée. « Et si je ne donne
 //     pas suite après la proposition ? » aussi (retirée par Noé le 25/11/2026 au soir).
 //   - ce que les engagements disent déjà n'est pas redit ici (« tu la vois avant de t'engager », le paiement en
-//     trois fois, « elle est à toi »). La maquette offerte ne s'annonce pas sur le site.
+//     trois fois, « elle est à toi »). La maquette OFFERTE ne s'annonce pas sur le site ; la maquette seule, si (23/12/2026).
 //   - jamais un prix par support ; « site » ne désigne jamais une application web.
 //   - « Application à télécharger, ou sur internet ? » (Noé, 02/12/2026, remplace « Application mobile ou
 //     application web ? » du 25/11) : sa cible comprend « téléchargeable sur iPhone et Android » et « sur internet,
@@ -213,12 +218,20 @@ const QUESTIONS = [
     q: 'Combien coûte une application ?',
     a: "Autour de 10 000 €, selon la taille et la complexité de ton projet, payés en trois fois. En agence, c'est plutôt 30 000 à 60 000 €. Tu as ta fourchette dès le premier appel, et ton prix fixe dans ton devis, sous 48 h après l'appel.",
     // Le lien « Réserver un appel » à la suite de la réponse (Noé, 20/12/2026) : il descend au calendrier, comme le
-    // bouton « J'ai une idée » de la barre du haut.
+    // bouton « J'ai un projet » de la barre du haut.
     appel: true,
   },
   {
     q: "Mon idée n'a pas de rapport avec mon métier, c'est possible ?",
     a: "Oui. Ce qui compte, c'est que tu saches à qui elle s'adresse, et que ton budget soit prêt.",
+  },
+  {
+    q: "J'ai déjà une application, on peut l'améliorer ?",
+    a: "Oui, en entier ou en partie : le design, le parcours, et surtout ce qui fait revenir et payer les utilisateurs. À l'appel, je te dis ce que je changerais. Le prix dépend de ce qu'il y a à refaire.",
+  },
+  {
+    q: "Je veux seulement une maquette, c'est possible ?",
+    a: "Oui. Les écrans et la charte graphique, pensés pour que les utilisateurs s'inscrivent, paient et reviennent. Le développement n'est pas compris, donc c'est bien moins cher qu'une application.",
   },
   {
     q: 'En combien de temps est-elle en ligne ?',
@@ -233,20 +246,12 @@ const QUESTIONS = [
     a: "Non, c'est le cas de la plupart de mes clients. Tu m'expliques ton projet avec tes mots, et je le cadre pour en faire une application qui rapporte.",
   },
   {
-    q: "Je n'ai qu'une idée, c'est trop tôt pour t'appeler ?",
-    a: "Non, c'est le bon moment. Une idée suffit : à l'appel, je te donne mes conseils pour qu'elle fonctionne, et par où commencer.",
-  },
-  {
     q: "Et s'il existe déjà des applications comme la mienne ?",
     a: "C'est bon signe : ça prouve que des gens paient pour ça. Pas besoin d'être le seul : il te faut un avantage que les autres n'ont pas. On le cherche ensemble dès le premier appel.",
   },
   {
     q: "J'ai trouvé un développeur moins cher. Quelle différence ?",
     a: "Il construit ce que tu lui demandes. Moi, j'ai conçu une application téléchargée plus de 1\u00a0million de fois\u00a0: je sais ce qui fait qu'une application rapporte, et je conçois la tienne comme si c'était la mienne.",
-  },
-  {
-    q: 'Quelle différence avec une agence ?',
-    a: "Tu parles directement à celui qui conçoit et construit ton application, sans chef de projet ni intermédiaire. Et sans le prix d'une agence.",
   },
   {
     q: 'Et après la mise en ligne ?',
@@ -404,7 +409,7 @@ export default function Accueil() {
                   <IconeWhatsApp />
                 </a>
                 <a href="#contact" onClick={allerAuContact} className="btn-reflet hidden sm:inline-block bg-[#0d1548] text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-[#090f33] transition-colors cursor-pointer whitespace-nowrap">
-                  J'ai une idée
+                  J'ai un projet
                 </a>
                 <button type="button" onClick={() => setMenuOuvert(!menuOuvert)} aria-label={menuOuvert ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={menuOuvert} className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1 cursor-pointer focus:outline-none">
                   <span className={`block h-[3px] w-6 rounded-full bg-text transition-all duration-300 origin-center ${menuOuvert ? 'translate-y-[7px] rotate-45' : ''}`} />
@@ -421,7 +426,7 @@ export default function Accueil() {
                   ))}
                   <a href="#contact" onClick={allerAuContact} className="btn-reflet sm:hidden text-center bg-[#0d1548] text-white font-medium text-sm px-5 py-2.5 rounded-full mt-1 cursor-pointer">
                     {/* Dans le menu du téléphone, la phrase entière (Noé, 27/11/2026) : la place ne manque pas. */}
-                    J'ai une idée d'application
+                    J'ai un projet
                   </a>
                 </div>
               </div>
@@ -449,7 +454,8 @@ export default function Accueil() {
           TITRE D'AVANT (25/11/2026) : « Fais de ton métier une application qui rapporte vraiment. », où « ton
           métier » alternait avec « ton activité ». Les styles du mot qui alterne (.at-titre-metier, .at-mot) sont
           gardés dans accueil.css.
-          LE BOUTON DE LA BARRE DU HAUT dit « J'ai une idée » depuis le 26/11/2026 au soir (Noé), le bouton du haut de page
+          LE BOUTON DE LA BARRE DU HAUT dit « J'ai un projet » depuis le 23/12/2026 (Noé) : il vaut aussi pour celui qui a
+          déjà une application ou qui veut une maquette. Avant, « J'ai une idée » (26/11/2026 au soir), le bouton du haut de page
           disant maintenant « Réserver mon appel gratuit ». Avant, « Discuter avec Noé » : « J'ai une idée » et « J'ai une idée
           d'application » à dix centimètres l'un de l'autre, c'était deux fois le même bouton.
           Écartés le 25/11/2026 : la question seule (« pas une grosse promesse »), « Je la construis pour que tes
@@ -554,7 +560,7 @@ export default function Accueil() {
             <span>Très peu la rendent rentable.</span>
           </h2>
           <p className="reveal at-nuit-texte text-[0.95rem] md:text-[1.05rem] leading-relaxed text-center max-w-[40rem] mx-auto mb-8 md:mb-12 text-balance">
-            La différence ne vient pas du code. Elle se joue à quatre moments&nbsp;:
+            La différence ne vient pas du code, mais de la psychologie de tes utilisateurs. Elle se joue à quatre moments&nbsp;:
           </p>
 
           {/* QUATRE MOMENTS, dans l'ordre où l'utilisateur les vit : il s'inscrit, il paie, il revient, il en amène
@@ -636,9 +642,8 @@ export default function Accueil() {
       {/* Quatre étapes, deux par deux sur ordinateur, chacune avec son schéma et sa durée (voir ETAPES).
           LE PRIX N'EST PLUS ICI (25/11/2026, 19 h 45). Noé : « le prix, peut-être le mettre en FAQ, pas au-dessus »,
           et « ce qui ne me met pas en valeur, ne pas le mettre ». Une étiquette de prix au milieu du déroulé fait
-          du prix le sujet de la page. Il reste écrit à deux endroits discrets, parce qu'il trie les visiteurs sans
-          budget (la plupart de ses prospects perdus) : dans « Pour qui » (« Ton budget est prêt : autour de
-          10 000 € ») et dans la FAQ, avec la comparaison à une agence. Toujours UN chiffre, celui du milieu, jamais
+          du prix le sujet de la page. Il reste écrit à UN endroit discret depuis le 23/12/2026, la FAQ, avec la
+          comparaison à une agence (il était aussi dans « Pour qui »). Toujours UN chiffre, celui du milieu, jamais
           « à partir de » ni une fourchette (le visiteur retient le chiffre du bas), jamais un prix par support
           (règle du 05/10/2026). Les fourchettes par support se donnent au premier appel.
           LE PRIX D'UNE AGENCE : « 30 000 à 60 000 € » depuis le 20/12/2026 (Noé ; avant, « autour de 30 000 € », budget médian d'une application mobile en agence, fourchette
@@ -709,7 +714,10 @@ export default function Accueil() {
           17/12/2026 (Noé : « 2. oui ok go ») : le premier « oui » ouvre les deux portes, celle de LinkedIn en premier
           (une activité et des clients, sans idée arrêtée), puis celle des pubs (une idée, et il sait à qui elle
           s'adresse, les mots de la FAQ). Avant : « Tu as une idée d'application. Encore mieux si tu as déjà des clients
-          ou un réseau prêts à l'utiliser. » */}
+          ou un réseau prêts à l'utiliser. »
+          23/12/2026 (Noé) : le montant est sorti d'ici. Le formulaire propose des maquettes à partir de 1 000 €, et
+          « autour de 10 000 € » faisait partir celui qui en veut une. Le budget reste la ligne rouge, sans chiffre ; le
+          prix d'une application se lit dans la FAQ. Un « oui » de plus pour celui qui a déjà une application. */}
       <section className="pt-14 pb-14 md:py-28 px-5 bg-card" id="pour-qui">
         <div className="max-w-240 mx-auto">
           <p className="reveal text-brand font-semibold text-[0.78rem] tracking-widest uppercase text-center mb-3">Pour qui</p>
@@ -722,7 +730,8 @@ export default function Accueil() {
               <ul className="space-y-4">
                 {[
                   "Tu as déjà une activité et des clients. Ou une idée d'application, et tu sais à qui elle s'adresse.",
-                  'Ton budget est prêt : autour de 10\u00a0000\u00a0€.',
+                  "Tu as déjà une application, et elle ne te rapporte pas assez.",
+                  'Tu as un budget prêt pour ton projet.',
                   "Tu veux un résultat, sans t'occuper de la technique.",
                 ].map((ligne) => (
                   <li key={ligne} className="flex items-start gap-3 text-text text-[0.95rem] font-medium leading-relaxed">
@@ -737,7 +746,7 @@ export default function Accueil() {
               <ul className="space-y-4">
                 {[
                   'Tu cherches le prix le plus bas.',
-                  "Ton budget n'est pas encore prêt.",
+                  "Tu n'as encore aucun budget.",
                   'Tu veux juste un développeur qui exécute tes consignes.',
                 ].map((ligne) => (
                   <li key={ligne} className="flex items-start gap-3 text-grey text-[0.95rem] font-medium leading-relaxed">
