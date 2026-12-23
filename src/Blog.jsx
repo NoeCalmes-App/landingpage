@@ -2713,7 +2713,7 @@ export const BLOG_ARTICLES = [
         { label: "Le sujet", valeur: "Ajouter, prioriser, réduire la dette, ou refondre" },
         { label: "Pour qui", valeur: "Ton application est en ligne et doit avancer" },
         { label: "À retenir", valeur: "La mise en ligne n'est pas la fin du projet, c'est le début" },
-        { label: "Refonte", valeur: "Se chiffre comme une création : autour de 10 000 €" },
+        { label: "Refonte", valeur: "Complète, autour de 10 000 €, comme une création. En partie, bien moins" },
       ],
     },
     pourQui: [
@@ -2731,7 +2731,7 @@ export const BLOG_ARTICLES = [
       { q: "Comment décider quelle fonctionnalité ajouter ?", a: "Regarde ce que font réellement tes utilisateurs, pas ce qu'ils demandent. Une demande exprimée par trois personnes bruyantes pèse moins qu'un comportement observé sur des centaines. Priorise ce qui rapproche du moment de valeur ou de l'achat." },
       { q: "C'est quoi la dette technique, concrètement ?", a: "Des raccourcis pris pendant le développement qui font que chaque nouvelle fonctionnalité prend plus de temps que la précédente. Elle est invisible tant qu'on n'ajoute rien, et elle devient le principal poste de coût dès qu'on veut avancer." },
       { q: "À quelle fréquence mettre à jour une application ?", a: "Au minimum à chaque version majeure d'iOS et d'Android, sinon l'application finit par être retirée des stores. Au-delà, le rythme dépend de ton activité : mieux vaut des mises à jour régulières et petites que des refontes annuelles." },
-      { q: "Combien coûte une refonte d'application mobile ?", a: "Comme une création, parce que c'en est une : on repart du périmètre, pas du code. Compte autour de 10 000 €, et 1 à 2 mois du cadrage à la mise en ligne. Ce qui change par rapport à une première version : on sait déjà ce que les utilisateurs font, donc on coupe ce qu'ils n'utilisent pas." },
+      { q: "Combien coûte une refonte d'application mobile ?", a: "Complète, comme une création, parce que c'en est une : on repart du périmètre, pas du code. Compte autour de 10 000 €, et 1 à 2 mois du cadrage à la mise en ligne. Améliorer une partie seulement, le design ou un parcours, coûte bien moins cher. Ce qui change par rapport à une première version : on sait déjà ce que les utilisateurs font, donc on coupe ce qu'ils n'utilisent pas." },
       { q: "Refonte ou reprise : quelle différence ?", a: "Une reprise, c'est continuer le code existant avec un nouveau prestataire, après un audit. Une refonte, c'est reconstruire. L'audit de reprise tranche entre les deux : si le code est lisible et à jour, on reprend ; s'il faut plus de temps pour le comprendre que pour le refaire, on refond." },
     ],
     content: `
@@ -2780,7 +2780,7 @@ export const BLOG_ARTICLES = [
       <p>Si aucun des trois ne s'applique, ton application a besoin d'évolutions, pas d'une refonte. Et si tu n'es pas sûr, un <a href="/blog/reprendre-application-mobile-existante/">audit de reprise</a> tranche sur le code réel, pas sur une impression.</p>
 
       <h2>Ce que coûte une refonte, et comment la mener sans tout casser</h2>
-      <p>Une refonte se chiffre comme une création, parce que c'en est une : <a href="/blog/combien-coute-application-mobile/">le même repère</a>, autour de 10 000 €, et 1 à 2 mois du cadrage à la mise en ligne. Elle a pourtant un avantage que la première version n'avait pas : tu sais ce que tes utilisateurs font vraiment. On coupe ce qu'ils n'ouvrent jamais, on garde ce qui les fait revenir, et la nouvelle version est souvent plus simple que l'ancienne.</p>
+      <p>Une refonte complète se chiffre comme une création, parce que c'en est une : <a href="/blog/combien-coute-application-mobile/">le même repère</a>, autour de 10 000 €, et 1 à 2 mois du cadrage à la mise en ligne. Améliorer une partie seulement, le design ou un parcours, coûte bien moins cher. La refonte a pourtant un avantage que la première version n'avait pas : tu sais ce que tes utilisateurs font vraiment. On coupe ce qu'ils n'ouvrent jamais, on garde ce qui les fait revenir, et la nouvelle version est souvent plus simple que l'ancienne.</p>
       <p>Trois règles pour ne pas perdre les utilisateurs en route :</p>
       <ul>
         <li><strong>L'ancienne version reste en ligne</strong> jusqu'au jour où la nouvelle la remplace, sur les mêmes fiches App Store et Google Play. Tes utilisateurs font une mise à jour, pas une réinstallation.</li>

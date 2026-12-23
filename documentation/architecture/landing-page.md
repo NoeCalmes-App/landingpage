@@ -185,6 +185,12 @@ autres pages d'offre (App, pied de page « Refonte web », pré-rendu, sitemap, 
 llms.txt, maillage). Raison et chiffres : `documentation/strategy/seo/README.md`, section du
 20/12/2026.
 
+**Le prix d'une refonte (23/12/2026, accord de Noé)** : une refonte COMPLÈTE se chiffre comme une création, autour de
+10 000 € ; « Améliorer une partie seulement, le design ou un parcours, coûte bien moins cher. » suit toujours ce prix, sans
+second chiffre, parce que le formulaire propose une refonte à partir de 1 000 €. Écrit à neuf endroits, à changer ensemble :
+les deux pages refonte (`src/PagesSeo.jsx`), l'article `faire-evoluer-application-mobile` (`src/Blog.jsx` : résumé, question,
+texte) et les textes pour les robots et `llms.txt` (`scripts/generate-routes.js`).
+
 ## La newsletter du blog (20/12/2026)
 
 Un formulaire en bas de chaque article (`src/NewsletterBlog.jsx`, placé dans `src/Blog.jsx` avant « Pour qui »), et nulle part ailleurs : ni l'accueil, ni la liste `/blog`.

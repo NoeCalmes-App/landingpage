@@ -743,12 +743,12 @@ const sectionRoutes = [
   {
     path: '/refonte-application-mobile',
     heading: 'Refonte ou reprise d\'une application existante : audit, prix et délai',
-    content: 'Pour une application en ligne qui bloque, vieillit ou ne rapporte pas : un audit court et borné (code, comptes, sécurité, dépendances) qui débouche sur un plan et un budget écrits, puis une reprise si le code est sain ou une refonte s\'il faut reconstruire. Trois signaux de refonte : chaque ajout coûte plus cher, le produit a changé de cible ou de modèle de revenu, la première version était un prototype qui a grossi. La refonte se chiffre comme une création, autour de 10 000 € selon le périmètre, 1 à 2 mois, en gardant les utilisateurs, leurs comptes et leurs abonnements.',
+    content: 'Pour une application en ligne qui bloque, vieillit ou ne rapporte pas : un audit court et borné (code, comptes, sécurité, dépendances) qui débouche sur un plan et un budget écrits, puis une reprise si le code est sain ou une refonte s\'il faut reconstruire. Trois signaux de refonte : chaque ajout coûte plus cher, le produit a changé de cible ou de modèle de revenu, la première version était un prototype qui a grossi. La refonte complète se chiffre comme une création, autour de 10 000 € selon le périmètre, 1 à 2 mois, en gardant les utilisateurs, leurs comptes et leurs abonnements. Améliorer une partie seulement, le design ou un parcours, coûte bien moins cher.',
   },
   {
     path: '/refonte-application-web',
     heading: "Refonte d'une application web ou d'un logiciel métier : audit, prix et délai",
-    content: "Pour un logiciel métier ou une application web qui vieillit, ralentit une équipe, ou que plus personne ne peut modifier : un audit court et borné (code, données, sécurité) qui dit s'il faut refaire ou seulement reprendre. Une refonte se chiffre comme une création, autour de 10 000 €, prix fixe écrit dans le devis, 1 à 2 mois selon les données à reprendre, 30 jours de corrections. Les données, les comptes et les rôles sont repris ; l'ancien logiciel tourne jusqu'au jour du passage. Appel gratuit de 30 minutes.",
+    content: "Pour un logiciel métier ou une application web qui vieillit, ralentit une équipe, ou que plus personne ne peut modifier : un audit court et borné (code, données, sécurité) qui dit s'il faut refaire ou seulement reprendre. Une refonte complète se chiffre comme une création, autour de 10 000 €, prix fixe écrit dans le devis, 1 à 2 mois selon les données à reprendre, 30 jours de corrections. Améliorer une partie seulement, le design ou un module, coûte bien moins cher. Les données, les comptes et les rôles sont repris ; l'ancien logiciel tourne jusqu'au jour du passage. Appel gratuit de 30 minutes.",
   },
   {
     path: '/faq',
@@ -1020,7 +1020,7 @@ const blogRoutes = [
   {
     path: '/blog/faire-evoluer-application-mobile',
     heading: 'Faire évoluer ou refondre une application mobile : par où commencer ?',
-    content: 'Faire évoluer une application, c\'est arbitrer : impact pour l\'utilisateur, impact sur le revenu, effort technique. La refonte ne se justifie que sur trois signaux : chaque ajout coûte plus cher que le précédent, le produit a changé de cible ou de modèle de revenu, ou la première version était un prototype qui a grossi. Une refonte se chiffre comme une création, autour de 10 000 €, 1 à 2 mois, en gardant les comptes et les abonnements existants.',
+    content: 'Faire évoluer une application, c\'est arbitrer : impact pour l\'utilisateur, impact sur le revenu, effort technique. La refonte ne se justifie que sur trois signaux : chaque ajout coûte plus cher que le précédent, le produit a changé de cible ou de modèle de revenu, ou la première version était un prototype qui a grossi. Une refonte complète se chiffre comme une création, autour de 10 000 €, 1 à 2 mois, en gardant les comptes et les abonnements existants. Améliorer une partie seulement, le design ou un parcours, coûte bien moins cher.',
   },
   {
     path: '/blog/mvp-application-mobile',
@@ -1617,7 +1617,7 @@ prends un seul nouveau projet par mois.
 - [Application web sur mesure](${urlPublique('/application-web-sur-mesure')}) : un logiciel en ligne, ce qu'on appelle aussi un SaaS, autour de 10 000 €, environ 1 mois, sans commission de store, devis après un appel
 - [Un second avis sur ton devis](${urlPublique('/second-avis-devis-application-mobile')}) : relecture gratuite d'un devis d'application pendant un appel de 30 minutes
 - [Refonte ou reprise d'une application existante](${urlPublique('/refonte-application-mobile')}) : audit court qui tranche, reprise ou refonte à tarif fixe, utilisateurs et comptes conservés
-- [Refonte d'une application web ou d'un logiciel métier](${urlPublique('/refonte-application-web')}) : audit court, refonte à prix fixe (autour de 10 000 €), 1 à 2 mois, données, comptes et rôles repris
+- [Refonte d'une application web ou d'un logiciel métier](${urlPublique('/refonte-application-web')}) : audit court, refonte complète à prix fixe (autour de 10 000 €, bien moins pour une partie seulement), 1 à 2 mois, données, comptes et rôles repris
 - [FAQ](${urlPublique('/faq')}) : budget, délai, reprise, stores, suivi après mise en ligne
 - [Qui je suis](${urlPublique('/a-propos')}) : parcours, preuves, profils, façon de travailler
 
