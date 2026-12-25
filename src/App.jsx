@@ -90,9 +90,9 @@ const SECTION_ROUTES = {
   },
   '/rendez-vous': {
     id: 'contact',
-    // Depuis le nouvel accueil (27/11/2026), #contact est le calendrier de réservation, plus un bouton WhatsApp.
+    // #contact est le formulaire à trois besoins (depuis le 25/12/2026 ici aussi), plus le calendrier Cal.com.
     title: 'Réserver un appel avec Noé | Noé Calmes',
-    description: "30 minutes au téléphone ou en visio avec Noé, pas un commercial : tu racontes ton idée d'application, tu repars avec ses conseils et une fourchette de prix.",
+    description: "30 minutes au téléphone ou en visio avec Noé, pas un commercial : tu racontes ton projet d'application, tu repars avec ses conseils et une fourchette de prix.",
   },
 }
 
@@ -535,6 +535,8 @@ function App() {
   }
 
   const allerVers = (chemin) => {
+    // Le lien d'appel de la page des quiz ouvrait l'accueil tout en haut, sans descendre au formulaire (vu le 25/12/2026).
+    if (chemin === '/rendez-vous') return goBookCall()
     history.pushState(null, '', lienInterne(chemin))
     if (chemin === '/expertise') return setPage('page-expertise')
     if (chemin === '/creation-application-mobile') return setPage('page-methode')

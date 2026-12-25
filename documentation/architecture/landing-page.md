@@ -25,7 +25,7 @@ Routes gerees dans `src/App.jsx` :
 - `/quiz` et `/quiz/{slug}` — pages quizz SEO (`src/Quiz.jsx`)
 - `/projets` — page de confiance principalement consultée sur téléphone après un premier appel (`src/Projets.jsx`, styles `src/projets.css`) : deux captures fixes (SmoothRide et WakeUp), cadres propres inclinés sur un halo violet, résultats contextualisés, avis clients, prise en charge et suivi, puis cadre du devis. Les chiffres ne sont pas répétés dans une barre séparée. Plouff Habitudes est présenté en 30 jours du design au lancement (Noé, 19/10/2026) ; ce cas précis ne modifie pas le délai moyen du site. Pas de prix d'appel sur cette page : le montant dépend du projet, le devis et le cahier des charges précisent livrables, calendrier et prix avant engagement. Pas de nouvelle promesse de maquette ici. La méthode détaille les décisions produit, la réalisation et la poursuite de la collaboration après les 30 jours de corrections incluses (`strategie-commerciale.md`). Le contact final reste discret (écrire ou rappeler), le prospect ayant déjà le numéro de Noé. Les avis restent partagés avec l'accueil (`src/AvisClients.jsx`).
 - `/audit-app` — audit gratuit d'idee d'application
-- `/rendez-vous` — la reservation d'un appel de l'accueil (`#contact`, calendrier Cal.com)
+- `/rendez-vous` — l'accueil, descendu au formulaire a trois besoins (`#contact`). C'est la ou menent les boutons de contact des autres pages ; plus le calendrier Cal.com depuis le 25/12/2026
 - `/rdv/` — page publique autonome des invitations de rendez-vous Nowork (`public/rdv/index.html`). Le jeton est dans le fragment `#` de l'URL courte partagée ; la page lit la fonction Firebase `meetingInvite`, puis propose le lien Meet, Google Agenda et un fichier `.ics`. Elle est exclue de l'indexation et ne doit pas être confondue avec `/rendez-vous`.
 - `/avis` — les avis clients de la home, sous le bouton du contact (`#avis-clients`)
 - **Ancres de l'accueil** (11/10/2026) : chaque id est le libellé de sa section, en minuscules et sans accents : `#realisations`, `#etapes-et-tarif`, `#pour-qui`, `#contact`, `#avis-clients`, `#faq`, `#audit`, `#instagram`. Lisibles dans l'adresse, et dans les liens « Aller à » que Google affiche parfois sous un résultat. Les anciens noms (`#calories-proof`, `#offre`, `#confiance`, `#contact-section`, et `#avis`, qui était l'id de la section Instagram et mène maintenant aux avis comme la route /avis), déjà partagés, mènent toujours au bon endroit : `ANCIENNES_ANCRES` dans `src/App.jsx`, lu par l'effet « ancre à l'arrivée », qui fait aussi défiler jusqu'à la section quand on arrive par une adresse en « # » (le navigateur ne le fait pas seul, la page étant construite après son arrivée). Une nouvelle section prend un id de ce genre ; si un id change, l'ancien va dans `ANCIENNES_ANCRES`.
@@ -128,7 +128,8 @@ qui reste à l'écran et une fenêtre quand on a beaucoup défilé. Code : `src/
   fenêtre « Tu as un projet d'application ? » une seule fois par visite, à 55 % de la page (sessionStorage), petite
   carte en bas, croix ou Échap pour fermer. Sur le blog, et sur toutes les pages d'offre par `EnteteSeo`
   (`src/PagesSeo.jsx`). Sur un article vu sur ordinateur, pas de bouton flottant : le bloc de droite le remplace.
-  Pas sur l'accueil du site. Tous mènent au calendrier (`/rendez-vous`).
+  Pas sur l'accueil du site. Tous mènent au formulaire (`/rendez-vous`). Sur une page qui porte
+  elle-même le formulaire (ressource LinkedIn), ils s'effacent dès qu'il est à l'écran (25/12/2026).
 
 ## La vitesse de l'accueil (21/12/2026)
 
@@ -292,7 +293,7 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   « Pourquoi moi » dès que `AFFICHER_RESULTAT` repasse à `true`. Ne pas le réactiver sans que Noé le demande. Hors du
   texte servi aux robots. Si l'application ne fait plus ces montants, écrire le mois ou retirer le bloc.
 - **La preuve Calorie (« 13 000 €/mois ») a quitté tout le site le 27/11/2026** (section suivante).
-- **`/rendez-vous`** (noindex) s'appelle « Réserver un appel avec Noé » et descend au calendrier.
+- **`/rendez-vous`** (noindex) s'appelle « Réserver un appel avec Noé » et descend au formulaire (au calendrier Cal.com jusqu'au 25/12/2026).
 - **L'onglet qui appelle au retour** (`src/App.jsx`, pages de vente seulement) : depuis le 02/12/2026, 10 secondes après
   que la personne a changé d'onglet, le titre alterne toutes les 3 secondes entre « Ton idée t'attend » et « 30 min
   offertes », et l'icône porte un point rouge ; tout revient dès qu'elle revient. Pas de faux « (1) », pas de
@@ -565,7 +566,7 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
   barrée, un jour où tout est pris est grisé (jamais caché). S'il ne reste rien, ou si l'agenda ne répond pas : « je
   t'appelle quand même ». L'heure qu'il a choisie est prise entre-temps : c'est dit, elle se barre, il reste sur son jour.
 - **Noé peut couper les réservations** (22/12/2026) : l'interrupteur « Proposer un rendez-vous après le formulaire », dans
-  Nowork › Réglages › Mes disponibilités, sans remettre le site en ligne. Coupé : l'écran de fin dit seulement « Je t'appelle
+  Nowork › Bibliothèque › Outils › Disponibilités, sans remettre le site en ligne. Coupé : l'écran de fin dit seulement « Je t'appelle
   sous 24 à 48 h », sans bouton. Un calendrier déjà ouvert refuse la réservation et le dit. Un appel déjà réservé reste.
 - **Jamais le jour même** (Noé, 22/12/2026) : interrupteur « À partir du lendemain » de Nowork, activé d'office. L'aperçu local fait pareil.
 - **Un mauvais numéro se voit dès qu'il le quitte** (Noé, 22/12/2026) : incomplet, ou inexistant en France (070, 071, 072 et 08,
@@ -574,7 +575,6 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
   commence pas par 06 ou 07, ou un numéro encore faux à l'envoi (Noé : « friction en plus »).
 - **Numéro que Cal.com ne reconnaît pas quand même** (`numero`, vu en vrai le 22/12/2026 avec un 07 12…) : le site dit « Ton numéro n'est pas
   reconnu », grise le téléphone et choisit la visio, qui passe. Il ne dit pas « cette heure vient d'être prise ».
-  Il ne coupe PAS `/rendez-vous`, qui montre encore la page Cal.com.
 - **Le fuseau** du visiteur est trouvé tout seul et se change (« Heure de Paris », `FUSEAUX` dans `creneauxAppel.js`). L'heure
   réservée reste la même : 10 h à Montréal, c'est 16 h chez Noé.
 - **« Ajouter à mon agenda »**, une fois l'appel réservé (`src/AjouterAgenda.jsx`, règles testées dans
@@ -582,7 +582,7 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
   Essayé sur iPhone (iOS 26, Safari) : la fenêtre « Ajouter » du téléphone s'ouvre, rappel 15 minutes avant. Le bouton Apple
   n'apparaît que sur un appareil Apple ; dans le navigateur d'Instagram, Facebook, LinkedIn ou TikTok, seulement Google.
 - **Les heures viennent de Nowork** (`demandeSite/creneaux`), qui croise l'agenda de Noé (par Cal.com), les rendez-vous de
-  Nowork, la pause de 30 minutes et **Réglages › Mes disponibilités**. Elles sont relues à chaque ouverture : un rendez-vous
+  Nowork, la pause de 30 minutes et **Bibliothèque › Outils › Disponibilités**. Elles sont relues à chaque ouverture : un rendez-vous
   ajouté ou retiré se voit dès que la page est actualisée, quand le visiteur revient sur l'onglet, et **tout seul en une minute
   au plus** si la page est restée ouverte (60 relectures au plus). Son jour, sa page et l'heure touchée ne bougent pas. Détail : `nowork/documentation/systems/lead-auto-import.md`.
 - **Il revient plus tard** : l'écran de fin et le calendrier reviennent, sans rien redemander. Gardé dans son navigateur
@@ -593,8 +593,9 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
 - **Essayé pour de vrai le 22/12/2026** (vrai Nowork, vrai Cal.com, événement masqué `noecalmes-app/appel-site`) : demande,
   fiche, notification sur l'iPhone de Noé, rendez-vous, e-mails, annulation qui libère l'heure.
 - **L'e-mail « merci »** part 30 minutes après l'envoi, compté pour chaque personne, seulement si elle n'a pas réservé.
-- **Ce qui garde le calendrier Cal.com** : `/rendez-vous` (donc les boutons des autres pages, `goBookCall` dans
-  `App.jsx`) et la page ressource LinkedIn.
+- **Le formulaire est partout depuis le 25/12/2026** : l'accueil, `/rendez-vous` (donc les boutons des autres pages, `goBookCall`
+  dans `App.jsx`) et la page ressource LinkedIn (`source` « linkedin-coach-sportif »). Le calendrier Cal.com ne s'affiche plus
+  nulle part ; il reste dans le code et revient partout avec `DEMANDE_EN_LIGNE` à faux. `src/demandeAppel.test.js` le surveille.
 - **Le voir** : `npm run dev`, l'accueil. Les vrais créneaux sont lus (les heures prises y sont
   devinées, `prisDevines` : en ligne, Nowork les donne) ; rien n'est envoyé, réservé ni mesuré.
 - **L'adresse d'envoi** est `VITE_DEMANDE_APPEL_URL`, dans `.env.production` : le site en ligne envoie, l'aperçu local jamais.

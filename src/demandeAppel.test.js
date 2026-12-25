@@ -25,12 +25,17 @@ test('allume, le site en ligne a toujours une adresse ou envoyer la demande', ()
   assert.match(reglages, /^VITE_DEMANDE_APPEL_URL=https:\/\/\S+\/demandeSite$/m)
 })
 
-test('allume sans adresse d envoi, le calendrier reste ; /rendez-vous garde toujours le calendrier', () => {
-  assert.equal(formulaireAffiche({ enLigne: true, urlDemande: '', chemin: '/' }), false)
-  assert.equal(formulaireAffiche({ enLigne: false, urlDemande: 'https://x', chemin: '/' }), false)
-  assert.equal(formulaireAffiche({ enLigne: true, urlDemande: 'https://x', chemin: '/' }), true)
-  assert.equal(formulaireAffiche({ enLigne: true, urlDemande: 'https://x', chemin: '/rendez-vous/' }), false)
-  assert.equal(formulaireAffiche({ apercuLocal: true, chemin: '/' }), true)
+test('allume, le formulaire est partout ; eteint ou sans adresse d envoi, le calendrier reste', () => {
+  assert.equal(formulaireAffiche({ enLigne: true, urlDemande: '' }), false)
+  assert.equal(formulaireAffiche({ enLigne: false, urlDemande: 'https://x' }), false)
+  assert.equal(formulaireAffiche({ enLigne: true, urlDemande: 'https://x' }), true)
+  assert.equal(formulaireAffiche({ apercuLocal: true }), true)
+  // Une page qui montre le calendrier Cal.com doit aussi savoir montrer le formulaire.
+  for (const page of ['Accueil.jsx', 'RessourceCoachSportif.jsx']) {
+    const code = readFileSync(new URL(page, import.meta.url), 'utf8')
+    assert.match(code, /formulaireAffiche\(/, page)
+    assert.match(code, /<DemandeAppel/, page)
+  }
 })
 
 test('trois besoins, trois questions chacun, et leurs tranches', () => {

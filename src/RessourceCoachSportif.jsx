@@ -7,7 +7,7 @@
 //
 // Ce que la page donne : la maquette complète, côté client sur téléphone et côté coach sur ordinateur ; sous chaque
 // écran, pourquoi il fait revenir ou payer (l'expertise de Noé, pas une description) ; un calculateur ; trois erreurs ;
-// puis la prise de rendez-vous (Cal.com, le même bloc que l'accueil).
+// puis la prise de rendez-vous (le même formulaire que l'accueil ; Cal.com si DEMANDE_EN_LIGNE est à faux).
 //
 // Règles suivies : documentation/context/vocabulaire-mobile-web.md (« téléphone » et « ordinateur » pour le prospect,
 // la notification est dite côté téléphone, aucun mot interdit) ; tutoiement ; aucun chiffre présenté comme un fait :
@@ -16,7 +16,7 @@
 // NOINDEX : page envoyée à la main, pas une page d'acquisition (comme /projets et les maquettes). La liste des pages
 // /linkedin/ est lue dans src/App.jsx par scripts/generate-routes.js, qui leur pose « noindex, nofollow » et leur
 // aperçu de partage (LINKEDIN_PARTAGE). Le titre ci-dessous doit rester le même que celui de ce tableau.
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   BellRing, CalendarDays, Check, ChevronRight, Dumbbell, Euro, Flame, LayoutDashboard, MessageCircle,
   Snowflake, TrendingUp, Users,
@@ -24,9 +24,14 @@ import {
 import { appliquerMeta, retirerPrerender } from './seo.js'
 import { EnteteSeo } from './PagesSeo.jsx'
 import ReserverAppel from './ReserverAppel.jsx'
+import { DEMANDE_EN_LIGNE, formulaireAffiche } from './demandeAppel.js'
 import './ressource-linkedin.css'
 
 const CHEMIN = '/linkedin/application-coach-sportif'
+const DemandeAppel = lazy(() => import('./DemandeAppel.jsx'))
+const AVEC_FORMULAIRE = formulaireAffiche({
+  enLigne: DEMANDE_EN_LIGNE, urlDemande: import.meta.env.VITE_DEMANDE_APPEL_URL, apercuLocal: import.meta.env.DEV && DEMANDE_EN_LIGNE,
+})
 
 function Telephone({ children, sombre = false }) {
   return (
@@ -377,7 +382,9 @@ export default function RessourceCoachSportif({ onAccueil }) {
         <section className="lr-fin" id="rdv">
           <h2>Tu veux la même, pour ton activité ?</h2>
           <p>30 minutes au téléphone ou en visio. Je regarde avec toi ce que la tienne pourrait te rapporter, et je te donne mes conseils.</p>
-          <ReserverAppel source="linkedin-coach-sportif" />
+          {AVEC_FORMULAIRE
+            ? <Suspense fallback={<div className="at-nuit" style={{ minHeight: 620 }} />}><DemandeAppel source="linkedin-coach-sportif" /></Suspense>
+            : <ReserverAppel source="linkedin-coach-sportif" />}
           <p className="lr-ou"><MessageCircle size={16} /> Aucun créneau ne te va ? Réponds simplement à mon message sur LinkedIn.</p>
         </section>
       </main>

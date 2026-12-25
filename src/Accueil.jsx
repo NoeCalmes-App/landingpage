@@ -349,7 +349,6 @@ export default function Accueil() {
   const avecFormulaire = formulaireAffiche({
     enLigne: DEMANDE_EN_LIGNE,
     urlDemande: import.meta.env.VITE_DEMANDE_APPEL_URL,
-    chemin: window.location.pathname,
     apercuLocal: import.meta.env.DEV && (DEMANDE_EN_LIGNE || new URLSearchParams(window.location.search).has('formulaire')),
   })
   // Variante à comparer : /accueiltest?haut=nuit (le haut de page sur le bleu nuit).

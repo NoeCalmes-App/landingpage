@@ -24,9 +24,9 @@
 
 export const DEMANDE_EN_LIGNE = true
 
-// Le formulaire prend-il la place du calendrier sur cette page ? `/rendez-vous` garde toujours le calendrier direct.
-export function formulaireAffiche({ enLigne, urlDemande, chemin, apercuLocal }) {
-  if (/^\/rendez-vous\/?$/.test(chemin || '')) return false
+// Le formulaire prend-il la place du calendrier ? Partout depuis le 25/12/2026 : l'accueil, `/rendez-vous` (les boutons de
+// toutes les autres pages) et la ressource LinkedIn. Avant, `/rendez-vous` gardait le calendrier Cal.com.
+export function formulaireAffiche({ enLigne, urlDemande, apercuLocal }) {
   return Boolean((enLigne && urlDemande) || apercuLocal)
 }
 

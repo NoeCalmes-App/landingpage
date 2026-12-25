@@ -310,7 +310,11 @@ export function AppelFlottant({ onBookCall, seuil = 0.55, boutonSurGrandEcran = 
 
   useEffect(() => {
     const surDefilement = () => {
-      setBoutonVisible(window.scrollY > 600)
+      // Une page qui porte elle-même le formulaire (la ressource LinkedIn) : rien ne se pose par-dessus quand il est à l'écran.
+      const cadre = document.getElementById('demande-appel')?.getBoundingClientRect()
+      const surLeFormulaire = Boolean(cadre && cadre.top < window.innerHeight && cadre.bottom > 0)
+      setBoutonVisible(window.scrollY > 600 && !surLeFormulaire)
+      if (surLeFormulaire) { setFenetre(false); return }
       const hauteur = document.documentElement.scrollHeight - window.innerHeight
       // Sur une page courte, la fenêtre s'ouvrirait presque tout de suite : on ne la montre pas.
       if (hauteur < window.innerHeight * 1.5) return
