@@ -4,7 +4,7 @@ Lire `AGENTS.md` en premier. Ce fichier reste volontairement court pour ne pas c
 
 ## Carte rapide
 
-- Positionnement Noe : `documentation/context/positionnement.md`
+- **Positionnement Noe (cible, les deux offres, prix, maquette plus jamais offerte), refait le 25/12/2026** : `documentation/context/positionnement.md`. Il fait foi sur les fiches plus anciennes.
 - **Mobile ou web : quel mot employer, et pourquoi · `documentation/context/vocabulaire-mobile-web.md`.** A lire AVANT d'ecrire un article, une page, un email ou un post. Noe ne vend plus seulement du mobile : remplacer mecaniquement « mobile » par « mobile et web » rend la moitie des phrases fausses. Le fichier donne le test du predicat, les deux listes fermees, et la regle qui protege le prix (« site » ne designe jamais une application web).
 - Landing page : `documentation/architecture/landing-page.md`
 - **L'accueil de noecalmes.fr (depuis le 27/11/2026) : `src/Accueil.jsx`**, avec le formulaire à trois besoins et notre calendrier (`src/DemandeAppel.jsx`, partout depuis le 25/12/2026 ; l'ancien calendrier Cal.com, `src/ReserverAppel.jsx`, revient avec `DEMANDE_EN_LIGNE` à faux). Doc : `documentation/architecture/landing-page.md`, section « L'accueil (depuis le 27/11/2026) ». L'ancien accueil est supprimé, sa doc archivée (`documentation/archive/architecture/ancien-accueil-2026-10.md`).
@@ -17,7 +17,7 @@ Lire `AGENTS.md` en premier. Ce fichier reste volontairement court pour ne pas c
 - **Le SEO du lundi (« seo de la semaine ») : commande `.claude/skills/seo-lundi/`** : relevé Search Console dans Chrome, une action par semaine (page d'offre, enrichissement ou article sur une requête d'acheteur), publication de bout en bout, file et tableau de bord à jour, ligne d'indexation. La stratégie arrêtée le 16/11/2026 est en tête de `documentation/strategy/seo/README.md`.
 - **Rediger et publier un article de blog : `documentation/strategy/seo/publier-un-article.md`.** C'est le runbook a suivre de bout en bout, phase par phase. Il commence par un controle anti-doublon obligatoire (phase 0) et se termine par la ligne d'indexation a donner a Noe (phase 8). Les deux autres fichiers sont ses annexes : `idees-articles.md` (quoi ecrire, la file de briefs) et `modele-article.md` (comment formater l'article).
 - Futur espace client public : `documentation/architecture/client-space-public.md`
-- Tunnel d'acquisition (Instagram, LinkedIn, audit) : `documentation/strategy/tunnel.md`
+- Tunnel d'acquisition, refait le 25/12/2026 (pubs vers le formulaire Meta, contenus vers le site et son formulaire, ce qui se passe après l'envoi) : `documentation/strategy/tunnel.md`
 - Rediger un post / carrousel LinkedIn : `documentation/strategy/linkedin-posts.md`
 - Strategie commerciale : `documentation/strategy/strategie-commerciale.md`
 - Prospection leads Meta (relances WhatsApp) : `documentation/strategy/prospection-meta-leads.md`

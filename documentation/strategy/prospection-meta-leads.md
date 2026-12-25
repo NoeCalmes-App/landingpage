@@ -21,6 +21,12 @@
 >
 > **Depuis le 7 octobre 2026, ce document tient aussi le setting des leads qui écrivent en premier** (publicité « clic vers WhatsApp », bouton du site, fin d'audit) : section « Leads qui écrivent en premier ». Le process tient en une ligne : un message automatique qui pose la question de l'idée, une relance de Noé s'il se tait, une question sur le stade, l'appel. **Le prix et l'accord de confidentialité se traitent à l'appel, jamais dans le fil.**
 
+## ⚠️ 25/12/2026 : l'offre a changé
+
+La maquette n'est plus offerte, le prix public est « autour de 10 000 € », et le formulaire Meta reste à refaire avec Noé.
+Tout ce qui dit « à partir de 5 000 € » ou « maquette offerte » plus bas est l'ancien discours, le « visuel offert » de
+relance compris. Offres : `documentation/context/positionnement.md`. Tunnel : `documentation/strategy/tunnel.md`.
+
 ## 🔴 2026-09-08 : la touche 1 automatique NE PART PLUS
 
 Tout ce qui suit décrit la séquence telle qu'elle est conçue. **Elle est à

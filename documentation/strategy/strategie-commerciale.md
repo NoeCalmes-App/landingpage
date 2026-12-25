@@ -1,5 +1,9 @@
 # Stratégie commerciale — Noé Calmes
 
+> ⚠️ **En partie dépassé (25/12/2026).** Les deux offres (« Première version », « Application Complète »), « à partir de
+> 5 000 € », « 45 jours » et le script de la section 4 ne valent plus. Offres et prix : `documentation/context/positionnement.md`.
+> Restent utiles : le glossaire, les réponses aux objections (sans les anciens prix) et les règles de l'appel.
+
 Document de référence interne. Sert de guide pour structurer la landing, le chatbot, le devis et les premiers appels.
 
 **Principe directeur** : un plombier ou un kiné qui veut une app doit comprendre tout ce qu'on dit en moins de 30 secondes. **Pas de jargon**, pas de mots techniques. Si on doit l'expliquer, c'est que le mot est mal choisi.

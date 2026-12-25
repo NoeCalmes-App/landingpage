@@ -332,7 +332,9 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
   lui-même, garde le nom Hush (décision de Noé du 26/11/2026).
 - **Calorie : plus de nom nulle part.** Retirée des pages ; dans les articles qui reposent sur l'exemple, au passé et sans
   nom, avec la formule du Drive : « une application que j'ai conçue a généré jusqu'à 13 000 € par mois ».
-- **La maquette n'est plus un cadeau** : jamais « gratuite » ni « offerte ». On dit « tu vois ton application avant de
+- **La maquette n'est plus un cadeau** : jamais « gratuite » ni « offerte ». ⚠️ **Depuis le 25/12/2026, Noé ne l'offre plus à
+  personne** : la phrase « tu vois ton application avant de t'engager », encore écrite dans la FAQ, sur les pages d'offre et
+  dans trois articles, promet donc une maquette avant la signature et n'est plus vraie. À corriger avec son accord. Avant ce jour, on disait « tu vois ton application avant de
   t'engager », et « tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis ». Jusqu'au 06/12/2026 :
   « avant de payer » et « tu ne paies rien avant… », faux depuis que la maquette a un prix (offerte seulement au bon
   prospect) : voir `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».

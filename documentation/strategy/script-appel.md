@@ -3,7 +3,9 @@
 > ⚠️ **À RÉÉCRIRE, EN ATTENTE DE LA VALIDATION DE NOÉ (6 décembre 2026).** Noé a changé sa règle : la maquette a
 > désormais un prix, déduit si le client continue, et il ne l'offre qu'au bon prospect (budget confirmé, lancement
 > dans les trois mois) ; il la montre en visio sans l'envoyer avant la signature ; l'audit gagne le calcul de ce que
-> l'application peut rapporter ; devis et cahier des charges deviennent un seul document, la « Proposition ». Les
+> l'application peut rapporter ; devis et cahier des charges deviennent un seul document, la « Proposition ».
+> **Le 25/12/2026, il va plus loin : la maquette ne s'offre plus à personne.** Sans le budget de l'application, il
+> propose la maquette seule, payante. Les
 > phrases de ce script qui disent « le cahier des charges, la maquette et le devis sont offerts » ou « C'est offert.
 > Et ça t'engage à rien » ne sont donc plus justes, mais **rien ne change dans ce texte sans la validation de Noé** :
 > la nouvelle version s'écrit, il la valide ligne par ligne, puis elle se recopie dans Nowork. Règle complète :

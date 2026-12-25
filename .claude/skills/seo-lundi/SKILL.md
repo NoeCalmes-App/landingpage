@@ -19,7 +19,7 @@ Lire dans cet ordre, sans en sauter :
 2. `documentation/strategy/seo/idees-articles.md` : la file, les chantiers ouverts, les briefs abandonnés et pourquoi.
 3. `documentation/strategy/seo/publier-un-article.md` : le runbook, phases 0 à 8. Il s'applique aussi à une page d'offre (phase 0 anti-doublon, garde-fous du build, vérification en ligne, ligne d'indexation).
 4. `documentation/context/vocabulaire-mobile-web.md` : avant d'écrire une ligne.
-5. `documentation/context/positionnement.md` : la cible, le prix du moment (encadré du 27/11/2026 en tête : l'offre du Drive), les trois cas d'usage.
+5. `documentation/context/positionnement.md` : la cible, les deux offres, les prix et la règle de la maquette (refait le 25/12/2026).
 
 ## Étape 1 : le relevé Search Console (15 minutes)
 
@@ -148,13 +148,13 @@ Barre finale comprise, sans renvoyer le sitemap, jamais une URL déjà indexée.
 
 - Tout en français, tutoiement, pas de tiret cadratin.
 - Jamais « site » pour une application web, jamais « SaaS » seul, jamais « le web coûte moins cher » (le périmètre fait le prix).
-- **Le prix, depuis le 27/11/2026 (offre du Drive)** : un seul chiffre, « autour de 10 000 € », agence « 30 000 à 60 000 € » (Noé, 20/12/2026). Jamais « à partir de », jamais une fourchette, jamais un palier, jamais un prix par support. Délai « 1 à 2 mois », plus jamais « 45 jours ». La maquette se « voit avant de payer », elle n'est jamais « gratuite ». L'appel dure 30 minutes. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
+- **Le prix, depuis le 27/11/2026 (offre du Drive)** : un seul chiffre, « autour de 10 000 € », agence « 30 000 à 60 000 € » (Noé, 20/12/2026). Jamais « à partir de », jamais une fourchette, jamais un palier, jamais un prix par support. Délai « 1 à 2 mois », plus jamais « 45 jours ». La maquette ne s'offre plus (Noé, 25/12/2026) : ne jamais promettre de la voir avant de signer ou de payer, jamais « gratuite » ni « offerte ». L'appel dure 30 minutes. Détail : `documentation/architecture/landing-page.md`, « L'offre du Drive sur tout le site ».
 - **Le développeur qui exécute** (Noé, 20/12/2026) : il code ce qu'on lui demande, pas ce qui fait payer et revenir. Une phrase au plus par article, avec un lien vers `/#pourquoi-avec-moi` ; l'explication complète vit dans « Choisir son expert » et sur l'accueil.
 - Aucun chiffre qui n'est pas déjà sur le site ou dans `positionnement.md`.
 - Jamais le nom de l'application confidentielle (voir la mémoire du 09/11).
 - Ne pas renommer un slug indexé. Ne pas créer de page par ville.
-- **L'offre de référence** : encadré « Nouvelle offre » en tête de `documentation/context/positionnement.md` (document du 07/12/2026) : le professionnel installé qui a déjà des clients, quatre métiers d'exemple (coach sportif, restaurant, salon et institut, formateur), l'application qui « rapporte deux fois ». Les prix par support de ce document ne s'affichent pas sur le site.
+- **L'offre de référence** : « Ma cible » et « Mes offres » dans `documentation/context/positionnement.md` : le professionnel installé qui a déjà des clients, quatre métiers d'exemple (coach sportif, restaurant, salon et institut, formateur), l'application qui « rapporte deux fois ». Les prix par support de ce document ne s'affichent pas sur le site.
 - **La cible se trie par le budget, pas par le métier** (Noé, 16/12/2026) : priorité aux requêtes de celui qui a un devis, une application à refaire, ou qui cherche « sur mesure ».
-- Le bouton d'appel mène au calendrier : il dit « Réserver mon appel gratuit », jamais « WhatsApp ».
+- Le bouton d'appel mène au formulaire du site : il dit « Réserver mon appel gratuit », jamais « WhatsApp ».
 - Pas de page par métier (coach, restaurant, salon, formateur) : aucune demande mesurée le 20/12/2026. Le verbe d'achat à viser est « faire développer ».
 - Pas d'article « pour le volume » : chaque page vise quelqu'un qui peut acheter une application.

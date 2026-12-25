@@ -1,6 +1,6 @@
 # Landing Page — Noe Calmes
 
-Site public `noecalmes.fr` pour convertir du trafic Instagram / LinkedIn / SEO vers un audit gratuit et une conversation WhatsApp (canal de contact unique ; Calendly retiré, voir `documentation/strategy/tunnel.md`).
+Site public `noecalmes.fr` pour transformer le trafic Instagram / LinkedIn / Google en demandes, par un formulaire suivi d'un appel gratuit (voir `documentation/strategy/tunnel.md`).
 
 ## Commandes
 

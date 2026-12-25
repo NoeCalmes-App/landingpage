@@ -3,6 +3,9 @@
 > Ce fichier reprend une longue conversation avec Claude (du 29 octobre au 2 novembre 2026) pour qu'une nouvelle session, dans Claude Code ou ailleurs, reparte exactement d'ici. Lire en entier avant de toucher aux pubs, au formulaire ou au branchement Nowork.
 > Docs de fond : `documentation/context/positionnement.md` (positionnement, cible), `documentation/strategy/meta-ads-bilan-2026-10.md` (chiffres jusqu'au 13/10), `documentation/strategy/prospection-meta-leads.md` (formulaires, séquence WhatsApp), `nowork/documentation/systems/lead-auto-import.md` (chaîne Sheet → Nowork).
 
+> ⚠️ **25/12/2026** : la section 1 (prix, cible, maquette offerte) est remplacée par `documentation/context/positionnement.md`,
+> et le parcours par `documentation/strategy/tunnel.md`. Les chiffres et la partie technique restent valables à leur date.
+
 ---
 
 ## 1. Qui est Noé, ce qu'il vend, à qui

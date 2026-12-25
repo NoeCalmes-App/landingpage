@@ -32,9 +32,9 @@ Lire seulement la doc utile au sujet demande.
 
 ## Funnel business
 
-Trafic Instagram / LinkedIn / SEO -> `noecalmes.fr/audit-app` -> audit en plusieurs etapes -> recap IA -> prise de contact WhatsApp -> ajout/suivi dans Nowork CRM -> devis / cahier des charges / relances.
+Pubs Meta -> formulaire Meta. Contenus Instagram / LinkedIn et Google -> `noecalmes.fr` -> formulaire du site (creer, ameliorer, maquette). Les deux -> fiche dans Nowork -> appel gratuit de 30 minutes -> proposition en visio -> signature. Detail : `documentation/strategy/tunnel.md`.
 
-L'audit app ne doit pas devenir un devis automatique complet. Il donne de la valeur, qualifie le lead, puis pousse vers la conversation avec Noe.
+`/audit-app` existe toujours, mais aucun bouton du site n'y mene depuis le 20/12/2026. L'audit app ne doit pas devenir un devis automatique complet. Il donne de la valeur, qualifie le lead, puis pousse vers la conversation avec Noe.
 
 ## Documentation vs supports
 

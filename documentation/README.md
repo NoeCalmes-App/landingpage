@@ -8,12 +8,12 @@ Cette documentation est organisee pour limiter les tokens : lire d'abord le fich
 - `architecture/audit-app.md` — funnel audit, questions, recap IA, backend Firebase, lecture admin par Nowork.
 - `architecture/assets.md` — rangement des images, icones, fonts et PDF.
 - `architecture/client-space-public.md` — architecture actuelle pour `/espace-client/...` sans `/nowork` visible.
-- `context/positionnement.md` — positionnement central de Noe, vocabulaire, promesse, preuve sociale.
+- `context/positionnement.md` — cible, les deux offres, prix, maquette, preuves, vocabulaire, ton. Refait le 25/12/2026, il fait foi.
 
 ## Strategie active
 
-- `strategy/strategie-commerciale.md` — vente, prix, objections, qualification, logique d'appel. Revise le 12 juin 2026, aligne positionnement v2.
-- `strategy/tunnel.md` — etat reel du tunnel d'acquisition : Instagram, LinkedIn, bio, posts epingles, trigger ManyChat unique, audit-app, WhatsApp (canal unique). Source de verite du funnel actuel.
+- `strategy/strategie-commerciale.md` — vente, objections, qualification. Du 12 juin 2026 : ses deux offres et ses prix sont remplaces par `context/positionnement.md`.
+- `strategy/tunnel.md` — le tunnel, refait le 25/12/2026 : pubs vers le formulaire Meta, contenus vers le site et son formulaire, puis Nowork et l'appel.
 
 Les anciennes strategies Instagram detaillees (flows ManyChat elabores) sont dans `archive/strategy/`.
 
@@ -31,4 +31,4 @@ Les briefs de posts/stories sont dans `../content/`. Ce sont des supports de cre
 
 ## Funnel global
 
-Instagram / LinkedIn / SEO -> landing page -> `/audit-app` -> verdict IA -> WhatsApp -> suivi dans Nowork CRM -> devis / cahier des charges / relances.
+Pubs -> formulaire Meta ; contenus et Google -> site -> formulaire. Puis fiche Nowork -> appel gratuit -> proposition en visio -> signature. Voir `strategy/tunnel.md`.
