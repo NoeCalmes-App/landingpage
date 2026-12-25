@@ -596,6 +596,7 @@ même jour (allure de formulaire, trois questions à chaque fois, appel facultat
 - **Le formulaire est partout depuis le 25/12/2026** : l'accueil, `/rendez-vous` (donc les boutons des autres pages, `goBookCall`
   dans `App.jsx`) et la page ressource LinkedIn (`source` « linkedin-coach-sportif »). Le calendrier Cal.com ne s'affiche plus
   nulle part ; il reste dans le code et revient partout avec `DEMANDE_EN_LIGNE` à faux. `src/demandeAppel.test.js` le surveille.
+- **Les trois lignes à coches** : à gauche sur ordinateur ; sous 900 px, sous la carte et à l'aplomb de sa question (Noé, 25/12/2026).
 - **Le voir** : `npm run dev`, l'accueil. Les vrais créneaux sont lus (les heures prises y sont
   devinées, `prisDevines` : en ligne, Nowork les donne) ; rien n'est envoyé, réservé ni mesuré.
 - **L'adresse d'envoi** est `VITE_DEMANDE_APPEL_URL`, dans `.env.production` : le site en ligne envoie, l'aperçu local jamais.
