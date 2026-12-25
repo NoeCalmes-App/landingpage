@@ -332,9 +332,13 @@ validation », partie « Le site », et « Mon offre sur une page »). Ce qui va
   lui-même, garde le nom Hush (décision de Noé du 26/11/2026).
 - **Calorie : plus de nom nulle part.** Retirée des pages ; dans les articles qui reposent sur l'exemple, au passé et sans
   nom, avec la formule du Drive : « une application que j'ai conçue a généré jusqu'à 13 000 € par mois ».
-- **La maquette n'est plus un cadeau** : jamais « gratuite » ni « offerte ». ⚠️ **Depuis le 25/12/2026, Noé ne l'offre plus à
-  personne** : la phrase « tu vois ton application avant de t'engager », encore écrite dans la FAQ, sur les pages d'offre et
-  dans trois articles, promet donc une maquette avant la signature et n'est plus vraie. À corriger avec son accord. Avant ce jour, on disait « tu vois ton application avant de
+- **La maquette n'est plus un cadeau** : jamais « gratuite » ni « offerte ». **Depuis le 25/12/2026, Noé ne l'offre plus à
+  personne** : plus aucune page ne promet de voir l'application avant de signer. On dit « avant de signer, tu as ton cahier des charges,
+  avec tout ce qui sera fait, et ton prix fixe » (Noé : « dans le devis, il y a le cahier des charges aussi »), puis « tu valides
+  tes écrans avant que je développe » (pages d'offre, quatre articles, textes pour les robots ; dans la FAQ, Noé a retiré la
+  phrase sans la remplacer). La maquette est la première étape du projet, après le devis signé (ordre confirmé par Noé). Le même
+  jour, l'étape 1 des quatre pages d'offre devient « Tu me parles de ton projet » : le bouton ouvre le formulaire, le créneau vient
+  après, s'il en veut un. Les boutons gardent « Réserver mon appel gratuit ». Avant ce jour, on disait « tu vois ton application avant de
   t'engager », et « tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis ». Jusqu'au 06/12/2026 :
   « avant de payer » et « tu ne paies rien avant… », faux depuis que la maquette a un prix (offerte seulement au bon
   prospect) : voir `documentation/context/positionnement.md`, « Le parcours d'un prospect et la maquette ».

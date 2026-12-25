@@ -234,7 +234,7 @@ export function PageAPropos({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
           <h2>Comment on travaille ensemble</h2>
           <ul>
             <li><strong>Un seul interlocuteur</strong> : moi, du premier appel à la mise en ligne.</li>
-            <li><strong>Tu vois ton application avant de t'engager</strong> : sa maquette, le plan écrit de tout ce qui sera fait, et ton prix.</li>
+            <li><strong>Tu sais tout avant de signer</strong> : ton cahier des charges, avec tout ce qui sera fait, et ton prix. Ensuite, tu valides tes écrans avant que je développe.</li>
             <li><strong>Un prix fixe</strong>, écrit dans ton devis avant de commencer, autour de 10 000 € selon ton projet. Un ajout passe par un nouveau devis, que tu acceptes ou non.</li>
             <li><strong>1 à 2 mois</strong> du cadrage à la mise en ligne. Ton délai est écrit dans ton devis, à côté du prix.</li>
             <li><strong>Un seul nouveau projet par mois</strong>, pour me concentrer sur le tien.</li>
@@ -364,7 +364,7 @@ const ETAPES = [
   {
     n: '02',
     titre: 'Conception : le parcours qui mène à la valeur, puis à l\'achat',
-    texte: "Tu vois ton application avant de t'engager : des maquettes de ses écrans, avant que la moindre ligne de code soit écrite. On dessine le chemin le plus court entre l'ouverture et le moment où l'utilisateur comprend l'intérêt, puis l'endroit où l'offre payante a du sens. Rien n'est validé au feeling, tout se discute sur écran.",
+    texte: "Tu vois et tu valides les écrans de ton application avant que la moindre ligne de code soit écrite. On dessine le chemin le plus court entre l'ouverture et le moment où l'utilisateur comprend l'intérêt, puis l'endroit où l'offre payante a du sens. Rien n'est validé au feeling, tout se discute sur écran.",
   },
   {
     n: '03',
@@ -476,7 +476,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
     appliquerMeta({
       path: '/application-mobile-sur-mesure',
       title: "Développement d'application mobile sur mesure : prix, devis",
-      description: "Une application mobile conçue pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 2 mois, et tu la vois avant de t'engager.",
+      description: "Une application mobile conçue pour ton activité : autour de 10 000 €, un prix fixe écrit dans le devis, environ 2 mois, et des écrans validés par toi.",
     })
   }, [])
 
@@ -511,15 +511,15 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
           <p>Environ 2 mois pour une application mobile, du cadrage à la mise en ligne, et 2 mois et demi avec une application web à côté. Le développement ne prend pas de retard. Ce qui peut allonger, c'est ta société et la validation de tes comptes par Apple et Google : plus tu t'en occupes tôt, plus vite tu es en ligne. Une application web seule va plus vite, environ 1 mois, parce qu'il n'y a pas de validation par Apple ni par Google. Ton délai est écrit dans ton devis, à côté du prix. Le détail est dans {lien('/blog/combien-de-temps-creer-application-mobile', "combien de temps pour créer une application mobile")}.</p>
 
           <h2>Comment obtenir un devis</h2>
-          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible et ton budget prêt suffisent, traduire l'idée en périmètre fait partie de mon travail. Voici comment ça se passe. Tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis.</p>
+          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible et ton budget prêt suffisent, traduire l'idée en périmètre fait partie de mon travail. Voici comment ça se passe. Tu ne paies rien avant d'avoir signé ton devis.</p>
         </Corps>
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ton idée et pour qui.' },
+            { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui paie, à quel moment, et si ton produit a sa place sur un téléphone ou sur un ordinateur. Tu repars avec un avis franc, même si c\'est non.' },
-            { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
-            { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
+            { n: '3', titre: 'Tu reçois ton devis et ton cahier des charges', texte: 'Le cahier des charges dit tout ce qui sera fait. Le devis dit ton prix fixe, ton délai et ce qui est inclus après la mise en ligne. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
+            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
               <span className="block text-brand font-bold text-[0.8rem] tracking-widest mb-2">ÉTAPE {e.n}</span>
@@ -643,15 +643,15 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
           <p>Environ 1 mois du cadrage à la mise en ligne, parce qu'il n'y a ni store ni validation à attendre. Avec une application mobile à côté, compte 2 mois et demi. Le développement ne prend pas de retard : ce qui peut allonger, c'est la création de ta société si elle n'existe pas encore. Ton délai est écrit dans ton devis, à côté du prix.</p>
 
           <h2>Comment obtenir un devis</h2>
-          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible, ce que tu veux encaisser et ton budget prêt suffisent. Tu ne paies ton application qu'après l'avoir vue et avoir signé ton devis.</p>
+          <p>Tu n'as pas besoin de cahier des charges. Une idée, une cible, ce que tu veux encaisser et ton budget prêt suffisent. Tu ne paies rien avant d'avoir signé ton devis.</p>
         </Corps>
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ce que ton logiciel doit faire et pour qui.' },
+            { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui s\'en sert, qui paie, à quel moment, et si c\'est bien sur ordinateur que ça doit vivre. Tu repars avec un avis franc, même si c\'est non.' },
-            { n: '3', titre: 'Tu vois ton application avant de t\'engager', texte: 'Si ton budget est prêt, je prépare ta maquette : les écrans de ton application, le plan écrit de tout ce qui sera fait, et ton prix fixe. Tu les vois avant de signer quoi que ce soit.' },
-            { n: '4', titre: 'Tu reçois un devis à tarif fixe', texte: 'Le périmètre, le prix, le délai et ce qui est inclus après la mise en ligne, écrits noir sur blanc. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
+            { n: '3', titre: 'Tu reçois ton devis et ton cahier des charges', texte: 'Le cahier des charges dit tout ce qui sera fait. Le devis dit ton prix fixe, ton délai et ce qui est inclus après la mise en ligne. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
+            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
               <span className="block text-brand font-bold text-[0.8rem] tracking-widest mb-2">ÉTAPE {e.n}</span>
@@ -777,7 +777,7 @@ export function PageRefonte({ onAccueil, onBookCall, onNaviguer }) {
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me donnes le lien de ton application et ce qui bloque.' },
+            { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te dis franchement ce que je vois de l\'extérieur, et ce qu\'il faut pour aller plus loin. Si je pense que ça ne vaut pas le coup, je te le dis aussi.' },
             { n: '3', titre: 'L\'audit', texte: 'Quelques jours sur le code réel, bornés et chiffrés à l\'avance. Tu reçois un plan d\'action écrit : ce qui est gardé, ce qui est corrigé, ce qui est reconstruit.' },
             { n: '4', titre: 'Le devis à tarif fixe', texte: 'Reprise ou refonte, le périmètre, le prix, le délai, et ce qui est inclus après la mise en ligne, noir sur blanc.' },
@@ -920,7 +920,7 @@ export function PageRefonteWeb({ onAccueil, onBookCall, onNaviguer }) {
 
         <ol className="mt-6 flex flex-col gap-4 list-none p-0">
           {[
-            { n: '1', titre: 'Tu réserves ton appel', texte: 'Tu choisis ton créneau dans le calendrier, au téléphone ou en visio, et tu me dis en deux lignes ce que fait ton logiciel et ce qui coince.' },
+            { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te dis franchement ce que j\'en pense, et ce qu\'il faut pour aller plus loin. Si une reprise suffit, ou si ça ne vaut pas le coup, je te le dis aussi.' },
             { n: '3', titre: 'L\'audit', texte: 'Quelques jours sur le code et les données réels, bornés et chiffrés à l\'avance. Tu reçois un plan écrit : ce qui est gardé, corrigé ou reconstruit.' },
             { n: '4', titre: 'Le devis à tarif fixe', texte: 'Le périmètre, le prix, le délai, la reprise des données et ce qui est inclus après la mise en ligne, noir sur blanc.' },
