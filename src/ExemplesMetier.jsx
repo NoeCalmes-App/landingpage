@@ -133,12 +133,13 @@ const APPLICATIONS = [
     // Pas le slogan du site, déjà écrit sur l'image d'ordinateur (Noé, 27/11/2026) : ce que l'on fait dans l'app.
     role: 'Routines, séries, rappels : la loutre grandit avec ses habitudes.',
     ordinateur: {
-      src: `${IMAGES}/exemples/plouff-ordinateur.webp`, largeur: 1245, hauteur: 700,
-      alt: 'Sur ordinateur, le site de l’application : « Crée des habitudes qui durent »',
+      src: `${IMAGES}/exemples/plouff-site.webp`, largeur: 1245, hauteur: 700,
+      alt: 'Sur ordinateur, le site de l’application : « Des habitudes qui durent, tout en douceur »',
     },
+    // Le téléphone ne montre PAS l'écran d'accueil : il est déjà dans le site, sur l'ordinateur (Noé, 26/12/2026).
     telephones: [
-      { src: `${IMAGES}/captures/plouff-habitudes.webp`, largeur: 660, hauteur: 1431,
-        alt: 'Sur téléphone, les habitudes du jour avec la mascotte' },
+      { src: `${IMAGES}/captures/plouff-moment.webp`, largeur: 660, hauteur: 1435,
+        alt: 'Sur téléphone, un moment pour soi : la mascotte au bord de l’eau, la pensée du jour, un exercice de respiration' },
     ],
   },
 ]

@@ -305,6 +305,12 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
 - **La carte « Coaching sportif » du carrousel** porte la pastille « Maquette d'application » (27/11/2026, Noé :
   « pour application »), pas « Application » : le projet n'est pas construit (devis envoyé, pas signé). Ses images
   montrent le nom et le logo « Pulso » d'un projet de prospect : il a donné son accord (Noé, 27/11/2026).
+- **La carte « Bien-être » (Plouff Habitudes) du carrousel, refaite le 26/12/2026** : le site plouff-habitudes.com a
+  été refait la veille. L'ordinateur montre son nouveau haut de page (`exemples/plouff-site.webp`, capture du site en
+  ligne à 1440 x 810, ramenée à 1245 x 700). Le téléphone montre un AUTRE écran que l'accueil de l'application, déjà
+  visible dans le site : « Un moment pour toi » (`captures/plouff-moment.webp`, découpé dans le visuel de la boutique).
+  Règle : jamais le même écran sur l'ordinateur et sur le téléphone. La page `/projets` n'est pas touchée (Noé,
+  25/12/2026) : elle garde `exemples/plouff-ordinateur.webp` et `captures/plouff-habitudes.webp`, à ne pas supprimer.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
