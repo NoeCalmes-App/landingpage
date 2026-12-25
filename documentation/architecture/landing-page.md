@@ -311,6 +311,11 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   visible dans le site : « Un moment pour toi » (`captures/plouff-moment.webp`, découpé dans le visuel de la boutique).
   Règle : jamais le même écran sur l'ordinateur et sur le téléphone. La page `/projets` n'est pas touchée (Noé,
   25/12/2026) : elle garde `exemples/plouff-ordinateur.webp` et `captures/plouff-habitudes.webp`, à ne pas supprimer.
+- **La carte « Réveil » (WakeUp Alarme) du carrousel, refaite le 26/12/2026** : le site wakeupalarm.app a été refait
+  le même jour. L'ordinateur montre maintenant ce site (`exemples/wakeup-site.webp`, capture du site en ligne à
+  1440 x 810, ramenée à 1245 x 700) à la place du visuel de présentation. Le téléphone garde l'accueil de
+  l'application, qui n'est pas l'écran montré dans le site. La page `/projets` n'est pas touchée : elle garde
+  `exemples/wakeup-ordinateur.webp`, à ne pas supprimer.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 

@@ -65,10 +65,10 @@ const APPLICATIONS = [
     statut: 'Application',
     role: 'Un réveil qu’on n’éteint qu’en se levant.',
     ordinateur: {
-      // Le visuel de présentation de l'application (960 × 540), pas la capture d'un site : WakeUp Alarme n'a pas de
-      // site à montrer ici. Il est posé dans la fenêtre comme les sites des autres.
-      src: `${IMAGES}/exemples/wakeup-ordinateur.webp`, largeur: 960, hauteur: 540,
-      alt: 'Sur ordinateur, la présentation de l’application : « Le réveil qu’on ne peut pas éteindre sans se lever »',
+      // Le site de l'application, refait le 26/12/2026 (capture de wakeupalarm.app en ligne, 1440 × 810 ramenée à
+      // 1245 × 700). L'ancien visuel de présentation (wakeup-ordinateur.webp) reste : la page /projets s'en sert.
+      src: `${IMAGES}/exemples/wakeup-site.webp`, largeur: 1245, hauteur: 700,
+      alt: 'Sur ordinateur, le site de l’application : « Le réveil qu’on ne peut pas éteindre sans se lever », avec la mission de calcul',
     },
     telephones: [
       { src: `${IMAGES}/captures/wakeup-alarme.webp`, largeur: 660, hauteur: 1431,
