@@ -2400,7 +2400,7 @@ function EvenementsPage({ etat }) {
           <div className="nw-wrap nw-hero-intro">
             <p className="nw-kicker">Événements</p>
             <h1 className="nw-display">Bougez, respirez, rencontrez.</h1>
-            <p className="nw-lead">Stages, ateliers et sorties à Monaco. Prenez votre place en une minute, avec ou sans compte.</p>
+            <p className="nw-lead">Stages, ateliers et sorties près de chez vous. Prenez votre place en une minute, avec ou sans compte.</p>
           </div>
         </section>
         <section className="nw-wrap nw-sec nw-stack">
@@ -2784,8 +2784,8 @@ function DevenirCoachPage() {
           <PublicTop on="coach" hero />
           <span className="nw-land-sun" aria-hidden="true" />
           <div className="nw-wrap nw-land-copy">
-            <p className="nw-land-tag"><span className="nw-faces">{['clara', 'marco', 'ines'].map((id) => <Avatar key={id} src={FACE[id]} size="sm" />)}</span>{tel ? 'Bien-être, sport, médecine douce' : 'Bien-être, sport et médecine douce à Monaco'}</p>
-            <h1 className="nw-land-title">Plus de clients. <em>Zéro séance impayée.</em></h1>
+            <p className="nw-land-tag"><span className="nw-faces">{['clara', 'marco', 'ines'].map((id) => <Avatar key={id} src={FACE[id]} size="sm" />)}</span>{tel ? 'Bien-être, sport, médecine douce' : 'Pour les coachs bien-être, sport et médecine douce'}</p>
+            <h1 className="nw-land-title">Plus de clients. <em>Des séances payées d’avance.</em></h1>
             <p className="nw-lead">Nalyko montre votre profil aux personnes qui cherchent un coach près de chez elles. Elles réservent et paient dans l’application. Vous êtes payé après chaque séance.</p>
             <div className="nw-land-cta"><WBtn wide goto="w-inscription">Créer mon profil coach<ArrowRight size={14} /></WBtn><WBtn tone="onbrand" wide goto="w-app">Je cherche un coach</WBtn></div>
             <p className="nw-meta nw-land-meta">Sans engagement. Résiliable à tout moment.</p>

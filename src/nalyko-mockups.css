@@ -1249,7 +1249,7 @@ button.nw-item:focus-visible, .nw-rowcard:focus-visible, .nw-more:focus-visible,
 .nw-faces .nk-avatar + .nk-avatar { margin-left: -6px; }
 .nw-land-title { margin: 0; font-size: 50px; line-height: 0.98; font-weight: 800; letter-spacing: -0.052em; }
 .nw-land-title em { display: block; color: #ffb9a3; font-style: normal; }
-.nw-m .nw-land-title { font-size: 33px; line-height: 1; }
+.nw-m .nw-land-title { font-size: 31px; line-height: 1.02; }
 .nw-land .nw-lead { max-width: 468px; color: var(--on-brand-soft); }
 .nw-land-cta { margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .nw-m .nw-land-cta { width: 100%; flex-direction: column; }
