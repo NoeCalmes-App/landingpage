@@ -123,7 +123,8 @@ const APPLICATIONS = [
     // Oui (27/11/2026) : l'app du mariage, idée inventée pour le carrousel (Noé : « faut que ça soit compris en
     // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
     // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
-    // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui.
+    // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui : ce sont
+    // deux images, le code qui les a fabriquées reste dans l'historique git (commit abb68c7).
     // Pastille « Application » : même décision que pour Portier.
     id: 'mariage',
     metier: 'Mariage',

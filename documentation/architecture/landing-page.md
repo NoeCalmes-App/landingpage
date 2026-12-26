@@ -344,6 +344,17 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   écrit sur l'image. L'itinéraire est un vrai trajet routier. La voiture est une image générée, détourée. Charte :
   panneaux d'encre, ville couleur pierre, accent champagne, un seul bouton clair. La page `/projets` montre les mêmes
   images. La page `/maquette/portier` garde son ancienne charte bleue.
+- **La carte « Mariage » du carrousel, refaite le 26/12/2026 au soir** (Noé : « pas beau, beaucoup d'éléments,
+  trouver sa DA », et « la charte graphique est pas mal ») : les deux images (`exemples/mariage-ordinateur.webp`,
+  `exemples/mariage-telephone.webp`, mêmes dimensions qu'avant) ne sont plus des captures de `/maquette/oui`. Les
+  couleurs d'origine sont gardées (vert forêt, ivoire, terre cuite). Téléphone : un faire-part, la photo des mariés
+  sur tout l'écran, leurs noms en grandes lettres, une seule question et le bouton « Oui ». Ordinateur : la photo, le
+  grand « 84 oui », trois invités à placer, et la salle vue du dessus (tables, chaises sans initiales, piste en
+  rectangle dans l'angle). Logo : deux alliances entrelacées, dessin généré avec Figma puis retracé. Visages de
+  banque d'images ordinaires (Noé : « une personne moins connue »). Le code qui a fabriqué les images a été retiré
+  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `abb68c7`,
+  dossier `scripts/exemples/mariage/`). La page `/projets` montre les mêmes images. `/maquette/oui` garde son
+  ancien dessin.
 - **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
   Bailora y montre `exemples/bailora-site.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
   comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.
