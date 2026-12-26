@@ -107,18 +107,18 @@ const CAS = [
 // applications livrées. Jamais la maquette d'un prospect ici (règle de la page : pas de maquette de projet non signé).
 const MAQUETTES = [
   {
-    id: 'chauffeur',
-    metier: 'Chauffeur privé',
-    ligne: 'L’hôtel commande, le client paie, le chauffeur roule.',
-    ordinateur: { src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, la réception d’un hôtel suit la voiture sur la carte : elle arrive dans 3 minutes' },
-    telephone: { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, une course arrive pour le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
-  },
-  {
     id: 'mariage',
     metier: 'Mariage',
     ligne: 'Invités, menu, plan de table, cagnotte : le mariage dans une app.',
     ordinateur: { src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, les mariés voient leurs 84 oui et placent une invitée sur le plan de table' },
     telephone: { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, le faire-part de l’invitée : la photo des mariés, répondre oui, choisir son menu' },
+  },
+  {
+    id: 'chauffeur',
+    metier: 'Chauffeur privé',
+    ligne: 'L’hôtel commande, le client paie, le chauffeur roule.',
+    ordinateur: { src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, la réception d’un hôtel suit la voiture sur la carte : elle arrive dans 3 minutes' },
+    telephone: { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, une course arrive pour le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
   },
 ]
 

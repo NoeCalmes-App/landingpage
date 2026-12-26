@@ -25,6 +25,8 @@ import './exemples-metier.css'
 //   - les écrans FLOTTENT doucement (« animation flottement »), l'ordinateur et le téléphone pas au même rythme.
 //   - L'ORDRE (Noé, 27/11/2026) : SmoothRide, Bailora, WakeUp Alarme, la maquette de coaching (Pulso), puis
 //     Plouff Habitudes.
+//     Le 26/12/2026 au soir, Noé place la carte « Mariage » juste après SmoothRide (« mets dans la landing page
+//     après SmoothRide ») : c'est la deuxième carte du carrousel.
 //   - WakeUp Alarme : son écran d'ordinateur est le visuel de présentation de l'application, faute de site. Une
 //     capture de son site le remplacerait.
 // Les images de la maquette sont fabriquées par outils/capture_ecran.py à partir de la page /maquette/… (les noms de
@@ -46,6 +48,26 @@ const APPLICATIONS = [
     telephones: [
       { src: `${IMAGES}/captures/smoothride-navigation.webp`, largeur: 660, hauteur: 1431,
         alt: 'Sur téléphone, la navigation avec les dos-d’âne signalés sur le trajet' },
+    ],
+  },
+  {
+    // Oui (27/11/2026) : l'app du mariage, idée inventée pour le carrousel (Noé : « faut que ça soit compris en
+    // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
+    // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
+    // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui : ce sont
+    // deux images, le code qui les a fabriquées reste dans l'historique git (commit abb68c7).
+    // Pastille « Application » : même décision que pour Portier.
+    id: 'mariage',
+    metier: 'Mariage',
+    statut: 'Application',
+    role: 'Invités, menu, plan de table, cagnotte : le mariage dans une app.',
+    ordinateur: {
+      src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270,
+      alt: 'Sur ordinateur, les mariés voient leurs 84 oui et placent une invitée sur le plan de table',
+    },
+    telephones: [
+      { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025,
+        alt: 'Sur téléphone, le faire-part de l’invitée : la photo des mariés, répondre oui, choisir son menu' },
     ],
   },
   {
@@ -117,26 +139,6 @@ const APPLICATIONS = [
     telephones: [
       { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025,
         alt: 'Sur téléphone, une course arrive chez le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
-    ],
-  },
-  {
-    // Oui (27/11/2026) : l'app du mariage, idée inventée pour le carrousel (Noé : « faut que ça soit compris en
-    // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
-    // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
-    // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui : ce sont
-    // deux images, le code qui les a fabriquées reste dans l'historique git (commit abb68c7).
-    // Pastille « Application » : même décision que pour Portier.
-    id: 'mariage',
-    metier: 'Mariage',
-    statut: 'Application',
-    role: 'Invités, menu, plan de table, cagnotte : le mariage dans une app.',
-    ordinateur: {
-      src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270,
-      alt: 'Sur ordinateur, les mariés voient leurs 84 oui et placent une invitée sur le plan de table',
-    },
-    telephones: [
-      { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025,
-        alt: 'Sur téléphone, le faire-part de l’invitée : la photo des mariés, répondre oui, choisir son menu' },
     ],
   },
   {
