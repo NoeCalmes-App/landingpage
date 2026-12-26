@@ -322,6 +322,11 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   1440 x 810, ramenée à 1245 x 700) à la place du visuel de présentation. Le téléphone garde l'accueil de
   l'application, qui n'est pas l'écran montré dans le site. La page `/projets` n'est pas touchée : elle garde
   `exemples/wakeup-ordinateur.webp`, à ne pas supprimer.
+- **La carte « Automobile » (SmoothRide) du carrousel, refaite le 26/12/2026** : le site smoothride.fr a été refait
+  le même jour, en clair. L'ordinateur montre son nouveau haut de page (`exemples/smoothride-site.webp`, capture du
+  site en ligne à 1440 x 810, ramenée à 1245 x 700). Le téléphone garde la navigation (`captures/smoothride-navigation.webp`),
+  claire elle aussi et différente de l'écran montré dans le site. La page `/projets` n'est pas touchée : elle garde
+  `exemples/smoothride-ordinateur.webp`, à ne pas supprimer.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
