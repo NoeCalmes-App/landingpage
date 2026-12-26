@@ -357,6 +357,8 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   ancien dessin. Ordre (Noé, le même soir : « mets dans la landing page après SmoothRide ») : la carte est la
   deuxième du carrousel de l'accueil, et la première de la rangée des maquettes de `/projets` (elle ne se mélange
   pas aux réalisations, règle de la page).
+  Ordre du carrousel de l'accueil arrêté ce soir-là : SmoothRide, Mariage, Bailora, Chauffeur privé, WakeUp
+  Alarme, puis Bien-être (la carte coaching reste masquée).
 - **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
   Bailora y montre `exemples/bailora-site.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
   comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.

@@ -27,6 +27,8 @@ import './exemples-metier.css'
 //     Plouff Habitudes.
 //     Le 26/12/2026 au soir, Noé place la carte « Mariage » juste après SmoothRide (« mets dans la landing page
 //     après SmoothRide ») : c'est la deuxième carte du carrousel.
+//     Puis (« après Bailora, chauffeur, et après WakeUp ») : SmoothRide, Mariage, Bailora, Chauffeur privé,
+//     WakeUp Alarme, puis le reste. Une réalisation, une maquette, en alternance.
 //   - WakeUp Alarme : son écran d'ordinateur est le visuel de présentation de l'application, faute de site. Une
 //     capture de son site le remplacerait.
 // Les images de la maquette sont fabriquées par outils/capture_ecran.py à partir de la page /maquette/… (les noms de
@@ -88,6 +90,27 @@ const APPLICATIONS = [
     ],
   },
   {
+    // Portier (27/11/2026) : l'idée d'un prospect (hôtels + chauffeurs privés) retravaillée sous une marque inventée,
+    // avec paiement en ligne. Rien ne porte le nom du prospect ni de son projet. Les deux écrans sont refaits le
+    // 26/12/2026 (Noé : « vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : une
+    // vraie carte de Bordeaux en relief, la voiture dessinée posée dessus, panneaux d'encre et accent champagne. Ils
+    // ne viennent plus de /maquette/portier : ce sont deux images, le code qui les a fabriquées n'est plus dans le
+    // dépôt (retiré le 26/12/2026, il reste dans l'historique git, commit f0b94ac).
+    // Pastille « Application » et non « Maquette d'application » : Noé, 27/11/2026 (« mets Application pas maquette »).
+    id: 'chauffeur',
+    metier: 'Chauffeur privé',
+    statut: 'Application',
+    role: 'L’hôtel commande, le client paie, le chauffeur roule.',
+    ordinateur: {
+      src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270,
+      alt: 'Sur ordinateur, la réception de l’hôtel suit la voiture sur la carte de Bordeaux : elle arrive dans 3 minutes',
+    },
+    telephones: [
+      { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025,
+        alt: 'Sur téléphone, une course arrive chez le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
+    ],
+  },
+  {
     id: 'reveil',
     metier: 'Réveil',
     statut: 'Application',
@@ -118,27 +141,6 @@ const APPLICATIONS = [
     telephones: [
       { src: `${IMAGES}/exemples/coaching-telephone.webp`, largeur: 912, hauteur: 2033,
         alt: 'Sur téléphone, l’accueil du client : les coachs libres aujourd’hui et le prochain événement' },
-    ],
-  },
-  {
-    // Portier (27/11/2026) : l'idée d'un prospect (hôtels + chauffeurs privés) retravaillée sous une marque inventée,
-    // avec paiement en ligne. Rien ne porte le nom du prospect ni de son projet. Les deux écrans sont refaits le
-    // 26/12/2026 (Noé : « vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : une
-    // vraie carte de Bordeaux en relief, la voiture dessinée posée dessus, panneaux d'encre et accent champagne. Ils
-    // ne viennent plus de /maquette/portier : ce sont deux images, le code qui les a fabriquées n'est plus dans le
-    // dépôt (retiré le 26/12/2026, il reste dans l'historique git, commit f0b94ac).
-    // Pastille « Application » et non « Maquette d'application » : Noé, 27/11/2026 (« mets Application pas maquette »).
-    id: 'chauffeur',
-    metier: 'Chauffeur privé',
-    statut: 'Application',
-    role: 'L’hôtel commande, le client paie, le chauffeur roule.',
-    ordinateur: {
-      src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270,
-      alt: 'Sur ordinateur, la réception de l’hôtel suit la voiture sur la carte de Bordeaux : elle arrive dans 3 minutes',
-    },
-    telephones: [
-      { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025,
-        alt: 'Sur téléphone, une course arrive chez le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
     ],
   },
   {
