@@ -23,7 +23,7 @@ import './exemples-metier.css'
 //   - La maquette de coaching montre le nom et le logo (« Pulso ») d'un projet qui n'est pas celui de Noé : son
 //     porteur a donné son accord (Noé, 27/11/2026). Pour une autre maquette de prospect : même accord, ou masquer.
 //   - les écrans FLOTTENT doucement (« animation flottement »), l'ordinateur et le téléphone pas au même rythme.
-//   - L'ORDRE : Bailora, SmoothRide (inversés par Noé le 26/12/2026 : « mets en premier Bailora »), WakeUp Alarme, la maquette de coaching (Pulso), puis
+//   - L'ORDRE (Noé, 27/11/2026) : SmoothRide, Bailora, WakeUp Alarme, la maquette de coaching (Pulso), puis
 //     Plouff Habitudes.
 //   - WakeUp Alarme : son écran d'ordinateur est le visuel de présentation de l'application, faute de site. Une
 //     capture de son site le remplacerait.
@@ -31,23 +31,6 @@ import './exemples-metier.css'
 // fichiers ne portent pas le nom du projet).
 const IMAGES = '/assets/images/apps'
 const APPLICATIONS = [
-  {
-    id: 'immobilier',
-    metier: 'Immobilier',
-    statut: 'Application',
-    role: 'Loyers, paiements et locataires au même endroit.',
-    ordinateur: {
-      src: `${IMAGES}/exemples/bailora-site.webp`, largeur: 1245, hauteur: 700,
-      alt: 'Sur ordinateur, le site de l’application : « L’app qui manquait à vos locations »',
-    },
-    telephones: [
-      // Le premier écran de l'application, comme avant (Noé, 26/12/2026 au soir : « remets l'écran Bailora comme
-      // avant, celui du mobile, le premier », ici et sur /projets). Le suivi des loyers (bailora-loyers.webp) reste
-      // dans le dossier, il ne sert plus.
-      { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431,
-        alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
-    ],
-  },
   {
     id: 'automobile',
     metier: 'Automobile',
@@ -63,6 +46,23 @@ const APPLICATIONS = [
     telephones: [
       { src: `${IMAGES}/captures/smoothride-navigation.webp`, largeur: 660, hauteur: 1431,
         alt: 'Sur téléphone, la navigation avec les dos-d’âne signalés sur le trajet' },
+    ],
+  },
+  {
+    id: 'immobilier',
+    metier: 'Immobilier',
+    statut: 'Application',
+    role: 'Loyers, paiements et locataires au même endroit.',
+    ordinateur: {
+      src: `${IMAGES}/exemples/bailora-site.webp`, largeur: 1245, hauteur: 700,
+      alt: 'Sur ordinateur, le site de l’application : « L’app qui manquait à vos locations »',
+    },
+    telephones: [
+      // Le premier écran de l'application, comme avant (Noé, 26/12/2026 au soir : « remets l'écran Bailora comme
+      // avant, celui du mobile, le premier », ici et sur /projets). Le suivi des loyers (bailora-loyers.webp) reste
+      // dans le dossier, il ne sert plus.
+      { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431,
+        alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
     ],
   },
   {
@@ -163,7 +163,7 @@ const VISIBLES = APPLICATIONS.filter((app) => !app.masque)
 
 const DELAI = 4000
 const DELAI_APRES_GESTE = 8000
-// La première application (Bailora depuis le 26/12/2026, SmoothRide avant) reste un peu plus longtemps : c'est celle que le visiteur voit en arrivant (Noé,
+// La première application (SmoothRide) reste un peu plus longtemps : c'est celle que le visiteur voit en arrivant (Noé,
 // 26/11/2026, 01 h 26 : « la première mais plus de temps avant de passer à la deuxième, léger »). 6,5 s était trop
 // long (Noé, 27/11/2026 : « un peu long avant de passer de SmoothRide à Bailora ») : 5 s, une seconde de plus que les autres.
 const DELAI_PREMIERE = 5000
