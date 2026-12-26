@@ -57,7 +57,7 @@ const APPLICATIONS = [
     // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
     // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
     // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui : ce sont
-    // deux images, le code qui les a fabriquées reste dans l'historique git (commit b17c57f).
+    // deux images, le code qui les a fabriquées reste dans l'historique git (commit def4093).
     // Pastille « Application » : même décision que pour Portier.
     id: 'mariage',
     metier: 'Mariage',

@@ -350,9 +350,9 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   couleurs d'origine sont gardées (vert forêt, ivoire, terre cuite). Téléphone : un faire-part, la photo des mariés
   sur tout l'écran, leurs noms en grandes lettres, une seule question et le bouton « Oui ». Ordinateur : la photo, le
   grand « 84 oui », trois invités à placer, et la salle vue du dessus (tables, chaises sans initiales, piste en
-  rectangle dans l'angle). Logo : deux alliances entrelacées, dessin généré avec Figma puis retracé. Visages de
+  rectangle dans l'angle). Logo : celui de Noé (un cœur tracé d'un seul trait, qui se lit comme la coche du « oui », blanc sur terre cuite ; il a remplacé les alliances le soir même, « pas de trucs alliance »). Visages de
   banque d'images ordinaires (Noé : « une personne moins connue »). Le code qui a fabriqué les images a été retiré
-  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `b17c57f`,
+  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `def4093`,
   dossier `scripts/exemples/mariage/`). La page `/projets` montre les mêmes images. `/maquette/oui` garde son
   ancien dessin. Ordre (Noé, le même soir : « mets dans la landing page après SmoothRide ») : la carte est la
   deuxième du carrousel de l'accueil, et la première de la rangée des maquettes de `/projets` (elle ne se mélange
