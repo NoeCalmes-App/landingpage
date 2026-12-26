@@ -81,8 +81,8 @@ const gare = course[course.length - 1]
 // Le cadrage de chaque écran : où est la voiture, d'où on regarde, et la marge qui garde la voiture et l'hôtel dans
 // la zone réellement visible (hors du panneau sur ordinateur, au-dessus de la feuille sur téléphone).
 const CADRAGES = {
-  bureau: { avantHotel: 330, zoom: 16.6, inclinaison: 58, marge: { left: 330, top: 250, right: 0, bottom: 0 }, voiture: 61, trait: 6.5, bulle: 'Lucas · <b>3 min</b>', portrait: true },
-  telephone: { avantHotel: 330, zoom: 16.3, inclinaison: 56, marge: { left: 0, top: 150, right: 0, bottom: 0 }, voiture: 58, trait: 7, bulle: '<b>3 min</b> · 650 m', portrait: false },
+  bureau: { avantHotel: 330, zoom: 16.6, inclinaison: 58, marge: { left: 330, top: 250, right: 0, bottom: 0 }, voiture: 52, trait: 6.5, bulle: 'Lucas · <b>3 min</b>', portrait: true },
+  telephone: { avantHotel: 330, zoom: 16.3, inclinaison: 56, marge: { left: 0, top: 150, right: 0, bottom: 0 }, voiture: 49, trait: 7, bulle: '<b>3 min</b> · 650 m', portrait: false },
 }
 const cadrage = CADRAGES[ecran]
 const voiture = couper(approche, cadrage.avantHotel)
