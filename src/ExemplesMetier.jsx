@@ -121,19 +121,21 @@ const APPLICATIONS = [
   },
   {
     // Oui (27/11/2026) : l'app du mariage, idée inventée pour le carrousel (Noé : « faut que ça soit compris en
-    // 2 secondes via l'écriture en dessous et l'image »). Captures de /maquette/oui. Pastille « Application » :
-    // même décision que pour Portier.
+    // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
+    // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
+    // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui.
+    // Pastille « Application » : même décision que pour Portier.
     id: 'mariage',
     metier: 'Mariage',
     statut: 'Application',
     role: 'Invités, menu, plan de table, cagnotte : le mariage dans une app.',
     ordinateur: {
       src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270,
-      alt: 'Sur ordinateur, le plan de table des mariés : chaque table, ses invités, les chaises libres, et ceux qu’il reste à placer',
+      alt: 'Sur ordinateur, les mariés voient leurs 84 oui et placent une invitée sur le plan de table',
     },
     telephones: [
       { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025,
-        alt: 'Sur téléphone, l’app de l’invité : répondre, choisir son menu, le programme, la cagnotte' },
+        alt: 'Sur téléphone, le faire-part de l’invitée : la photo des mariés, répondre oui, choisir son menu' },
     ],
   },
   {

@@ -117,8 +117,8 @@ const MAQUETTES = [
     id: 'mariage',
     metier: 'Mariage',
     ligne: 'Invités, menu, plan de table, cagnotte : le mariage dans une app.',
-    ordinateur: { src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, le plan de table des mariés : chaque table, ses invités, les chaises libres' },
-    telephone: { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, l’app de l’invité : répondre, choisir son menu, le programme, la cagnotte' },
+    ordinateur: { src: `${IMAGES}/exemples/mariage-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, les mariés voient leurs 84 oui et placent une invitée sur le plan de table' },
+    telephone: { src: `${IMAGES}/exemples/mariage-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, le faire-part de l’invitée : la photo des mariés, répondre oui, choisir son menu' },
   },
 ]
 
