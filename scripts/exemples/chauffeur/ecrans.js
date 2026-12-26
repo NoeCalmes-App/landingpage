@@ -129,7 +129,7 @@ async function demarrer() {
     new maplibregl.Marker({ element: element(`<div class="repere-nom">Hôtel des Quais</div>`), anchor: 'left', offset: [30, 0] }).setLngLat(hotel).addTo(carte)
     new maplibregl.Marker({ element: element(`<div class="repere repere-gare"><span class="repere-point"><svg class="icone"><use href="#i-train-front"/></svg></span><span class="repere-nom">Gare Saint-Jean</span></div>`), anchor: 'left', offset: [-16, 0] }).setLngLat(gare).addTo(carte)
     new maplibregl.Marker({ element: element(`<div class="voiture" style="--taille:${cadrage.voiture}px"><span class="voiture-halo"></span><img src="images/voiture.png" alt=""></div>`), anchor: 'center' }).setLngLat(voiture.point).addTo(carte)
-    new maplibregl.Marker({ element: element(`<div class="bulle${cadrage.portrait ? '' : ' bulle-seule'}">${cadrage.portrait ? '<img src="https://i.pravatar.cc/160?img=12" alt="">' : ''}${cadrage.bulle}</div>`), anchor: 'left', offset: [cadrage.voiture / 2 + 12, 4] }).setLngLat(voiture.point).addTo(carte)
+    new maplibregl.Marker({ element: element(`<div class="bulle${cadrage.portrait ? '' : ' bulle-seule'}">${cadrage.portrait ? '<img src="https://i.pravatar.cc/160?img=59" alt="">' : ''}${cadrage.bulle}</div>`), anchor: 'left', offset: [cadrage.voiture / 2 + 12, 4] }).setLngLat(voiture.point).addTo(carte)
   })
 
   // Prêt pour la capture : carte entièrement dessinée, polices et images arrivées.
