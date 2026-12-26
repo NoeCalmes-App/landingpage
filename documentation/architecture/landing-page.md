@@ -328,7 +328,8 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   claire elle aussi et différente de l'écran montré dans le site. Image refaite le soir même après deux retouches du
   site (bouton Google Play noir dans le bloc du bas, écran du téléphone sans le logo). **Exception voulue par Noé** : la
   page `/projets` montre elle aussi cette image (« change l'image, et aussi sur /projets », 26/12/2026) ; rien d'autre
-  n'y a changé. `exemples/smoothride-ordinateur.webp` n'est plus utilisée.
+  n'y a changé. `exemples/smoothride-ordinateur.webp` n'est plus utilisée. Le même soir, smoothride.fr est repassé en
+  noir par défaut (avec un bouton clair / sombre) : l'image est la capture du site noir, sur l'accueil et sur `/projets`.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
