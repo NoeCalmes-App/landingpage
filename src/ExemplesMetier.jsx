@@ -38,7 +38,7 @@ const APPLICATIONS = [
     role: 'Le trajet le plus doux, sans dos-d’âne.',
     ordinateur: {
       // Le site de l'application, refait le 26/12/2026 en clair (capture de smoothride.fr en ligne, 1440 × 810
-      // ramenée à 1245 × 700). L'ancienne capture (smoothride-ordinateur.webp) reste : la page /projets s'en sert.
+      // ramenée à 1245 × 700). La page /projets montre la même image depuis le même soir (demande de Noé).
       src: `${IMAGES}/exemples/smoothride-site.webp`, largeur: 1245, hauteur: 700,
       alt: 'Sur ordinateur, le site de l’application : « Votre trajet, sans les dos-d’âne »',
     },

@@ -60,7 +60,9 @@ const CAS = [
     // À faire relire par le fondateur avant la mise en ligne.
     texte: 'Son fondateur possède une voiture de prestige\u00a0: chaque dos-d’âne peut l’abîmer. Il voulait le GPS qui choisit le trajet le plus doux, pas le plus rapide. L’application compare deux trajets, compte les dos-d’âne sur chacun et guide à la voix.',
     atout: 'CarPlay et Android Auto',
-    ordinateur: { src: `${IMAGES}/exemples/smoothride-ordinateur.webp`, largeur: 1245, hauteur: 700, alt: 'Sur ordinateur, le site de SmoothRide : « Votre trajet, sans les dos-d’âne »' },
+    // Le site refait le 26/12/2026 (Noé, le même soir : « change l'image, et aussi sur /projets »). Seule cette image
+    // change sur la page ; l'ancienne capture (smoothride-ordinateur.webp) n'est plus utilisée.
+    ordinateur: { src: `${IMAGES}/exemples/smoothride-site.webp`, largeur: 1245, hauteur: 700, alt: 'Sur ordinateur, le site de SmoothRide : « Votre trajet, sans les dos-d’âne »' },
     telephone: { src: `${IMAGES}/captures/smoothride-navigation.webp`, largeur: 660, hauteur: 1431, alt: 'Sur téléphone, la navigation avec les dos-d’âne signalés sur le trajet' },
   },
   {
