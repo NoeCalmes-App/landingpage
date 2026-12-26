@@ -51,12 +51,12 @@ const APPLICATIONS = [
     statut: 'Application',
     role: 'Loyers, paiements et locataires au même endroit.',
     ordinateur: {
-      src: `${IMAGES}/exemples/bailora-ordinateur.webp`, largeur: 1298, hauteur: 730,
-      alt: 'Sur ordinateur, le site de l’application : « Vos SCI, enfin simples »',
+      src: `${IMAGES}/exemples/bailora-site.webp`, largeur: 1245, hauteur: 700,
+      alt: 'Sur ordinateur, le site de l’application : « L’app qui manquait à vos locations »',
     },
     telephones: [
-      { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431,
-        alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
+      { src: `${IMAGES}/captures/bailora-loyers.webp`, largeur: 660, hauteur: 1320,
+        alt: 'Sur téléphone, le suivi des loyers du mois : reçus, en retard, attendus' },
     ],
   },
   {
