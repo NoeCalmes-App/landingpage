@@ -57,7 +57,7 @@ const APPLICATIONS = [
     // 2 secondes via l'écriture en dessous et l'image »). Les deux écrans sont refaits le 26/12/2026 (Noé : « pas
     // beau, beaucoup d'éléments, trouver sa DA », la charte de couleurs gardée) : un faire-part sur téléphone, le
     // nombre de « oui » et la salle vue du dessus sur ordinateur. Ils ne viennent plus de /maquette/oui : ce sont
-    // deux images, le code qui les a fabriquées reste dans l'historique git (commit def4093).
+    // deux images, le code qui les a fabriquées reste dans l'historique git (commit a25138d).
     // Pastille « Application » : même décision que pour Portier.
     id: 'mariage',
     metier: 'Mariage',
@@ -95,7 +95,7 @@ const APPLICATIONS = [
     // 26/12/2026 (Noé : « vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : une
     // vraie carte de Bordeaux en relief, la voiture dessinée posée dessus, panneaux d'encre et accent champagne. Ils
     // ne viennent plus de /maquette/portier : ce sont deux images, le code qui les a fabriquées n'est plus dans le
-    // dépôt (retiré le 26/12/2026, il reste dans l'historique git, commit f0b94ac).
+    // dépôt (retiré le 26/12/2026, il reste dans l'historique git, commit a25138d).
     // Pastille « Application » et non « Maquette d'application » : Noé, 27/11/2026 (« mets Application pas maquette »).
     id: 'chauffeur',
     metier: 'Chauffeur privé',

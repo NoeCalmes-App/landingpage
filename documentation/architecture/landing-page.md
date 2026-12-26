@@ -339,7 +339,7 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   (`exemples/chauffeur-ordinateur.webp`, `exemples/chauffeur-telephone.webp`, mêmes dimensions qu'avant) ne sont plus
   des captures de `/maquette/portier`. Ce sont deux écrans dessinés pour l'occasion puis photographiés. Le code qui
   les a fabriqués (`scripts/exemples/chauffeur/`) a été retiré du dépôt le soir même, à la demande de Noé (« c'est que
-  pour la capture ») : pour les refaire, le reprendre dans l'historique git (commit `f0b94ac`). La carte est une vraie
+  pour la capture ») : pour les refaire, le reprendre dans l'historique git (commit `a25138d`). La carte est une vraie
   carte de Bordeaux en relief (données OpenStreetMap, tuiles OpenFreeMap, sans clé), recolorée ; le crédit reste
   écrit sur l'image. L'itinéraire est un vrai trajet routier. La voiture est une image générée, détourée. Charte :
   panneaux d'encre, ville couleur pierre, accent champagne, un seul bouton clair. La page `/projets` montre les mêmes
@@ -350,9 +350,9 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   couleurs d'origine sont gardées (vert forêt, ivoire, terre cuite). Téléphone : un faire-part, la photo des mariés
   sur tout l'écran, leurs noms en grandes lettres, une seule question et le bouton « Oui ». Ordinateur : la photo, le
   grand « 84 oui », trois invités à placer, et la salle vue du dessus (tables, chaises sans initiales, piste en
-  rectangle dans l'angle). Logo : celui de Noé (un cœur tracé d'un seul trait, qui se lit comme la coche du « oui », blanc sur terre cuite ; il a remplacé les alliances le soir même, « pas de trucs alliance »). Visages de
+  rectangle dans l'angle). Logo : celui de Noé (un cœur tracé d'un seul trait, qui se lit comme la coche du « oui », blanc sur terre cuite ; il a remplacé les alliances le soir même, « pas de trucs alliance »). Navigation (Noé, le même soir : « je ne veux pas de template », les deux écrans d'ordinateur avaient la même colonne d'icônes) : le mariage garde sa colonne verte, mais les icônes sont des mots écrits de bas en haut, comme le dos d'un album ; le chauffeur n'a plus de colonne, la carte prend tout l'écran et la navigation flotte en pastille (son logo, un P tracé dessiné par Noé, puis « En direct », « Courses », « Factures »). Une prochaine carte du carrousel ne reprend ni l'une ni l'autre. Visages de
   banque d'images ordinaires (Noé : « une personne moins connue »). Le code qui a fabriqué les images a été retiré
-  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `def4093`,
+  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `a25138d`,
   dossier `scripts/exemples/mariage/`). La page `/projets` montre les mêmes images. `/maquette/oui` garde son
   ancien dessin. Ordre (Noé, le même soir : « mets dans la landing page après SmoothRide ») : la carte est la
   deuxième du carrousel de l'accueil, et la première de la rangée des maquettes de `/projets` (elle ne se mélange
