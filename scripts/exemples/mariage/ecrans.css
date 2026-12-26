@@ -1,0 +1,166 @@
+/* Carte « Mariage » du carrousel : les deux écrans (ordinateur et téléphone).
+
+   D'où vient l'identité
+   - L'invité ouvre l'app une ou deux fois, sur son téléphone, pour une seule chose : répondre. L'écran est donc
+     un faire-part : la photo des mariés en entier, leurs noms en lettres d'imprimerie, une question, deux boutons.
+   - Les mariés, eux, s'installent le soir devant l'ordinateur pour placer leurs invités. La donnée qui compte est
+     le nombre de « oui » : c'est le plus gros élément de l'écran, puis le plan de la salle vu du dessus.
+   - Le signe : le mot « oui » lui-même, en italique d'imprimerie (c'est le nom de l'app et ce qu'elle compte).
+     Il est sur le bouton de l'invité et à côté du chiffre des mariés.
+   - Noé, 26/12/2026 : « pas beau, beaucoup d'éléments, trouver sa DA », et « la charte graphique est pas mal ».
+     Les couleurs de la maquette d'origine sont donc gardées (vert forêt, papier ivoire, terre cuite) ; ce qui
+     change, c'est le nombre d'éléments, la photo, la typographie et la lumière.
+
+   Contrastes (calculés) : ivoire #faf7f2 sur forêt #1f3a2e 11,6:1 ; encre #1d1b1f sur papier #f6f1e7 15,2:1 ;
+   encre douce #6f6a66 sur papier 4,7:1 ; terre cuite foncée #b4563c sur papier 4,6:1 ; la terre cuite claire
+   #e07a5f ne porte que du grand texte (le « oui » à 46 px) et des aplats. */
+
+:root {
+  --papier: #f6f1e7;
+  --papier-clair: #fffdf9;
+  --trait: #e6dfd1;
+  --trait-fort: #d6cdbb;
+  --encre: #1d1b1f;
+  --encre-douce: #6f6a66;
+  --encre-pale: #a39c90;
+  --foret: #1f3a2e;
+  --foret-claire: #2c4c3d;
+  --sur-foret: #faf7f2;
+  --sur-foret-doux: #b7c8bd;
+  --accent: #e07a5f;
+  --accent-fonce: #b4563c;
+  --accent-voile: #fbe9e2;
+  --accent-sur-photo: #f6b9a4;
+  --place: #5d8a6f;
+  --rayon-panneau: 26px;
+  --rayon-interieur: 16px;
+  --ombre-panneau: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 18px 40px -18px rgba(74, 56, 24, .28), 0 2px 6px rgba(74, 56, 24, .06);
+  --lettres: 'Instrument Serif', Georgia, serif;
+  --texte: 'DM Sans', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9d3c6; }
+body { font-family: var(--texte); color: var(--encre); -webkit-font-smoothing: antialiased; font-feature-settings: 'tnum'; }
+svg.icone { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+
+/* ───────── Ordinateur : 1112 × 635 ───────── */
+.bureau { position: relative; width: 1112px; height: 635px; overflow: hidden; background: radial-gradient(1200px 700px at 62% 0%, #fbf8f1 0%, var(--papier) 55%, #efe8da 100%); }
+
+.rail { position: absolute; left: 0; top: 0; bottom: 0; width: 64px; display: flex; flex-direction: column; align-items: center; padding: 16px 0; background: var(--foret); }
+/* Le logo : celui de Noé (« logo-1-coche-coeur », 26/12/2026) : un cœur tracé d'un seul trait, qui se lit
+   aussi comme la coche du « oui ». Blanc sur la terre cuite en dégradé. Il remplace les alliances
+   (« vraiment pas de trucs alliance »). */
+.rail-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--accent); color: #fff; font-family: var(--lettres); font-style: italic; font-size: 22px; line-height: 1; letter-spacing: -.01em; box-shadow: 0 6px 14px -6px rgba(224, 122, 95, .9), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.rail-logo svg { display: block; width: 40px; height: 40px; }
+/* La navigation : des mots dans la lettre des prénoms, écrits de bas en haut comme le dos d'un album de mariage.
+   Pas d'icônes : la colonne d'icônes était la même que celle du chauffeur (Noé, 26/12/2026 : « je ne veux pas de
+   template »). La rubrique ouverte est en ivoire, avec un point terre cuite. */
+.rail-liens { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 30px; }
+.rail-liens span { display: inline-flex; align-items: center; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--lettres); font-style: italic; font-size: 17px; line-height: 1; letter-spacing: .01em; color: var(--sur-foret-doux); white-space: nowrap; }
+.rail-liens .actif { color: var(--sur-foret); }
+.rail-liens .actif::before { content: ''; flex: none; width: 5px; height: 5px; margin-inline-end: 9px; border-radius: 50%; background: var(--accent); }
+.rail-compte { width: 34px; height: 34px; margin-top: auto; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(250, 247, 242, .22); }
+
+/* Le panneau : la photo, puis le chiffre, puis ceux qu'il reste à placer. */
+.panneau { position: absolute; left: 80px; top: 16px; bottom: 16px; width: 306px; display: flex; flex-direction: column; border-radius: var(--rayon-panneau); background: var(--papier-clair); box-shadow: var(--ombre-panneau); overflow: hidden; }
+.panneau-photo { position: relative; height: 196px; flex: none; background: url('https://images.unsplash.com/photo-1621621667797-e06afc217fb0?w=3000&q=85') 30% 8% / 128% auto no-repeat; }
+.panneau-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 34, 27, .12) 0%, rgba(20, 34, 27, 0) 40%, rgba(20, 34, 27, .78) 100%); }
+.panneau-photo h1 { position: absolute; left: 22px; bottom: 14px; z-index: 1; font-family: var(--lettres); font-weight: 400; font-size: 31px; line-height: 1; letter-spacing: -.01em; color: #fff; }
+.panneau-photo h1 em { font-style: italic; color: var(--accent-sur-photo); }
+.jour { position: absolute; right: 14px; top: 14px; z-index: 1; height: 26px; padding: 0 11px; display: flex; align-items: center; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(20, 34, 27, .42); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+.reponses { padding: 18px 22px 0; }
+.reponses-chiffre { display: flex; align-items: baseline; gap: 10px; }
+.reponses-chiffre b { font-family: var(--lettres); font-weight: 400; font-size: 92px; line-height: .86; letter-spacing: -.03em; color: var(--foret); }
+.reponses-chiffre em { font-family: var(--lettres); font-style: italic; font-size: 46px; line-height: 1; color: var(--accent); }
+.reponses-chiffre small { margin-left: auto; align-self: flex-end; padding-bottom: 6px; font-size: 12px; color: var(--encre-douce); text-align: right; line-height: 1.35; }
+.barre { display: flex; gap: 3px; height: 6px; margin-top: 16px; }
+.barre i { border-radius: 6px; }
+.barre .oui { flex: 84; background: var(--foret); }
+.barre .non { flex: 12; background: var(--trait-fort); }
+.barre .attente { flex: 9; background: var(--accent); }
+.legende { display: flex; gap: 14px; margin-top: 9px; font-size: 11.5px; color: var(--encre-douce); }
+.legende span { display: flex; align-items: center; gap: 6px; }
+.legende i { width: 7px; height: 7px; border-radius: 50%; }
+
+.a-placer { margin-top: 18px; padding: 16px 12px 0; border-top: 1px solid var(--trait); flex: 1; }
+.a-placer-titre { display: flex; align-items: baseline; justify-content: space-between; padding: 0 10px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--encre-pale); }
+.a-placer-titre b { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--encre-douce); }
+.invite { display: flex; align-items: center; gap: 11px; height: 58px; padding: 0 10px; border-radius: var(--rayon-interieur); }
+.invite img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; background: var(--trait); box-shadow: 0 0 0 1px var(--trait); }
+/* Deux invités sur une même ligne : les deux visages, le second posé en retrait sur le premier. */
+.invite .duo { position: relative; flex: none; width: 36px; height: 36px; }
+.invite .duo img { position: absolute; left: -3px; top: -2px; width: 27px; height: 27px; }
+.invite .duo img + img { left: 12px; top: 11px; box-shadow: 0 0 0 2px var(--papier-clair); }
+.invite div { min-width: 0; flex: 1; }
+.invite strong { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.invite small { display: block; margin-top: 2px; font-size: 12px; color: var(--encre-douce); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.invite > span { flex: none; font-size: 12px; font-weight: 600; color: var(--encre-pale); }
+.invite.en-cours { background: var(--foret); color: var(--sur-foret); box-shadow: 0 10px 20px -12px rgba(31, 58, 46, .8), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.invite.en-cours small { color: var(--sur-foret-doux); }
+.invite.en-cours > span { height: 24px; padding: 0 10px; display: flex; align-items: center; border-radius: 999px; background: var(--accent); color: #fff; }
+
+/* Le plan : la salle vue du dessus. Les tables sont des objets (nappe, ombre), les chaises de simples formes. */
+.plan { position: absolute; left: 402px; top: 16px; right: 16px; bottom: 16px; }
+.plan-titre { position: absolute; left: 10px; top: 4px; z-index: 2; }
+.plan-titre h2 { font-family: var(--lettres); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+.plan-titre p { margin-top: 6px; font-size: 12.5px; color: var(--encre-douce); }
+.plan svg.salle { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.salle .mur { fill: url(#sol); stroke: var(--trait-fort); stroke-width: 1.2; }
+.salle .rayon { fill: url(#rayon); }
+.salle .fenetre { stroke: var(--papier-clair); stroke-width: 5; stroke-linecap: round; }
+.salle .parquet { stroke: #ece5d6; stroke-width: 1; }
+.salle .nappe { fill: url(#nappe); stroke: #e9e2d3; stroke-width: 1; }
+.salle .chaise { fill: var(--place); }
+.salle .chaise.libre { fill: var(--papier-clair); stroke: var(--trait-fort); stroke-width: 1.2; stroke-dasharray: 2.5 2.5; }
+.salle .chaise.visee { fill: var(--accent); }
+.salle .halo { fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: .45; }
+.salle .nom { font-family: var(--lettres); font-size: 19px; fill: var(--encre); text-anchor: middle; }
+.salle .compte { font-family: var(--texte); font-size: 10.5px; font-weight: 500; fill: var(--encre-douce); text-anchor: middle; }
+.salle .compte.pleine { fill: var(--place); }
+.salle .piste { fill: rgba(255, 253, 249, .6); }
+.salle .piste-bord { fill: none; stroke: var(--trait-fort); stroke-width: 1.2; stroke-dasharray: 4 5; stroke-linecap: round; }
+.salle .piste-nom { font-family: var(--texte); font-size: 10px; font-weight: 600; letter-spacing: .2em; fill: var(--encre-pale); text-anchor: middle; }
+.salle .fil { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 1 6; stroke-linecap: round; }
+
+/* L'invitée qu'on est en train de poser : la seule chose qui flotte au-dessus du plan. */
+.pose { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px 0 6px; border-radius: 999px; background: var(--papier-clair); transform: rotate(-3deg); box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 22px 30px -12px rgba(74, 56, 24, .45), 0 3px 8px rgba(74, 56, 24, .12), 0 0 0 1px rgba(214, 205, 187, .6); }
+.pose img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.pose strong { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.pose span { height: 22px; padding: 0 8px; display: flex; align-items: center; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--accent-voile); color: var(--accent-fonce); }
+
+/* ───────── Téléphone : 393 × 870 ───────── */
+.telephone { position: relative; width: 393px; height: 870px; overflow: hidden; background: var(--foret); color: #fff; }
+.tel-photo { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1621621667797-e06afc217fb0?w=3000&q=85') 35% 0 / auto 88% no-repeat; }
+/* La photo reste entière en haut ; elle se fond dans le vert de la charte là où le texte commence. */
+.tel-voile { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 28, 22, .38) 0%, rgba(16, 28, 22, 0) 16%, rgba(20, 36, 28, 0) 38%, rgba(22, 40, 31, .62) 56%, rgba(24, 44, 34, .93) 72%, #1b3328 100%); }
+.ile { position: absolute; left: 50%; top: 11px; z-index: 6; width: 122px; height: 36px; margin-left: -61px; border-radius: 20px; background: #000; }
+.etat { position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 6px 34px 0 42px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.etat-icones { display: flex; align-items: center; gap: 6px; }
+.etat-icones svg { display: block; height: 12px; width: auto; }
+.tel-jour { position: absolute; right: 18px; top: 66px; z-index: 4; height: 32px; padding: 0 13px; display: flex; align-items: center; gap: 7px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(20, 34, 27, .36); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
+.tel-jour svg { font-size: 14px; }
+
+.noms { position: absolute; left: 26px; right: 26px; top: 424px; z-index: 3; }
+.noms h1 { font-family: var(--lettres); font-weight: 400; font-size: 84px; line-height: .9; letter-spacing: -.025em; text-shadow: 0 2px 30px rgba(10, 20, 14, .35); }
+.noms h1 em { font-style: italic; color: var(--accent-sur-photo); }
+.noms p { margin-top: 16px; font-size: 11.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
+
+/* La réponse : une plaque de verre posée sur le bas de la photo. */
+.reponse { position: absolute; left: 12px; right: 12px; bottom: 26px; z-index: 4; padding: 20px 16px 16px; border-radius: 32px; background: rgba(250, 247, 242, .12); backdrop-filter: blur(26px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 40px -20px rgba(6, 14, 10, .7); }
+.reponse-question { display: flex; align-items: baseline; justify-content: space-between; padding: 0 6px; }
+.reponse-question h2 { font-family: var(--lettres); font-weight: 400; font-size: 27px; line-height: 1; }
+.reponse-question span { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, .7); }
+.reponse-boutons { display: flex; gap: 8px; margin-top: 16px; }
+.bouton-oui { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; height: 58px; border-radius: 20px; background: var(--sur-foret); color: var(--foret); box-shadow: inset 0 1px 0 #fff, 0 14px 22px -12px rgba(6, 14, 10, .7); }
+.bouton-oui svg { font-size: 18px; stroke-width: 2.4; color: var(--accent-fonce); }
+.bouton-oui em { font-family: var(--lettres); font-style: italic; font-size: 31px; line-height: 1; margin-top: -3px; }
+.bouton-oui span { font-size: 15px; font-weight: 600; }
+.bouton-non { flex: none; width: 92px; height: 58px; display: grid; place-items: center; border-radius: 20px; font-size: 15px; font-weight: 600; color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34); }
+.menu { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.menu small { flex: none; width: 54px; padding-left: 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.menu span { flex: 1; height: 40px; display: grid; place-items: center; border-radius: 14px; font-size: 13.5px; font-weight: 500; color: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.menu .choisi { background: var(--accent); color: #fff; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3); }
+.barre-home { position: absolute; left: 50%; bottom: 9px; z-index: 6; width: 138px; height: 5px; margin-left: -69px; border-radius: 5px; background: rgba(250, 247, 242, .9); }
