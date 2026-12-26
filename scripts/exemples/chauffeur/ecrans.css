@@ -1,0 +1,209 @@
+/* ============================================================
+   CHAUFFEUR PRIVÉ · les deux écrans de la carte du carrousel (26/12/2026)
+   Écran d'ordinateur : la réception de l'hôtel suit la voiture qui arrive.
+   Écran de téléphone : une course arrive chez le chauffeur.
+
+   D'OÙ VIENT L'IDENTITÉ
+   - La réception lit l'écran debout, entre deux clients : un coup d'œil. La donnée
+     produit est « dans combien de minutes la voiture est là » : le plus gros chiffre.
+   - Le chauffeur lit sur un support, d'une main, avec 30 secondes pour décider : la
+     donnée produit est son gain net, puis un seul bouton clair.
+   - Ce que tout le monde regarde vraiment, c'est la voiture sur la carte : la carte
+     occupe tout l'écran, en relief, le reste flotte dessus.
+   - Le signe : le sillage. Le chemin déjà parcouru s'efface derrière la voiture, le
+     chemin restant est un trait d'encre plein, la course à venir est en pointillé.
+
+   LA PALETTE (aucune couleur inventée : échelles Radix Colors)
+   - Encre : Sand sombre (1, 2, 3, 6, 10, 11, 12). Panneaux, textes, trajet.
+   - Pierre : Gold clair (2 à 6, 11). La carte, couleur de la pierre de Bordeaux.
+   - Champagne : Gold sombre 11 et 9. Le seul accent : ce qui est en direct.
+   - Vert : Grass (sombre 11 sur encre, clair 9 sur ivoire). Payé, en ligne, toujours
+     avec une coche ou un mot.
+
+   CONTRASTES (calculés, sur le fond du panneau #111110)
+   - Texte principal #eeeeec : 16,6:1. Texte secondaire #b5b3ad : 9,0:1.
+   - Champagne #cbb99f : 9,7:1. Vert #71d083 : 9,6:1.
+   - Bouton ivoire #eeeeec, texte #111110 : 16,6:1.
+   - Trajet d'encre #21201c sur la pierre #f2f0e7 : 14,3:1, avec une gaine blanche.
+   Les panneaux sont à 94 % d'opacité : sur la zone la plus claire de la carte
+   (#ffffff), le fond composé reste #1f1f1e, soit 13,8:1 pour le texte principal.
+   ============================================================ */
+
+:root {
+  /* Surfaces */
+  --encre: #111110;
+  --encre-haut: #191918;
+  --encre-relief: #222221;
+  --panneau: rgba(17, 17, 16, .94);
+  --trait: rgba(238, 238, 236, .1);
+  --ivoire: #eeeeec;
+  --verre-clair: rgba(253, 253, 252, .88);
+
+  /* Textes */
+  --texte: #eeeeec;
+  --texte-doux: #b5b3ad;
+  --texte-encre: #21201c;
+  --texte-encre-doux: #63635e;
+
+  /* Accent et états */
+  --accent: #cbb99f;
+  --accent-fort: #978365;
+  --accent-voile: rgba(203, 185, 159, .14);
+  --accent-bord: rgba(203, 185, 159, .28);
+  --succes: #71d083;
+  --succes-clair: #46a758;
+
+  /* Formes */
+  --rayon-panneau: 22px;
+  --rayon-interieur: 14px; /* panneau 22 moins 8 de retrait */
+  --rayon-bouton: 999px;
+  --ombre-flottante: 0 18px 40px -18px rgba(33, 32, 28, .45), 0 2px 6px rgba(33, 32, 28, .12);
+  --ombre-panneau: 0 30px 60px -30px rgba(17, 17, 16, .7), 0 2px 8px rgba(17, 17, 16, .18);
+  --lisere: inset 0 1px 0 rgba(255, 255, 255, .1);
+
+  --police: 'Geist', 'Inter', system-ui, sans-serif;
+  --police-chiffres: 'Geist Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #111110; }
+body { font-family: var(--police); color: var(--texte); -webkit-font-smoothing: antialiased; font-feature-settings: 'tnum' 1; overflow: hidden; }
+svg.icone { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+body[data-ecran='bureau'] .telephone, body[data-ecran='telephone'] .bureau { display: none; }
+
+/* ---------- La carte et ce qui est posé dessus ---------- */
+.carte { position: absolute; inset: 0; background: #f2f0e7; }
+.carte canvas { outline: none; }
+/* Une brume vers l'horizon : la ville s'efface au loin, la profondeur se lit. */
+.carte::after { content: ''; position: absolute; inset: 0 0 auto; height: 34%; z-index: 2; background: linear-gradient(180deg, rgba(233, 229, 217, .92), rgba(233, 229, 217, 0)); pointer-events: none; }
+.credit { position: absolute; z-index: 3; padding: 3px 8px; border-radius: 6px; background: rgba(253, 253, 252, .82); color: var(--texte-encre-doux); font-size: 10px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+
+.voiture { position: relative; width: var(--taille, 58px); filter: drop-shadow(0 10px 8px rgba(33, 32, 28, .38)) drop-shadow(0 2px 2px rgba(33, 32, 28, .3)); }
+.voiture img { display: block; width: 100%; height: auto; }
+.voiture-halo { position: absolute; left: 50%; top: 56%; width: 250%; aspect-ratio: 1 / .62; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(203, 185, 159, .5), rgba(203, 185, 159, .16) 55%, rgba(203, 185, 159, 0)); z-index: -1; }
+
+.bulle { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 13px 0 5px; border-radius: 999px; background: var(--encre); color: var(--texte); font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: var(--ombre-flottante), var(--lisere); }
+.bulle img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.bulle b { color: var(--accent); font-weight: 600; }
+.bulle-seule { display: block; padding: 0 14px; line-height: 34px; }
+
+.repere { display: flex; align-items: center; gap: 8px; }
+.repere-point { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--encre); color: var(--ivoire); font-size: 17px; border: 2.5px solid #fff; box-shadow: var(--ombre-flottante); }
+.repere-point::before, .repere-point::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1.5px solid rgba(151, 131, 101, .7); transform: translate(-50%, -50%); }
+.repere-point::before { width: 190%; height: 190%; background: rgba(151, 131, 101, .16); z-index: -1; }
+.repere-point::after { width: 290%; height: 290%; border-color: rgba(151, 131, 101, .4); }
+.repere-nom { height: 30px; padding: 0 12px; display: grid; place-items: center; border-radius: 999px; background: var(--verre-clair); color: var(--texte-encre); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--ombre-flottante); backdrop-filter: blur(10px); }
+.repere-gare .repere-point { width: 32px; height: 32px; border-radius: 10px; background: #fff; color: var(--texte-encre); font-size: 15px; border: 0; }
+.repere-gare .repere-point::before, .repere-gare .repere-point::after { display: none; }
+
+/* ============================================================
+   L'ÉCRAN D'ORDINATEUR · 1112 × 635
+   ============================================================ */
+.bureau { position: relative; width: 1112px; height: 635px; overflow: hidden; background: var(--encre); }
+.bureau .carte { left: 60px; }
+
+.rail { position: absolute; left: 0; top: 0; bottom: 0; z-index: 4; width: 60px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; background: var(--encre); border-right: 1px solid var(--trait); }
+.marque { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 11px; background: var(--encre-relief); box-shadow: var(--lisere); }
+.rail-lien { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: #7c7b74; font-size: 19px; }
+.rail-lien.actif { background: var(--accent-voile); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-bord); }
+.rail-compte { margin-top: auto; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--encre-relief); }
+
+.panneau { position: absolute; left: 72px; top: 12px; bottom: 12px; z-index: 3; width: 318px; display: flex; flex-direction: column; padding: 20px; border-radius: var(--rayon-panneau); background: var(--panneau); backdrop-filter: blur(22px) saturate(1.2); box-shadow: var(--ombre-panneau), var(--lisere); }
+.ligne-haut { display: flex; align-items: center; justify-content: space-between; }
+.pastille { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--accent-voile); box-shadow: inset 0 0 0 1px var(--accent-bord); color: var(--accent); font-size: 12.5px; font-weight: 600; }
+.pastille i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(203, 185, 159, .22); }
+.petit-code { font-family: var(--police-chiffres); font-size: 11.5px; letter-spacing: .04em; color: var(--texte-doux); text-transform: uppercase; }
+
+.delai { display: flex; align-items: flex-end; gap: 10px; margin-top: 18px; line-height: 1; }
+.delai strong { font-size: 100px; font-weight: 500; letter-spacing: -.055em; line-height: .82; background: linear-gradient(180deg, #ffffff 30%, #cbb99f 120%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 4px; }
+.delai span { padding-bottom: 6px; font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: var(--texte-doux); }
+.phrase { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--texte-doux); }
+.phrase b { color: var(--texte); font-weight: 600; }
+
+.filet { height: 1px; margin: 14px 0; background: var(--trait); flex: none; }
+
+.trajet { position: relative; display: grid; gap: 14px; padding-left: 26px; }
+.trajet::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--accent) 0, var(--accent) 50%, rgba(203, 185, 159, .28) 50%); background-size: 2px 7px; }
+.trajet-ligne { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.trajet-ligne::before { content: ''; position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--encre); border: 3px solid var(--accent); }
+.trajet-ligne + .trajet-ligne::before { border-radius: 4px; border-color: var(--ivoire); }
+.trajet-ligne strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.trajet-ligne small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--texte-doux); }
+.trajet-ligne em { font-style: normal; font-size: 12.5px; font-weight: 500; color: var(--texte-doux); white-space: nowrap; }
+
+.chauffeur { display: flex; align-items: center; gap: 12px; }
+.chauffeur img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--encre-relief); }
+.chauffeur strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.chauffeur small { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 12.5px; color: var(--texte-doux); }
+.chauffeur small svg { font-size: 11px; color: var(--accent); fill: var(--accent); }
+.plaque { margin-left: auto; display: flex; align-items: stretch; height: 24px; border-radius: 5px; overflow: hidden; background: #fff; color: #111110; font-family: var(--police-chiffres); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
+.plaque i { display: grid; place-items: end center; width: 11px; padding-bottom: 2px; background: #2f55c8; color: #fff; font-style: normal; font-size: 7px; font-weight: 700; }
+.plaque span { display: grid; place-items: center; padding: 0 7px; }
+
+.paiement { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.paiement strong { font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
+.paye { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--succes); }
+.paye svg { font-size: 13px; stroke-width: 2.6; }
+.rond { margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--encre-relief); color: var(--texte); font-size: 17px; box-shadow: var(--lisere); }
+
+.suite { margin-top: auto; padding: 10px 14px 6px; border-radius: var(--rayon-interieur); background: var(--encre-haut); box-shadow: var(--lisere); }
+.suite-titre { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--texte-doux); }
+.suite-ligne { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px; height: 30px; font-size: 12.5px; }
+.suite-ligne + .suite-ligne { border-top: 1px solid var(--trait); }
+.suite-ligne time { font-family: var(--police-chiffres); font-size: 12px; color: var(--accent); }
+.suite-ligne span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suite-ligne b { font-weight: 600; text-align: right; }
+
+.haut { position: absolute; right: 16px; top: 16px; z-index: 3; display: flex; gap: 10px; }
+.recherche { display: flex; align-items: center; gap: 9px; width: 248px; height: 42px; padding: 0 15px; border-radius: var(--rayon-bouton); background: var(--verre-clair); backdrop-filter: blur(14px); box-shadow: var(--ombre-flottante), inset 0 0 0 1px rgba(255, 255, 255, .7); color: var(--texte-encre-doux); font-size: 13.5px; }
+.recherche svg { font-size: 16px; }
+.bouton-encre { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 18px 0 14px; border-radius: var(--rayon-bouton); background: var(--encre); color: var(--ivoire); font-size: 14px; font-weight: 600; box-shadow: var(--ombre-flottante), var(--lisere); }
+.bouton-encre svg { font-size: 17px; color: var(--accent); }
+.bureau .credit { right: 12px; bottom: 10px; }
+
+/* ============================================================
+   L'ÉCRAN DE TÉLÉPHONE · 393 × 870
+   ============================================================ */
+.telephone { position: relative; width: 393px; height: 870px; overflow: hidden; background: #f2f0e7; }
+.telephone .carte { bottom: 400px; }
+.ile { position: absolute; left: 50%; top: 11px; z-index: 6; width: 122px; height: 36px; margin-left: -61px; border-radius: 20px; background: #000; }
+.etat { position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 6px 34px 0 42px; color: var(--texte-encre); font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
+.etat-icones { display: flex; align-items: center; gap: 6px; }
+.etat-icones svg { display: block; height: 12px; width: auto; }
+
+.tel-haut { position: absolute; left: 16px; right: 16px; top: 64px; z-index: 4; display: flex; justify-content: space-between; }
+.jeton { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 0 6px; border-radius: 999px; background: var(--verre-clair); backdrop-filter: blur(14px); box-shadow: var(--ombre-flottante), inset 0 0 0 1px rgba(255, 255, 255, .7); color: var(--texte-encre); font-size: 14.5px; font-weight: 600; }
+.jeton img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.jeton i { width: 8px; height: 8px; border-radius: 50%; background: var(--succes-clair); box-shadow: 0 0 0 3px rgba(70, 167, 88, .22); }
+.jeton-gain { padding: 0 16px; gap: 7px; }
+.jeton-gain small { font-size: 12px; font-weight: 500; color: var(--texte-encre-doux); }
+.telephone .credit { left: 12px; bottom: 438px; font-size: 9px; }
+
+.feuille { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 430px; padding: 10px 20px 0; border-radius: 34px 34px 0 0; background: var(--panneau); backdrop-filter: blur(22px) saturate(1.2); box-shadow: 0 -24px 50px -26px rgba(17, 17, 16, .6), var(--lisere); }
+.poignee { width: 38px; height: 5px; margin: 0 auto 16px; border-radius: 5px; background: rgba(238, 238, 236, .22); }
+.feuille-haut { display: flex; align-items: flex-start; justify-content: space-between; }
+.feuille-etiquette { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 10px; border-radius: 999px; background: var(--accent-voile); box-shadow: inset 0 0 0 1px var(--accent-bord); color: var(--accent); font-size: 13px; font-weight: 600; }
+.feuille-etiquette svg { font-size: 14px; }
+.gain { margin-top: 12px; font-size: 76px; font-weight: 600; letter-spacing: -.05em; line-height: .9; }
+.gain span { margin-left: 6px; font-size: 40px; font-weight: 500; letter-spacing: -.02em; color: var(--accent); }
+.gain-note { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14.5px; color: var(--texte-doux); }
+.gain-note .paye { font-size: 14.5px; }
+
+.compte-a-rebours { position: relative; display: grid; place-items: center; width: 58px; height: 58px; margin-top: 2px; }
+.compte-a-rebours svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.compte-a-rebours circle { fill: none; stroke-width: 3.5; }
+.compte-a-rebours .piste { stroke: rgba(238, 238, 236, .12); }
+.compte-a-rebours .reste { stroke: var(--accent); stroke-linecap: round; }
+.compte-a-rebours strong { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
+.compte-a-rebours strong small { font-size: 11px; font-weight: 500; color: var(--texte-doux); }
+
+.feuille .trajet { margin-top: 20px; padding: 14px 16px 14px 42px; border-radius: 20px; background: var(--encre-haut); box-shadow: var(--lisere); gap: 16px; }
+.feuille .trajet::before { left: 22px; top: 26px; bottom: 26px; }
+.feuille .trajet-ligne strong { font-size: 16px; }
+.feuille .trajet-ligne small { font-size: 13px; }
+.feuille .trajet-ligne em { font-size: 12.5px; }
+
+.actions { position: absolute; left: 20px; right: 20px; bottom: 36px; display: flex; gap: 10px; }
+.bouton-discret { display: grid; place-items: center; width: 112px; height: 58px; border-radius: var(--rayon-bouton); background: var(--encre-relief); color: var(--texte); font-size: 16px; font-weight: 600; box-shadow: var(--lisere); }
+.bouton-ivoire { flex: 1; display: grid; place-items: center; height: 58px; border-radius: var(--rayon-bouton); background: var(--ivoire); color: var(--encre); font-size: 17px; font-weight: 600; letter-spacing: -.01em; box-shadow: 0 14px 30px -12px rgba(238, 238, 236, .35); }
+.barre-home { position: absolute; left: 50%; bottom: 9px; z-index: 6; width: 138px; height: 5px; margin-left: -69px; border-radius: 5px; background: rgba(238, 238, 236, .9); }

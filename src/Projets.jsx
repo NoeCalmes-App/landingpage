@@ -110,8 +110,8 @@ const MAQUETTES = [
     id: 'chauffeur',
     metier: 'Chauffeur privé',
     ligne: 'L’hôtel commande, le client paie, le chauffeur roule.',
-    ordinateur: { src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, la régie de la réception d’un hôtel : les courses en cours et la carte en direct' },
-    telephone: { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, une course arrive pour le chauffeur : le gain net, 30 secondes pour accepter' },
+    ordinateur: { src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270, alt: 'Sur ordinateur, la réception d’un hôtel suit la voiture sur la carte : elle arrive dans 3 minutes' },
+    telephone: { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025, alt: 'Sur téléphone, une course arrive pour le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
   },
   {
     id: 'mariage',

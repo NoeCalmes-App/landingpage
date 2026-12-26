@@ -100,7 +100,10 @@ const APPLICATIONS = [
   },
   {
     // Portier (27/11/2026) : l'idée d'un prospect (hôtels + chauffeurs privés) retravaillée sous une marque inventée,
-    // avec paiement en ligne. Rien ne porte le nom du prospect ni de son projet. Captures de /maquette/portier.
+    // avec paiement en ligne. Rien ne porte le nom du prospect ni de son projet. Les deux écrans sont refaits le
+    // 26/12/2026 (Noé : « vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : une
+    // vraie carte de Bordeaux en relief, la voiture dessinée posée dessus, panneaux d'encre et accent champagne. Ils
+    // ne viennent plus de /maquette/portier : source et commande dans scripts/exemples/chauffeur/ (capturer.mjs).
     // Pastille « Application » et non « Maquette d'application » : Noé, 27/11/2026 (« mets Application pas maquette »).
     id: 'chauffeur',
     metier: 'Chauffeur privé',
@@ -108,11 +111,11 @@ const APPLICATIONS = [
     role: 'L’hôtel commande, le client paie, le chauffeur roule.',
     ordinateur: {
       src: `${IMAGES}/exemples/chauffeur-ordinateur.webp`, largeur: 2224, hauteur: 1270,
-      alt: 'Sur ordinateur, la régie de la réception : les courses en cours et la carte de Bordeaux en direct',
+      alt: 'Sur ordinateur, la réception de l’hôtel suit la voiture sur la carte de Bordeaux : elle arrive dans 3 minutes',
     },
     telephones: [
       { src: `${IMAGES}/exemples/chauffeur-telephone.webp`, largeur: 915, hauteur: 2025,
-        alt: 'Sur téléphone, une course arrive : le gain net, 30 secondes pour accepter' },
+        alt: 'Sur téléphone, une course arrive chez le chauffeur : son gain net, la carte, 30 secondes pour accepter' },
     ],
   },
   {

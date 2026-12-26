@@ -333,6 +333,16 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   Dernier choix de Noé (26/12/2026, 18 h 50) : ici il veut **la version blanche**, avec l'écran du téléphone **sans
   l'icône ni le nom de l'app**. L'image n'est donc plus une capture brute du site en ligne : c'est le site en clair,
   photographié en local avec cet écran sans logo (la ligne `.srv-brand` retirée dans la capture de la maquette).
+- **La carte « Chauffeur privé » du carrousel, refaite le 26/12/2026 au soir** (Noé : « refaire les deux écrans,
+  vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : les deux images
+  (`exemples/chauffeur-ordinateur.webp`, `exemples/chauffeur-telephone.webp`, mêmes dimensions qu'avant) ne sont plus
+  des captures de `/maquette/portier`. Elles sortent de `scripts/exemples/chauffeur/` : `ecrans.html`, `ecrans.css`
+  (la charte et ses raisons sont en tête du fichier), `ecrans.js` (la carte) et `capturer.mjs`, qui refait les deux
+  images d'une commande : `node scripts/exemples/chauffeur/capturer.mjs` (réseau nécessaire). La carte est une vraie
+  carte de Bordeaux en relief (données OpenStreetMap, tuiles OpenFreeMap, sans clé), recolorée ; le crédit reste
+  écrit sur l'image. L'itinéraire est un vrai trajet routier (`itineraire.js`). La voiture est une image générée,
+  détourée (`images/voiture.png`). Charte : panneaux d'encre, ville couleur pierre, accent champagne, un seul bouton
+  clair. La page `/projets` montre les mêmes images. La page `/maquette/portier` garde son ancienne charte bleue.
 - **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
   Bailora y montre `exemples/bailora-site.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
   comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.
