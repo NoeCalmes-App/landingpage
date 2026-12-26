@@ -352,9 +352,11 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   grand « 84 oui », trois invités à placer, et la salle vue du dessus (tables, chaises sans initiales, piste en
   rectangle dans l'angle). Logo : deux alliances entrelacées, dessin généré avec Figma puis retracé. Visages de
   banque d'images ordinaires (Noé : « une personne moins connue »). Le code qui a fabriqué les images a été retiré
-  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `abb68c7`,
+  du dépôt à la mise en ligne, comme pour le chauffeur : le reprendre dans l'historique git (commit `b17c57f`,
   dossier `scripts/exemples/mariage/`). La page `/projets` montre les mêmes images. `/maquette/oui` garde son
-  ancien dessin.
+  ancien dessin. Ordre (Noé, le même soir : « mets dans la landing page après SmoothRide ») : la carte est la
+  deuxième du carrousel de l'accueil, et la première de la rangée des maquettes de `/projets` (elle ne se mélange
+  pas aux réalisations, règle de la page).
 - **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
   Bailora y montre `exemples/bailora-site.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
   comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.
