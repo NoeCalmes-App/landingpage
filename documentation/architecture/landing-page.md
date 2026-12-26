@@ -333,6 +333,7 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   Dernier choix de Noé (26/12/2026, 18 h 50) : ici il veut **la version blanche**, avec l'écran du téléphone **sans
   l'icône ni le nom de l'app**. L'image n'est donc plus une capture brute du site en ligne : c'est le site en clair,
   photographié en local avec cet écran sans logo (la ligne `.srv-brand` retirée dans la capture de la maquette).
+  Image refaite à 19 h 30 avec le fond léger du haut de page (la grande bosse pâle derrière le téléphone).
 - **La carte « Chauffeur privé » du carrousel, refaite le 26/12/2026 au soir** (Noé : « refaire les deux écrans,
   vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : les deux images
   (`exemples/chauffeur-ordinateur.webp`, `exemples/chauffeur-telephone.webp`, mêmes dimensions qu'avant) ne sont plus
