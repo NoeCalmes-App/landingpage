@@ -343,6 +343,8 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   écran de l'application (`captures/bailora-accueil.webp`), à côté du site refait. La règle « jamais le même écran sur
   l'ordinateur et sur le téléphone » ne s'applique donc plus à cette carte : c'est son choix. `captures/bailora-loyers.webp`
   ne sert plus.
+- **L'ordre du carrousel, 26/12/2026 à 19 h 04** (Noé : « mets en premier Bailora, inverse avec SmoothRide ») : Bailora,
+  SmoothRide, WakeUp Alarme, puis le reste sans changement. La page `/projets` garde son ordre (SmoothRide d'abord).
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
