@@ -58,8 +58,11 @@ const APPLICATIONS = [
       alt: 'Sur ordinateur, le site de l’application : « L’app qui manquait à vos locations »',
     },
     telephones: [
-      { src: `${IMAGES}/captures/bailora-loyers.webp`, largeur: 660, hauteur: 1320,
-        alt: 'Sur téléphone, le suivi des loyers du mois : reçus, en retard, attendus' },
+      // Le premier écran de l'application, comme avant (Noé, 26/12/2026 au soir : « remets l'écran Bailora comme
+      // avant, celui du mobile, le premier », ici et sur /projets). Le suivi des loyers (bailora-loyers.webp) reste
+      // dans le dossier, il ne sert plus.
+      { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431,
+        alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
     ],
   },
   {

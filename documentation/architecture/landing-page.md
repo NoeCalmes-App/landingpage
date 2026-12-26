@@ -334,10 +334,15 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   l'icône ni le nom de l'app**. L'image n'est donc plus une capture brute du site en ligne : c'est le site en clair,
   photographié en local avec cet écran sans logo (la ligne `.srv-brand` retirée dans la capture de la maquette).
 - **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
-  Bailora y montre `exemples/bailora-site.webp` et `captures/bailora-loyers.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
+  Bailora y montre `exemples/bailora-site.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
   comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.
   `bailora-ordinateur.webp` et `wakeup-ordinateur.webp` ne sont plus utilisées ; `bailora-accueil.webp` sert encore à
   la page « Mon histoire ».
+- **Le téléphone de Bailora, 26/12/2026 à 18 h 56** (Noé : « remets l'écran Bailora comme avant, celui du mobile, le
+  premier, sur projets et sur la landing ») : le carrousel de l'accueil ET `/projets` montrent de nouveau le premier
+  écran de l'application (`captures/bailora-accueil.webp`), à côté du site refait. La règle « jamais le même écran sur
+  l'ordinateur et sur le téléphone » ne s'applique donc plus à cette carte : c'est son choix. `captures/bailora-loyers.webp`
+  ne sert plus.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 

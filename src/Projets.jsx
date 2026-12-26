@@ -73,9 +73,9 @@ const CAS = [
     phrase: 'La gestion de ses locations, sur téléphone.',
     texte: 'Son fondateur est artisan et gère ses propres logements en location. Loyers, quittances, états des lieux\u00a0: tout était éparpillé entre un tableur, des courriers et des photos. L’application réunit tout, et un assistant IA répond à ses questions.',
     // Les écrans du carrousel de l'accueil depuis le 26/12/2026 (Noé : « dans projets, mets les nouveaux écrans ») :
-    // le site refait, et le suivi des loyers sur le téléphone (un autre écran que celui du site).
+    // le site refait. Le téléphone garde le premier écran de l'application, comme avant (Noé, le même soir).
     ordinateur: { src: `${IMAGES}/exemples/bailora-site.webp`, largeur: 1245, hauteur: 700, alt: 'Sur ordinateur, le site de Bailora : « L’app qui manquait à vos locations »' },
-    telephone: { src: `${IMAGES}/captures/bailora-loyers.webp`, largeur: 660, hauteur: 1320, alt: 'Sur téléphone, le suivi des loyers du mois : reçus, en retard, attendus' },
+    telephone: { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431, alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
   },
   {
     id: 'wakeup',
