@@ -2807,7 +2807,7 @@ function DevenirCoachPage() {
 
         <section className="nw-wrap nw-sec nw-stack">
           <div className="nw-land-head">
-            <h2 className="nw-land-h">Vous donnez vos séances. Nalyko s’occupe du reste.</h2>
+            <h2 className="nw-land-h">Vous donnez vos séances.<br />Nalyko s’occupe du reste.</h2>
           </div>
           <div className="nw-bento">
             <div className="nw-bento-card nw-bento-big">
