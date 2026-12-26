@@ -343,6 +343,11 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   écran de l'application (`captures/bailora-accueil.webp`), à côté du site refait. La règle « jamais le même écran sur
   l'ordinateur et sur le téléphone » ne s'applique donc plus à cette carte : c'est son choix. `captures/bailora-loyers.webp`
   ne sert plus.
+- **L'image du site Bailora, 26/12/2026 à 19 h 14** (`exemples/bailora-site.webp`, accueil et `/projets`) : Noé ne veut
+  pas « Bientôt disponible » sur CETTE image. Elle est donc photographiée en local, avec les libellés que le site
+  affichera une fois l'application publiée (« Télécharger sur l'App Store », « Disponible sur Google Play ») ; le vrai
+  site bailora-app.fr garde « Bientôt disponible » tant que les liens des stores sont vides. À refaire depuis le site en
+  ligne le jour où l'application est publiée.
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
