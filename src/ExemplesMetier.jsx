@@ -37,7 +37,8 @@ const APPLICATIONS = [
     statut: 'Application',
     role: 'Le trajet le plus doux, sans dos-d’âne.',
     ordinateur: {
-      // Le site de l'application, refait le 26/12/2026, en noir depuis le soir (capture de smoothride.fr en ligne, 1440 × 810
+      // Le site de l'application, refait le 26/12/2026. Noé veut ici la version BLANCHE, et l'écran du téléphone SANS
+      // l'icône ni le nom de l'app (le site, lui, s'ouvre en noir et garde le logo dans l'écran). Capture à 1440 × 810
       // ramenée à 1245 × 700). La page /projets montre la même image depuis le même soir (demande de Noé).
       src: `${IMAGES}/exemples/smoothride-site.webp`, largeur: 1245, hauteur: 700,
       alt: 'Sur ordinateur, le site de l’application : « Votre trajet, sans les dos-d’âne »',
@@ -68,7 +69,7 @@ const APPLICATIONS = [
     role: 'Un réveil qu’on n’éteint qu’en se levant.',
     ordinateur: {
       // Le site de l'application, refait le 26/12/2026 (capture de wakeupalarm.app en ligne, 1440 × 810 ramenée à
-      // 1245 × 700). L'ancien visuel de présentation (wakeup-ordinateur.webp) reste : la page /projets s'en sert.
+      // 1245 × 700). La page /projets montre la même image depuis le 26/12/2026 au soir.
       src: `${IMAGES}/exemples/wakeup-site.webp`, largeur: 1245, hauteur: 700,
       alt: 'Sur ordinateur, le site de l’application : « Le réveil qu’on ne peut pas éteindre sans se lever », avec la mission de calcul',
     },

@@ -72,8 +72,10 @@ const CAS = [
     icone: `${IMAGES}/bailora.webp`,
     phrase: 'La gestion de ses locations, sur téléphone.',
     texte: 'Son fondateur est artisan et gère ses propres logements en location. Loyers, quittances, états des lieux\u00a0: tout était éparpillé entre un tableur, des courriers et des photos. L’application réunit tout, et un assistant IA répond à ses questions.',
-    ordinateur: { src: `${IMAGES}/exemples/bailora-ordinateur.webp`, largeur: 1298, hauteur: 730, alt: 'Sur ordinateur, le site de Bailora : « Vos SCI, enfin simples »' },
-    telephone: { src: `${IMAGES}/captures/bailora-accueil.webp`, largeur: 660, hauteur: 1431, alt: 'Sur téléphone, le tableau de bord des loyers, des paiements et des actions à traiter' },
+    // Les écrans du carrousel de l'accueil depuis le 26/12/2026 (Noé : « dans projets, mets les nouveaux écrans ») :
+    // le site refait, et le suivi des loyers sur le téléphone (un autre écran que celui du site).
+    ordinateur: { src: `${IMAGES}/exemples/bailora-site.webp`, largeur: 1245, hauteur: 700, alt: 'Sur ordinateur, le site de Bailora : « L’app qui manquait à vos locations »' },
+    telephone: { src: `${IMAGES}/captures/bailora-loyers.webp`, largeur: 660, hauteur: 1320, alt: 'Sur téléphone, le suivi des loyers du mois : reçus, en retard, attendus' },
   },
   {
     id: 'wakeup',
@@ -83,7 +85,8 @@ const CAS = [
     phrase: 'Le réveil qu’on n’éteint qu’en se levant.',
     texte: 'On coupe l’alarme sans ouvrir les yeux, et on se rendort. Ici, il faut réussir une mission pour la couper\u00a0: un calcul, un QR code à scanner dans une autre pièce, quelques pas. Une semaine d’essai, puis une offre payante.',
     // Le visuel de présentation de l'application, faute de site à montrer (comme dans le carrousel de l'accueil test).
-    ordinateur: { src: `${IMAGES}/exemples/wakeup-ordinateur.webp`, largeur: 960, hauteur: 540, alt: 'Sur ordinateur, la présentation de WakeUp Alarme : « Le réveil qu’on ne peut pas éteindre sans se lever »' },
+    // Le site refait le 26/12/2026, comme dans le carrousel de l'accueil (même demande de Noé).
+    ordinateur: { src: `${IMAGES}/exemples/wakeup-site.webp`, largeur: 1245, hauteur: 700, alt: 'Sur ordinateur, le site de WakeUp Alarme : « Le réveil qu’on ne peut pas éteindre sans se lever », avec la mission de calcul' },
     telephone: { src: `${IMAGES}/captures/wakeup-alarme.webp`, largeur: 660, hauteur: 1431, alt: 'Sur téléphone, l’accueil du réveil à missions avec une alarme activée' },
   },
   {

@@ -330,6 +330,14 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   page `/projets` montre elle aussi cette image (« change l'image, et aussi sur /projets », 26/12/2026) ; rien d'autre
   n'y a changé. `exemples/smoothride-ordinateur.webp` n'est plus utilisée. Le même soir, smoothride.fr est repassé en
   noir par défaut (avec un bouton clair / sombre) : l'image est la capture du site noir, sur l'accueil et sur `/projets`.
+  Dernier choix de Noé (26/12/2026, 18 h 50) : ici il veut **la version blanche**, avec l'écran du téléphone **sans
+  l'icône ni le nom de l'app**. L'image n'est donc plus une capture brute du site en ligne : c'est le site en clair,
+  photographié en local avec cet écran sans logo (la ligne `.srv-brand` retirée dans la capture de la maquette).
+- **La page `/projets`, le 26/12/2026 au soir** (Noé : « dans projets, mets les nouveaux écrans Bailora, WakeUp ») :
+  Bailora y montre `exemples/bailora-site.webp` et `captures/bailora-loyers.webp`, WakeUp Alarme `exemples/wakeup-site.webp`,
+  comme le carrousel de l'accueil. Rien d'autre n'a changé sur la page ; Plouff y garde ses anciennes images.
+  `bailora-ordinateur.webp` et `wakeup-ordinateur.webp` ne sont plus utilisées ; `bailora-accueil.webp` sert encore à
+  la page « Mon histoire ».
 
 ## L'offre du Drive sur tout le site (27/11/2026)
 
