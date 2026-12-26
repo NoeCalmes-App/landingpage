@@ -179,7 +179,8 @@ function PhoneFrame({ children, bar = 'dark', home = 'dark' }) {
 // et le soleil corail qui se lève derrière. Tracé repris de l'atelier
 // d'identité (marque.js), sans retouche.
 const ONDE = 'M13 77V50a18 18 0 0 1 36 0V59.5a17.5 17.5 0 0 0 35 0'
-function Sign({ size = 22, wave = 'currentColor', sun = 'var(--accent)' }) {
+// Le corail s'écrit en clair : une variable CSS dans un attribut SVG sortait noire dans l'image téléchargée.
+function Sign({ size = 22, wave = 'currentColor', sun = '#ff6a45' }) {
   const id = useId()
   return (
     <svg width={size} height={size} viewBox="0 0 96 96" aria-hidden="true">
@@ -414,7 +415,7 @@ function Keyboard({ go: label = 'suivant' }) {
 }
 
 // Un QR code de démonstration : même allure qu'un vrai, sans rien encoder.
-function Qr({ size = 132, seed = 7 }) {
+function Qr({ size = 132, seed = 7, label = 'QR code du billet' }) {
   const n = 25
   let s = seed * 9973
   const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648 }
@@ -436,7 +437,7 @@ function Qr({ size = 132, seed = 7 }) {
   }
   return (
     <div className="nk-qr">
-      <svg width={size} height={size} viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges" aria-label="QR code du billet"><path d={d} fill="currentColor" /></svg>
+      <svg width={size} height={size} viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges" aria-label={label}><path d={d} fill="currentColor" /></svg>
     </div>
   )
 }
@@ -2351,11 +2352,11 @@ function WToast({ tone = 'success', children }) {
 
 // ---------- A. Billetterie : public, pensée pour le téléphone ----------
 
-function PublicTop({ on, compte = false, slim = false }) {
+function PublicTop({ on, compte = false, slim = false, hero = false }) {
   const tel = useTel()
   return (
-    <header className="nw-top">
-      <button className="nk-logo" aria-label="Nalyko, les événements" {...go('w-evenements')}><Sign size={tel ? 24 : 20} />nalyko</button>
+    <header className={`nw-top${hero ? ' nw-top-hero' : ''}`}>
+      <button className="nk-logo" aria-label="Nalyko, accueil" {...go('w-devenir-coach')}><Sign size={tel ? 24 : 20} />nalyko</button>
       {!tel && !slim && (
         <nav aria-label="Navigation principale">
           <button className={on === 'evenements' ? 'nw-on' : ''} {...go('w-evenements')}>Événements</button>
@@ -2366,7 +2367,10 @@ function PublicTop({ on, compte = false, slim = false }) {
       <div className="nw-top-right">
         {slim && <span className="nw-line nw-small nw-muted"><Lock size={12} />Paiement sécurisé</span>}
         {!slim && compte && <button className="nw-me" aria-label="Mon compte, Camille Laurent" {...go('w-mes-billets')}><i>CL</i>{!tel && 'Camille'}</button>}
-        {!slim && !compte && !tel && <WBtn tone="ghost" sm goto="w-connexion">Se connecter</WBtn>}
+        {/* L'application se télécharge depuis toutes les pages publiques (Noé, 26 décembre 2026). */}
+        {!slim && !tel && <WBtn tone={hero ? 'onbrand' : 'soft'} sm goto="w-app"><Smartphone size={12} />Télécharger l’app</WBtn>}
+        {!slim && tel && !compte && <WBtn tone={hero ? 'onbrand' : 'soft'} sm goto="w-app"><Download size={13} />L’app</WBtn>}
+        {!slim && !compte && !tel && <WBtn tone={hero ? 'light' : 'ghost'} sm goto="w-connexion">Se connecter</WBtn>}
         {!slim && tel && <button className="nw-iconbtn" aria-label="Ouvrir le menu" {...go('w-menu')}><Menu size={16} /></button>}
       </div>
     </header>
@@ -2381,6 +2385,7 @@ function PublicFoot() {
         <WLink>Confidentialité</WLink>
         <WLink>Mentions légales</WLink>
         <WLink>Nous écrire</WLink>
+        <WLink goto="w-app">Télécharger l’application</WLink>
       </nav>
     </footer>
   )
@@ -2683,6 +2688,10 @@ function MenuTelPage() {
           <Item icon={<Sparkles size={15} />} title="Devenir coach" right={Ouvrir} goto="w-devenir-coach" />
         </div>
         <WBtn tone="brand" wide goto="w-connexion">Se connecter</WBtn>
+        <div className="nw-card nw-card-soft nw-stack nw-stack-sm">
+          <div><strong className="nw-h3">Vous cherchez un coach ?</strong><p className="nw-small nw-muted nw-p0">Les séances se réservent dans l’application.</p></div>
+          <Stores />
+        </div>
       </nav>
     </>
   )
@@ -2720,6 +2729,44 @@ function FicheApercu({ id = 'clara', photo = PHOTO.posture }) {
   )
 }
 
+// Les boutons des deux magasins : un lien chacun, rien d'autre.
+function PlayMark({ size = 15 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+      <path d="M3 1.7v12.6c0 .5.5.8.9.5l10.8-6.3a.6.6 0 0 0 0-1L3.9 1.2c-.4-.3-.9 0-.9.5z" />
+    </svg>
+  )
+}
+function Stores() {
+  return (
+    <div className="nw-stores">
+      <button className="nw-store" aria-label="Télécharger dans l’App Store"><AppleMark size={17} /><span><small>Télécharger dans l’</small><b>App Store</b></span></button>
+      <button className="nw-store" aria-label="Disponible sur Google Play"><PlayMark /><span><small>Disponible sur</small><b>Google Play</b></span></button>
+    </div>
+  )
+}
+
+// L'application montrée dans une page du site : le vrai écran, en plus petit.
+// Une image : rien ne s'y clique, un lecteur d'écran ne la lit pas.
+function AppPhone({ children, bar = 'dark', home = 'dark', className = '' }) {
+  return (
+    <div className={`nw-appphone${className ? ` ${className}` : ''}`} aria-hidden="true" inert>
+      <div className="nw-appphone-in"><PhoneFrame bar={bar} home={home}>{children}</PhoneFrame></div>
+    </div>
+  )
+}
+
+const SEMAINE_TYPE = [
+  ['Lun.', [['9:00', FACE.sarah], ['12:30'], ['18:00', FACE.paul]]],
+  ['Mar.', [['9:00'], ['12:30', FACE.lea], ['18:00', FACE.hugo]]],
+  ['Mer.', [['9:00', FACE.ines], ['12:30'], ['18:00']]],
+  ['Jeu.', [['9:00', FACE.sarah], ['12:30', FACE.thomas], ['18:00', FACE.lea]]],
+  ['Ven.', [['9:00'], ['12:30', FACE.paul], ['18:00', FACE.hugo]]],
+]
+
+// L'accueil du site (Noé, 26 décembre 2026 : « vraiment effet wow », et de quoi
+// télécharger l'application pour celui qui cherche une séance). Le soleil du logo
+// se lève derrière la fiche du coach : la promesse et le produit d'un seul regard.
 function DevenirCoachPage() {
   const tel = useTel()
   const [ouverte, setOuverte] = useState(0)
@@ -2732,55 +2779,113 @@ function DevenirCoachPage() {
   ]
   return (
     <>
-      <PublicTop on="coach" />
       <div className="nw-content">
-        <section className="nw-hero">
-          <div className="nw-wrap nw-hero-grid">
-            <div className="nw-stack">
-              <p className="nw-kicker">Pour les coachs</p>
-              <h1 className="nw-display">Des clients près de chez vous. Un paiement garanti.</h1>
-              <p className="nw-lead">Nalyko montre votre profil aux personnes qui cherchent un coach à Monaco. Elles réservent et paient dans l’application. Vous êtes payé après chaque séance.</p>
-              <div className="nw-line nw-wrapline"><WBtn wide goto="w-inscription">Créer mon profil coach<ArrowRight size={14} /></WBtn><WBtn tone="onbrand" wide goto="w-devenir-coach">Voir comment ça marche</WBtn></div>
-              <p className="nw-meta nw-hero-meta">Sans engagement. Résiliable à tout moment.</p>
-            </div>
-            <div className="nw-hero-art">
-              <img src={PHOTO.coaching} alt="" />
-              <div className="nw-float nw-float-a"><span className="nw-item-icon"><CalendarCheck size={14} /></span><div><strong>Nouvelle réservation</strong><small>Camille L. · demain à 9:00</small></div></div>
-              <div className="nw-float nw-float-b"><span className="nw-item-icon"><Landmark size={14} /></span><div><strong>Versement en route</strong><small>Séance de lundi · jeudi sur votre compte</small></div></div>
-            </div>
+        <section className="nw-land">
+          <PublicTop on="coach" hero />
+          <span className="nw-land-sun" aria-hidden="true" />
+          <div className="nw-wrap nw-land-copy">
+            <p className="nw-land-tag"><span className="nw-faces">{['clara', 'marco', 'ines'].map((id) => <Avatar key={id} src={FACE[id]} size="sm" />)}</span>{tel ? 'Bien-être, sport, médecine douce' : 'Bien-être, sport et médecine douce à Monaco'}</p>
+            <h1 className="nw-land-title">Plus de clients. <em>Zéro séance impayée.</em></h1>
+            <p className="nw-lead">Nalyko montre votre profil aux personnes qui cherchent un coach près de chez elles. Elles réservent et paient dans l’application. Vous êtes payé après chaque séance.</p>
+            <div className="nw-land-cta"><WBtn wide goto="w-inscription">Créer mon profil coach<ArrowRight size={14} /></WBtn><WBtn tone="onbrand" wide goto="w-app">Je cherche un coach</WBtn></div>
+            <p className="nw-meta nw-land-meta">Sans engagement. Résiliable à tout moment.</p>
+          </div>
+          <div className="nw-land-stage" aria-hidden="true">
+            <figure className="nw-land-shot nw-land-shot-a"><img src={PHOTO.boxe} alt="" /><figcaption>Sport</figcaption></figure>
+            <figure className="nw-land-shot nw-land-shot-b"><img src={PHOTO.bol} alt="" /><figcaption>Médecine douce</figcaption></figure>
+            <AppPhone bar="light"><FicheCoachScreen /></AppPhone>
+            <div className="nw-float nw-land-float-a"><span className="nw-item-icon"><CalendarCheck size={14} /></span><div><strong>Nouvelle réservation</strong><small>Camille L. · demain à 9:00</small></div></div>
+            <div className="nw-float nw-land-float-b"><span className="nw-item-icon"><Landmark size={14} /></span><div><strong>Versement en route</strong><small>Séance de lundi · jeudi sur votre compte</small></div></div>
           </div>
         </section>
 
+        <section className="nw-wrap nw-facts">
+          {[
+            ['1 min', 'pour créer votre compte'],
+            ['48 h', 'après la séance, votre argent arrive sur votre compte'],
+            ['24 h', 'avant la séance : passé ce délai, une annulation vous est payée'],
+          ].map(([n, texte]) => <div key={n} className="nw-fact"><b>{n}</b><span>{texte}</span></div>)}
+        </section>
+
         <section className="nw-wrap nw-sec nw-stack">
-          <div className="nw-cols nw-cols-3">
-            {[
-              [<UserRound key="i" size={15} />, 'Des clients près de chez vous', 'Votre profil apparaît dans l’application, dans votre univers : bien-être, sport ou médecine douce.'],
-              [<CalendarDays key="i" size={15} />, 'Un agenda qui se remplit seul', 'Vous donnez vos disponibilités. Vos clients choisissent un créneau libre, sans échange de messages.'],
-              [<ShieldCheck key="i" size={15} />, 'Un paiement garanti', 'Le client paie à la réservation. Vous recevez votre argent 48 heures après la séance.'],
-            ].map(([icon, titre, texte]) => (
-              <div key={titre} className="nw-card nw-stack nw-stack-sm"><span className="nw-item-icon">{icon}</span><h2 className="nw-h2">{titre}</h2><p className="nw-small nw-muted nw-p0">{texte}</p></div>
-            ))}
+          <div className="nw-land-head">
+            <p className="nw-kicker">Pourquoi Nalyko</p>
+            <h2 className="nw-land-h">Vous donnez vos séances. Nalyko s’occupe du reste.</h2>
+          </div>
+          <div className="nw-bento">
+            <div className="nw-bento-card nw-bento-big">
+              <div className="nw-stack nw-stack-sm">
+                <h3 className="nw-h2">Des clients près de chez vous</h3>
+                <p className="nw-small nw-muted nw-p0">Votre profil apparaît dans l’application, dans votre univers : bien-être, sport ou médecine douce.</p>
+              </div>
+              <div className="nw-bento-fiche">
+                <p className="nw-meta nw-muted nw-p0">Votre fiche, telle que vos clients la voient</p>
+                <FicheApercu />
+              </div>
+            </div>
+            <div className="nw-bento-card">
+              <div className="nw-stack nw-stack-sm">
+                <h3 className="nw-h2">Un agenda qui se remplit seul</h3>
+                <p className="nw-small nw-muted nw-p0">Vous donnez vos disponibilités. Vos clients choisissent un créneau libre, sans échange de messages.</p>
+              </div>
+              <div className="nw-week" aria-hidden="true">
+                {SEMAINE_TYPE.map(([jour, creneaux]) => (
+                  <div key={jour}>
+                    <small>{jour}</small>
+                    {creneaux.map(([h, face]) => <span key={h} className={`nw-week-slot${face ? ' nw-week-on' : ''}`}>{face && <img src={face} alt="" />}{h}</span>)}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="nw-bento-card">
+              <div className="nw-stack nw-stack-sm">
+                <h3 className="nw-h2">Un paiement garanti</h3>
+                <p className="nw-small nw-muted nw-p0">Le client paie à la réservation. Vous recevez votre argent 48 heures après la séance.</p>
+              </div>
+              <div className="nw-pay" aria-hidden="true">
+                {[[FACE.sarah, 'Sophie L.', 'Lundi · 18:00'], [FACE.paul, 'Paul G.', 'Mardi · 12:30']].map(([face, nom, quand]) => (
+                  <div key={nom} className="nw-pay-row"><Avatar src={face} size="sm" /><span className="nw-grow"><strong>{nom}</strong><small>{quand}</small></span><b className="nw-num">80 €</b><Pill tone="positive"><Check size={10} strokeWidth={3} />Payé</Pill></div>
+                ))}
+                <div className="nw-pay-foot"><Landmark size={13} />Versement jeudi sur votre compte</div>
+              </div>
+            </div>
           </div>
         </section>
 
         <section className="nw-band-soft">
-          <div className="nw-wrap nw-sec">
-            <div className="nw-cols nw-cols-main nw-cols-mid">
-              <div className="nw-stack">
-                <p className="nw-kicker">Comment ça marche</p>
-                <h2 className="nw-h1">En ligne en trois étapes</h2>
-                <div className="nw-list">
-                  {[
-                    ['Créez votre profil', 'Photos, présentation, spécialités, tarif et lieux de séance.'],
-                    ['Recevez les réservations', 'Chaque séance arrive dans votre espace et par e-mail, déjà payée.'],
-                    ['Soyez payé', '48 heures après la séance, sur votre compte bancaire.'],
-                  ].map(([titre, texte], i) => <Item key={titre} icon={<b>{i + 1}</b>} title={titre} sub={texte} />)}
-                </div>
+          <div className="nw-wrap nw-sec nw-stack">
+            <div className="nw-land-head">
+              <p className="nw-kicker">Comment ça marche</p>
+              <h2 className="nw-land-h">En ligne en trois étapes</h2>
+            </div>
+            <div className="nw-steps3">
+              {[
+                ['Créez votre profil', 'Photos, présentation, spécialités, tarif et lieux de séance.'],
+                ['Recevez les réservations', 'Chaque séance arrive dans votre espace et par e-mail, déjà payée.'],
+                ['Soyez payé', '48 heures après la séance, sur votre compte bancaire.'],
+              ].map(([titre, texte], i) => <div key={titre} className="nw-step3"><b>{i + 1}</b><h3 className="nw-h2">{titre}</h3><p className="nw-small nw-muted nw-p0">{texte}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="nw-app-band" id="mk-w-app">
+          <div className="nw-wrap nw-app-grid">
+            <div className="nw-app-copy">
+              <p className="nw-kicker">L’application</p>
+              <h2 className="nw-land-h">Vous cherchez un coach ? Tout se passe dans l’application.</h2>
+              <ul className="nw-bullets">
+                <li><Check size={12} strokeWidth={3} />Les coachs près de chez vous, vérifiés par Nalyko</li>
+                <li><Check size={12} strokeWidth={3} />Un créneau libre, réservé et payé dans l’application</li>
+                <li><Check size={12} strokeWidth={3} />Vos séances et vos billets d’événements au même endroit</li>
+              </ul>
+              <div className="nw-app-get">
+                {!tel && <div className="nw-app-qr"><Qr size={54} seed={11} label="QR code pour télécharger l’application" /><span>Scannez pour<br />télécharger</span></div>}
+                <Stores />
               </div>
-              <div className="nw-stack nw-stack-sm">
-                <p className="nw-meta nw-muted nw-p0">Votre fiche, telle que vos clients la voient</p>
-                <FicheApercu />
-              </div>
+            </div>
+            <div className="nw-app-phones">
+              <AppPhone bar="brand"><ConfirmationScreen /></AppPhone>
+              <AppPhone bar="brand"><AccueilScreen /></AppPhone>
             </div>
           </div>
         </section>
@@ -2789,7 +2894,7 @@ function DevenirCoachPage() {
           <div className="nw-cols nw-cols-2 nw-cols-mid">
             <div className="nw-stack">
               <p className="nw-kicker">L’abonnement</p>
-              <h2 className="nw-h1">Un seul abonnement, tout compris</h2>
+              <h2 className="nw-land-h">Un seul abonnement, tout compris</h2>
               <p className="nw-lead">Vous gardez le prix de vos séances. Seuls les frais bancaires de Stripe sont déduits de chaque versement.</p>
             </div>
             <div className="nw-card nw-card-brand nw-stack">
@@ -2807,7 +2912,7 @@ function DevenirCoachPage() {
         </section>
 
         <section className="nw-wrap nw-narrow nw-sec nw-stack">
-          <h2 className="nw-h1">Questions fréquentes</h2>
+          <h2 className="nw-land-h">Questions fréquentes</h2>
           <div className="nw-faq">
             {questions.map(([q, r], i) => (
               <div key={q} className="nw-faq-item">
@@ -2819,8 +2924,9 @@ function DevenirCoachPage() {
         </section>
 
         <section className="nw-wrap nw-sec">
-          <div className="nw-band">
-            <div><h2 className="nw-h1">Prêt à recevoir vos premiers clients ?</h2><p className="nw-lead">Créez votre compte, puis laissez-vous guider.</p></div>
+          <div className="nw-band nw-band-photo">
+            <img src={PHOTO.coaching} alt="" />
+            <div><h2 className="nw-land-h">Prêt à recevoir vos premiers clients ?</h2><p className="nw-lead">Créez votre compte, puis laissez-vous guider.</p></div>
             <WBtn wide goto="w-inscription">Créer mon profil coach{!tel && <ArrowRight size={14} />}</WBtn>
           </div>
         </section>
@@ -4102,7 +4208,7 @@ const WEB = [
     n: 'A', id: 'web-coach', title: 'Devenir coach',
     note: 'La page qui donne envie, puis un compte créé en une minute. Un seul compte pour l’application et le site.',
     pages: [
-      page('w-devenir-coach', 'Devenir coach', 'La promesse, la preuve par le produit, le prix, les questions', '/devenir-coach', () => <DevenirCoachPage />),
+      page('w-devenir-coach', 'Accueil du site', 'La promesse faite aux coachs, la preuve par le produit, et l’application pour qui cherche une séance', '', () => <DevenirCoachPage />, { tone: 'land' }),
       page('w-inscription', 'Inscription', 'Six champs, ou Apple et Google', '/inscription', () => <InscriptionPage />),
       page('w-inscription-erreur', 'Inscription, champs à corriger', 'Chaque erreur dit quoi faire', '/inscription', () => <InscriptionPage etat="erreur" />),
       page('w-inscription-deja', 'E-mail déjà utilisé', 'On propose de se connecter', '/inscription', () => <InscriptionPage etat="deja" />, TEL),
