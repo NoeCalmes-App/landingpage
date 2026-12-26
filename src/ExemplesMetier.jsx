@@ -103,7 +103,8 @@ const APPLICATIONS = [
     // avec paiement en ligne. Rien ne porte le nom du prospect ni de son projet. Les deux écrans sont refaits le
     // 26/12/2026 (Noé : « vraiment wow », puis « une belle carte derrière, pas une vraie photo de voiture ») : une
     // vraie carte de Bordeaux en relief, la voiture dessinée posée dessus, panneaux d'encre et accent champagne. Ils
-    // ne viennent plus de /maquette/portier : source et commande dans scripts/exemples/chauffeur/ (capturer.mjs).
+    // ne viennent plus de /maquette/portier : ce sont deux images, le code qui les a fabriquées n'est plus dans le
+    // dépôt (retiré le 26/12/2026, il reste dans l'historique git, commit f0b94ac).
     // Pastille « Application » et non « Maquette d'application » : Noé, 27/11/2026 (« mets Application pas maquette »).
     id: 'chauffeur',
     metier: 'Chauffeur privé',
