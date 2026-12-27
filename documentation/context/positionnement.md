@@ -82,7 +82,7 @@ Pour celui à qui l'application ne se vend pas : **pas le budget, ou il veut la 
 |---|---|
 | Prix | 1 200 € de base, à ajuster dans le devis. Payée **avant** de commencer. |
 | Délai | 1 à 2 semaines. |
-| Compris | Logo, couleurs, typographie et style, jusqu'à 8 écrans, le parcours, une maquette cliquable en ligne pendant 12 mois, 2 tours de retouches, les écrans en image et le fichier Figma. |
+| Compris | Logo, couleurs, typographie et style, jusqu'à 8 écrans, le parcours, une maquette cliquable en ligne pendant 12 mois, les écrans en image et le fichier Figma. Les retouches ne s'écrivent plus sur le devis, elles sont dans les CGV (édition du 27/12/2026) : 3 tours sur la charte graphique prise en entier, puis 3 tours sur les écrans, pour la maquette vendue seule comme pour une application. |
 | Pas compris | Le développement, le code. |
 | S'il continue | Son prix est déduit de l'application commandée dans les 60 jours. |
 
