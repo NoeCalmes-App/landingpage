@@ -108,6 +108,21 @@
 /* Les avis suivent les panneaux : un seul écart entre les deux, pas deux. */
 .pjt-section.pjt-section-avis { padding-top: 0; }
 
+/* LA MARQUE (27/12/2026) : un bloc clair bordé, le texte puis le guide ; sur ordinateur, le texte à gauche et le guide
+   à droite. Il suit la section des réalisations (qui porte déjà l'espace du dessus) et porte l'espace du dessous. */
+.pjt-charte-zone { padding: 0 14px 56px; }
+.pjt-charte { display: grid; gap: 26px; max-width: 1120px; margin: 0 auto; padding: 30px 22px; border-radius: 28px; background: #fff; border: 1px solid #e7e4f3; box-shadow: 0 30px 60px -44px rgba(13, 21, 72, .32); }
+.pjt-charte-app { font-family: 'Plus Jakarta Sans Local', 'Plus Jakarta Sans', sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -.03em; color: #033475; }
+.pjt-charte-app small { display: block; margin-top: 3px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5b6577; }
+.pjt-charte-titre { margin-top: 20px; font-size: clamp(26px, 7vw, 35px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.pjt-charte-titre span { display: block; color: #665dff; }
+.pjt-charte-phrase { max-width: 26em; margin-top: 14px; font-size: 15px; line-height: 1.6; color: #4b5565; }
+.pjt-charte-bouton { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 13px 22px; border-radius: 999px; background: #0d1548; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .2s ease; }
+.pjt-charte-bouton:hover { background: #665dff; }
+.pjt-charte-bouton:focus-visible, .pjt-charte-visuel:focus-visible { outline: 2px solid #665dff; outline-offset: 4px; }
+.pjt-charte-visuel { display: block; border-radius: 16px; }
+.pjt-charte-visuel img { display: block; width: 100%; height: auto; }
+
 /* ===== Les titres de section ===== */
 .pjt-h2 { font-size: clamp(26px, 7vw, 34px); line-height: 1.14; text-align: center; text-wrap: balance; }
 .pjt-h2-texte { max-width: 27em; margin: 12px auto 0; font-size: 15.5px; line-height: 1.55; color: #667185; text-align: center; text-wrap: balance; }
@@ -166,6 +181,9 @@
   .pjt-autre-legende { margin-top: 10px; }
   .pjt-autre-legende strong { font-size: 16px; }
   .pjt-fin-zone { padding: 0 24px 112px; }
+  .pjt-charte-zone { padding: 0 24px 112px; }
+  .pjt-charte { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 48px; padding: 56px; }
+  .pjt-charte-phrase { font-size: 16.5px; }
   .pjt-fin { padding: 88px 40px 92px; }
   .pjt-fin-texte { font-size: 17px; }
 }
