@@ -533,6 +533,29 @@ export default function Accueil() {
         </div>
       </section>
 
+      {/* ========== UNE VRAIE MARQUE ========== */}
+      {/* Noé, 25/12/2026 : une application, c'est aussi une marque (logo, couleurs, écrans), comprise dans la maquette
+          comme dans l'application. On le MONTRE, on n'écrit ni « branding » ni « image de marque » (sa cible ne connaît
+          pas ces mots, « écosystème » non plus : on écrit « tout l'univers de l'application »). Pas d'« affiches » dans le texte :
+          elles sont dans le pack de lancement, pas dans l'application. Ordre : titre, première phrase, images, phrase de fin. Texte NEUTRE, sans « je » ni « tu » (Noé, 27/12/2026).
+          L'idée : comme une grande marque de sport, ce n'est pas qu'un produit, c'est tout ce qu'il y a autour. La marque montrée est INVENTÉE pour cette section (27/12/2026) : « pala », un club de padel.
+          Aucun vrai client, donc aucun accord à demander. Pas de film (Noé : non). Images : public/assets/images/marque/. */}
+      <section className="mq-section" id="marque" aria-labelledby="at-marque-titre">
+        <div className="mq-interieur">
+          <h2 id="at-marque-titre" className="reveal ex-titre">Pas juste une application.<br /><span>Une vraie marque.</span></h2>
+          <p className="reveal mq-sous">Le logo, les couleurs, les écrans&nbsp;: tout l'univers de l'application, pensé comme un tout.</p>
+          <div className="reveal mq-grille" aria-hidden="true">
+            <div className="mq-case mq-logo"><img src="/assets/images/marque/pala-logo.svg" alt="" loading="lazy" width="366" height="206" /></div>
+            <div className="mq-case mq-icone"><span><img src="/assets/images/marque/pala-icone.svg" alt="" loading="lazy" width="100" height="150" /></span></div>
+            <div className="mq-case mq-telephone"><img src="/assets/images/marque/pala-telephone.webp" alt="" loading="lazy" width="460" height="849" /></div>
+            <div className="mq-case mq-terrain"><img src="/assets/images/marque/pala-terrain.webp" alt="" loading="lazy" width="560" height="501" /></div>
+            <div className="mq-case mq-panneau"><img src="/assets/images/marque/pala-panneau.webp" alt="" loading="lazy" width="1100" height="480" /></div>
+            <div className="mq-case mq-club"><img src="/assets/images/marque/pala-club.webp" alt="" loading="lazy" width="1100" height="479" /></div>
+          </div>
+          <p className="reveal mq-fin"><strong>On ne retient pas une application.<br />On retient une marque.</strong> C'est elle qu'on reconnaît, qu'on recommande, et qui donne de la valeur au projet.</p>
+        </div>
+      </section>
+
       {/* ========== POURQUOI AVEC MOI ========== */}
       {/* L'argument décidé à la leçon 2.17, face à celui qui se dit « j'ai juste besoin d'un développeur » : il déplace
           la comparaison du prix vers ce qui fait marcher une application. Les quatre exemples sont ceux de « Mon offre

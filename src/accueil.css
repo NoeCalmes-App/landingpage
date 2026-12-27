@@ -606,3 +606,39 @@
   .at-moi-texte h2 { margin-bottom: 30px; font-size: 2.1rem; line-height: 1.2; }
   .at-moi-bouton { padding: 15px 32px; font-size: 1rem; }
 }
+
+/* ===== « Une vraie marque » (27/12/2026) : la planche d'une marque INVENTÉE pour cette section (« pala », un club de
+   padel). Six cases : le logo, l'icône, le terrain, le téléphone, le panneau, le club. Deux colonnes sur téléphone,
+   quatre sur ordinateur. Puis une phrase de fin sous les images. ===== */
+.mq-section { padding: 0 18px 56px; }
+.mq-interieur { max-width: 960px; margin: 0 auto; text-align: center; }
+.mq-sous { margin: 12px auto 0; color: #5b6478; font-size: 1rem; line-height: 1.5; }
+.mq-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.mq-case { border-radius: 18px; overflow: hidden; background: #0b1640; position: relative; }
+.mq-case > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* La planche de la marque « pala ». Téléphone : le logo, puis l'icône et le terrain à côté du téléphone, puis le panneau et le club. */
+.mq-logo { grid-column: 1 / -1; aspect-ratio: 16 / 10; background: #1f4bd8; display: grid; place-items: center; }
+.mq-logo > img { width: 56%; height: auto; object-fit: contain; }
+.mq-icone { grid-column: 1; grid-row: 2; aspect-ratio: 365 / 327; background: #d9f23e; display: grid; place-items: center; }
+.mq-icone span { position: relative; width: 50%; aspect-ratio: 1; min-height: 0; border-radius: 23.5%; background: #1f4bd8; box-shadow: 0 18px 28px -12px rgba(11, 22, 64, .5), 0 3px 8px rgba(11, 22, 64, .2); }
+.mq-icone span img { position: absolute; inset: 0; margin: auto; width: auto; height: 58%; }
+.mq-terrain { grid-column: 1; grid-row: 3; aspect-ratio: 365 / 327; }
+.mq-telephone { grid-column: 2; grid-row: 2 / 4; }
+.mq-panneau, .mq-club { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+@media (min-width: 820px) {
+  .mq-section { padding: 0 24px 112px; }
+  .mq-sous { font-size: 1.1rem; }
+  .mq-grille { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+  .mq-case { border-radius: 22px; }
+  .mq-logo { grid-column: 1 / 3; grid-row: 1 / 3; aspect-ratio: auto; }
+  .mq-icone { grid-column: 3; grid-row: 1; }
+  .mq-icone span { width: 58%; }
+  .mq-terrain { grid-column: 3; grid-row: 2; }
+  .mq-telephone { grid-column: 4; grid-row: 1 / 3; }
+  .mq-panneau { grid-column: 1 / 3; grid-row: 3; aspect-ratio: 750 / 327; }
+  .mq-club { grid-column: 3 / 5; grid-row: 3; aspect-ratio: 750 / 327; }
+}
+.mq-sous { max-width: 560px; }
+.mq-fin { max-width: 600px; margin: 26px auto 0; color: #5b6478; font-size: 1rem; line-height: 1.5; }
+.mq-fin strong { display: block; margin-bottom: 6px; color: #033475; font-weight: 700; font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; }
+@media (min-width: 820px) { .mq-fin { margin-top: 40px; font-size: 1.1rem; } .mq-fin strong { font-size: 1.5rem; } }

@@ -265,6 +265,18 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
     **« Autour de 10 000 € » n'est plus écrit que là**, à « Combien coûte une application ? ».
   - « Pourquoi avec moi » : « La différence ne vient pas du code, mais de la psychologie de tes utilisateurs. »
   - Le bouton de la barre du haut : « J'ai un projet » (avant, « J'ai une idée »).
+- **La section « Pas juste une application. Une vraie marque. » (27/12/2026, accord de Noé)** : entre « Mes
+  réalisations » et « Pourquoi avec moi » (`#marque`, classes `.mq-*`). Le visiteur vient de voir de vraies applications ;
+  il voit ensuite qu'une application repart avec son logo, ses couleurs et son univers. Ordre voulu par Noé : le titre,
+  une phrase (« Le logo, les couleurs, les écrans : tout l'univers de l'application, pensé comme un tout. »), les images,
+  puis la phrase de fin (« On ne retient pas une application. On retient une marque. C'est elle qu'on reconnaît, qu'on
+  recommande, et qui donne de la valeur au projet. »). Règles : texte NEUTRE, sans « je » ni « tu » ; ni « branding », ni
+  « écosystème » (sa cible ne dit pas ces mots) ; pas d'« affiches » dans le texte (elles sont dans le pack de lancement,
+  pas dans l'application) ; aucune promesse de revente. La marque montrée est **inventée pour cette section** (« pala »,
+  un club de padel) : aucun client, donc aucun accord à demander ; ne pas la remplacer par la marque d'un client sans son
+  accord. Six images dans `public/assets/images/marque/` (`pala-logo.svg`, `pala-icone.svg`, `pala-telephone.webp`,
+  `pala-terrain.webp`, `pala-panneau.webp`, `pala-club.webp`) : la disposition d'une planche de marque, quatre colonnes
+  sur ordinateur, deux sur téléphone. Pas de film (essayé, refusé par Noé).
 - **La phrase sous le titre (depuis le 17/12/2026)** : « Tu as déjà une activité et des clients ? Il ne te manque plus
   que l'application. » C'est la phrase de Noé, la même que sur sa bannière LinkedIn. Elle dit à qui il parle sans fermer
   la porte à celui qui a seulement une idée : c'est une question, et la FAQ répond « oui » à l'idée sans rapport avec le
