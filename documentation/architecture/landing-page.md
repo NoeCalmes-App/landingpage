@@ -277,6 +277,13 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   accord. Six images dans `public/assets/images/marque/` (`pala-logo.svg`, `pala-icone.svg`, `pala-telephone.webp`,
   `pala-terrain.webp`, `pala-panneau.webp`, `pala-club.webp`) : la disposition d'une planche de marque, quatre colonnes
   sur ordinateur, deux sur téléphone. Pas de film (essayé, refusé par Noé).
+- **Le logo est compris (27/12/2026, accord de Noé)** : dans la maquette seule comme dans l'application. Trois textes le
+  disent : la réponse de la FAQ « Je veux seulement une maquette, c'est possible ? » (« Oui. Ton logo, tes couleurs et tes
+  écrans, pensés pour… ») et le choix « maquette » du formulaire (`detail` dans `src/demandeAppel.js` : « Le logo, les
+  couleurs et les écrans. »). Et l'étape 4 des pages `/application-mobile-sur-mesure` et `/application-web-sur-mesure` :
+  « Une fois ton devis signé, je dessine ton logo et les écrans de ton application. » Noé préfère ces trois mots à « charte graphique », que tout le monde ne comprend pas. Pas de
+  question en plus dans la FAQ (il y en a déjà beaucoup), et pas de « compris dans chaque application » dans la section
+  « Une vraie marque » (le visiteur le sait, et la section a déjà assez de texte). La fiche de positionnement a le détail.
 - **La phrase sous le titre (depuis le 17/12/2026)** : « Tu as déjà une activité et des clients ? Il ne te manque plus
   que l'application. » C'est la phrase de Noé, la même que sur sa bannière LinkedIn. Elle dit à qui il parle sans fermer
   la porte à celui qui a seulement une idée : c'est une question, et la FAQ répond « oui » à l'idée sans rapport avec le

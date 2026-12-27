@@ -231,7 +231,7 @@ const QUESTIONS = [
   },
   {
     q: "Je veux seulement une maquette, c'est possible ?",
-    a: "Oui. Les écrans et la charte graphique, pensés pour que les utilisateurs s'inscrivent, paient et reviennent. Le développement n'est pas compris, donc c'est bien moins cher qu'une application.",
+    a: "Oui. Ton logo, tes couleurs et tes écrans, pensés pour que les utilisateurs s'inscrivent, paient et reviennent. Le développement n'est pas compris, donc c'est bien moins cher qu'une application.",
   },
   {
     q: 'En combien de temps est-elle en ligne ?',

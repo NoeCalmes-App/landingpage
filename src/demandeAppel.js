@@ -77,7 +77,7 @@ export const BESOINS = [
   {
     cle: 'maquette',
     titre: 'Créer une maquette',
-    detail: 'Les écrans et la charte graphique.',
+    detail: 'Le logo, les couleurs et les écrans.',
     programme: ['Tu me racontes ton projet', 'Je te dis comment je la dessinerais', 'Et tu repars avec un prix'],
     questions: [
       {

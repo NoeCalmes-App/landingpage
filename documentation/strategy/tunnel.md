@@ -53,8 +53,15 @@ Formulaire Meta, dans l'application            noecalmes.fr -> formulaire du sit
 
 - **Les contenus** : Instagram (@noecalmes.app) et LinkedIn. Ils ne vendent pas directement : ils donnent envie d'aller
   voir le site. Les posts LinkedIn : `linkedin-posts.md`.
+- **Sur Instagram surtout, la marque et l'effet « wow »** (Noé, 27/12/2026) : des écrans qui arrêtent le regard et des
+  planches de marque (logo, couleurs, écrans), comme celle de la section « Une vraie marque » de l'accueil. Ils attirent
+  trois sortes de demandes, et le formulaire a justement ses trois besoins : créer une application, en améliorer une,
+  une maquette seule. Le pourquoi : `documentation/context/positionnement.md`, « La marque : attirer, faire payer, faire
+  revenir ».
 - **Les liens à mettre dans les profils**, pour savoir d'où vient la personne :
-  `https://noecalmes.fr/?utm_source=instagram` et `https://noecalmes.fr/?utm_source=linkedin`.
+  `https://noecalmes.fr/?utm_source=instagram` et `https://noecalmes.fr/?utm_source=linkedin`. Pour arriver directement
+  sur le formulaire, la page entière restant au-dessus : `https://noecalmes.fr/rendez-vous?utm_source=instagram` (ou
+  `linkedin`).
 - **Tous les boutons du site ouvrent le même formulaire** depuis le 25/12/2026 : l'accueil, les pages d'offre, le blog, la
   FAQ, les quiz et la ressource LinkedIn. Un seul chemin. WhatsApp reste une petite icône en haut de l'accueil, pour celui
   qui préfère écrire.

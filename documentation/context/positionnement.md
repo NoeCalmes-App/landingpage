@@ -1,6 +1,6 @@
 # Positionnement Noé Calmes
 
-> **À jour au 25 décembre 2026.** Cette fiche fait foi pour la cible, les deux offres, les prix et la façon de vendre.
+> **À jour au 27 décembre 2026.** Cette fiche fait foi pour la cible, les deux offres, les prix et la façon de vendre.
 > Une autre fiche qui dit « à partir de 5 000 € », « 45 jours », « maquette offerte » ou « tout passe par WhatsApp » est en
 > retard : c'est ici qu'on regarde. L'ancienne version : `documentation/archive/context/positionnement-v2-2026-12.md`.
 > Par où les gens arrivent et ce qui se passe après : `documentation/strategy/tunnel.md`.
@@ -9,6 +9,8 @@
 
 - **Ce que Noé vend** : une application pensée pour rapporter. Pas du code : ce qui fait que les utilisateurs
   s'inscrivent, paient et reviennent.
+- **Et une vraie marque** (Noé, 27/12/2026) : chaque application a sa charte graphique, comprise (logo, couleurs,
+  identité de marque). L'effet « wow » attire, le design fait payer et revenir : « ça va ensemble ».
 - **La phrase du site** : « Je transforme ton idée en application qui rapporte vraiment. »
 - **À qui, d'abord** : le professionnel qui a déjà une activité et des clients, et à qui il ne manque que l'application.
 - **L'offre principale** : l'application, autour de 10 000 €.
@@ -63,7 +65,7 @@ développeur qui exécute ses consignes, une demande de site vitrine.
 | Agence, pour comparer | « 30 000 à 60 000 € ». |
 | Délai | 1 à 2 mois. En interne : web environ 1 mois, mobile 2 mois, les deux 2 mois et demi. |
 | Paiement | En trois fois, 50 %, 25 %, 25 %. Pas de paiement, pas de travail. |
-| Compris | Stratégie, design (la maquette), développement, mise en ligne, un point chaque semaine, 30 jours de corrections. |
+| Compris | Stratégie, la charte graphique (logo, couleurs, identité de marque), design (la maquette), développement, mise en ligne, un point chaque semaine, 30 jours de corrections. |
 | À la fin | L'application est à lui, code compris, une fois payée. |
 | Rareté | Un seul nouveau projet par mois. |
 
@@ -80,8 +82,8 @@ Pour celui à qui l'application ne se vend pas : **pas le budget, ou il veut la 
 |---|---|
 | Prix | 1 200 € de base, à ajuster dans le devis. Payée **avant** de commencer. |
 | Délai | 1 à 2 semaines. |
-| Compris | Couleurs, typographie et style, jusqu'à 8 écrans, le parcours, une maquette cliquable en ligne pendant 12 mois, 2 tours de retouches, les écrans en image et le fichier Figma. |
-| Pas compris | Le développement, le code, un logo. |
+| Compris | Logo, couleurs, typographie et style, jusqu'à 8 écrans, le parcours, une maquette cliquable en ligne pendant 12 mois, 2 tours de retouches, les écrans en image et le fichier Figma. |
+| Pas compris | Le développement, le code. |
 | S'il continue | Son prix est déduit de l'application commandée dans les 60 jours. |
 
 Source des chiffres : `nowork/src/lib/devisMaquette.ts`.
@@ -120,6 +122,22 @@ psychologie de ses utilisateurs, à quatre moments : ils s'inscrivent, ils paien
 - **Contre un développeur moins cher** : « je la conçois comme si c'était la mienne ».
 - **Le partage du travail** : le client fait venir ses clients, Noé fait en sorte qu'ils restent et qu'ils paient. Noé ne
   promet ni un nombre d'utilisateurs, ni un chiffre d'affaires, et il ne fait pas la publicité de ses clients.
+
+### La marque : attirer, faire payer, faire revenir (Noé, 27/12/2026)
+
+Jusqu'ici, le discours partait de « faire revenir et faire payer ». Noé y ajoute ce qui vient avant : **attirer**. Une
+application qui a une vraie marque (un logo, des couleurs, un univers) donne envie dès le premier regard. Les trois temps,
+dans l'ordre déjà retenu pour le devis maquette : **l'effet « wow », amener à payer, faire revenir**. Pour Noé, ils vont
+ensemble : c'est le même design qui fait les trois.
+
+- **Ce qui est compris** : la charte graphique (logo, couleurs, identité de marque) dans chaque application, et dans la
+  maquette seule.
+- **Ce qui ne change pas** : la cible, les deux offres, les prix. Et l'argument : ce qui distingue Noé d'un designer, c'est
+  que l'application rapporte. La marque fait entrer les gens, les revenus restent l'argument.
+- **Sur le site** : la section « Pas juste une application. Une vraie marque. » de l'accueil, avec une marque inventée
+  (`documentation/architecture/landing-page.md`). Pas de promesse de revente ni de valeur chiffrée.
+- **Sur Instagram surtout** : des écrans « wow » et des planches de marque pour attirer. Ils amèneront aussi des demandes
+  de maquette seule et d'amélioration : le formulaire à trois besoins les trie (`noecalmes.fr/rendez-vous`).
 
 ### Mon argument vs l'IA / la génération de code
 
@@ -170,7 +188,7 @@ Nuance importante : ne pas dénigrer l'IA (je l'utilise moi-même). Le message n
 |---|---|
 | Une application qui rapporte | Une app livrée sur les stores |
 | Créer, améliorer une application | Refaire (« ça fait enfant »), « refonte » en titre |
-| Créer une maquette, les écrans et la charte graphique | Identité de marque (ça fait attendre un logo) |
+| Une vraie marque ; le logo, les couleurs, les écrans ; la charte graphique, l'identité de marque (le logo est compris depuis le 27/12/2026) | Branding, écosystème (sa cible ne dit pas ces mots) |
 | Autour de 10 000 € | À partir de 5 000 €, une fourchette |
 | 1 à 2 mois | 45 jours, première version, MVP (sauf dans un article qui explique ce mot) |
 | Un appel gratuit de 30 minutes | Un audit (Noé doute que le mot soit compris) |

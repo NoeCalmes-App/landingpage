@@ -519,7 +519,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
             { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui paie, à quel moment, et si ton produit a sa place sur un téléphone ou sur un ordinateur. Tu repars avec un avis franc, même si c\'est non.' },
             { n: '3', titre: 'Tu reçois ton devis et ton cahier des charges', texte: 'Le cahier des charges dit tout ce qui sera fait. Le devis dit ton prix fixe, ton délai et ce qui est inclus après la mise en ligne. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
-            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
+            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine ton logo et les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
               <span className="block text-brand font-bold text-[0.8rem] tracking-widest mb-2">ÉTAPE {e.n}</span>
@@ -651,7 +651,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
             { n: '1', titre: 'Tu me parles de ton projet', texte: 'Tu réponds à quelques questions. Ensuite tu choisis ton créneau pour l\'appel, ou c\'est moi qui t\'appelle.' },
             { n: '2', titre: 'On s\'appelle 30 minutes', texte: 'Je te pose les questions qui comptent : qui s\'en sert, qui paie, à quel moment, et si c\'est bien sur ordinateur que ça doit vivre. Tu repars avec un avis franc, même si c\'est non.' },
             { n: '3', titre: 'Tu reçois ton devis et ton cahier des charges', texte: 'Le cahier des charges dit tout ce qui sera fait. Le devis dit ton prix fixe, ton délai et ce qui est inclus après la mise en ligne. Tu paies en trois fois, et à chaque paiement tu as quelque chose de plus entre les mains.' },
-            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
+            { n: '4', titre: 'Tu valides tes écrans avant que je développe', texte: 'Une fois ton devis signé, je dessine ton logo et les écrans de ton application. Tu les vois, on les ajuste, et je ne développe rien tant que tu ne les as pas validés.' },
           ].map((e) => (
             <li key={e.n} className="bg-card border border-card-border rounded-[15px] p-6 md:p-7">
               <span className="block text-brand font-bold text-[0.8rem] tracking-widest mb-2">ÉTAPE {e.n}</span>
