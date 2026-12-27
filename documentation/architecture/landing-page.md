@@ -285,7 +285,10 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   un club de padel) : aucun client, donc aucun accord à demander ; ne pas la remplacer par la marque d'un client sans son
   accord. Six images dans `public/assets/images/marque/` (`pala-logo.svg`, `pala-icone.svg`, `pala-telephone.webp`,
   `pala-terrain.webp`, `pala-panneau.webp`, `pala-club.webp`) : la disposition d'une planche de marque, quatre colonnes
-  sur ordinateur, deux sur téléphone. Pas de film (essayé, refusé par Noé).
+  sur ordinateur, deux sur téléphone. Pas de film (essayé, refusé par Noé). La phrase de fin est grossie et sa
+  deuxième ligne, « On retient une marque. », est soulignée d'un trait violet tracé à la main (`.mq-trait`, un dessin
+  posé sous le texte ; Noé, 27/12/2026 : « souligné violet », pas d'encadré). La section reste AVANT « Pourquoi avec
+  moi » : le visiteur voit (réalisations, puis marque), ensuite il lit les arguments.
 - **Le logo est compris (27/12/2026, accord de Noé)** : dans la maquette seule comme dans l'application. Trois textes le
   disent : la réponse de la FAQ « Je veux seulement une maquette, c'est possible ? » (« Oui. Ton logo, tes couleurs et tes
   écrans, pensés pour… ») et le choix « maquette » du formulaire (`detail` dans `src/demandeAppel.js` : « Le logo, les

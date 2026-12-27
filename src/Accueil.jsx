@@ -552,7 +552,7 @@ export default function Accueil() {
             <div className="mq-case mq-panneau"><img src="/assets/images/marque/pala-panneau.webp" alt="" loading="lazy" width="1100" height="480" /></div>
             <div className="mq-case mq-club"><img src="/assets/images/marque/pala-club.webp" alt="" loading="lazy" width="1100" height="479" /></div>
           </div>
-          <p className="reveal mq-fin"><strong>On ne retient pas une application.<br />On retient une marque.</strong> C'est elle qu'on reconnaît, qu'on recommande, et qui donne de la valeur au projet.</p>
+          <p className="reveal mq-fin"><strong>On ne retient pas une application.<br /><span className="mq-trait">On retient une marque.</span></strong> C'est elle qu'on reconnaît, qu'on recommande, et qui donne de la valeur au projet.</p>
         </div>
       </section>
 
