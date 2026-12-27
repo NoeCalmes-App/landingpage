@@ -21,6 +21,133 @@ const mePhoto = '/assets/images/profile/me.webp'
 
 export const BLOG_ARTICLES = [
   {
+    slug: 'application-marque-blanche-ou-sur-mesure',
+    title: "Application en marque blanche ou sur mesure : laquelle choisir ?",
+    metaTitle: "Application en marque blanche ou sur mesure ? | Noé Calmes",
+    description: "Une application à ton nom, louée chaque mois, ou la tienne, autour de 10 000 € ? Ce que la marque blanche fait bien, ses limites, et comment choisir.",
+    date: '2026-12-27',
+    readTime: '7 min',
+    finalCta: 'audit',
+    categorie: "Budget",
+    accroche: "Louer une application à ton nom, ou posséder la tienne ? Le vrai choix.",
+    tldr: {
+      verdict: "La marque blanche est une application déjà construite, la même pour tous les clients de son éditeur, sur laquelle on pose ton logo : tu la loues, elle démarre vite, et elle suffit quand ton besoin est standard. Le sur mesure est une application qui t'appartient, autour de 10 000 € et 1 à 2 mois : c'est le bon choix quand tes clients doivent y payer, y revenir, et y reconnaître ta marque.",
+      points: [
+        { label: "Le sujet", valeur: "Louer une application en marque blanche ou faire construire la tienne" },
+        { label: "Pour qui", valeur: "Tu as déjà des clients et on t'a proposé une application « à ton nom »" },
+        { label: "Le critère", valeur: "Ce que l'application doit te rapporter, pas ce qu'elle coûte le premier mois" },
+        { label: "À retenir", valeur: "En marque blanche tu loues, en sur mesure tu possèdes" },
+      ],
+    },
+    pourQui: [
+      "Tu as déjà des clients (salle, cabinet, restaurant, salon, organisme de formation) et tu veux une application à ton nom",
+      "Un éditeur t'a proposé une application en marque blanche et tu hésites avant de signer",
+      "Tu veux savoir ce que tu possèdes vraiment à la fin, dans un cas comme dans l'autre",
+    ],
+    pasPourQui: [
+      "Tu veux construire ton application toi-même avec un outil : ce n'est pas le sujet ici",
+      "Tu cherches seulement l'option la moins chère le premier mois, quel que soit le résultat",
+      "Tu n'as pas encore de clients ni d'idée de ce que l'application doit leur apporter",
+    ],
+    faq: [
+      { q: "Peut-on commencer en marque blanche et passer au sur mesure ensuite ?", a: "Oui, et c'est parfois une bonne façon de tester si tes clients utilisent une application. Mais on ne transforme pas l'une en l'autre : le code de la marque blanche reste à l'éditeur, donc on repart d'une page blanche. Ce que tu gardes, c'est ce que tu as appris sur tes clients. Avant de signer, vérifie que tu pourras récupérer leurs données le jour où tu changes." },
+      { q: "Une application en marque blanche est-elle publiée à mon nom sur l'App Store ?", a: "Cela dépend de l'éditeur. En principe, Apple demande que ce type d'application soit publié par l'entreprise elle-même, avec son propre compte développeur. Demande qui ouvre ce compte, à quel nom l'application apparaît, et ce qu'elle devient si le contrat s'arrête." },
+      { q: "Marque blanche et sans code, c'est la même chose ?", a: "Non. Avec un outil sans code, tu construis toi-même ton application, écran par écran. En marque blanche, l'application existe déjà : l'éditeur la décline pour chacun de ses clients en changeant le logo et les couleurs. Dans les deux cas, tu dépends d'une plateforme qui ne t'appartient pas." },
+    ],
+    content: `
+      <p>Tu as des clients, et un jour quelqu'un te propose une application « à ton nom » : ton logo, tes couleurs, prête en quelques jours, pour un abonnement mensuel. C'est ce qu'on appelle une application en marque blanche.</p>
+      <p>L'offre est tentante, et elle n'est pas mauvaise. Elle répond simplement à une autre question que le sur mesure. Je m'appelle Noé Calmes, j'ai publié plus de 20 applications, et voici comment je départage les deux, sans te vendre l'une contre l'autre.</p>
+
+      <h2>C'est quoi, une application en marque blanche ?</h2>
+      <p>C'est une application déjà construite par un éditeur, pour un métier précis : salle de sport, restaurant, VTC, club de padel, organisme de formation. L'éditeur la propose à tous ses clients. Pour toi, il change le nom, le logo et les couleurs.</p>
+      <p>Tu ne l'achètes pas, tu la loues. Tant que tu paies l'abonnement, elle est en ligne. Le code, lui, reste à l'éditeur.</p>
+
+      <h2>Ce que la marque blanche fait bien</h2>
+      <p>Il faut le dire honnêtement, parce que c'est vrai :</p>
+      <ul>
+        <li><strong>Elle démarre vite.</strong> L'application existe déjà, il n'y a rien à concevoir.</li>
+        <li><strong>Elle demande peu d'argent au départ.</strong> Tu paies au mois, pas un projet entier.</li>
+        <li><strong>Ses fonctions sont rodées.</strong> Réservation, planning, paiement : d'autres entreprises les utilisent tous les jours.</li>
+        <li><strong>L'éditeur s'occupe de la technique.</strong> Les mises à jour et les pannes, ce n'est pas ton problème.</li>
+      </ul>
+      <p>Si ton besoin est standard et que l'application n'est pas au cœur de ce que tu vends, c'est souvent le bon choix. Je te le dirai aussi à l'appel.</p>
+
+      <h2>Ses limites, à connaître avant de signer</h2>
+      <p>Elles découlent toutes de la même chose : l'application n'est pas à toi.</p>
+      <ul>
+        <li><strong>Tes concurrents peuvent avoir la même.</strong> Mêmes écrans, même parcours, une autre couleur. Tes clients ne retiennent pas une marque, ils retiennent un outil.</li>
+        <li><strong>Tu prends ce qui existe.</strong> Une fonction qui te manque dépend du calendrier de l'éditeur, pas du tien.</li>
+        <li><strong>L'abonnement ne s'arrête jamais.</strong> Le jour où tu cesses de payer, l'application s'arrête aussi, et tu repars de zéro.</li>
+        <li><strong>Tes données clients sont chez l'éditeur.</strong> Selon le contrat, les récupérer est simple, ou ne l'est pas.</li>
+        <li><strong>Le parcours qui fait payer n'est pas pensé pour toi.</strong> Il est le même pour tout le monde, alors que c'est lui qui décide si un client s'abonne et revient.</li>
+      </ul>
+
+      <h2>Ce que le sur mesure change</h2>
+      <p>Une application sur mesure est conçue pour ton activité et pour tes clients, et elle t'appartient : le code, les comptes sur les stores, les données.</p>
+      <p>Chez moi, elle coûte <strong>autour de 10 000 €</strong>, à prix fixe, pour un délai de <strong>1 à 2 mois</strong>. Une agence facture le même projet 30 000 à 60 000 €. Le prix comprend ta charte graphique : ton logo, tes couleurs, une vraie marque que tes clients reconnaissent, pas un modèle recoloré.</p>
+      <p>Surtout, chaque écran est pensé pour une chose : donner envie d'entrer, amener à payer, faire revenir. C'est ce qui fait qu'une application rapporte, et je l'explique dans <a href="/blog/rentabiliser-application-mobile/">le guide pour rentabiliser une application</a>. Le détail de l'offre est sur les pages <a href="/application-mobile-sur-mesure/">application mobile sur mesure</a> et <a href="/application-web-sur-mesure/">application web sur mesure</a>.</p>
+
+      <h2>Marque blanche ou sur mesure : le comparatif</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th></th><th>Marque blanche</th><th>Sur mesure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Ce que tu paies</strong></td><td>Un abonnement, tant que tu l'utilises</td><td>Un projet, autour de 10 000 €, une fois</td></tr>
+            <tr><td><strong>Délai</strong></td><td>Quelques jours à quelques semaines</td><td>1 à 2 mois</td></tr>
+            <tr><td><strong>À qui elle appartient</strong></td><td>À l'éditeur</td><td>À toi</td></tr>
+            <tr><td><strong>Ta marque</strong></td><td>Ton logo et tes couleurs sur un modèle commun</td><td>Une charte graphique faite pour toi</td></tr>
+            <tr><td><strong>Les fonctions</strong></td><td>Celles du catalogue</td><td>Celles dont tes clients ont besoin</td></tr>
+            <tr><td><strong>Si tu arrêtes</strong></td><td>L'application s'arrête</td><td>Elle reste à toi, avec son code</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Le calcul à faire sur trois ans</h2>
+      <p>Comparer un abonnement mensuel à un projet à 10 000 € n'a pas de sens sur un mois. Sur trois ans, si.</p>
+      <div class="encadre astuce">
+        <span class="encadre-titre">Le calcul en trois lignes</span>
+        <p>Prends l'abonnement qu'on te propose et multiplie-le par 36. Ajoute les frais de mise en place, et la commission sur tes ventes s'il y en a une. Compare ce total à un projet sur mesure, plus son hébergement et sa maintenance, qu'on chiffre ensemble à l'appel.</p>
+      </div>
+      <p>Puis pose l'autre moitié de la question : laquelle des deux te fera gagner le plus ? Dans l'exemple que je détaille dans <a href="/blog/application-mobile-pour-entreprise/">l'article sur l'application pour entreprise</a>, une application autour de 10&nbsp;000&nbsp;€ est remboursée en 7&nbsp;mois environ. C'est un exemple, pas une promesse : à l'appel, on refait le calcul avec tes chiffres.</p>
+
+      <h2>Laquelle choisir : la règle simple</h2>
+      <p><strong>Prends une marque blanche si :</strong></p>
+      <ul>
+        <li>tu veux vérifier vite que tes clients utiliseront une application ;</li>
+        <li>ton besoin est celui de tout ton métier, sans rien de particulier ;</li>
+        <li>l'application est un service en plus, pas une source de revenus.</li>
+      </ul>
+      <p><strong>Prends du sur mesure si :</strong></p>
+      <ul>
+        <li>tes clients doivent payer dans l'application, par abonnement ou à l'achat ;</li>
+        <li>ton image compte, et tu ne veux pas la même application que ton concurrent ;</li>
+        <li>tu veux posséder ce que tu paies, et pouvoir le faire évoluer.</li>
+      </ul>
+
+      <h2>Les questions à poser avant de signer une marque blanche</h2>
+      <ul>
+        <li>À quel nom l'application est-elle publiée, et qui possède le compte sur les stores ?</li>
+        <li>Si j'arrête, est-ce que je récupère mes clients et leurs données, et sous quelle forme ?</li>
+        <li>Y a-t-il une commission sur mes ventes, en plus de l'abonnement ?</li>
+        <li>Qu'est-ce que je peux changer, en dehors du logo et des couleurs ?</li>
+        <li>Quelle est la durée d'engagement ?</li>
+      </ul>
+      <div class="encadre cle">
+        <span class="encadre-titre">Ce qu'il faut retenir</span>
+        <p>En marque blanche, tu loues un outil. En sur mesure, tu construis quelque chose qui est à toi. Aucune des deux n'est la bonne réponse pour tout le monde : c'est ce que l'application doit te rapporter qui tranche.</p>
+      </div>
+
+      <h2>Par où commencer</h2>
+      <ol>
+        <li>Écris en une phrase ce que l'application doit rapporter : des abonnements, des réservations, des clients qui reviennent.</li>
+        <li>Si on t'a fait une offre en marque blanche, pose les cinq questions ci-dessus et fais le calcul sur trois ans.</li>
+        <li>Réserve un appel gratuit de 30 minutes : je te dis franchement laquelle des deux te convient, même si c'est la marque blanche.</li>
+      </ol>
+    `,
+  },
+  {
     slug: 'creer-application-web-avec-claude',
     title: "Créer une application web avec Claude : la pire erreur, et pourquoi l'argent ne rentre pas",
     metaTitle: "Application web avec Claude : la pire erreur | Noé Calmes",
@@ -448,6 +575,7 @@ export const BLOG_ARTICLES = [
         <p>200 clients, la moitié s'abonne à 15&nbsp;€ par mois : 1&nbsp;500&nbsp;€ par mois, hors commission et taxes. Une application autour de 10&nbsp;000&nbsp;€ est remboursée en 7&nbsp;mois environ. À l'appel, on refait le calcul avec tes vrais chiffres.</p>
       </div>
       <p>Une application que tes clients ouvrent doit aussi leur donner envie dès le premier regard. Chaque application que je conçois a sa charte graphique, comprise dans le prix : ton logo, tes couleurs, une vraie marque. Deux exemples détaillés : <a href="/blog/application-mobile-coach-formateur/">l'application d'un coach ou d'un formateur</a> et <a href="/blog/application-mobile-salle-de-sport/">l'application d'une salle de sport</a>.</p>
+      <p>On t'a proposé une application toute faite, à ton logo, pour un abonnement ? C'est une autre option, et elle a ses bons côtés : je la compare au sur mesure dans <a href="/blog/application-marque-blanche-ou-sur-mesure/">application en marque blanche ou sur mesure</a>.</p>
 
       <h2>Le calcul : ce que l'outil te fait gagner, en euros</h2>
       <p>Pour un outil interne, personne ne paie d'abonnement : ce qui rapporte, c'est ce que tu arrêtes de perdre. Le calcul tient en une ligne, et tu peux le faire ce soir.</p>
@@ -2473,6 +2601,7 @@ export const BLOG_ARTICLES = [
       <p>Un <strong>développeur qui exécute</strong> peut être encore moins cher. Son devis couvre le code, pas ce qui fait payer et revenir tes utilisateurs : c'est <a href="/#pourquoi-avec-moi">ce qui change avec moi</a>.</p>
       <p>Une <strong>agence</strong> apporte une capacité que l'indépendant n'a pas : plusieurs personnes en parallèle, une continuité si quelqu'un part, des process. Ça se paie, et pour un projet à plusieurs équipes c'est justifié.</p>
       <p>L'<strong>offshore</strong> affiche des prix imbattables. Ce qu'il faut savoir avant de trancher : le décalage horaire sur les allers-retours, la barrière de langue sur un besoin qui se précise en discutant, et surtout la question de savoir qui reprendra le code dans un an. Le coût réel d'une application se mesure sur trois ans, pas sur le premier devis.</p>
+      <p>Il existe une cinquième voie, quand ton besoin est celui de tout ton métier : louer une <strong>application en marque blanche</strong>, déjà construite, qu'on habille à ton logo. Tu paies un abonnement au lieu d'un projet, et l'application reste à son éditeur. Je compare les deux dans <a href="/blog/application-marque-blanche-ou-sur-mesure/">application en marque blanche ou sur mesure</a>.</p>
 
       <h2>Et une application web, ce qu'on appelle aussi un SaaS ?</h2>
       <p>La question revient de plus en plus, et la réponse tient en une phrase : <strong>le support ne fait pas le prix, le périmètre le fait</strong>. Une application web se chiffre sur les mêmes critères qu'une application mobile : le nombre de profils, le temps réel, les intégrations, le paiement et la finition. Une plateforme avec des comptes, des rôles et un espace d'administration est un vrai produit, pas un site vitrine.</p>
@@ -3058,10 +3187,11 @@ export const BLOG_ARTICLES = [
 // orphelin. Ajouter un article implique donc de le citer ici au moins deux fois.
 
 export const ARTICLES_LIES = {
+  'application-marque-blanche-ou-sur-mesure': ['combien-coute-application-mobile', 'application-mobile-pour-entreprise', 'creer-application-sans-savoir-coder'],
   'creer-application-web-avec-claude': ['application-mobile-avec-claude', 'creer-application-avec-ia', 'combien-coute-application-mobile'],
   'ce-que-j-ai-appris-20-applications': ['pourquoi-applications-ne-rapportent-rien', 'combien-rapporte-application-mobile', 'lovable-base44-application-mobile'],
   'application-mobile-artisan': ['application-mobile-pour-entreprise', 'combien-coute-application-mobile', 'creation-application-mobile-toulouse'],
-  'application-mobile-pour-entreprise': ['application-mobile-artisan', 'combien-coute-application-mobile', 'application-mobile-salle-de-sport'],
+  'application-mobile-pour-entreprise': ['application-mobile-artisan', 'application-marque-blanche-ou-sur-mesure', 'application-mobile-salle-de-sport'],
   'application-mobile-salle-de-sport': ['application-mobile-coach-formateur', 'application-par-abonnement', 'application-mobile-artisan'],
   'cahier-des-charges-application-mobile': ['creer-application-mobile-guide', 'combien-coute-application-mobile', 'choisir-expert-application-mobile'],
   'combien-de-temps-creer-application-mobile': ['mvp-application-mobile', 'cahier-des-charges-application-mobile', 'combien-coute-application-mobile'],
@@ -3082,11 +3212,11 @@ export const ARTICLES_LIES = {
   'application-mobile-meilleur-investissement': ['application-mobile-pour-entreprise', 'application-avec-ia-rentable', 'ce-que-j-ai-appris-20-applications'],
 
   // Cluster creation / conduite de projet
-  'creer-application-sans-savoir-coder': ['creer-application-avec-ia', 'lovable-base44-application-mobile', 'creer-application-mobile-guide'],
+  'creer-application-sans-savoir-coder': ['application-marque-blanche-ou-sur-mesure', 'lovable-base44-application-mobile', 'creer-application-mobile-guide'],
   'creer-application-mobile-guide': ['cahier-des-charges-application-mobile', 'creer-application-sans-savoir-coder', 'choisir-expert-application-mobile'],
   'combien-coute-application-mobile': ['combien-de-temps-creer-application-mobile', 'mvp-application-mobile', 'creation-application-mobile-toulouse'],
   'mvp-application-mobile': ['cahier-des-charges-application-mobile', 'idee-application-business-rentable', 'faire-evoluer-application-mobile'],
-  'choisir-expert-application-mobile': ['creer-application-mobile-guide', 'reprendre-application-mobile-existante', 'application-mobile-pour-entreprise'],
+  'choisir-expert-application-mobile': ['application-marque-blanche-ou-sur-mesure', 'reprendre-application-mobile-existante', 'application-mobile-pour-entreprise'],
   'reprendre-application-mobile-existante': ['faire-evoluer-application-mobile', 'choisir-expert-application-mobile', 'creer-application-avec-ia'],
   'faire-evoluer-application-mobile': ['reprendre-application-mobile-existante', 'choisir-expert-application-mobile', 'rentabiliser-application-mobile'],
 

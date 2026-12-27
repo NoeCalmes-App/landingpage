@@ -568,6 +568,35 @@ fourchettes par profil (agence, freelance, indépendant) noté au brief 8.
 entreprise », position 48, publiée le 11/10) et `application-mobile-artisan`
 (position 33) sont jeunes et montent. Les revoir fin novembre.
 
+### 8. ✅ Application en marque blanche ou sur mesure, publié le 27/12/2026
+**Slug** : `application-marque-blanche-ou-sur-mesure` · **Mot-clé** : application (mobile) en marque blanche, marque blanche ou sur mesure
+
+**Pourquoi ce sujet (Noé, 27/12 : « client ciblé, terrain inexploité »).** Celui qui tape « application marque
+blanche » est exactement la cible du 25/12 : un professionnel installé, avec des clients, qui veut une application
+à son nom (suggestions Google : « application mobile marque blanche », « application en marque blanche »,
+« application vtc marque blanche », « application marque blanche padel »). La première page est tenue par de
+petites agences et des pages d'aide d'éditeurs (amiltone, aventique, ship-studio, furetcompany), pas par les grosses
+plateformes : c'est jouable. Et le site n'en disait pas un mot (0 occurrence le 27/12).
+
+**Angle.** Sans dénigrer : ce que la marque blanche fait bien, ses limites (on loue, on ne possède pas, le même
+outil que le concurrent), ce que le sur mesure change (autour de 10 000 €, 1 à 2 mois, charte graphique comprise,
+le parcours qui fait payer et revenir), tableau, calcul sur trois ans sans chiffre inventé (la méthode, pas un
+tarif d'éditeur), les questions à poser avant de signer. Aucun éditeur nommé.
+
+**Liens.** Reçus : l'article prix (section « Expert indépendant, agence, offshore »), l'article entreprise, la page
+`/application-mobile-sur-mesure/`, plus trois « À lire aussi ». Donnés : le pilier, les deux pages sur mesure,
+l'article entreprise.
+
+**Écartés le même jour, avec la raison** : « créer une application de réservation » (première page tenue par les
+outils sans code : adalo, jotform, figma, goodbarber) ; « transformer son site en application mobile » (gens qui
+veulent un convertisseur gratuit) ; « créer une plateforme de mise en relation prix » (jouable, petites agences en
+première page, mais c'est un porteur de projet et un budget au-dessus de l'offre : à rouvrir si Noé veut cette
+cible) ; « développeur application mobile freelance » (Malt, Codeur, Indeed).
+
+**À mesurer le 25/01/2027** : impressions sur « marque blanche », et si l'article est dans l'index le 04/01.
+
+---
+
 ## Pages d'offre (depuis le 16/11/2026) : la file des pages de vente
 
 Une page d'offre vend à quelqu'un qui cherche un prestataire (prix, délai,

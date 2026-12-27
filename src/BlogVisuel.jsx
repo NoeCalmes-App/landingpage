@@ -57,6 +57,7 @@ const APPS = {
 }
 
 const COUVERTURES = {
+  'application-marque-blanche-ou-sur-mesure': { c: C.violet, mot: 'MARQUE', objet: { t: 'carte', i: Calculator, a: 'Le calcul sur', v: '3 ans' } },
   'creer-application-web-avec-claude': { mot: 'WEB', objet: { t: 'logos', l: [LOGOS.claude] } },
   'ce-que-j-ai-appris-20-applications': { mot: '+20', objet: { t: 'icones', l: [APPS.smoothride, APPS.bailora] } },
   'application-mobile-artisan': { c: C.orange, mot: 'ARTISAN', objet: { t: 'carte', i: Hammer, a: 'Devis fait sur place', v: 'Envoyé' } },

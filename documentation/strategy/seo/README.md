@@ -187,8 +187,14 @@ attirer puis faire payer et revenir) et le SEO** :
 - **Hors du site, signalé à Noé** : le test `/audit-app` promet encore « un devis avec une maquette de ton app »
   (`src/audit-app/backend/`), contraire à la règle du 25/12.
 
+**Nouvel article, le même jour (Noé : « client ciblé, terrain inexploité »)** :
+`/blog/application-marque-blanche-ou-sur-mesure/`. La recherche « application marque blanche » vient du
+professionnel qui veut une application à son nom, la première page est tenue par de petites agences, et le site
+n'en disait rien. Relié depuis l'article prix, l'article entreprise et la page mobile sur mesure. Les quatre
+autres pistes regardées et écartées sont dans `idees-articles.md`, brief 8 de la nouvelle file.
+
 **À mesurer le 25/01/2027** : impressions et position de l'article entreprise sur « application mobile
-entreprise ». Le 18/01 reste la date des pages d'offre.
+entreprise », et de l'article marque blanche. Le 18/01 reste la date des pages d'offre.
 
 ## Dimanche 20/12/2026 (le lundi 21 avancé) : les recherches « devis » montent
 
