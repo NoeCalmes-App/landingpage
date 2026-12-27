@@ -46,6 +46,12 @@ quatre articles hors de Google) :
   --output=json --output-path=/tmp/lh.json`, puis lire `largest-contentful-paint` et
   `cumulative-layout-shift`. Le chiffre varie d'une mesure à l'autre : en faire deux.
 
+- **Google Analytics** (Noé, 27/12/2026 : « tu vérifies sur Analytics à chaque fois ? ») : ouvrir le rapport
+  « Acquisition de trafic » sur 28 jours et noter les sessions « Organic Search », à comparer aux clics de Search
+  Console (ils doivent se suivre). La bonne propriété est sous le compte « Avisimo » (267734799, propriété
+  374886820, `G-K5SWRR85PN`) ; celle qui s'appelle « noecalmes.fr » sous « Compte Google Ads » est vide. Repère du
+  27/12/2026 : 355 sessions, 306 directes, 33 réseaux sociaux, 12 recherche Google.
+
 Reporter les 8 chiffres dans le tableau en tête du README (une colonne par lundi).
 
 Ce qu'on cherche, dans l'ordre :
