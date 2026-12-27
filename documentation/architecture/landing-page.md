@@ -55,6 +55,15 @@ aucun lien depuis le site, hors du sitemap), et `nalyko.pdf`, le guide de 18 pag
 client pour le montrer avant la sortie de l'application. Ne pas renommer ni déplacer ces deux fichiers : l'adresse
 est gravée dans les PDF des devis déjà envoyés (`LIEN_EXEMPLE_CHARTE`, `nowork/src/lib/devisMaquette.ts`).
 
+**La page `/projets` montre aussi ce guide (27/12/2026, demande de Noé : « fais toutes les modifs que tu ferais en tant
+qu'expert »).** Un seul bloc ajouté, entre les réalisations et les avis (`.pjt-charte-*`) : « Nalyko, Sport et
+bien-être », le titre « Derrière chaque application, je crée une vraie marque. » (ses mots), la phrase « Le logo, les
+couleurs, les écrans : tout l'univers de l'application. », le bouton « Voir la charte graphique » et l'image du guide
+(`public/assets/images/marque/nalyko-guide.webp`), qui ouvrent tous deux `/chartegraphique/nalyko/` dans un nouvel
+onglet. Nalyko et pas « pala » : sur `/projets` tout est du vrai travail, la marque inventée reste sur l'accueil.
+On n'y écrit pas que l'application est sortie. Le reste de la page n'a pas changé. Sur l'accueil, la phrase de la
+section « Une vraie marque » a perdu « pensé comme un tout » (Noé : « pas ouf ») : les deux pages disent la même.
+
 ### Regles SEO non negociables (MaJ 20/08/2026)
 
 Ces trois regles sont verifiees automatiquement : le build echoue si l'une est violee. Ne pas les contourner.
@@ -277,7 +286,7 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
 - **La section « Pas juste une application. Une vraie marque. » (27/12/2026, accord de Noé)** : entre « Mes
   réalisations » et « Pourquoi avec moi » (`#marque`, classes `.mq-*`). Le visiteur vient de voir de vraies applications ;
   il voit ensuite qu'une application repart avec son logo, ses couleurs et son univers. Ordre voulu par Noé : le titre,
-  une phrase (« Le logo, les couleurs, les écrans : tout l'univers de l'application, pensé comme un tout. »), les images,
+  une phrase (« Le logo, les couleurs, les écrans : tout l'univers de l'application. »), les images,
   puis la phrase de fin (« On ne retient pas une application. On retient une marque. C'est elle qu'on reconnaît, qu'on
   recommande, et qui donne de la valeur au projet. »). Règles : texte NEUTRE, sans « je » ni « tu » ; ni « branding », ni
   « écosystème » (sa cible ne dit pas ces mots) ; pas d'« affiches » dans le texte (elles sont dans le pack de lancement,

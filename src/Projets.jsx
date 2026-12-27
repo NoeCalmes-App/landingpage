@@ -22,6 +22,11 @@ import './projets.css'
 //      EU L'IDÉE et de son métier, parce que c'est le lecteur de la page : quelqu'un qui connaît son sujet et veut
 //      son application. La page ne dit pas à qui est chaque application : pas de bloc « Mes propres applications ».
 //      ⚠️ On n'écrit donc « client » ni « fondateur » à côté de WakeUp Alarme ni de Plouff Habitudes : ce serait faux ;
+//   3 bis. LA MARQUE (Noé, 27/12/2026 : « pas de marque aussi, non ? », « fais toutes les modifs que tu ferais en tant
+//      qu'expert ») : chaque application repart avec son logo et sa charte graphique, et la page n'en montrait rien.
+//      Un seul bloc, après les réalisations : le guide de la marque de Nalyko (un VRAI projet : sur cette page tout est
+//      du vrai travail, la marque inventée « pala » reste sur l'accueil) et un bouton qui ouvre le guide,
+//      /chartegraphique/nalyko/. Noé a dit avoir l'accord du client. On n'écrit pas que l'application est sortie ;
 //   4. les avis ;
 //   5. UNE SEULE FIN : « Une question avant de lancer ton projet ? », dans le seul bloc bleu nuit de la page. Le bloc
 //      « La suite : tu vois ton application avant de payer » a été retiré (Noé, 26/11/2026 : « horrible »).
@@ -45,6 +50,8 @@ export const ANNUAIRES = [
 ]
 
 const IMAGES = '/assets/images/apps'
+// Le guide de la marque de Nalyko, servi par public/chartegraphique/ (la même adresse que dans les devis maquette).
+const LIEN_CHARTE = '/chartegraphique/nalyko/'
 
 // Quatre applications, même format : le métier, le nom, une phrase, puis trois phrases au plus. `atout` est facultatif :
 // une seule ligne mise en avant, quand elle compte vraiment (Noé : « CarPlay, Android Auto, ça, le mettre, important »).
@@ -249,6 +256,23 @@ export default function Projets({ onBack }) {
                 liste : là où le lecteur se demande « et les autres ? ». L'icône : un cadenas plein, dessiné ici (celui de la
                 bibliothèque d'icônes, en simple trait, se lisait mal) ; en blanc sur un carré noir (Noé : « en noir au lieu du violet »). */}
             <p className="pjt-confidentiel"><span className="pjt-confidentiel-icone"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.2a4.5 4.5 0 0 1 9 0v3.3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /><rect x="4.5" y="10" width="15" height="11.5" rx="3" fill="currentColor" /><circle cx="12" cy="15" r="1.7" fill="#0d1548" /><rect x="11.15" y="15.4" width="1.7" height="3.2" rx=".85" fill="#0d1548" /></svg></span><span>Ce n’est qu’une petite partie de mes réalisations. Les autres sont protégées par un <strong>accord de confidentialité</strong>.</span></p>
+          </div>
+        </section>
+
+        {/* ===== LA MARQUE : un seul bloc, de la famille du bloc de la messagerie (le nom et sa ligne, un grand titre, une
+            phrase), avec le guide de la marque à droite. Le titre reprend les mots de Noé (27/12/2026 : « créer une vraie
+            marque derrière l'application ») ; la phrase est celle de l'accueil, sans « pensé comme un tout » (« pas ouf »). Le bouton ET l'image ouvrent le guide dans un nouvel onglet : il ne perd pas la page. ===== */}
+        <section className="pjt-charte-zone" aria-labelledby="pjt-charte-titre">
+          <div className="pjt-charte">
+            <div className="pjt-charte-texte">
+              <p className="pjt-charte-app">Nalyko<small>Sport et bien-être</small></p>
+              <h2 id="pjt-charte-titre" className="pjt-charte-titre">Derrière chaque application, <span>je crée une vraie marque.</span></h2>
+              <p className="pjt-charte-phrase">Le logo, les couleurs, les écrans&nbsp;: tout l’univers de l’application.</p>
+              <a className="pjt-charte-bouton" href={LIEN_CHARTE} target="_blank" rel="noopener">Voir la charte graphique <ArrowUpRight size={16} aria-hidden="true" /></a>
+            </div>
+            <a className="pjt-charte-visuel" href={LIEN_CHARTE} target="_blank" rel="noopener" aria-label="Ouvrir la charte graphique de Nalyko">
+              <img src="/assets/images/marque/nalyko-guide.webp" alt="Le guide de la marque de Nalyko : la couverture, les versions du logo, les couleurs, les cartes de visite et l’affiche" width="1842" height="1405" loading="lazy" decoding="async" draggable="false" />
+            </a>
           </div>
         </section>
 
