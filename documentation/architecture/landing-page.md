@@ -46,6 +46,15 @@ La page `/projets/` et son message WhatsApp utilisent un ton neutre (sans tutoie
 
 `scripts/generate-routes.js` genere des dossiers SEO dans `dist` pour les routes importantes apres le build, **et genere aussi `dist/sitemap.xml`**.
 
+### L'exemple de charte graphique : `/chartegraphique/nalyko/` (27/12/2026)
+
+Les devis maquette de Nowork montrent le guide de la marque de Nalyko et un bouton « Voir la charte graphique ». Ce
+bouton ouvre `noecalmes.fr/chartegraphique/nalyko/` (adresse voulue par Noé). Deux fichiers dans
+`public/chartegraphique/` : `nalyko/index.html`, une page fixe qui ne fait qu'ouvrir le PDF (`noindex, nofollow`,
+aucun lien depuis le site, hors du sitemap), et `nalyko.pdf`, le guide de 18 pages. Noé a dit avoir l'accord du
+client pour le montrer avant la sortie de l'application. Ne pas renommer ni déplacer ces deux fichiers : l'adresse
+est gravée dans les PDF des devis déjà envoyés (`LIEN_EXEMPLE_CHARTE`, `nowork/src/lib/devisMaquette.ts`).
+
 ### Regles SEO non negociables (MaJ 20/08/2026)
 
 Ces trois regles sont verifiees automatiquement : le build echoue si l'une est violee. Ne pas les contourner.
