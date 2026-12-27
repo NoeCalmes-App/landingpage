@@ -300,7 +300,9 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   deuxième ligne, « On retient une marque. », est soulignée d'un trait violet tracé à la main (`.mq-trait`) : une
   ligne de stylo fine, un peu ondulée, qui monte vers la droite, du « O » au point, un peu sous le texte (Noé,
   27/12/2026, réglé avec lui au pixel : « léger, plus naturel, plus main »). Essayés et refusés le même jour :
-  l'encadré, le trait épais, le trait droit et régulier, le trait décalé à droite. Ne pas y retoucher sans lui.
+  l'encadré, le trait épais, le trait droit et régulier, le trait décalé à droite. Le même soir, à sa demande : la
+  ligne « On retient une marque. » est écrite en violet (`#665dff`, celui du trait) et le trait est raccourci de 4 % de
+  chaque côté, toujours centré (il a choisi entre 4 % et 8 %). Ne pas y retoucher sans lui.
   Les deux images extérieures (`pala-panneau.webp`, `pala-club.webp`) portent la lumière du lieu, très légère (Noé,
   27/12/2026 : « prendre en compte que c'est dehors ») : l'affiche est imprimée et éclairée par ses quatre spots
   (plus claire en haut, couleurs moins vives qu'un écran, un peu de grain), l'enseigne est un caisson lumineux
