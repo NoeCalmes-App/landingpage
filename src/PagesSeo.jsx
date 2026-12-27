@@ -532,7 +532,7 @@ export function PageSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer })
         <div className="mt-12">
           <Corps>
             <h2>Ce que le devis comprend, et ce qu'il ne comprend pas</h2>
-            <p>Il comprend le cadrage, le design des écrans, le développement pour iPhone et Android, la publication sur l'App Store et Google Play ou la mise en ligne sur ordinateur, et 30 jours de corrections. Il ne comprend pas les frais fixes qui ne dépendent pas de moi : le compte développeur Apple, l'hébergement, et les services tiers que ton application utilise. Je te les liste avant, pour qu'il n'y ait pas de surprise. Le détail est dans {lien('/blog/combien-coute-application-mobile', 'ce que le devis ne dit pas')}.</p>
+            <p>Il comprend le cadrage, ta charte graphique (ton logo, tes couleurs), le design des écrans, le développement pour iPhone et Android, la publication sur l'App Store et Google Play ou la mise en ligne sur ordinateur, et 30 jours de corrections. Il ne comprend pas les frais fixes qui ne dépendent pas de moi : le compte développeur Apple, l'hébergement, et les services tiers que ton application utilise. Je te les liste avant, pour qu'il n'y ait pas de surprise. Le détail est dans {lien('/blog/combien-coute-application-mobile', 'ce que le devis ne dit pas')}.</p>
 
             <h2>Pour qui, et pour qui pas</h2>
             <p>Pour toi si tu as déjà ton activité et tes clients, une idée d'application en rapport avec ton métier, et ton budget prêt pour la lancer. Si tu veux un résultat, sans avoir à t'occuper de la technique. Pour une entreprise qui a besoin d'un outil pour ses équipes ou ses clients, ou pour une application déjà en ligne qui doit être {lien('/blog/reprendre-application-mobile-existante', 'reprise')} ou refondue.</p>
@@ -664,7 +664,7 @@ export function PageWebSurMesure({ onAccueil, onBookCall, onAuditApp, onNaviguer
         <div className="mt-12">
           <Corps>
             <h2>Ce que le devis comprend, et ce qu'il ne comprend pas</h2>
-            <p>Il comprend le cadrage, le design des écrans, le développement, la mise en ligne sur ton nom de domaine, et 30 jours de corrections. Il ne comprend pas les frais fixes qui ne dépendent pas de moi : l'hébergement, le nom de domaine, et les services que ton application utilise, comme l'envoi d'emails ou le paiement par carte, qui prennent un petit pourcentage par transaction. Je te les liste avant, pour qu'il n'y ait pas de surprise.</p>
+            <p>Il comprend le cadrage, ta charte graphique (ton logo, tes couleurs), le design des écrans, le développement, la mise en ligne sur ton nom de domaine, et 30 jours de corrections. Il ne comprend pas les frais fixes qui ne dépendent pas de moi : l'hébergement, le nom de domaine, et les services que ton application utilise, comme l'envoi d'emails ou le paiement par carte, qui prennent un petit pourcentage par transaction. Je te les liste avant, pour qu'il n'y ait pas de surprise.</p>
 
             <h2>Ce qu'un logiciel généré ne règle pas</h2>
             <p>Les outils qui génèrent une application web à partir d'une phrase vont vite, et je m'en sers moi-même pour écrire du code. Ce qu'ils ne décident pas : qui paie, à quel moment, et pourquoi il revient le mois suivant. Ils laissent aussi de côté ce qui fait qu'un logiciel tient : la mise en ligne, les comptes, la sécurité, le paiement. Si tu as déjà un prototype qui tourne, je peux le reprendre ou le refaire proprement, c'est le sujet de {lien('/blog/creer-application-web-avec-claude', "créer une application web avec Claude")}. Et si ton logiciel existe déjà mais vieillit, c'est {lien('/refonte-application-web', 'la refonte d\'application web')}.</p>
@@ -1119,7 +1119,7 @@ export function PageFaq({ onAccueil, onBookCall, onAuditApp, onNaviguer }) {
         </h1>
 
         <Corps>
-          <p>Les questions qu'on me pose le plus souvent, avec des réponses directes. Si la tienne n'y est pas, écris-moi sur WhatsApp, c'est moi qui réponds.</p>
+          <p>Les questions qu'on me pose le plus souvent, avec des réponses directes. Si la tienne n'y est pas, pose-la-moi pendant l'appel gratuit de 30 minutes, c'est moi qui réponds.</p>
         </Corps>
 
         <div className="mt-10 flex flex-col gap-4">

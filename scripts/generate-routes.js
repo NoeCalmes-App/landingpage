@@ -1593,8 +1593,9 @@ const llms = `# Noé Calmes, applications mobiles et web qui rapportent
 > aussi un SaaS. Je m'occupe de tout, de la stratégie à la mise en ligne : le
 > design, le développement et la publication, pour que les utilisateurs restent,
 > reviennent et paient chaque mois. Pas une agence, pas un développeur à la
-> mission : un seul interlocuteur, et le client voit son application avant de
-> payer. Plus de 20 applications à mon actif, plus de 1,3 million de
+> mission : un seul interlocuteur. Chaque application a sa charte graphique,
+> comprise dans le prix : le logo, les couleurs, l'identité de marque.
+> Plus de 20 applications à mon actif, plus de 1,3 million de
 > téléchargements cumulés, dont la première version d'une application qui
 > dépasse aujourd'hui 1\u00a0million de téléchargements.
 
@@ -1635,7 +1636,9 @@ ${v.join('\n')}`).join('')}
 
 ## À savoir
 
-- Pour démarrer : un appel gratuit de 30 minutes, à réserver sur l'accueil, ou un message sur WhatsApp. C'est Noé Calmes qui répond directement.
+- Pour démarrer : un appel gratuit de 30 minutes, à réserver sur le site par le bouton « Réserver mon appel gratuit » (quelques questions, puis un créneau à choisir). C'est Noé Calmes qui appelle.
+- Deux offres : l'application complète, autour de 10 000 €, et la maquette seule (le logo, les couleurs et les écrans, sans le développement), payante, pour celui qui n'a pas encore le budget de l'application ou qui veut la faire développer autrement.
+- La maquette n'est jamais offerte : dans un projet d'application, elle est la première étape, après la signature du devis.
 - Le blog est écrit à la première personne par Noé Calmes, pas par une rédaction.
 - Site : ${urlPublique('/')}
 `

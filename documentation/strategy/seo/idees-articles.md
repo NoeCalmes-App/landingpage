@@ -338,6 +338,12 @@ cas web net.
 « explorée, actuellement non indexée » au 11/10 (voir `README.md`), pour lui
 donner un entrant depuis une page neuve.
 
+**27/12/2026, réaligné sur le positionnement du 25/12** : « application mobile entreprise » fait 95
+impressions (position 43) et l'article ne parlait que d'outil interne, que Noé ne vend plus comme message.
+Ajout de la section « Et si l'application était pour tes clients ? Le cas qui rapporte » (coach, formateur,
+restaurant, salon ; « rapporte deux fois » ; l'exemple 200 clients à 15 € par mois ; la charte graphique
+comprise), d'une question de FAQ, description et `dateMaj`. **À mesurer le 25/01/2027.**
+
 Requête large mais acheteuse. Répondre franchement : dans la majorité des cas
 un site suffit. Détailler les quatre situations où l'application se justifie
 vraiment. Renvoyer vers `/quiz/ai-je-besoin-application-mobile/`.
@@ -605,6 +611,10 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
 > **27/11/2026, à retenir pour toute page d'offre** : un seul prix, « autour de
 > 10 000 € », jamais de fourchette ni de paliers (les tableaux des points 1 à 3
 > ont été retirés ce jour-là), « 1 à 2 mois », maquette « vue avant de payer ».
+>
+> **25/12/2026 : la fin de cette phrase ne vaut plus.** La maquette ne s'offre plus : ne jamais écrire qu'on la
+> voit avant de signer ou de payer. Elle est la première étape du projet, après la signature. Et depuis le
+> 27/12, la charte graphique (logo, couleurs) est comprise et se dit dans « ce que le prix comprend ».
 
 ## Idées à ne PAS écrire
 
@@ -613,6 +623,11 @@ site avait 29 articles et zéro page d'offre. Modèle : `PageSurMesure` dans
 > requête Search Console du côté du professionnel qui veut son application ; les
 > recherches par métier viennent de particuliers ou de gens qui cherchent un
 > logiciel tout fait. À rouvrir seulement si Search Console montre une requête.
+
+> **27/12/2026 : pas de page « maquette d'application » ni « charte graphique »** pour la deuxième offre.
+> Les suggestions Google (« maquette application mobile gratuit », « figma », « ia », « exemple ») viennent de
+> gens qui veulent la faire eux-mêmes ; rien sur le prix ni sur « faire faire ». Aucune requête de ce genre dans
+> Search Console. À rouvrir si une requête d'acheteur apparaît.
 
 Elles reviennent régulièrement à l'esprit, et elles sont mauvaises.
 

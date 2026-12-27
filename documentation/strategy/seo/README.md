@@ -57,16 +57,16 @@ compréhension par Google, local, tableau de bord). Une colonne par lundi, la pl
 récente à droite. Le dernier chiffre est celui qui compte : le reste n'en est que
 la cause.
 
-| Chiffre | Où le lire | 20/12/2026 |
-|---|---|---|
-| Clics (28 jours) | Search Console, Performances | 9 |
-| Impressions (28 jours) | Search Console, Performances | 1 370 |
-| Position moyenne | Search Console, Performances | 43 |
-| Pages dans Google | Search Console, Pages, « Dans l'index » | 39 (5 « explorées, non indexées ») |
-| Sites qui renvoient vers noecalmes.fr | Search Console, Liens, « Sites les plus liés » | 34 |
-| Avis sur la fiche Google | La fiche Google, ou `avis-trustpilot.md` | 0 |
-| Vitesse mobile de l'article prix (contenu principal) | Lighthouse, mobile (commande dans la routine) | 3,8 s, aucun saut (3,9 à 6,2 s avant la photo des pages) |
-| Appels venus de Google | La question « comment tu m'as trouvé ? » à l'appel, notée sur la fiche Nowork | à noter dès maintenant |
+| Chiffre | Où le lire | 20/12/2026 | 27/12/2026 |
+|---|---|---|---|
+| Clics (28 jours) | Search Console, Performances | 9 | 11 |
+| Impressions (28 jours) | Search Console, Performances | 1 370 | 3 470 |
+| Position moyenne | Search Console, Performances | 43 | 44,1 |
+| Pages dans Google | Search Console, Pages, « Dans l'index » | 39 (5 « explorées, non indexées ») | 43 (2 « explorées, non indexées ») |
+| Sites qui renvoient vers noecalmes.fr | Search Console, Liens, « Sites les plus liés » | 34 | 31 |
+| Avis sur la fiche Google | La fiche Google, ou `avis-trustpilot.md` | 0 | 2 (vus le 21/12, 5 étoiles) |
+| Vitesse mobile de l'article prix (contenu principal) | Lighthouse, mobile (commande dans la routine) | 3,8 s, aucun saut (3,9 à 6,2 s avant la photo des pages) | 3,5 à 3,7 s, aucun saut (accueil 2,6 s) |
+| Appels venus de Google | La question « comment tu m'as trouvé ? » à l'appel, notée sur la fiche Nowork | à noter dès maintenant | non renseigné |
 
 **Les 5 pages « explorées, actuellement non indexées » au 20/12** : `choisir-expert-application-mobile`
 (lue le 22/09, réécrite le 20/12, indexation demandée), `combien-rapporte-application-mobile`,
@@ -74,6 +74,7 @@ la cause.
 trois dernières sont déjà reliées par 5 à 8 pages : Google les juge trop proches de
 `rentabiliser`, `combien-de-clients`, `application-audience-revenus-recurrents`, `creer-application-sans-savoir-coder`.
 **Le 18/01/2027 : si elles sont toujours hors de Google, les fusionner dans leur voisine la plus proche.**
+**27/12 : les quatre ont des impressions, donc elles sont dans Google. Plus de fusion à prévoir.**
 
 ## Stratégie arrêtée le 16/11/2026 : clients vite, autorité lentement
 
@@ -136,6 +137,58 @@ coach, restaurant, salon, formateur). Vérification de la demande avant d'écrir
   position 44 à 65. Le passage en première page dépend des liens externes vers
   l'article prix et la page second avis, pas d'une page de plus.
 - **À mesurer le 18/01/2027** : impressions du guide sur « faire développer ».
+
+## Dimanche 27/12/2026 (le lundi 28 avancé) : les impressions ×2,5, le site aligné sur le positionnement du 25/12
+
+Relevé Search Console, 28 jours au 25/12 : **11 clics, 3 470 impressions, CTR 0,3 %, position 44,1**
+(9 clics, 1 370 impressions au 18/12). Pages dans Google : 43 (39). Liens externes : 31 (34 ; bailora-app.fr
+passe de 11 à 7).
+- **L'article prix : 1 266 impressions** (644), position 56 (65). « prix application mobile » 247, « combien
+  coute une application mobile » 177, « cout d'une application mobile » 106. Le titre de section du 20/12 n'a
+  rien cassé. Toujours page 5 à 6 : ce sont les liens qui manquent, pas le texte.
+- **Le guide « faire développer » est revenu : 701 impressions** (1 le 20/12), position 61. Le repositionnement
+  du 20/12 et les liens du 16/12 ont joué : « développement application mobile » 127, « création application
+  mobile » 81, « faire une application mobile » 46. La mesure prévue le 04/01 est faite.
+- **« devis application mobile » : 117 impressions** (37), position 47. La page second avis : 102 (26).
+- **Refonte** : la page web, en ligne depuis le 20/12, fait 154 impressions (position 59), la page mobile 99
+  (position 33,5).
+- **« application mobile entreprise » : 95 impressions**, position 43, sur l'article du même nom (96).
+- **Indexation** : les quatre articles hors de Google le 20/12 (`choisir-expert`, `combien-rapporte`,
+  `creer-application-avec-ia`, `application-par-abonnement`) ont maintenant des impressions (18, 87, 13, 25) :
+  la fusion prévue le 18/01 n'a plus lieu d'être. Restent « explorées, non indexées » : l'ancienne adresse sans
+  barre de `application-par-abonnement` (normal) et `application-mobile-meilleur-investissement` (lue le 11/08).
+  « Détectées, non indexées » : `/audit-app/` et `/mon-histoire/`. `/projets/` a 1 impression mais porte bien
+  `noindex` en ligne.
+- **Article délai** (mesure du 28/12) : 88 impressions, position 19, aucun clic. Il n'est plus en première
+  page : le titre n'est pas en cause, ne pas le retoucher.
+- **Vitesse** : article prix 3,5 à 3,7 s (contenu principal), aucun saut ; accueil 2,6 s, accessibilité 100.
+  L'article a 96 en accessibilité : des gris et des violets clairs du blog sont sous le seuil de contraste. C'est
+  le design validé par Noé le 20/12, non touché ; à lui de décider.
+
+**Le positionnement du 25 et du 27/12 (maquette plus jamais offerte, deux offres, la charte graphique comprise,
+attirer puis faire payer et revenir) et le SEO** :
+- **Pas de page « maquette » ni « charte graphique »** : les suggestions Google sont celles de gens qui veulent
+  la faire eux-mêmes (« gratuit », « figma », « ia », « exemple »), aucune sur le prix ni sur « faire faire ».
+  Aucune requête maquette, logo ou charte dans les 229 de Search Console. La maquette seule se vend par le
+  formulaire et Instagram, pas par Google.
+- **`llms.txt` disait encore « le client voit son application avant de payer »** et « un message sur
+  WhatsApp ». Corrigé : la charte graphique comprise, les deux offres, la maquette jamais offerte, l'appel réservé
+  par le formulaire du site.
+- **L'article `application-mobile-pour-entreprise` ne parlait que d'outil interne**, ce que Noé ne vend plus
+  comme message (17/12). Ajout de la section « Et si l'application était pour tes clients ? Le cas qui
+  rapporte » (les quatre métiers, « rapporte deux fois », l'exemple 200 clients à 15 € par mois, la charte
+  graphique comprise), une question de FAQ, description et `dateMaj`. Le titre et le slug ne bougent pas.
+- **Pages d'offre mobile et web sur mesure** : « ce que le prix comprend » cite la charte graphique. Page FAQ :
+  « écris-moi sur WhatsApp » remplacé par l'appel gratuit. Guide : l'étape des écrans est dite « une fois ton
+  devis signé », avec le logo et les couleurs.
+- **Non touché, à décider par Noé** : les pages « refonte » gardent « refonte » et « audit » dans leur titre
+  alors que la fiche de positionnement préfère « améliorer » et doute du mot « audit ». Ce sont les mots tapés
+  (plus de 250 impressions « refonte ») : les retirer du titre ferait perdre ces recherches.
+- **Hors du site, signalé à Noé** : le test `/audit-app` promet encore « un devis avec une maquette de ton app »
+  (`src/audit-app/backend/`), contraire à la règle du 25/12.
+
+**À mesurer le 25/01/2027** : impressions et position de l'article entreprise sur « application mobile
+entreprise ». Le 18/01 reste la date des pages d'offre.
 
 ## Dimanche 20/12/2026 (le lundi 21 avancé) : les recherches « devis » montent
 

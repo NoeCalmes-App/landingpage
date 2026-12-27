@@ -357,15 +357,15 @@ export const BLOG_ARTICLES = [
     slug: 'application-mobile-pour-entreprise',
     title: "Application mobile pour ton entreprise : dans quels cas ça se justifie",
     metaTitle: "Application mobile pour entreprise : utile ou pas ? | Noé Calmes",
-    description: "On t'a dit « il te faut une appli » ? Souvent, ce n'est pas du mobile qu'il te faut. Les quatre cas où il se justifie vraiment, et quoi faire sinon.",
+    description: "On t'a dit « il te faut une appli » ? Les quatre cas où le mobile se justifie, le cas qui rapporte (l'application pour tes clients), et quoi faire sinon.",
     date: '2026-10-11',
-    dateMaj: '2026-11-30',
+    dateMaj: '2026-12-27',
     readTime: '10 min',
     finalCta: 'audit',
     categorie: "Ton activité",
     accroche: "La question n'est pas « application ou pas ». C'est « pour qui, et où ».",
     tldr: {
-      verdict: "Dans la majorité des cas, une entreprise n'a pas besoin d'une application mobile : elle a besoin d'un outil, et un outil que des gens utilisent assis devant un écran est une application web. Le mobile se justifie dans quatre situations précises, et il suffit d'une seule. Le piège, c'est de confondre « pas besoin de mobile » avec « un site suffit » : ce ne sont pas les mêmes produits.",
+      verdict: "Dans la majorité des cas, une entreprise n'a pas besoin d'une application mobile : elle a besoin d'un outil, et un outil que des gens utilisent assis devant un écran est une application web. Le mobile se justifie dans quatre situations précises, et il suffit d'une seule. Le piège, c'est de confondre « pas besoin de mobile » avec « un site suffit » : ce ne sont pas les mêmes produits. Et si tu as déjà des clients, le cas qui rapporte le plus n'est pas l'outil interne : c'est l'application qu'ils utilisent et qu'ils paient.",
       points: [
         { label: "Le sujet", valeur: "Quand une entreprise a vraiment besoin d'une application mobile, et quoi faire sinon" },
         { label: "Pour qui", valeur: "Tu diriges une entreprise et quelqu'un t'a dit « il te faut une appli »" },
@@ -375,6 +375,7 @@ export const BLOG_ARTICLES = [
     },
     pourQui: [
       "Tu diriges une entreprise, une équipe ou un commerce, et tu te demandes si une application a sa place",
+      "Tu as déjà des clients, et tu te demandes si une application peut devenir une nouvelle source de revenus",
       "Tes outils actuels (tableur, messagerie, logiciel vieillissant) te coûtent du temps tous les jours",
       "On t'a parlé d'« appli » sans jamais te demander qui allait s'en servir",
     ],
@@ -386,6 +387,7 @@ export const BLOG_ARTICLES = [
     faq: [
       { q: "Mon entreprise a déjà un site, est-ce que ça remplace une application ?", a: "Non, parce que ce ne sont pas les mêmes objets. Un site présente ton activité à des gens qui ne te connaissent pas encore. Une application fait travailler des gens qui te connaissent déjà : tes équipes, tes clients, tes partenaires. Ils s'y connectent, ils y ont un compte, ils y font des choses. Tu peux très bien avoir besoin des deux, mais l'un ne remplace jamais l'autre." },
       { q: "Mes salariés ou mes clients doivent-ils installer quelque chose ?", a: "Ça dépend du support, et c'est un vrai critère. Une application web s'ouvre dans le navigateur : tu envoies une adresse et un identifiant, c'est tout, sur n'importe quel ordinateur ou téléphone. Une application mobile s'installe depuis l'App Store ou Google Play, ce qui est un avantage quand tu veux être sur l'écran d'accueil de tes clients, et une friction quand tu veux juste équiper une équipe." },
+      { q: "Une application pour mes clients, combien ça peut rapporter ?", a: "Ça dépend de ce que tes clients y trouvent et du prix que tu fixes. Un exemple, pour l'ordre de grandeur : 200 clients, la moitié s'abonne à 15 € par mois, c'est 1 500 € par mois, hors commission et taxes. Une application autour de 10 000 € est alors remboursée en 7 mois environ. C'est un exemple, pas une promesse : à l'appel, on refait le calcul avec tes vrais chiffres." },
       { q: "Une application pour mon équipe, ça peut être rentable ?", a: "Oui, mais le calcul n'est pas le même que pour une application grand public. Ici personne ne paie un abonnement : ce qui rapporte, c'est le temps que tu arrêtes de perdre, les erreurs que tu n'as plus, les clients que tu ne rates plus. Compte ce que te coûtent aujourd'hui les tâches que l'outil remplacerait, en heures par semaine, et multiplie par ce que vaut une heure chez toi. C'est souvent plus parlant qu'un chiffre d'affaires." },
       { q: "Peut-on commencer en web et passer sur mobile ensuite ?", a: "Oui, et c'est souvent la bonne séquence. Ce qui coûte cher dans une application, ce n'est pas l'écran, c'est ce qu'il y a derrière : les comptes, les droits, les données, les paiements. Cette partie se réutilise d'un support à l'autre. Si tu commences par le web pour ton équipe et que tes clients réclament ensuite une application sur leur téléphone, tu ne repars pas de zéro." },
       { q: "Mon logiciel actuel ne me convient plus : faut-il tout refaire ?", a: "Pas forcément. Si le logiciel existe et que son code est lisible, on le reprend et on le fait évoluer. S'il est vieux, bricolé, ou si plus personne ne peut y toucher, on le refait, en gardant tes données et les comptes de ton équipe. C'est un audit court qui tranche, pas une impression. Le détail est sur la page refonte ou reprise d'une application existante." },
@@ -432,8 +434,23 @@ export const BLOG_ARTICLES = [
         <p>Si en décrivant ton projet tu dis « mes clients » et « mon équipe » dans la même phrase, tu as probablement deux supports devant toi. <strong>La question devient : lequel en premier.</strong></p>
       </div>
 
+      <h2>Et si l'application était pour tes clients ? Le cas qui rapporte</h2>
+      <p>Jusqu'ici, on a parlé d'outil. Mais si ton entreprise a déjà des clients, il existe un autre cas, celui où l'application rapporte directement : tes clients l'utilisent, et ils la paient.</p>
+      <ul>
+        <li><strong>Un coach sportif</strong> : ses programmes et le suivi des séances, par abonnement.</li>
+        <li><strong>Un formateur</strong> : ses cours et ses contenus réservés, par abonnement.</li>
+        <li><strong>Un restaurant</strong> : la commande à l'avance et la carte de fidélité.</li>
+        <li><strong>Un salon ou un institut</strong> : la réservation, les rappels et les cartes prépayées.</li>
+      </ul>
+      <p>Ici, l'application ne te fait pas gagner du temps : elle ouvre une nouvelle source de revenus. Et tu pars avec un avantage que n'a pas celui qui lance une idée : tes clients sont déjà là, ce sont tes premiers utilisateurs. Elle peut même rapporter deux fois, d'abord avec tes clients, puis avec les autres professionnels de ton métier à qui tu la proposes.</p>
+      <div class="encadre astuce">
+        <span class="encadre-titre">Un exemple, pas une promesse</span>
+        <p>200 clients, la moitié s'abonne à 15&nbsp;€ par mois : 1&nbsp;500&nbsp;€ par mois, hors commission et taxes. Une application autour de 10&nbsp;000&nbsp;€ est remboursée en 7&nbsp;mois environ. À l'appel, on refait le calcul avec tes vrais chiffres.</p>
+      </div>
+      <p>Une application que tes clients ouvrent doit aussi leur donner envie dès le premier regard. Chaque application que je conçois a sa charte graphique, comprise dans le prix : ton logo, tes couleurs, une vraie marque. Deux exemples détaillés : <a href="/blog/application-mobile-coach-formateur/">l'application d'un coach ou d'un formateur</a> et <a href="/blog/application-mobile-salle-de-sport/">l'application d'une salle de sport</a>.</p>
+
       <h2>Le calcul : ce que l'outil te fait gagner, en euros</h2>
-      <p>Pour une application d'entreprise, personne ne paie d'abonnement : ce qui rapporte, c'est ce que tu arrêtes de perdre. Le calcul tient en une ligne, et tu peux le faire ce soir.</p>
+      <p>Pour un outil interne, personne ne paie d'abonnement : ce qui rapporte, c'est ce que tu arrêtes de perdre. Le calcul tient en une ligne, et tu peux le faire ce soir.</p>
       <p>Prends une tâche que l'outil remplacerait, et compte-la en heures par semaine, pour toute l'équipe. Multiplie par ce que vaut une heure chez toi, salaire chargé ou prix de vente. Exemple, à titre d'illustration : une assistante qui ressaisit les devis et relance les clients à la main, 2 heures par jour, 10 heures par semaine, à 35 € de l'heure chargés, c'est 350 € par semaine, environ 1 500 € par mois. Une application autour de 10 000 € est remboursée en sept mois, et ensuite c'est 1 500 € par mois qui restent chez toi. Ajoute ce que tu ne comptes jamais : les devis partis en retard, les rendez-vous oubliés, les erreurs de double saisie.</p>
       <div class="encadre astuce">
         <span class="encadre-titre">Le chiffre qui décide</span>
@@ -450,7 +467,7 @@ export const BLOG_ARTICLES = [
       <p>Le détail de ce qui fait monter ou descendre un devis est dans <a href="/blog/combien-coute-application-mobile/">le prix d'une application mobile</a>, et il vaut pour une application web.</p>
 
       <h2>Ce que tu as avant de t'engager</h2>
-      <p>Tu n'as pas besoin de cahier des charges ni de vocabulaire technique. On s'appelle 30 minutes, je te dis sur quel support ton outil doit vivre, et tu reçois ton devis avec ton cahier des charges : tout ce qui sera fait, ton prix fixe et ton délai, écrits avant que tu signes. Ensuite, tu valides tes écrans avant que je développe. Comment ça se passe, selon le support : <a href="/application-web-sur-mesure/">l'application web sur mesure</a> pour un outil que ton équipe ou tes clients utilisent sur ordinateur, <a href="/application-mobile-sur-mesure/">l'application mobile sur mesure</a> quand un des quatre cas s'applique. Et si tu as déjà un logiciel qui ne te convient plus, <a href="/refonte-application-mobile/">la reprise ou la refonte d'une application existante</a> commence par un audit court.</p>
+      <p>Tu n'as pas besoin de cahier des charges ni de vocabulaire technique. On s'appelle 30 minutes, je te dis sur quel support ton outil doit vivre, et tu reçois ton devis avec ton cahier des charges : tout ce qui sera fait, ton prix fixe et ton délai, écrits avant que tu signes. Une fois ton devis signé, je dessine ton logo et tes écrans, et tu les valides avant que je développe. Comment ça se passe, selon le support : <a href="/application-web-sur-mesure/">l'application web sur mesure</a> pour un outil que ton équipe ou tes clients utilisent sur ordinateur, <a href="/application-mobile-sur-mesure/">l'application mobile sur mesure</a> quand un des quatre cas s'applique. Et si tu as déjà un logiciel qui ne te convient plus, <a href="/refonte-application-mobile/">la reprise ou la refonte d'une application existante</a> commence par un audit court.</p>
 
       <h2>Par où commencer</h2>
       <p>Trois étapes, aucune ne demande d'engager un budget.</p>
@@ -2570,7 +2587,7 @@ export const BLOG_ARTICLES = [
       <p>C'est ce document qui permet d'avoir un devis juste, et de comparer deux devis entre eux. Ce qu'il faut y mettre, et ce qu'il ne faut surtout pas y mettre, est dans <a href="/blog/cahier-des-charges-application-mobile/">le cahier des charges d'application mobile</a>.</p>
 
       <h2>Étape 5 : voir l'application avant qu'elle existe</h2>
-      <p>Avant de développer, on dessine les écrans. Tu vois ton application, tu cliques dedans, tu la montres à des gens autour de toi. Chez moi, c'est la première étape du projet : je ne développe rien tant que tu n'as pas validé tes écrans.</p>
+      <p>Avant de développer, on dessine les écrans. Tu vois ton application, tu cliques dedans, tu la montres à des gens autour de toi. Chez moi, c'est la première étape du projet, une fois ton devis signé : ton logo, tes couleurs et tes écrans. Je ne développe rien tant que tu ne les as pas validés.</p>
       <p>C'est le moment le moins cher pour changer d'avis. Déplacer un bouton sur une maquette prend dix minutes. Le déplacer dans une application développée prend une journée. Et c'est là qu'on règle l'essentiel : le chemin entre le moment où l'utilisateur ouvre l'application et le moment où il comprend ce qu'elle lui apporte.</p>
 
       <h2>Étape 6 : développer, en voyant l'avancement</h2>
