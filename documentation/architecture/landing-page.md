@@ -51,7 +51,9 @@ La page `/projets/` et son message WhatsApp utilisent un ton neutre (sans tutoie
 Les devis maquette de Nowork montrent le guide de la marque de Nalyko et un bouton « Voir la charte graphique ». Ce
 bouton ouvre `noecalmes.fr/chartegraphique/nalyko/` (adresse voulue par Noé). Deux fichiers dans
 `public/chartegraphique/` : `nalyko/index.html`, une page fixe qui ne fait qu'ouvrir le PDF (`noindex, nofollow`,
-aucun lien depuis le site, hors du sitemap), et `nalyko.pdf`, le guide de 18 pages. Noé a dit avoir l'accord du
+aucun lien depuis le site, hors du sitemap), et `nalyko.pdf`, le guide de 18 pages (son titre, celui que l'onglet du
+navigateur affiche, est « Charte graphique Nalyko, par Noé Calmes » depuis le 27/12/2026 : il disait « pret » ; seule
+la fiche d'information du fichier a changé, les pages sont les mêmes). Noé a dit avoir l'accord du
 client pour le montrer avant la sortie de l'application. Ne pas renommer ni déplacer ces deux fichiers : l'adresse
 est gravée dans les PDF des devis déjà envoyés (`LIEN_EXEMPLE_CHARTE`, `nowork/src/lib/devisMaquette.ts`).
 
@@ -341,9 +343,9 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
 - **La preuve Calorie (« 13 000 €/mois ») a quitté tout le site le 27/11/2026** (section suivante).
 - **`/rendez-vous`** (noindex) s'appelle « Réserver un appel avec Noé » et descend au formulaire (au calendrier Cal.com jusqu'au 25/12/2026).
 - **L'onglet qui appelle au retour** (`src/App.jsx`, pages de vente seulement) : depuis le 02/12/2026, 10 secondes après
-  que la personne a changé d'onglet, le titre alterne toutes les 3 secondes entre « Ton idée t'attend » et « 30 min
-  offertes », et l'icône porte un point rouge ; tout revient dès qu'elle revient. Pas de faux « (1) », pas de
-  « app ». Avant : « Parlons de ton idée d'app » au bout d'une minute (et « Maquette offerte pour ton app » jusqu'au 27/11).
+  que la personne a changé d'onglet, le titre alterne toutes les 3 secondes entre « Ton app t'attend » et « 30 min
+  offertes », et l'icône porte un point rouge ; tout revient dès qu'elle revient. Pas de faux « (1) ». « Ton app
+  t'attend » remplace « Ton idée t'attend » depuis le 27/12/2026 (mots de Noé, qui lève ici la règle « pas de app »). Avant : « Parlons de ton idée d'app » au bout d'une minute (et « Maquette offerte pour ton app » jusqu'au 27/11).
 - **Ni bouton WhatsApp flottant ni chatbot** sur l'accueil : WhatsApp passe par l'icône de la barre du haut.
 - **« Pas encore prêt à écrire ? »** (le lien vers le test de l'idée, en bas de page) est **masqué** depuis le
   27/11/2026 (Noé : « juste masque, peut-être plus tard je rajoute »). Le bloc vit dans `src/AccueilAudit.jsx`, hors

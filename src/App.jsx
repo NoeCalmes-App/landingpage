@@ -384,7 +384,7 @@ function App() {
   // secondes et l'icône porte un point rouge ; il revient au vrai titre dès que l'onglet est rouvert.
   //
   // ⚠️ SEULEMENT SUR LES PAGES DE VENTE. Un client qui consulte son espace,
-  // une maquette ou un guide ne doit pas lire « Ton idée t'attend » : il a
+  // une maquette ou un guide ne doit pas lire « Ton app t'attend » : il a
   // déjà signé. Et rien ne touche au titre tant que l'onglet est visible,
   // donc les robots et le référencement voient le vrai titre.
   //
@@ -399,8 +399,10 @@ function App() {
     // 02/12/2026 (Noé : « s'il est sur ordi il a plusieurs onglets, que ça l'interpelle ») : le titre change au bout
     // de 10 secondes (une minute avant : la personne était déjà loin), deux messages alternent toutes les 3 secondes
     // pour que l'onglet bouge, et l'icône porte un point rouge, comme une messagerie. Pas de faux « (1) » dans le
-    // titre : on n'annonce pas un message qui n'existe pas. Pas de « app » ni « appli » (règle des textes).
-    const MESSAGES = ['Ton idée t’attend', '30 min offertes']
+    // titre : on n'annonce pas un message qui n'existe pas.
+    // 27/12/2026 (Noé : « change par ton app t'attend ») : « Ton app t'attend » remplace « Ton idée t'attend ». C'est lui
+    // qui lève ici la règle « pas de app » ; elle reste vraie pour les autres textes du site.
+    const MESSAGES = ['Ton app t’attend', '30 min offertes']
     const DELAI = 10000
     const CADENCE = 3000
     let vraiTitre = document.title
