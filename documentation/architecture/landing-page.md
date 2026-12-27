@@ -286,8 +286,10 @@ noecalmes.fr par accueiltest », puis « supprime l'ancienne, accueiltest devien
   accord. Six images dans `public/assets/images/marque/` (`pala-logo.svg`, `pala-icone.svg`, `pala-telephone.webp`,
   `pala-terrain.webp`, `pala-panneau.webp`, `pala-club.webp`) : la disposition d'une planche de marque, quatre colonnes
   sur ordinateur, deux sur téléphone. Pas de film (essayé, refusé par Noé). La phrase de fin est grossie et sa
-  deuxième ligne, « On retient une marque. », est soulignée d'un trait violet tracé à la main (`.mq-trait`, un dessin
-  posé sous le texte ; Noé, 27/12/2026 : « souligné violet », pas d'encadré). La section reste AVANT « Pourquoi avec
+  deuxième ligne, « On retient une marque. », est soulignée d'un trait violet tracé à la main (`.mq-trait`) : une
+  ligne de stylo fine, un peu ondulée, qui monte vers la droite, du « O » au point, un peu sous le texte (Noé,
+  27/12/2026, réglé avec lui au pixel : « léger, plus naturel, plus main »). Essayés et refusés le même jour :
+  l'encadré, le trait épais, le trait droit et régulier, le trait décalé à droite. Ne pas y retoucher sans lui. La section reste AVANT « Pourquoi avec
   moi » : le visiteur voit (réalisations, puis marque), ensuite il lit les arguments.
 - **Le logo est compris (27/12/2026, accord de Noé)** : dans la maquette seule comme dans l'application. Trois textes le
   disent : la réponse de la FAQ « Je veux seulement une maquette, c'est possible ? » (« Oui. Ton logo, tes couleurs et tes
