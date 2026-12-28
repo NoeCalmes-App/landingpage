@@ -102,7 +102,7 @@ Détail technique : `documentation/architecture/landing-page.md`, « Le formulai
 1. **L'appel gratuit**, 30 minutes, téléphone ou visio. Pas d'appel prospect le dimanche.
 2. **Noé choisit l'offre pendant l'appel** : l'application si le budget est là, sinon la maquette seule, payante.
 3. **La proposition sous 48 h**, présentée en visio, jamais envoyée avant.
-4. **La signature et 50 %**, puis le travail commence.
+4. **La signature et 40 %**, puis le travail commence.
 5. Sinon, les relances dans Nowork.
 
 Les scripts d'appel : `script-appel.md`. ⚠️ Ils disent encore que la maquette est offerte : à corriger avec Noé, ligne par

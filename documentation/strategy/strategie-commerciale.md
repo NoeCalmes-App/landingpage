@@ -175,8 +175,8 @@ Si tu hésites, **propose toujours l'Offre A en premier**. C'est moins engageant
 **Dire** : *« J'utilise une technologie qui me permet de créer une seule application pour iPhone et Android, donc deux fois plus rapide qu'avec les méthodes classiques. »*
 
 ### Acompte
-**Ne pas dire** : « Acompte de 30 % au démarrage »
-**Dire** : *« On commence par un premier versement de 30 % pour que je puisse réserver mon temps et lancer le projet. »*
+**Ne pas dire** : « Acompte de 40 % au démarrage »
+**Dire** : *« On commence par un premier versement de 40 % pour que je puisse réserver mon temps et lancer le projet. »*
 
 ### Refonte
 **Ne pas dire** : « Je peux faire une refonte de votre application existante »

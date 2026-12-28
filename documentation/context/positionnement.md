@@ -1,6 +1,6 @@
 # Positionnement Noé Calmes
 
-> **À jour au 27 décembre 2026.** Cette fiche fait foi pour la cible, les deux offres, les prix et la façon de vendre.
+> **À jour au 28 décembre 2026.** Cette fiche fait foi pour la cible, les deux offres, les prix et la façon de vendre.
 > Une autre fiche qui dit « à partir de 5 000 € », « 45 jours », « maquette offerte » ou « tout passe par WhatsApp » est en
 > retard : c'est ici qu'on regarde. L'ancienne version : `documentation/archive/context/positionnement-v2-2026-12.md`.
 > Par où les gens arrivent et ce qui se passe après : `documentation/strategy/tunnel.md`.
@@ -64,7 +64,7 @@ développeur qui exécute ses consignes, une demande de site vitrine.
 | Prix de travail (pas sur le site) | Web 6 000 à 12 000 €, mobile 10 000 à 15 000 €, les deux 15 000 à 20 000 €. Le devis fait foi. |
 | Agence, pour comparer | « 30 000 à 60 000 € ». |
 | Délai | 1 à 2 mois. En interne : web environ 1 mois, mobile 2 mois, les deux 2 mois et demi. |
-| Paiement | En trois fois, 50 %, 25 %, 25 %. Pas de paiement, pas de travail. |
+| Paiement | En trois fois, 40 %, 30 %, 30 %. Pas de paiement, pas de travail. |
 | Compris | Stratégie, la charte graphique (logo, couleurs, identité de marque), design (la maquette), développement, mise en ligne, un point chaque semaine, 30 jours de corrections. |
 | À la fin | L'application est à lui, code compris, une fois payée. |
 | Rareté | Un seul nouveau projet par mois. |
@@ -108,7 +108,7 @@ Source des chiffres : `nowork/src/lib/devisMaquette.ts`.
 3. **Noé choisit l'offre pendant l'appel** : le budget est là, c'est l'application ; il n'est pas là, c'est la maquette seule.
 4. **La proposition, sous 48 h, présentée en visio** : un seul document, le devis et le cahier des charges. Jamais
    envoyée avant la visio.
-5. **Il signe et paie 50 %**, puis le travail commence.
+5. **Il signe et paie 40 %**, puis le travail commence.
 
 ---
 
