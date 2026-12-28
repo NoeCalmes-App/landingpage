@@ -1,76 +1,93 @@
 import {
   ArrowRight,
-  Banknote,
-  BedDouble,
+  BadgeCheck,
   Bell,
-  Building2,
   CalendarDays,
+  CalendarPlus,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  CircleCheck,
+  CircleHelp,
+  Delete,
+  EyeOff,
   Flag,
   Home,
   Inbox,
-  Lock,
   MapPin,
   MessageCircle,
-  Plus,
-  Ruler,
-  Search,
+  MoreHorizontal,
   Send,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   User,
-  UserCheck,
-  Users,
   X,
 } from 'lucide-react'
 import './immomatch-mockups.css'
 import StatusBarIcons from './StatusBarIcons'
 
 // ============================================================
-// IMMOMATCH · maquette V1 (avant-vente, liée au devis)
-// Vendeurs volontaires · acheteurs qualifiés · matching.
-// Thème : émeraude patrimoine + crème, photos réelles.
-// Périmètre : bloc « Écrans prévus dans la première version » du CDC.
+// IMMOMATCH · maquette V1, refaite à neuf le 28/12/2026
+// Vendeurs volontaires, acheteurs qualifiés, mise en relation.
+// Périmètre : « Écrans prévus dans la première version » du cahier
+// des charges. Rien ici que le devis ne vende.
+// La charte, ses preuves et ses verdicts : en tête du CSS.
 // ============================================================
 
-// Photos stables (guide creation-maquette : pravatar déterministe,
-// Unsplash en URL directe). Connexion internet requise à l'affichage.
+// Le numéro du devis, recopié de Nowork. Il ne s'invente pas : tant
+// qu'il est vide, l'en-tête n'affiche que le nom du projet.
+const DEVIS = ''
+
+// Visages : pravatar, numéros fixes. Maisons : de vraies échoppes de la
+// métropole bordelaise (Wikimedia Commons, CC BY-SA 4.0, créditées en
+// bas de page). Une villa d'architecte n'a rien d'une maison de Caudéran.
 const FACE = {
-  marc: 'https://i.pravatar.cc/96?img=33',
-  camille: 'https://i.pravatar.cc/96?img=44',
-  hugo: 'https://i.pravatar.cc/96?img=13',
-  nadia: 'https://i.pravatar.cc/96?img=26',
-  julien: 'https://i.pravatar.cc/96?img=59',
+  marc: 'https://i.pravatar.cc/120?img=17',
+  camille: 'https://i.pravatar.cc/120?img=44',
+  nadia: 'https://i.pravatar.cc/120?img=26',
+  julien: 'https://i.pravatar.cc/120?img=59',
 }
 
+const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/thumb'
 const PHOTO = {
-  hero: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80',
-  caude: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80',
+  caude: `${COMMONS}/b/b8/SMJ-%C3%89choppe_lagerstroemia.jpg/960px-SMJ-%C3%89choppe_lagerstroemia.jpg`,
+  pessac: `${COMMONS}/1/1e/SMJ-%C3%89choppe_r%C3%A9hauss%C3%A9e.jpg/960px-SMJ-%C3%89choppe_r%C3%A9hauss%C3%A9e.jpg`,
+  ouverture: `${COMMONS}/8/82/SMJ-%C3%89choppe_soulign%C3%A9e.jpg/960px-SMJ-%C3%89choppe_soulign%C3%A9e.jpg`,
   chartrons: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=80',
-  pessac: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80',
 }
 
-function StatusBar() {
+// Les cinq critères du rapprochement, dans l'ordre du cahier des
+// charges : prix, localisation, surface, chambres, délai. Le score
+// affiché est leur moyenne, pour que les écrans se recoupent.
+const ACCORD = {
+  caude: [96, 92, 100, 100, 72],
+  pessac: [100, 78, 100, 100, 52],
+  chartrons: [100, 100, 55, 75, 40],
+  nadia: [90, 100, 85, 80, 50],
+}
+
+// Prototype cliquable : les vrais boutons mènent à la carte suivante.
+function goTo(id) {
+  const el = document.getElementById(`mk-${id}`)
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+
+function StatusBar({ light = false }) {
   return (
-    <div className="im-statusbar">
+    <div className={`im-statusbar${light ? ' im-statusbar-light' : ''}`}>
       <span>9:41</span>
-      <div className="im-status-icons">
-        <StatusBarIcons />
-      </div>
+      <div className="im-status-icons"><StatusBarIcons /></div>
     </div>
   )
 }
 
-function PhoneFrame({ children }) {
+function PhoneFrame({ children, lightBar = false }) {
   return (
     <div className="im-phone-export">
       <div className="im-phone">
         <div className="im-screen">
-          <StatusBar />
+          <StatusBar light={lightBar} />
           {children}
           <div className="im-home-indicator" />
         </div>
@@ -79,629 +96,866 @@ function PhoneFrame({ children }) {
   )
 }
 
-// Logo provisoire : le toit + la rencontre (deux points qui se rejoignent).
-function ImmoMatchLogo({ size = 18 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 11.2 12 4l9 7.2" />
-      <path d="M5.4 10v9h13.2v-9" />
-      <circle cx="9.4" cy="15" r="1.55" fill="currentColor" stroke="none" />
-      <circle cx="14.6" cy="15" r="1.55" fill="currentColor" stroke="none" />
-    </svg>
-  )
+/* ─────────────── Composants partagés ─────────────── */
+
+function UiButton({ children, tone = '', size = '', goto }) {
+  const cls = ['im-btn', tone && `im-btn-${tone}`, size && `im-btn-${size}`].filter(Boolean).join(' ')
+  return <button className={cls} onClick={goto ? () => goTo(goto) : undefined}>{children}</button>
 }
 
-function AppMark({ large = false }) {
-  return (
-    <div className={`im-app-mark${large ? ' im-app-mark-large' : ''}`}>
-      <ImmoMatchLogo size={large ? 30 : 18} />
-    </div>
-  )
-}
-
-function UiButton({ children, tone = 'primary', className = '' }) {
-  return <button className={`im-ui-button im-ui-button-${tone} ${className}`}>{children}</button>
-}
-
-function InlineButton({ children, tone = '', className = '' }) {
-  return <button className={`im-inline-button${tone ? ` im-inline-button-${tone}` : ''} ${className}`}>{children}</button>
-}
-
-function IconButton({ children }) {
-  return <button className="im-icon-button">{children}</button>
+function IconButton({ children, label, goto, glass = false, solid = false }) {
+  const cls = ['im-icon-btn', glass && 'im-glass', solid && 'im-icon-btn-solid'].filter(Boolean).join(' ')
+  return <button className={cls} aria-label={label} onClick={goto ? () => goTo(goto) : undefined}>{children}</button>
 }
 
 function Pill({ tone = 'neutral', children }) {
   return <span className={`im-pill im-pill-${tone}`}>{children}</span>
 }
 
+function GlassPill({ children }) {
+  return <span className="im-pill im-pill-glass im-glass">{children}</span>
+}
+
 function Avatar({ src, size = 'md' }) {
   return <span className={`im-avatar im-avatar-${size}`}><img src={src} alt="" /></span>
 }
 
-function ScreenTitle({ eyebrow, title, subtitle, centered = false }) {
+// Le signe, en petit : cinq traits, un par critère. Plus un critère
+// s'accorde, plus son trait est haut.
+function Profil({ values, size = '', empty = false }) {
+  const cls = ['im-profil', size && `im-profil-${size}`, empty && 'im-profil-empty'].filter(Boolean).join(' ')
   return (
-    <div className={`im-screen-title${centered ? ' im-screen-title-centered' : ''}`}>
-      {eyebrow && <p>{eyebrow}</p>}
-      <h1>{title}</h1>
-      {subtitle && <span>{subtitle}</span>}
+    <span className={cls} aria-hidden="true">
+      {values.map((v, i) => (
+        <i key={i} style={{ height: `${Math.max(24, Math.round(((v - 40) / 60) * 100))}%` }} />
+      ))}
+    </span>
+  )
+}
+
+function Score({ values, size = '' }) {
+  const value = Math.round(values.reduce((a, b) => a + b, 0) / values.length)
+  return (
+    <div className={`im-score${size ? ` im-score-${size}` : ''}`}>
+      <strong className="im-num">{value}<small>&nbsp;%</small></strong>
+      <Profil values={values} />
     </div>
   )
 }
 
-function TopBar({ title, back = false, avatar, action, meta }) {
+// L'avancement du financement se lit par trois crans et un mot :
+// aucune couleur à apprendre.
+function Niveau({ n, children }) {
+  return (
+    <span className="im-niveau">
+      <span aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= n ? 'on' : ''} />)}</span>
+      {children}
+    </span>
+  )
+}
+
+function Verifie({ children = 'Profil vérifié' }) {
+  return <Pill tone="accent"><BadgeCheck size={12} />{children}</Pill>
+}
+
+function TopBar({ title, meta, back, action, children }) {
   return (
     <div className="im-topbar">
-      {back
-        ? <IconButton><ChevronLeft size={18} /></IconButton>
-        : <span className="im-topbar-avatar"><img src={avatar || FACE.marc} alt="" /></span>}
+      {back ? <IconButton goto={back} label="Retour"><ChevronLeft size={18} /></IconButton> : <span />}
       <div className="im-topbar-title">
-        <strong>{title}</strong>
-        {meta && <span>{meta}</span>}
+        {children || (<><strong>{title}</strong>{meta && <span>{meta}</span>}</>)}
       </div>
-      {action ? <IconButton>{action}</IconButton> : <span className="im-topbar-spacer" />}
+      {action || <span />}
     </div>
   )
 }
 
-function TabBar({ variant = 'vendeur', active = 'home' }) {
-  const tabs = variant === 'vendeur'
-    ? [
-        { id: 'home', icon: <Home size={20} />, label: 'Accueil' },
-        { id: 'requests', icon: <Inbox size={20} />, label: 'Demandes' },
-        { id: 'messages', icon: <MessageCircle size={20} />, label: 'Messages' },
-        { id: 'profile', icon: <User size={20} />, label: 'Profil' },
-      ]
-    : [
-        { id: 'matches', icon: <Sparkles size={20} />, label: 'Matchs' },
-        { id: 'search', icon: <Search size={20} />, label: 'Projet' },
-        { id: 'messages', icon: <MessageCircle size={20} />, label: 'Messages' },
-        { id: 'profile', icon: <User size={20} />, label: 'Profil' },
-      ]
+function Hello({ face, name }) {
+  return (
+    <div className="im-toprow">
+      <div className="im-hello"><Avatar src={face} size="sm" />Bonjour {name}</div>
+      <IconButton label="Notifications"><Bell size={17} /></IconButton>
+    </div>
+  )
+}
+
+const TABS = {
+  acheteur: [
+    { id: 'biens', Icon: Home, label: 'Biens', to: 'matches' },
+    { id: 'projet', Icon: SlidersHorizontal, label: 'Projet', to: 'buyer-budget' },
+    { id: 'messages', Icon: MessageCircle, label: 'Messages', to: 'messages' },
+    { id: 'profil', Icon: User, label: 'Profil', to: 'settings' },
+  ],
+  vendeur: [
+    { id: 'bien', Icon: Home, label: 'Mon bien', to: 'seller-dashboard' },
+    { id: 'demandes', Icon: Inbox, label: 'Demandes', to: 'requests', badge: 2 },
+    { id: 'messages', Icon: MessageCircle, label: 'Messages', to: 'messages' },
+    { id: 'profil', Icon: User, label: 'Profil', to: 'settings' },
+  ],
+}
+
+function TabBar({ role, active }) {
   return (
     <div className="im-tabbar">
-      {tabs.map((t) => (
-        <div key={t.id} className={`im-tab${t.id === active ? ' im-tab-active' : ''}`}>
-          {t.icon}
-          <span>{t.label}</span>
+      {TABS[role].map(({ id, Icon, label, to, badge }) => (
+        <div
+          key={id}
+          role="button"
+          tabIndex={0}
+          className={`im-tab${id === active ? ' im-tab-active' : ''}`}
+          onClick={() => goTo(to)}
+        >
+          <Icon size={19} />
+          {badge && <b className="im-tab-badge">{badge}</b>}
+          <span>{label}</span>
         </div>
       ))}
     </div>
   )
 }
 
-function SectionLabel({ children }) {
-  return <div className="im-section-label">{children}</div>
+function Section({ children, action }) {
+  return <div className="im-section"><strong>{children}</strong>{action}</div>
 }
 
-function Note({ tone = 'brand', icon, title, text }) {
-  return (
-    <div className={`im-note im-note-${tone}`}>
-      {icon}
-      <div><strong>{title}</strong>{text && <small>{text}</small>}</div>
-    </div>
-  )
-}
-
-function Field({ label, icon, value, soft = false }) {
+function Field({ label, value, unit, active = false, help }) {
   return (
     <div className="im-field">
       <label>{label}</label>
-      <div className={`im-input${soft ? ' im-input-soft' : ''}`}>{icon}{value}</div>
+      <div className={`im-input im-num${active ? ' im-input-active' : ''}`}>
+        {value}{active && <i className="im-caret" />}{unit && <span>{unit}</span>}
+      </div>
+      {help && <p className="im-help">{help}</p>}
     </div>
   )
 }
 
-/* ───────────────────────── Écrans ───────────────────────── */
-
-// 1 · Ouverture (onboarding) — choix vendre / acheter
-function OnboardingScreen() {
+function SettingRow({ title, hint, value, control }) {
   return (
-    <div className="im-content im-onboarding">
-      <div className="im-hero-wrap">
-        <div className="im-hero-photo">
-          <img src={PHOTO.hero} alt="" />
-          <div className="im-hero-glow" />
-          <span className="im-hero-badge">🔕 Fin de la prospection</span>
+    <div className="im-row im-row-plain">
+      <div className="im-row-text"><strong>{title}</strong>{hint && <small>{hint}</small>}</div>
+      {control || <span className="im-row-value">{value}<ChevronRight size={14} /></span>}
+    </div>
+  )
+}
+
+/* ─────────────── Écrans · l'acheteur ─────────────── */
+
+// L'écran qui porte la valeur côté acheteur : les biens viennent à lui,
+// classés. Le score du premier est le plus gros élément de l'écran.
+function MatchesScreen() {
+  return (
+    <div className="im-content im-with-tab">
+      <Hello face={FACE.camille} name="Camille" />
+      <h1 className="im-h1">3 biens correspondent à votre projet</h1>
+      <button className="im-project-chip" onClick={() => goTo('buyer-budget')}>
+        <SlidersHorizontal size={13} />Maison · Bordeaux, 15 km · 620 000 €<ChevronRight size={13} />
+      </button>
+
+      <div className="im-match-hero" role="button" tabIndex={0} onClick={() => goTo('property-detail')}>
+        <div className="im-match-photo">
+          <img src={PHOTO.caude} alt="" />
+          <GlassPill><BadgeCheck size={12} />Vendeur vérifié</GlassPill>
+          <GlassPill>Nouveau</GlassPill>
         </div>
-        <div className="im-hero-mark"><AppMark large /></div>
+        <div className="im-match-body">
+          <div className="im-match-info">
+            <strong className="im-heading">Maison · Caudéran</strong>
+            <small>120 m² · 4 chambres</small>
+            <b className="im-price im-num">595 000 €</b>
+          </div>
+          <Score values={ACCORD.caude} size="lg" />
+        </div>
       </div>
-      <div className="im-onboarding-copy">
-        <ScreenTitle
-          centered
-          eyebrow="IMMOMATCH"
-          title="Vendez sans subir la prospection."
-          subtitle="Vous déclarez votre bien quand vous le décidez. Nous vous présentons des acheteurs qualifiés, jamais l'inverse."
-        />
+
+      <div className="im-match-row">
+        <span className="im-thumb"><img src={PHOTO.pessac} alt="" /></span>
+        <div className="im-match-info">
+          <strong className="im-row-title">Maison · Pessac</strong>
+          <small>118 m² · 4 chambres</small>
+          <b className="im-price im-num">548 000 €</b>
+        </div>
+        <Score values={ACCORD.pessac} />
       </div>
-      <div className="im-onboarding-actions">
-        <UiButton>Je souhaite vendre<ArrowRight size={16} /></UiButton>
-        <UiButton tone="secondary">Je souhaite acheter</UiButton>
-        <p className="im-legal-note">Connexion par email et mot de passe. En continuant, vous acceptez les CGU et la politique de confidentialité.</p>
+      <div className="im-match-row">
+        <span className="im-thumb"><img src={PHOTO.chartrons} alt="" /></span>
+        <div className="im-match-info">
+          <strong className="im-row-title">Appartement · Chartrons</strong>
+          <small>98 m² · 3 chambres</small>
+          <b className="im-price im-num">512 000 €</b>
+        </div>
+        <Score values={ACCORD.chartrons} />
+      </div>
+
+      <TabBar role="acheteur" active="biens" />
+    </div>
+  )
+}
+
+// Le signe en grand. Pour chaque critère, la bande est ce que cherche
+// l'acheteur et le point est ce qu'offre le bien. Positions en pour cent
+// de la piste : elles illustrent, le texte dessous donne les vrais chiffres.
+const CRITERES = [
+  { nom: 'Prix', pct: 96, de: 0, a: 78, point: 72, texte: '595 000 €. Votre budget va jusqu’à 620 000 €.' },
+  { nom: 'Localisation', pct: 92, de: 0, a: 62, point: 18, texte: 'Caudéran, à 4 km. Votre rayon est de 15 km.' },
+  { nom: 'Surface', pct: 100, de: 46, a: 100, point: 58, texte: '120 m². Vous cherchez 110 m² au minimum.' },
+  { nom: 'Chambres', pct: 100, de: 42, a: 74, point: 66, texte: '4 chambres. Vous en cherchez 3 ou 4.' },
+  { nom: 'Délai', pct: 72, de: 0, a: 40, point: 62, texte: 'Vente sous 6 mois. Vous visez 3 mois.' },
+]
+
+function PropertyDetailScreen() {
+  return (
+    <div className="im-content">
+      <div className="im-bleed">
+        <img src={PHOTO.caude} alt="" />
+        <div className="im-bleed-bar">
+          <IconButton glass goto="matches" label="Retour"><ChevronLeft size={18} /></IconButton>
+          <IconButton glass label="Signaler ou bloquer"><MoreHorizontal size={18} /></IconButton>
+        </div>
+        <span className="im-pill im-pill-glass im-glass im-bleed-count im-num">1 / 8</span>
+      </div>
+
+      <div className="im-sheet">
+        <div className="im-pills">
+          <Verifie>Vendeur vérifié</Verifie>
+          <Pill tone="neutral">Vente sous 6 mois</Pill>
+        </div>
+        <h1 className="im-h1 im-detail-title">Maison · Caudéran</h1>
+        <div className="im-detail-head">
+          <p className="im-loc"><MapPin size={13} />Bordeaux, quartier Caudéran</p>
+          <b className="im-num">595 000 €</b>
+        </div>
+
+        <div className="im-facts">
+          <div><strong className="im-num">120 m²</strong><span>Surface</span></div>
+          <div><strong className="im-num">5</strong><span>Pièces</span></div>
+          <div><strong className="im-num">4</strong><span>Chambres</span></div>
+        </div>
+
+        <section className="im-accord">
+          <div className="im-accord-head">
+            <div>
+              <p>Compatibilité avec votre projet</p>
+              <strong className="im-num">92<small>&nbsp;%</small></strong>
+            </div>
+            <Profil values={ACCORD.caude} size="lg" />
+          </div>
+          {CRITERES.map((c) => (
+            <div key={c.nom} className="im-critere">
+              <strong>{c.nom}</strong>
+              <b className="im-num">{c.pct}&nbsp;%</b>
+              <div className="im-range" aria-hidden="true">
+                <i style={{ left: `${c.de}%`, width: `${c.a - c.de}%` }} />
+                <b style={{ left: `${c.point}%` }} />
+              </div>
+              <small>{c.texte}</small>
+            </div>
+          ))}
+          <div className="im-legend">
+            <span><i />Votre projet</span>
+            <span><b />Ce bien</span>
+          </div>
+        </section>
+
+        <p className="im-body im-desc">
+          Échoppe double rénovée, séjour traversant et jardin de 90 m² plein sud.
+          Trois chambres à l’étage, une au rez-de-chaussée.
+        </p>
+
+        <div className="im-note">
+          <EyeOff size={15} />
+          <div>
+            <strong>Adresse et coordonnées masquées</strong>
+            <small>Le vendeur les partage seulement s’il accepte votre demande. Le score aide à décider, il ne garantit pas la vente.</small>
+          </div>
+        </div>
+
+        <div className="im-bottom">
+          <UiButton goto="requests">Demander la mise en relation<ArrowRight size={16} /></UiButton>
+        </div>
       </div>
     </div>
   )
 }
 
-// 2 · Création de la fiche du bien — étape prix, délai, confidentialité
+// Le formulaire montré avec son clavier : le champ actif reste visible
+// au-dessus, le bouton aussi.
+function BuyerBudgetScreen() {
+  return (
+    <div className="im-content">
+      <TopBar back="onboarding" title="Mon projet d’achat" meta="Étape 1 sur 2" />
+      <div className="im-steps"><i className="on" /><i /></div>
+      <h1 className="im-h2 im-form-title">Quel budget pour votre achat ?</h1>
+      <Field label="Budget maximum" value="620 000" unit="€" active />
+      <Field label="Apport" value="140 000" unit="€" />
+      <div className="im-field">
+        <label>Où en est votre financement ?</label>
+        <div className="im-seg">
+          <button>En recherche</button>
+          <button>En cours</button>
+          <button className="on">Avancé</button>
+        </div>
+      </div>
+      <div className="im-bottom">
+        <UiButton goto="matches">Continuer<ArrowRight size={16} /></UiButton>
+      </div>
+      <div className="im-keypad" aria-hidden="true">
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span key={n}>{n}</span>)}
+        <span className="im-key-ghost" />
+        <span>0</span>
+        <span className="im-key-ghost"><Delete size={20} /></span>
+      </div>
+    </div>
+  )
+}
+
+// Cas prévu au cahier des charges : rien ne correspond encore. L'écran
+// le dit, annonce la suite et propose le seul geste utile.
+function EmptyMatchesScreen() {
+  return (
+    <div className="im-content im-with-tab">
+      <Hello face={FACE.camille} name="Camille" />
+      <div className="im-empty">
+        <Profil values={[100, 100, 100, 100, 100]} size="lg" empty />
+        <h1 className="im-h1">Aucun bien ne correspond pour l’instant</h1>
+        <p className="im-body">
+          Votre recherche reste active. Dès qu’un vendeur volontaire correspond à votre projet, vous recevez une notification.
+        </p>
+        <button className="im-project-chip" onClick={() => goTo('buyer-budget')}>
+          <SlidersHorizontal size={13} />Maison · Bordeaux, 5 km · 450 000 €<ChevronRight size={13} />
+        </button>
+        <UiButton tone="light" goto="buyer-budget">Élargir mon projet</UiButton>
+      </div>
+      <TabBar role="acheteur" active="biens" />
+    </div>
+  )
+}
+
+/* ─────────────── Écrans · le vendeur ─────────────── */
+
+// L'écran qui porte la valeur côté vendeur : il décide. La première
+// demande est ouverte, la suivante résumée, pour un seul point d'entrée.
+function RequestsScreen() {
+  return (
+    <div className="im-content im-with-tab">
+      <Hello face={FACE.marc} name="Marc" />
+      <h1 className="im-h1">2 demandes à traiter</h1>
+      <div className="im-seg" style={{ marginTop: 12 }}>
+        <button className="on">À traiter · 2</button>
+        <button>Acceptées · 1</button>
+        <button>Refusées</button>
+      </div>
+
+      <article className="im-request im-request-main">
+        <div className="im-request-head">
+          <Avatar src={FACE.camille} />
+          <div className="im-request-who">
+            <strong>Camille et Hugo P.</strong>
+            <Verifie />
+          </div>
+          <Score values={ACCORD.caude} size="lg" />
+        </div>
+        <dl className="im-kv">
+          <div><dt>Budget</dt><dd className="im-num">620 000 €</dd></div>
+          <div><dt>Apport</dt><dd className="im-num">140 000 €</dd></div>
+          <div><dt>Achat</dt><dd>Sous 3 mois</dd></div>
+        </dl>
+        <Niveau n={3}>Financement avancé</Niveau>
+        <div className="im-actions">
+          <UiButton size="inline" goto="messages"><Check size={15} />Accepter</UiButton>
+          <UiButton size="inline" tone="light"><X size={15} />Refuser</UiButton>
+        </div>
+      </article>
+
+      <article className="im-request">
+        <div className="im-request-head">
+          <Avatar src={FACE.nadia} />
+          <div className="im-request-who">
+            <strong>Nadia B.</strong>
+            <Pill tone="outline">Profil non vérifié</Pill>
+          </div>
+          <Score values={ACCORD.nadia} />
+        </div>
+        <div className="im-request-more">
+          <Niveau n={2}>Financement en cours</Niveau>
+          <button className="im-link">Voir la demande</button>
+        </div>
+      </article>
+
+      <p className="im-foot"><EyeOff size={14} />Votre adresse et vos coordonnées restent masquées tant que vous n’avez pas accepté.</p>
+      <TabBar role="vendeur" active="demandes" />
+    </div>
+  )
+}
+
+function SellerDashboardScreen() {
+  return (
+    <div className="im-content im-with-tab">
+      <Hello face={FACE.marc} name="Marc" />
+      <h1 className="im-h1 im-home-title">Votre bien est en ligne</h1>
+
+      <div className="im-property">
+        <div className="im-match-photo">
+          <img src={PHOTO.caude} alt="" />
+          <GlassPill><i className="im-dot" />En ligne</GlassPill>
+          <GlassPill><EyeOff size={12} />Mode confidentiel</GlassPill>
+        </div>
+        <div className="im-property-body">
+          <strong className="im-heading">Maison · Caudéran</strong>
+          <small className="im-num">120 m² · 5 pièces · 595 000 €</small>
+          <div className="im-property-actions">
+            <UiButton size="compact" tone="light" goto="property-create">Modifier</UiButton>
+            <UiButton size="compact" tone="light">Suspendre</UiButton>
+          </div>
+        </div>
+      </div>
+
+      <div className="im-tiles">
+        <div className="im-tile">
+          <strong className="im-num">3</strong>
+          <span>acheteurs correspondent à votre bien</span>
+        </div>
+        <div className="im-tile im-tile-accent" role="button" tabIndex={0} onClick={() => goTo('requests')}>
+          <strong className="im-num">2</strong>
+          <span>demandes attendent votre réponse</span>
+        </div>
+      </div>
+
+      <Section>Dernière activité</Section>
+      <div className="im-panel">
+        <div className="im-row">
+          <Avatar src={FACE.camille} />
+          <div className="im-row-text"><strong>Camille et Hugo P.</strong><small>Demande reçue · il y a 2 h</small></div>
+          <ChevronRight size={15} />
+        </div>
+      </div>
+
+      <TabBar role="vendeur" active="bien" />
+    </div>
+  )
+}
+
 function PropertyCreateScreen() {
   return (
     <div className="im-content">
-      <TopBar back title="Mon bien" meta="Étape 3 sur 3" />
-      <div className="im-step-progress"><span style={{ width: '92%' }} /></div>
-      <ScreenTitle title="Prix, délai et confidentialité" />
-      <Field label="Prix souhaité" icon={<Banknote size={15} />} value="420 000 €" />
+      <TopBar back="onboarding" title="Mon bien" meta="Étape 3 sur 3" />
+      <div className="im-steps"><i className="on" /><i className="on" /><i className="on" /></div>
+      <h1 className="im-h2 im-form-title">Prix, délai et confidentialité</h1>
+      <Field label="Prix souhaité" value="595 000" unit="€" />
       <div className="im-field">
         <label>Délai de vente</label>
         <div className="im-chips">
           <span className="im-chip">Dès que possible</span>
-          <span className="im-chip im-chip-on">Sous 3 mois</span>
-          <span className="im-chip">Sous 6 mois</span>
+          <span className="im-chip">Sous 3 mois</span>
+          <span className="im-chip im-chip-on"><Check size={12} />Sous 6 mois</span>
         </div>
       </div>
-      <SectionLabel>Confidentialité</SectionLabel>
+
+      <Section>Confidentialité</Section>
       <div className="im-panel">
-        <div className="im-toggle-row">
-          <span className="im-list-ico im-ico-brand"><ShieldCheck size={16} /></span>
-          <div><strong>Vendeur invisible</strong><small>Coordonnées et adresse exacte masquées jusqu'à votre accord.</small></div>
-          <span className="im-toggle im-toggle-on" />
+        <div className="im-row">
+          <span className="im-ico im-ico-accent"><ShieldCheck size={17} /></span>
+          <div className="im-row-text">
+            <strong>Adresse et coordonnées masquées</strong>
+            <small>Toujours, jusqu’à votre accord.</small>
+          </div>
+          <Check size={16} />
         </div>
-        <div className="im-toggle-row">
-          <span className="im-list-ico im-ico-gold"><Lock size={16} /></span>
-          <div><strong>Mode confidentiel</strong><small>Visible uniquement des profils qui correspondent.</small></div>
-          <span className="im-toggle" />
+        <div className="im-row">
+          <span className="im-ico"><EyeOff size={17} /></span>
+          <div className="im-row-text">
+            <strong>Mode confidentiel</strong>
+            <small>Fiche montrée aux seuls acheteurs dont le projet correspond.</small>
+          </div>
+          <span className="im-switch im-switch-on" role="switch" aria-checked="true" />
         </div>
       </div>
-      <div className="im-bottom-actions">
-        <UiButton>Prévisualiser et publier<ArrowRight size={16} /></UiButton>
-        {/* Un vendeur peut avoir deux biens à placer : une succession, un
-            déménagement en deux temps. Sans cette porte, il doit publier
-            celui-ci puis chercher où recommencer. */}
-        <UiButton tone="secondary"><Plus size={16} />Ajouter un autre bien</UiButton>
+
+      <div className="im-bottom">
+        <UiButton goto="seller-dashboard">Voir l’aperçu de ma fiche<ArrowRight size={16} /></UiButton>
+        <small>Vous relisez votre fiche avant de la publier.</small>
       </div>
     </div>
   )
 }
 
-// 3 · Tableau de bord vendeur
-function SellerDashboardScreen() {
-  return (
-    <div className="im-content im-pad-tab">
-      <TopBar title="Bonjour Marc" avatar={FACE.marc} action={<Bell size={17} />} />
-      <div className="im-photo-card">
-        <img className="im-card-photo" src={PHOTO.caude} alt="" />
-        <div className="im-photo-overlay" />
-        <div className="im-photo-body">
-          <div className="im-photo-head">
-            <Pill tone="glass">En ligne</Pill>
-            <span className="im-photo-when">Vendeur invisible</span>
-          </div>
-          <h2>Maison · Caudéran</h2>
-          <p>120 m² · 5 pièces · 420 000 €</p>
-          <div className="im-photo-foot">
-            <Sparkles size={13} />
-            <small>3 acheteurs correspondent à votre bien</small>
-          </div>
-        </div>
-      </div>
-      <div className="im-stat-grid">
-        <div className="im-stat"><span>Correspondances</span><strong>3</strong><small>acheteurs qualifiés</small></div>
-        <div className="im-stat"><span>Demandes</span><strong>2</strong><small>à traiter</small></div>
-      </div>
-      <SectionLabel>Demandes à traiter</SectionLabel>
-      <div className="im-panel im-panel-flush">
-        <div className="im-list-row">
-          <Avatar src={FACE.camille} />
-          <div><strong>Camille &amp; Hugo P.</strong><small>Budget 450 000 € · achat sous 3 mois</small></div>
-          <Pill tone="gold">Match 92 %</Pill>
-        </div>
-        <div className="im-list-row">
-          <Avatar src={FACE.nadia} />
-          <div><strong>Nadia B.</strong><small>Budget 430 000 € · financement en cours</small></div>
-          <Pill tone="neutral">Match 81 %</Pill>
-        </div>
-      </div>
-      <TabBar variant="vendeur" active="home" />
-    </div>
-  )
-}
+/* ─────────────── Écrans · après l'accord ─────────────── */
 
-// 4 · Demandes de mise en relation reçues
-function RequestsScreen() {
-  return (
-    <div className="im-content im-pad-tab">
-      <TopBar title="Demandes reçues" avatar={FACE.marc} action={<Bell size={17} />} />
-      <div className="im-segmented">
-        <button className="im-seg im-seg-on">À traiter · 2</button>
-        <button className="im-seg">Acceptées</button>
-        <button className="im-seg">Refusées</button>
-      </div>
-      <div className="im-request-card">
-        <div className="im-request-head">
-          <Avatar src={FACE.camille} size="lg" />
-          <div>
-            <strong>Camille &amp; Hugo Perret</strong>
-            <small>Budget 450 000 € · apport 90 000 €</small>
-          </div>
-          <Pill tone="gold">92 %</Pill>
-        </div>
-        <div className="im-request-tags">
-          <Pill tone="success"><UserCheck size={11} /> Financement avancé</Pill>
-          <Pill tone="neutral">Achat sous 3 mois</Pill>
-        </div>
-        <div className="im-request-actions">
-          <InlineButton tone="primary"><Check size={14} /> Accepter</InlineButton>
-          <InlineButton><X size={14} /> Refuser</InlineButton>
-        </div>
-      </div>
-      <div className="im-request-card">
-        <div className="im-request-head">
-          <Avatar src={FACE.nadia} size="lg" />
-          <div>
-            <strong>Nadia Belkacem</strong>
-            <small>Budget 430 000 € · apport 60 000 €</small>
-          </div>
-          <Pill tone="neutral">81 %</Pill>
-        </div>
-        <div className="im-request-tags">
-          <Pill tone="gold">Financement en cours</Pill>
-          <Pill tone="neutral">Achat sous 6 mois</Pill>
-        </div>
-        <div className="im-request-actions">
-          <InlineButton tone="primary"><Check size={14} /> Accepter</InlineButton>
-          <InlineButton><X size={14} /> Refuser</InlineButton>
-        </div>
-      </div>
-      <TabBar variant="vendeur" active="requests" />
-    </div>
-  )
-}
-
-// 5 · Définition du projet d'achat
-function BuyerProjectScreen() {
-  return (
-    <div className="im-content">
-      <TopBar back title="Mon projet d'achat" meta="Modifiable à tout moment" />
-      <div className="im-field-row">
-        <Field label="Budget" icon={<Banknote size={15} />} value="450 000 €" />
-        <Field label="Apport" icon={<Banknote size={15} />} value="90 000 €" />
-      </div>
-      <Field label="Zone de recherche" icon={<MapPin size={15} />} value="Bordeaux · rayon 15 km" />
-      <div className="im-field">
-        <label>Type de bien</label>
-        <div className="im-chips">
-          <span className="im-chip im-chip-on">Maison</span>
-          <span className="im-chip">Appartement</span>
-        </div>
-      </div>
-      <div className="im-field-row">
-        <Field label="Surface minimum" icon={<Ruler size={15} />} value="110 m²" />
-        <Field label="Chambres" icon={<BedDouble size={15} />} value="3 ou 4" />
-      </div>
-      <div className="im-field">
-        <label>Financement</label>
-        <div className="im-segmented im-segmented-plain">
-          <button className="im-seg">Recherche</button>
-          <button className="im-seg">En cours</button>
-          <button className="im-seg im-seg-on">Avancé</button>
-        </div>
-      </div>
-      <Note
-        tone="gold"
-        icon={<UserCheck size={16} />}
-        title="Votre sérieux, votre meilleur atout"
-        text="Votre niveau d'avancement est affiché aux vendeurs : c'est lui qui ouvre les portes."
-      />
-      <div className="im-bottom-actions">
-        <UiButton>Voir mes correspondances<ArrowRight size={16} /></UiButton>
-      </div>
-    </div>
-  )
-}
-
-// 6 · Mes correspondances (match inversé)
-function MatchesScreen() {
-  return (
-    <div className="im-content im-pad-tab">
-      <TopBar title="Correspondances" avatar={FACE.camille} action={<Bell size={17} />} />
-      <div className="im-match-intro">
-        <strong>3 biens correspondent à votre projet</strong>
-        <small>Des vendeurs volontaires, venus à vous. Pas l'inverse.</small>
-      </div>
-      <div className="im-match-list">
-        <div className="im-match-row">
-          <span className="im-match-thumb"><img src={PHOTO.caude} alt="" /></span>
-          <div>
-            <strong>Maison · Caudéran</strong>
-            <small>120 m² · 4 ch · sous 3 mois</small>
-            <b>420 000 €</b>
-          </div>
-          <span className="im-score im-score-gold">92 %</span>
-        </div>
-        <div className="im-match-row">
-          <span className="im-match-thumb"><img src={PHOTO.chartrons} alt="" /></span>
-          <div>
-            <strong>Appartement · Chartrons</strong>
-            <small>115 m² · 3 ch · sous 3 mois</small>
-            <b>398 000 €</b>
-          </div>
-          <span className="im-score">84 %</span>
-        </div>
-        <div className="im-match-row">
-          <span className="im-match-thumb"><img src={PHOTO.pessac} alt="" /></span>
-          <div>
-            <strong>Maison · Pessac</strong>
-            <small>118 m² · 4 ch · sous 6 mois</small>
-            <b>445 000 €</b>
-          </div>
-          <span className="im-score">78 %</span>
-        </div>
-      </div>
-      <Note
-        tone="brand"
-        icon={<Bell size={16} />}
-        title="Match inversé"
-        text="Dès qu'un nouveau bien correspond à votre projet, vous êtes prévenu."
-      />
-      <TabBar variant="acheteur" active="matches" />
-    </div>
-  )
-}
-
-// 7 · Fiche du bien (vue acheteur) — écran défilable
-function PropertyDetailScreen() {
-  return (
-    <div className="im-content">
-      <TopBar back title="Fiche du bien" action={<Send size={16} />} />
-      <div className="im-detail-photo">
-        <img src={PHOTO.caude} alt="" />
-        <span className="im-detail-badge"><ShieldCheck size={12} /> Vendeur volontaire</span>
-        <span className="im-detail-score">92 %</span>
-      </div>
-      <div className="im-detail-title">
-        <h2>Maison · Caudéran</h2>
-        <b>420 000 €</b>
-      </div>
-      <div className="im-detail-loc">
-        <MapPin size={13} />
-        <span>Bordeaux · quartier Caudéran</span>
-        <Pill tone="lock"><Lock size={10} /> Adresse exacte masquée</Pill>
-      </div>
-      <div className="im-detail-stats">
-        <div><Ruler size={14} /><strong>120 m²</strong><span>surface</span></div>
-        <div><Home size={14} /><strong>5 pièces</strong><span>dont séjour</span></div>
-        <div><BedDouble size={14} /><strong>4 ch.</strong><span>chambres</span></div>
-      </div>
-      <SectionLabel>Score de compatibilité, en détail</SectionLabel>
-      <div className="im-score-panel">
-        <div className="im-score-line">
-          <span>Prix</span>
-          <div className="im-score-bar"><i className="im-bar-prix" style={{ width: '95%' }} /></div>
-          <b>95 %</b>
-        </div>
-        <div className="im-score-line">
-          <span>Localisation</span>
-          <div className="im-score-bar"><i className="im-bar-loc" style={{ width: '90%' }} /></div>
-          <b>90 %</b>
-        </div>
-        <div className="im-score-line">
-          <span>Surface</span>
-          <div className="im-score-bar"><i className="im-bar-surface" style={{ width: '100%' }} /></div>
-          <b>100 %</b>
-        </div>
-        <div className="im-score-line">
-          <span>Chambres</span>
-          <div className="im-score-bar"><i className="im-bar-chambres" style={{ width: '85%' }} /></div>
-          <b>85 %</b>
-        </div>
-        <div className="im-score-line">
-          <span>Délai</span>
-          <div className="im-score-bar"><i className="im-bar-delai" style={{ width: '100%' }} /></div>
-          <b>100 %</b>
-        </div>
-      </div>
-      <p className="im-score-note">Le score est une aide à la décision, pas une garantie de transaction.</p>
-      <Note
-        tone="brand"
-        icon={<Lock size={16} />}
-        title="Coordonnées communiquées après accord"
-        text="Le vendeur accepte ou refuse chaque demande. Rien ne part sans lui."
-      />
-      <div className="im-bottom-actions">
-        <UiButton>Demander la mise en relation<ArrowRight size={16} /></UiButton>
-      </div>
-    </div>
-  )
-}
-
-// 8 · Messagerie
 function MessagesScreen() {
   return (
-    <div className="im-content im-chat">
-      <TopBar back title="Marc D." meta="Maison · Caudéran" action={<CalendarDays size={16} />} />
+    <div className="im-content">
+      <TopBar back="requests" action={<IconButton label="Signaler ou bloquer"><MoreHorizontal size={18} /></IconButton>}>
+        <div className="im-chat-who">
+          <Avatar src={FACE.marc} size="sm" />
+          <div><strong>Marc D.</strong><span>Maison · Caudéran</span></div>
+        </div>
+      </TopBar>
+
       <div className="im-chat-banner">
-        <CircleCheck size={13} />
-        <span>Mise en relation acceptée le 2 septembre</span>
+        <Check size={14} />
+        <span>Mise en relation acceptée le 8 janvier. L’adresse et les coordonnées sont maintenant visibles.</span>
       </div>
-      <div className="im-chat-thread">
-        <div className="im-bubble im-bubble-them">
-          <p>Bonjour Camille, merci pour votre demande. Votre profil correspond bien à ce que je cherche.</p>
-          <small>Marc · 14:02</small>
+
+      <div className="im-thread">
+        <span className="im-day">Vendredi 8 janvier</span>
+        <div className="im-bubble">
+          <p>Bonjour, merci pour votre demande. Votre projet correspond bien à ce que je cherche pour la maison.</p>
+          <small className="im-num">Marc · 14:02</small>
         </div>
         <div className="im-bubble im-bubble-me">
-          <p>Bonjour Marc, merci à vous ! Nous serions ravis de visiter la maison cette semaine.</p>
-          <small>Vous · 14:10</small>
+          <p>Bonjour Marc, merci d’avoir accepté. Nous aimerions visiter cette semaine, si c’est possible.</p>
+          <small className="im-num">Vous · 14:10</small>
         </div>
-        <div className="im-visit-card">
+        <div className="im-bubble">
+          <p>Avec plaisir. Samedi matin vous irait ?</p>
+          <small className="im-num">Marc · 14:16</small>
+        </div>
+        <div className="im-visit">
           <div className="im-visit-head">
-            <span className="im-list-ico im-ico-brand"><CalendarDays size={15} /></span>
-            <div><strong>Visite proposée</strong><small>Samedi 6 septembre · 10h30</small></div>
+            <span className="im-ico im-ico-accent"><CalendarDays size={17} /></span>
+            <div className="im-row-text">
+              <strong>Visite proposée par Marc</strong>
+              <small className="im-num">Samedi 16 janvier · 10 h 30</small>
+            </div>
           </div>
-          <div className="im-visit-actions">
-            <InlineButton tone="primary"><Check size={14} /> Confirmer</InlineButton>
-            <InlineButton>Autre créneau</InlineButton>
+          <div className="im-actions">
+            <UiButton size="inline" goto="transaction"><Check size={15} />Confirmer</UiButton>
+            <UiButton size="inline" tone="light">Autre créneau</UiButton>
           </div>
         </div>
       </div>
-      <div className="im-chat-input">
-        <span>Écrire un message…</span>
-        <button aria-label="Envoyer"><Send size={15} /></button>
+
+      <div className="im-composer">
+        <IconButton label="Proposer une visite"><CalendarPlus size={17} /></IconButton>
+        <span>Écrire un message</span>
+        <IconButton solid label="Envoyer"><Send size={16} /></IconButton>
       </div>
     </div>
   )
 }
 
-// 9 · Suivi de transaction (9 étapes) — écran défilable
+// Les 9 étapes du cahier des charges, mot pour mot.
+const ETAPES = [
+  { nom: 'Mise en relation', quand: '8 janv. · 14:02', etat: 'done' },
+  { nom: 'Contact', quand: '8 janv. · 14:10', etat: 'done' },
+  { nom: 'Visite', quand: '16 janv. · 10:30', etat: 'done' },
+  { nom: 'Négociation', quand: '19 janv. · 09:12', etat: 'done' },
+  { nom: 'Offre', quand: 'En cours depuis le 21 janvier', etat: 'now' },
+  { nom: 'Accord', quand: 'À venir' },
+  { nom: 'Compromis ou promesse', quand: 'À venir' },
+  { nom: 'Acte authentique', quand: 'À venir' },
+  { nom: 'Transaction finalisée', quand: 'À venir' },
+]
+
 function TransactionScreen() {
-  const steps = [
-    { t: 'Mise en relation', m: 'Acceptée le 2 sept. · 14:02', done: true },
-    { t: 'Contact', m: 'Premier échange le 2 sept.', done: true },
-    { t: 'Visite', m: 'Réalisée le 6 sept. · 10h30', done: true },
-    { t: 'Négociation', m: 'Ouverte le 9 sept.', done: true },
-    { t: 'Offre', m: "Offre en cours de rédaction", now: true },
-    { t: 'Accord', m: 'À venir' },
-    { t: 'Compromis / promesse', m: 'Chez le notaire' },
-    { t: 'Acte authentique', m: 'Signature définitive' },
-    { t: 'Transaction finalisée', m: 'Remise des clés' },
-  ]
   return (
     <div className="im-content">
-      <TopBar back title="Suivi de la vente" meta="Maison · Caudéran" />
-      <div className="im-deal-card">
-        <div className="im-avatar-pair">
-          <Avatar src={FACE.marc} />
-          <Avatar src={FACE.camille} />
-        </div>
-        <div>
-          <strong>Marc &amp; Camille</strong>
-          <small>Visible par les deux parties</small>
-        </div>
-        <Pill tone="gold">Étape 5 / 9</Pill>
+      <TopBar back="messages" title="Suivi de la vente" meta="Maison · Caudéran · étape 5 sur 9" />
+
+      <div className="im-deal">
+        <span className="im-avatar-pair"><Avatar src={FACE.marc} /><Avatar src={FACE.camille} /></span>
+        <div className="im-row-text"><strong>Marc D. et Camille P.</strong><small>Suivi visible par vous deux</small></div>
       </div>
+
       <div className="im-timeline">
-        {steps.map((s) => (
-          <div key={s.t} className={`im-tl${s.done ? ' im-tl-done' : ''}${s.now ? ' im-tl-now' : ''}`}>
-            <span>{s.done ? <Check size={11} /> : null}</span>
-            <div>
-              <strong>{s.t}</strong>
-              <small>{s.m}</small>
-            </div>
+        {ETAPES.map((e) => (
+          <div key={e.nom} className={`im-tl${e.etat ? ` im-tl-${e.etat}` : ''}`}>
+            <span>{e.etat === 'done' && <Check size={10} strokeWidth={3} />}</span>
+            <strong>{e.nom}</strong>
+            <small className="im-num">{e.quand}</small>
+            {e.etat === 'now' && <UiButton size="inline"><Check size={15} />Valider cette étape</UiButton>}
           </div>
         ))}
       </div>
-      <Note
-        tone="brand"
-        icon={<ShieldCheck size={16} />}
-        title="Chaque étape est horodatée"
-        text="Identités, bien, date et heure : l'historique complet reste consultable."
-      />
+
+      <Section action={<button className="im-link">Tout l’historique</button>}>Journal</Section>
+      <div className="im-panel">
+        <div className="im-row im-row-plain">
+          <div className="im-row-text"><strong>Étape Offre ouverte</strong><small>par Camille P.</small></div>
+          <span className="im-journal-time im-num">21 janv.<br />18:40</span>
+        </div>
+        <div className="im-row im-row-plain">
+          <div className="im-row-text"><strong>Négociation ouverte</strong><small>par Marc D.</small></div>
+          <span className="im-journal-time im-num">19 janv.<br />09:12</span>
+        </div>
+        <div className="im-row im-row-plain">
+          <div className="im-row-text"><strong>Visite confirmée</strong><small>par Marc D. et Camille P.</small></div>
+          <span className="im-journal-time im-num">16 janv.<br />10:30</span>
+        </div>
+      </div>
+
+      <p className="im-foot"><ShieldCheck size={14} />Chaque événement est enregistré avec la date, l’heure, vos deux identités et ce bien.</p>
+      <div className="im-settings-out">
+        <UiButton tone="quiet" size="inline">Signaler que la vente s’arrête</UiButton>
+      </div>
     </div>
   )
 }
 
-// 10 · Espace d'administration (dans l'app, compte marqué administrateur)
-function AdminScreen() {
+/* ─────────────── Écrans · l'entrée, le compte, la gestion ─────────────── */
+
+// Troisième temps de l'ouverture : chaque profil a sa porte. Pas de
+// logo ici, il fait partie de la charte graphique vendue au devis.
+function OnboardingScreen() {
+  return (
+    <div className="im-content im-opening">
+      <div className="im-bleed"><img src={PHOTO.ouverture} alt="" /></div>
+      <div className="im-sheet">
+        <p className="im-overline">ImmoMatch</p>
+        <h1 className="im-h1" style={{ marginTop: 12 }}>Vendez quand vous le décidez. Sans démarchage.</h1>
+        <p className="im-body">
+          Vous déclarez votre bien. Seuls des acheteurs qualifiés vous sont présentés, et rien ne se passe sans votre accord.
+        </p>
+        <div className="im-pager" aria-hidden="true"><i /><i /><i className="on" /></div>
+        <div className="im-bottom">
+          <UiButton goto="property-create">Je souhaite vendre</UiButton>
+          <UiButton tone="light" goto="buyer-budget">Je souhaite acheter</UiButton>
+          <span className="im-signin">Déjà inscrit ? <b>Se connecter</b></span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// L'écran que les boutiques d'applications attendent, même quand le
+// cahier des charges le résume en une ligne : liens légaux cliquables,
+// suppression du compte depuis l'application, version en bas.
+function SettingsScreen() {
   return (
     <div className="im-content">
-      <TopBar title="Administration" avatar={FACE.julien} action={<Flag size={16} />} />
-      <div className="im-admin-banner">
-        <ShieldCheck size={13} />
-        <span>Section visible uniquement de votre compte administrateur</span>
-      </div>
-      <div className="im-stat-grid">
-        <div className="im-stat"><span>Vendeurs</span><strong>84</strong><small>inscrits</small></div>
-        <div className="im-stat"><span>Acheteurs</span><strong>233</strong><small>inscrits</small></div>
-        <div className="im-stat"><span>Mises en relation</span><strong>27</strong><small>depuis le lancement</small></div>
-        <div className="im-stat"><span>Signalements</span><strong>1</strong><small>à traiter</small></div>
-      </div>
-      <SectionLabel>Profils à valider</SectionLabel>
-      <div className="im-panel im-panel-flush">
-        <div className="im-list-row">
-          <Avatar src={FACE.nadia} />
-          <div><strong>Nadia Belkacem</strong><small>Acheteuse · financement en cours</small></div>
-          <div className="im-row-actions">
-            <button className="im-mini-btn im-mini-btn-ok" aria-label="Valider"><Check size={13} /></button>
-            <button className="im-mini-btn" aria-label="Refuser"><X size={13} /></button>
-          </div>
-        </div>
-        <div className="im-list-row">
-          <Avatar src={FACE.hugo} />
-          <div><strong>Hugo Perret</strong><small>Acheteur · financement avancé</small></div>
-          <div className="im-row-actions">
-            <button className="im-mini-btn im-mini-btn-ok" aria-label="Valider"><Check size={13} /></button>
-            <button className="im-mini-btn" aria-label="Refuser"><X size={13} /></button>
-          </div>
+      <TopBar back="seller-dashboard" title="Paramètres" />
+      <div className="im-me">
+        <Avatar src={FACE.marc} size="lg" />
+        <div className="im-me-text">
+          <strong className="im-heading">Marc Delmas</strong>
+          <Verifie>Vendeur vérifié</Verifie>
         </div>
       </div>
-      <SectionLabel>Signalements</SectionLabel>
-      <div className="im-panel im-panel-flush">
-        <div className="im-list-row">
-          <span className="im-list-ico im-ico-alert"><Flag size={16} /></span>
-          <div><strong>Annonce à vérifier</strong><small>Studio · Talence · signalée hier</small></div>
-          <Pill tone="alert">À traiter</Pill>
-        </div>
-        <div className="im-list-row">
-          <span className="im-list-ico im-ico-brand"><Users size={16} /></span>
-          <div><strong>Statistiques du pilote</strong><small>Bordeaux Métropole · temps moyen de match : 6 j</small></div>
-          <ChevronRight size={15} />
-        </div>
+
+      <Section>Compte</Section>
+      <div className="im-panel">
+        <SettingRow title="Profil et calendrier de vente" />
+        <SettingRow title="E-mail" value="marc.delmas@exemple.fr" />
+        <SettingRow title="Mot de passe" />
       </div>
-      <Note
-        tone="gold"
-        icon={<Building2 size={16} />}
-        title="Validation manuelle des profils"
-        text="C'est vous qui attribuez les niveaux de confiance, depuis cet écran."
-      />
+
+      <Section>Autorisations</Section>
+      <div className="im-panel">
+        <SettingRow
+          title="Notifications"
+          hint="Demandes, réponses, messages et nouveaux profils."
+          control={<span className="im-switch im-switch-on" role="switch" aria-checked="true" />}
+        />
+      </div>
+
+      <Section>Confidentialité</Section>
+      <div className="im-panel">
+        <SettingRow
+          title="Mode confidentiel"
+          hint="Fiche montrée aux seuls acheteurs dont le projet correspond."
+          control={<span className="im-switch im-switch-on" role="switch" aria-checked="true" />}
+        />
+        <SettingRow title="Comptes bloqués" value="Aucun" />
+      </div>
+
+      <Section>Informations légales</Section>
+      <div className="im-panel">
+        <SettingRow title="Conditions d’utilisation" />
+        <SettingRow title="Politique de confidentialité" />
+        <SettingRow title="Mentions légales" />
+        <SettingRow title="Aide et contact" />
+      </div>
+
+      <div className="im-settings-out">
+        <UiButton tone="light">Se déconnecter</UiButton>
+        <UiButton tone="danger">Supprimer mon compte</UiButton>
+        <p className="im-delete">
+          Supprime votre compte, votre fiche et vos conversations. Le journal des mises en relation acceptées est conservé.
+        </p>
+      </div>
+      <p className="im-version im-num">ImmoMatch · version 1.0.0</p>
     </div>
   )
 }
 
-const mockups = [
-  { id: 'onboarding', title: 'Ouverture de l’application', subtitle: 'Deux parcours : vendre ou acheter', screen: <OnboardingScreen /> },
-  { id: 'property-create', title: 'Création de la fiche du bien', subtitle: 'Prix, délai et confidentialité', screen: <PropertyCreateScreen /> },
-  { id: 'seller-dashboard', title: 'Tableau de bord vendeur', subtitle: 'Son bien, ses correspondances', screen: <SellerDashboardScreen /> },
-  { id: 'requests', title: 'Demandes reçues', subtitle: 'Le vendeur accepte ou refuse', screen: <RequestsScreen /> },
-  { id: 'buyer-project', title: 'Projet d’achat', subtitle: 'Budget, zone et qualification', screen: <BuyerProjectScreen /> },
-  { id: 'matches', title: 'Mes correspondances', subtitle: 'Le match inversé, classé par score', screen: <MatchesScreen /> },
-  { id: 'property-detail', title: 'Fiche du bien', subtitle: 'Score décomposé, adresse masquée', screen: <PropertyDetailScreen />, scrollable: true },
-  { id: 'messages', title: 'Messagerie', subtitle: 'Échanges et visites, dans l’app', screen: <MessagesScreen /> },
-  { id: 'transaction', title: 'Suivi de transaction', subtitle: 'Les 9 étapes, horodatées', screen: <TransactionScreen />, scrollable: true },
-  { id: 'admin', title: 'Espace d’administration', subtitle: 'Panel administrateur, dans l’app', screen: <AdminScreen />, scrollable: true },
+// L'administration vit dans l'application : une section que seuls les
+// comptes administrateurs voient. Noir et blanc, le même style dans
+// tous les projets, avec une phrase claire avant chaque geste.
+function AdminPart({ title, say, children }) {
+  return (
+    <>
+      <div className="im-section"><strong>{title}<CircleHelp size={14} /></strong></div>
+      {say && <p className="im-admin-say">{say}</p>}
+      {children}
+    </>
+  )
+}
+
+function AdminAction({ children, solid = false }) {
+  return <span className={`im-pill im-pill-action ${solid ? 'im-pill-solid' : 'im-pill-outline'}`}>{children}</span>
+}
+
+function AdminScreen() {
+  return (
+    <div className="im-content im-admin">
+      <TopBar back="settings" title="Administration" meta="Réservé aux administrateurs" />
+
+      <AdminPart title="Activité">
+        <div className="im-stats">
+          <div><strong className="im-num">317</strong><span>inscrits</span></div>
+          <div><strong className="im-num">84</strong><span>biens publiés</span></div>
+          <div><strong className="im-num">412</strong><span>correspondances</span></div>
+          <div><strong className="im-num">27</strong><span>mises en relation</span></div>
+        </div>
+      </AdminPart>
+
+      <AdminPart title="Profils à vérifier" say="Vérifier affiche « Profil vérifié » sur le compte. Refuser le laisse non vérifié.">
+        <div className="im-panel">
+          <div className="im-row im-row-stack">
+            <Avatar src={FACE.nadia} />
+            <div className="im-row-text"><strong>Nadia Belkacem</strong><small>Acheteuse · financement en cours</small></div>
+            <span className="im-row-actions"><AdminAction solid>Vérifier</AdminAction><AdminAction>Refuser</AdminAction></span>
+          </div>
+          <div className="im-row im-row-stack">
+            <Avatar src={FACE.julien} />
+            <div className="im-row-text"><strong>Julien Morel</strong><small>Vendeur · vente sous 3 mois</small></div>
+            <span className="im-row-actions"><AdminAction solid>Vérifier</AdminAction><AdminAction>Refuser</AdminAction></span>
+          </div>
+        </div>
+      </AdminPart>
+
+      <AdminPart title="Signalements" say="Traiter ouvre la fiche signalée : vous pouvez la suspendre, la retirer ou bloquer le compte.">
+        <div className="im-panel">
+          <div className="im-row">
+            <span className="im-ico"><Flag size={17} /></span>
+            <div className="im-row-text"><strong>Fiche signalée</strong><small>Studio · Talence · hier</small></div>
+            <AdminAction solid>Traiter</AdminAction>
+          </div>
+        </div>
+      </AdminPart>
+
+      <AdminPart title="Ventes sans activité" say="Une vente qui n’avance plus depuis longtemps apparaît ici.">
+        <div className="im-panel">
+          <div className="im-row">
+            <span className="im-ico"><CalendarDays size={17} /></span>
+            <div className="im-row-text"><strong>Maison · Le Bouscat</strong><small>À l’arrêt depuis 45 jours</small></div>
+            <AdminAction>Voir</AdminAction>
+          </div>
+        </div>
+      </AdminPart>
+
+      <AdminPart title="Administrateurs" say="Un administrateur voit cette section et peut tout y faire.">
+        <div className="im-panel">
+          <SettingRow title="Israël R." hint="Vous" control={<Pill tone="neutral">Administrateur</Pill>} />
+        </div>
+        <div className="im-settings-out" style={{ marginTop: 8 }}>
+          <UiButton tone="light">Ajouter un administrateur</UiButton>
+        </div>
+      </AdminPart>
+    </div>
+  )
+}
+
+/* ─────────────── La page ─────────────── */
+
+// Les écrans rangés par parcours. La page s'ouvre sur ce qui porte la
+// valeur : ce que voit l'acheteur, puis ce que décide le vendeur.
+const FLOWS = [
+  {
+    n: '01',
+    title: 'L’acheteur',
+    note: 'Il décrit son projet une fois. Les biens des vendeurs volontaires viennent à lui, classés par compatibilité.',
+    mockups: [
+      { id: 'matches', title: 'Mes correspondances', subtitle: 'Les biens classés par compatibilité', screen: <MatchesScreen />, notes: ['Cliquable : la première fiche'] },
+      { id: 'property-detail', title: 'Fiche du bien', subtitle: 'Le score expliqué, l’adresse masquée', screen: <PropertyDetailScreen />, lightBar: true, scroll: true, notes: ['Cliquable : demander la mise en relation'] },
+      { id: 'buyer-budget', title: 'Projet d’achat', subtitle: 'Le budget, clavier ouvert', screen: <BuyerBudgetScreen />, notes: ['Cliquable : Continuer'] },
+      { id: 'empty', title: 'Aucune correspondance', subtitle: 'Quand rien ne correspond encore', screen: <EmptyMatchesScreen />, notes: ['L’acheteur est prévenu au premier bien'] },
+    ],
+  },
+  {
+    n: '02',
+    title: 'Le vendeur',
+    note: 'Il publie quand il le décide et reste invisible. Chaque demande attend son accord.',
+    mockups: [
+      { id: 'requests', title: 'Demandes reçues', subtitle: 'Le vendeur accepte ou refuse', screen: <RequestsScreen />, notes: ['Cliquable : Accepter'] },
+      { id: 'seller-dashboard', title: 'Tableau de bord vendeur', subtitle: 'Son bien, ses correspondances, ses demandes', screen: <SellerDashboardScreen />, notes: ['Cliquable : les demandes'] },
+      { id: 'property-create', title: 'Création de la fiche du bien', subtitle: 'Prix, délai et confidentialité', screen: <PropertyCreateScreen />, notes: ['Un seul bien par compte'] },
+    ],
+  },
+  {
+    n: '03',
+    title: 'Après l’accord',
+    note: 'La conversation s’ouvre, la visite s’organise et chaque étape de la vente est datée.',
+    mockups: [
+      { id: 'messages', title: 'Messagerie', subtitle: 'La conversation et la visite', screen: <MessagesScreen />, notes: ['Cliquable : Confirmer'] },
+      { id: 'transaction', title: 'Suivi de transaction', subtitle: 'Les 9 étapes, datées', screen: <TransactionScreen />, scroll: true, notes: ['Visible par les deux parties'] },
+    ],
+  },
+  {
+    n: '04',
+    title: 'L’entrée, le compte, la gestion',
+    note: 'Deux portes dès l’ouverture, les réglages que demandent Apple et Google, et la section réservée à l’administrateur.',
+    mockups: [
+      { id: 'onboarding', title: 'Ouverture de l’application', subtitle: 'Deux portes : vendre ou acheter', screen: <OnboardingScreen />, lightBar: true, notes: ['Cliquable : les deux parcours'] },
+      { id: 'settings', title: 'Paramètres', subtitle: 'Compte, autorisations, informations légales', screen: <SettingsScreen />, scroll: true },
+      { id: 'admin', title: 'Espace d’administration', subtitle: 'Dans l’application, pour le compte administrateur', screen: <AdminScreen />, scroll: true },
+    ],
+  },
 ]
+
+function MockupCard({ mockup }) {
+  return (
+    <article id={`mk-${mockup.id}`} className="im-mockup-card">
+      <div className="im-card-head">
+        <h3>{mockup.title}</h3>
+        <p>{mockup.subtitle}</p>
+        {(mockup.scroll || mockup.notes) && (
+          <div className="im-annotations">
+            {mockup.scroll && <span className="im-scroll-chip"><ChevronDown size={12} />Écran défilable</span>}
+            {(mockup.notes || []).map((n) => <span key={n}>{n}</span>)}
+          </div>
+        )}
+      </div>
+      <div className="im-export-wrap"><PhoneFrame lightBar={mockup.lightBar}>{mockup.screen}</PhoneFrame></div>
+    </article>
+  )
+}
 
 export default function ImmoMatchMockupsPage() {
   return (
     <main className="immomatch-mockups-page">
       <section className="im-landing-hero">
-        <div>
-          <p className="im-eyebrow">Proposition d&apos;accompagnement</p>
-          <h1>Maquettes visuelles</h1>
-          <p className="im-reference">ImmoMatch · MOB-2026-immomatch</p>
-          <p className="im-disclaimer">
-            Aperçu rapide pour visualiser l&apos;idée — toutes les pages ne sont pas illustrées
-            et le design n&apos;est pas définitif (couleurs, logo, typo). Non contractuel.
-          </p>
-        </div>
+        <p className="im-eyebrow">Proposition d’accompagnement</p>
+        <h1>Maquettes visuelles</h1>
+        <p className="im-reference">ImmoMatch (nom provisoire){DEVIS ? ` · ${DEVIS}` : ''}</p>
+        <p className="im-disclaimer">
+          Aperçu rapide pour visualiser l’idée : toutes les pages ne sont pas illustrées
+          et le design n’est pas définitif (couleurs, logo, typo). Non contractuel.
+        </p>
+        <span className="im-proto-note"><Sparkles size={14} />Maquette interactive, touchez les boutons</span>
       </section>
 
-      <section className="im-gallery">
-        {mockups.map((mockup) => (
-          <article key={mockup.id} className="im-mockup-card">
-            <div className="im-card-head">
-              <div>
-                <h2>{mockup.title}</h2>
-                <p>{mockup.subtitle}</p>
-              </div>
-              {mockup.scrollable && (
-                <span className="im-scroll-chip"><ChevronDown size={12} /> Écran à faire défiler</span>
-              )}
-            </div>
-            <div className="im-export-wrap">
-              <PhoneFrame>{mockup.screen}</PhoneFrame>
-            </div>
-          </article>
-        ))}
-      </section>
+      {FLOWS.map((flow) => (
+        <section key={flow.n} className="im-flow">
+          <div className="im-flow-head">
+            <span>{flow.n}</span>
+            <h2>{flow.title}</h2>
+            <p>{flow.note}</p>
+          </div>
+          <div className="im-gallery">
+            {flow.mockups.map((mockup) => <MockupCard key={mockup.id} mockup={mockup} />)}
+          </div>
+        </section>
+      ))}
+
+      <p className="im-credits">
+        Photos des maisons : PA, Wikimedia Commons, licence{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>{' '}
+        (<a href="https://commons.wikimedia.org/wiki/File:SMJ-%C3%89choppe_lagerstroemia.jpg" target="_blank" rel="noreferrer">échoppe au lagerstroemia</a>,{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:SMJ-%C3%89choppe_r%C3%A9hauss%C3%A9e.jpg" target="_blank" rel="noreferrer">échoppe rehaussée</a>,{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:SMJ-%C3%89choppe_soulign%C3%A9e.jpg" target="_blank" rel="noreferrer">échoppe soulignée</a>),
+        recadrées. Elles illustrent la maquette et ne sont pas à vendre.
+      </p>
     </main>
   )
 }
