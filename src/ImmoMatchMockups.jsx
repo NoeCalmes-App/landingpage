@@ -858,28 +858,29 @@ function AdminScreen() {
 
 /* ─────────────── La page ─────────────── */
 
-// Les écrans rangés par parcours. La page s'ouvre sur ce qui porte la
-// valeur : ce que voit l'acheteur, puis ce que décide le vendeur.
+// Les écrans dans l'ordre où on utilise l'application (demande de Noé,
+// 29/12/2026) : l'ouverture, le vendeur, l'acheteur, l'après-accord, la gestion.
 const FLOWS = [
   {
     n: '01',
-    title: 'L’acheteur',
-    note: 'Il décrit son projet une fois. Les biens des vendeurs volontaires viennent à lui, classés par compatibilité.',
+    title: 'Le vendeur',
+    note: 'Il ouvre l’application, publie son bien et reste invisible. Chaque demande attend son accord.',
     mockups: [
-      { id: 'matches', title: 'Mes correspondances', subtitle: 'Les biens classés par compatibilité', screen: <MatchesScreen />, notes: ['Cliquable : la première fiche'] },
-      { id: 'property-detail', title: 'Fiche du bien', subtitle: 'Le score expliqué, l’adresse masquée', screen: <PropertyDetailScreen />, lightBar: true, scroll: true, notes: ['Cliquable : demander la mise en relation'] },
-      { id: 'buyer-budget', title: 'Projet d’achat', subtitle: 'Le budget, clavier ouvert', screen: <BuyerBudgetScreen />, notes: ['Cliquable : Continuer'] },
-      { id: 'empty', title: 'Aucune correspondance', subtitle: 'Quand rien ne correspond encore', screen: <EmptyMatchesScreen />, notes: ['L’acheteur est prévenu au premier bien'] },
+      { id: 'onboarding', title: 'Ouverture de l’application', subtitle: 'Deux portes : vendre ou acheter', screen: <OnboardingScreen />, lightBar: true, notes: ['Cliquable : les deux parcours'] },
+      { id: 'property-create', title: 'Création de la fiche du bien', subtitle: 'Prix, délai et confidentialité', screen: <PropertyCreateScreen />, notes: ['Un seul bien par compte'] },
+      { id: 'seller-dashboard', title: 'Tableau de bord vendeur', subtitle: 'Son bien, ses correspondances, ses demandes', screen: <SellerDashboardScreen />, notes: ['Cliquable : les demandes'] },
+      { id: 'requests', title: 'Demandes reçues', subtitle: 'Le vendeur accepte ou refuse', screen: <RequestsScreen />, notes: ['Cliquable : Accepter'] },
     ],
   },
   {
     n: '02',
-    title: 'Le vendeur',
-    note: 'Il publie quand il le décide et reste invisible. Chaque demande attend son accord.',
+    title: 'L’acheteur',
+    note: 'Il décrit son projet une fois. Les biens des vendeurs volontaires viennent à lui, classés par compatibilité.',
     mockups: [
-      { id: 'requests', title: 'Demandes reçues', subtitle: 'Le vendeur accepte ou refuse', screen: <RequestsScreen />, notes: ['Cliquable : Accepter'] },
-      { id: 'seller-dashboard', title: 'Tableau de bord vendeur', subtitle: 'Son bien, ses correspondances, ses demandes', screen: <SellerDashboardScreen />, notes: ['Cliquable : les demandes'] },
-      { id: 'property-create', title: 'Création de la fiche du bien', subtitle: 'Prix, délai et confidentialité', screen: <PropertyCreateScreen />, notes: ['Un seul bien par compte'] },
+      { id: 'buyer-budget', title: 'Projet d’achat', subtitle: 'Le budget, clavier ouvert', screen: <BuyerBudgetScreen />, notes: ['Cliquable : Continuer'] },
+      { id: 'empty', title: 'Aucune correspondance', subtitle: 'Quand rien ne correspond encore', screen: <EmptyMatchesScreen />, notes: ['L’acheteur est prévenu au premier bien'] },
+      { id: 'matches', title: 'Mes correspondances', subtitle: 'Les biens classés par compatibilité', screen: <MatchesScreen />, notes: ['Cliquable : la première fiche'] },
+      { id: 'property-detail', title: 'Fiche du bien', subtitle: 'Le score expliqué, l’adresse masquée', screen: <PropertyDetailScreen />, lightBar: true, scroll: true, notes: ['Cliquable : demander la mise en relation'] },
     ],
   },
   {
@@ -893,10 +894,9 @@ const FLOWS = [
   },
   {
     n: '04',
-    title: 'L’entrée, le compte, la gestion',
-    note: 'Deux portes dès l’ouverture, les réglages que demandent Apple et Google, et la section réservée à l’administrateur.',
+    title: 'Le compte et la gestion',
+    note: 'Les réglages que demandent Apple et Google, et la section réservée à l’administrateur.',
     mockups: [
-      { id: 'onboarding', title: 'Ouverture de l’application', subtitle: 'Deux portes : vendre ou acheter', screen: <OnboardingScreen />, lightBar: true, notes: ['Cliquable : les deux parcours'] },
       { id: 'settings', title: 'Paramètres', subtitle: 'Compte, autorisations, informations légales', screen: <SettingsScreen />, scroll: true },
       { id: 'admin', title: 'Espace d’administration', subtitle: 'Dans l’application, pour le compte administrateur', screen: <AdminScreen />, scroll: true },
     ],
