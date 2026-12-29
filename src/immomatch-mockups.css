@@ -291,6 +291,8 @@
 .im-switch-on::after { left: 18px; }
 
 .im-bottom { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.im-agree { margin-bottom: 4px; display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: var(--type-body); font-weight: 650; cursor: pointer; }
+.im-agree span { width: 22px; height: 22px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-inner); color: var(--on-accent); background: var(--accent-deep); }
 .im-bottom small { color: var(--ink-soft); font-size: var(--type-meta); line-height: 1.35; font-weight: 500; text-align: center; }
 
 /* ============================================================
@@ -396,6 +398,10 @@
 .im-chat-who div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .im-chat-banner { margin-bottom: 8px; padding: 12px; display: flex; align-items: flex-start; gap: 8px; border-radius: var(--radius-card); color: var(--accent-deep); background: var(--accent-soft); font-size: var(--type-label); line-height: 1.4; font-weight: 650; }
 .im-chat-banner svg { margin-top: 1px; color: var(--accent); }
+.im-chat-sale { align-items: center; justify-content: space-between; }
+.im-chat-sale .im-btn { flex: 0 0 auto; }
+.im-radio { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--field-line); border-radius: 50%; }
+.im-radio-on { border-color: var(--accent-deep); color: var(--on-accent); background: var(--accent-deep); }
 .im-thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .im-day { align-self: center; color: var(--ink-soft); font-size: var(--type-meta); font-weight: 600; }
 .im-bubble { max-width: 86%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; color: var(--ink); background: var(--card); }

@@ -11,6 +11,7 @@ import {
   CircleHelp,
   Delete,
   EyeOff,
+  FileText,
   Flag,
   Home,
   Inbox,
@@ -47,6 +48,7 @@ const FACE = {
   camille: 'https://i.pravatar.cc/120?img=44',
   nadia: 'https://i.pravatar.cc/120?img=26',
   julien: 'https://i.pravatar.cc/120?img=59',
+  sarah: 'https://i.pravatar.cc/120?img=32',
 }
 
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/thumb'
@@ -230,9 +232,12 @@ function Field({ label, value, unit, active = false, help }) {
   )
 }
 
-function SettingRow({ title, hint, value, control }) {
+function SettingRow({ title, hint, value, control, goto }) {
   return (
-    <div className="im-row im-row-plain">
+    <div
+      className="im-row im-row-plain"
+      {...(goto ? { role: 'button', tabIndex: 0, style: { cursor: 'pointer' }, onClick: () => goTo(goto) } : {})}
+    >
       <div className="im-row-text"><strong>{title}</strong>{hint && <small>{hint}</small>}</div>
       {control || <span className="im-row-value">{value}<ChevronRight size={14} /></span>}
     </div>
@@ -572,8 +577,60 @@ function PropertyCreateScreen() {
       </div>
 
       <div className="im-bottom">
-        <UiButton goto="seller-dashboard">Voir l’aperçu de ma fiche<ArrowRight size={16} /></UiButton>
+        <UiButton goto="contract">Voir l’aperçu de ma fiche<ArrowRight size={16} /></UiButton>
         <small>Vous relisez votre fiche avant de la publier.</small>
+      </div>
+    </div>
+  )
+}
+
+// Le contrat passe avant la publication : aucun acheteur n'est présenté
+// à un vendeur qui ne l'a pas accepté. Le texte vient de l'avocat du
+// client, l'écran n'en montre que l'essentiel et n'invente aucun taux.
+function ContractScreen() {
+  return (
+    <div className="im-content">
+      <TopBar back="property-create" title="Votre contrat" meta="Avant de publier" />
+      <h1 className="im-h2 im-form-title">L’essentiel, en trois points</h1>
+      <div className="im-panel">
+        <div className="im-row">
+          <span className="im-ico im-ico-accent"><Check size={17} /></span>
+          <div className="im-row-text">
+            <strong>Vous vendez, la commission est due</strong>
+            <small>Avec un acheteur présenté par ImmoMatch, même si la vente se conclut ailleurs.</small>
+          </div>
+        </div>
+        <div className="im-row">
+          <span className="im-ico"><X size={17} /></span>
+          <div className="im-row-text">
+            <strong>Pas de vente, rien à payer</strong>
+            <small>Aucune commission tant que la vente n’est pas signée.</small>
+          </div>
+        </div>
+        <div className="im-row">
+          <span className="im-ico"><ShieldCheck size={17} /></span>
+          <div className="im-row-text">
+            <strong>Vous gardez la main</strong>
+            <small>Vos coordonnées restent masquées jusqu’à votre accord.</small>
+          </div>
+        </div>
+      </div>
+
+      <Section>Le contrat</Section>
+      <div className="im-panel">
+        <div className="im-row">
+          <span className="im-ico"><FileText size={17} /></span>
+          <div className="im-row-text"><strong>Contrat complet</strong><small>Avec le montant de la commission</small></div>
+          <button className="im-link">Lire</button>
+        </div>
+      </div>
+
+      <div className="im-bottom">
+        <div className="im-agree" role="checkbox" aria-checked="true" tabIndex={0}>
+          <span><Check size={13} /></span>J’ai lu le contrat et je l’accepte
+        </div>
+        <UiButton goto="seller-dashboard">Accepter et publier</UiButton>
+        <small>Votre accord est daté et conservé dans votre compte.</small>
       </div>
     </div>
   )
@@ -586,40 +643,40 @@ function MessagesScreen() {
     <div className="im-content">
       <TopBar back="requests" action={<IconButton label="Signaler ou bloquer"><MoreHorizontal size={18} /></IconButton>}>
         <div className="im-chat-who">
-          <Avatar src={FACE.marc} size="sm" />
-          <div><strong>Marc D.</strong><span>Maison · Caudéran</span></div>
+          <Avatar src={FACE.camille} size="sm" />
+          <div><strong>Camille P.</strong><span>Maison · Caudéran</span></div>
         </div>
       </TopBar>
 
-      <div className="im-chat-banner">
-        <Check size={14} />
-        <span>Mise en relation acceptée le 8 janvier. L’adresse et les coordonnées sont maintenant visibles.</span>
+      <div className="im-chat-banner im-chat-sale">
+        <span>Mise en relation acceptée le 8 janvier</span>
+        <UiButton size="compact" goto="sale-pick">Vente en cours</UiButton>
       </div>
 
       <div className="im-thread">
         <span className="im-day">Vendredi 8 janvier</span>
-        <div className="im-bubble">
+        <div className="im-bubble im-bubble-me">
           <p>Bonjour, merci pour votre demande. Votre projet correspond bien à ce que je cherche pour la maison.</p>
-          <small className="im-num">Marc · 14:02</small>
+          <small className="im-num">Vous · 14:02</small>
+        </div>
+        <div className="im-bubble">
+          <p>Bonjour Marc, merci d’avoir accepté. Nous aimerions visiter un samedi matin, si c’est possible.</p>
+          <small className="im-num">Camille · 14:10</small>
         </div>
         <div className="im-bubble im-bubble-me">
-          <p>Bonjour Marc, merci d’avoir accepté. Nous aimerions visiter cette semaine, si c’est possible.</p>
-          <small className="im-num">Vous · 14:10</small>
-        </div>
-        <div className="im-bubble">
-          <p>Avec plaisir. Samedi matin vous irait ?</p>
-          <small className="im-num">Marc · 14:16</small>
+          <p>Avec plaisir. Proposez-moi un horaire.</p>
+          <small className="im-num">Vous · 14:16</small>
         </div>
         <div className="im-visit">
           <div className="im-visit-head">
             <span className="im-ico im-ico-accent"><CalendarDays size={17} /></span>
             <div className="im-row-text">
-              <strong>Visite proposée par Marc</strong>
+              <strong>Visite proposée par Camille</strong>
               <small className="im-num">Samedi 16 janvier · 10 h 30</small>
             </div>
           </div>
           <div className="im-actions">
-            <UiButton size="inline" goto="transaction"><Check size={15} />Confirmer</UiButton>
+            <UiButton size="inline"><Check size={15} />Confirmer</UiButton>
             <UiButton size="inline" tone="light">Autre créneau</UiButton>
           </div>
         </div>
@@ -629,6 +686,47 @@ function MessagesScreen() {
         <IconButton label="Proposer une visite"><CalendarPlus size={17} /></IconButton>
         <span>Écrire un message</span>
         <IconButton solid label="Envoyer"><Send size={16} /></IconButton>
+      </div>
+    </div>
+  )
+}
+
+// Le vendeur dit avec qui la vente avance. La liste ne contient que les
+// personnes à qui il a déjà parlé : celles qu'il a acceptées.
+function SalePickScreen() {
+  return (
+    <div className="im-content">
+      <TopBar back="messages" title="Vente en cours" meta="Maison · Caudéran" />
+      <h1 className="im-h2 im-form-title">Avec qui la vente avance-t-elle ?</h1>
+      <div className="im-panel" role="radiogroup" aria-label="Personnes avec qui vous avez parlé">
+        <div className="im-row" role="radio" aria-checked="true" tabIndex={0}>
+          <Avatar src={FACE.camille} />
+          <div className="im-row-text"><strong>Camille et Hugo P.</strong><small>Visite faite le 16 janvier</small></div>
+          <span className="im-radio im-radio-on"><Check size={13} /></span>
+        </div>
+        <div className="im-row" role="radio" aria-checked="false" tabIndex={0}>
+          <Avatar src={FACE.sarah} />
+          <div className="im-row-text"><strong>Sarah L.</strong><small>Dernier message le 6 janvier</small></div>
+          <span className="im-radio" />
+        </div>
+      </div>
+      <p className="im-foot"><MessageCircle size={14} />Seules les personnes avec qui vous avez déjà parlé apparaissent ici.</p>
+
+      <Section>Ensuite</Section>
+      <div className="im-panel">
+        <div className="im-row">
+          <span className="im-ico im-ico-accent"><Check size={17} /></span>
+          <div className="im-row-text"><strong>ImmoMatch suit cette vente</strong><small>L’accord et le compromis lui sont signalés.</small></div>
+        </div>
+        <div className="im-row">
+          <span className="im-ico"><MessageCircle size={17} /></span>
+          <div className="im-row-text"><strong>Rien ne se ferme</strong><small>Vos autres conversations restent ouvertes.</small></div>
+        </div>
+      </div>
+
+      <div className="im-bottom">
+        <UiButton goto="transaction">Confirmer</UiButton>
+        <small>Vous pouvez changer de personne à tout moment.</small>
       </div>
     </div>
   )
@@ -739,6 +837,11 @@ function SettingsScreen() {
         <SettingRow title="Mot de passe" />
       </div>
 
+      <Section>Ma vente</Section>
+      <div className="im-panel">
+        <SettingRow title="Vente en cours" value="Camille et Hugo P." goto="sale-pick" />
+      </div>
+
       <Section>Autorisations</Section>
       <div className="im-panel">
         <SettingRow
@@ -760,6 +863,7 @@ function SettingsScreen() {
 
       <Section>Informations légales</Section>
       <div className="im-panel">
+        <SettingRow title="Mon contrat" value="Accepté" />
         <SettingRow title="Conditions d’utilisation" />
         <SettingRow title="Politique de confidentialité" />
         <SettingRow title="Mentions légales" />
@@ -834,13 +938,11 @@ function AdminScreen() {
         </div>
       </AdminPart>
 
-      <AdminPart title="Ventes sans activité" say="Une vente qui n’avance plus depuis longtemps apparaît ici.">
+      <AdminPart title="Ventes en cours" say="L’étape de chaque vente. Une notification vous prévient à l’accord et au compromis.">
         <div className="im-panel">
-          <div className="im-row">
-            <span className="im-ico"><CalendarDays size={17} /></span>
-            <div className="im-row-text"><strong>Maison · Le Bouscat</strong><small>À l’arrêt depuis 45 jours</small></div>
-            <AdminAction>Voir</AdminAction>
-          </div>
+          <SettingRow title="Maison · Mérignac" hint="Paul R. et Inès L. · 22 janv." control={<Pill tone="solid">Compromis</Pill>} />
+          <SettingRow title="Maison · Caudéran" hint="Marc D. et Camille P. · 21 janv." control={<Pill tone="neutral">Offre</Pill>} />
+          <SettingRow title="Maison · Le Bouscat" hint="À l’arrêt depuis 45 jours" control={<Pill tone="outline">Visite</Pill>} />
         </div>
       </AdminPart>
 
@@ -864,10 +966,11 @@ const FLOWS = [
   {
     n: '01',
     title: 'Le vendeur',
-    note: 'Il ouvre l’application, publie son bien et reste invisible. Chaque demande attend son accord.',
+    note: 'Il décrit son bien, accepte le contrat et publie. Il reste invisible : chaque demande attend son accord.',
     mockups: [
       { id: 'onboarding', title: 'Ouverture de l’application', subtitle: 'Deux portes : vendre ou acheter', screen: <OnboardingScreen />, lightBar: true, notes: ['Cliquable : les deux parcours'] },
       { id: 'property-create', title: 'Création de la fiche du bien', subtitle: 'Prix, délai et confidentialité', screen: <PropertyCreateScreen />, notes: ['Un seul bien par compte'] },
+      { id: 'contract', title: 'Contrat du vendeur', subtitle: 'Accepté avant de publier', screen: <ContractScreen />, notes: ['Texte à fournir par l’avocat'] },
       { id: 'seller-dashboard', title: 'Tableau de bord vendeur', subtitle: 'Son bien, ses correspondances, ses demandes', screen: <SellerDashboardScreen />, notes: ['Cliquable : les demandes'] },
       { id: 'requests', title: 'Demandes reçues', subtitle: 'Le vendeur accepte ou refuse', screen: <RequestsScreen />, notes: ['Cliquable : Accepter'] },
     ],
@@ -886,9 +989,10 @@ const FLOWS = [
   {
     n: '03',
     title: 'Après l’accord',
-    note: 'La conversation s’ouvre, la visite s’organise et chaque étape de la vente est datée.',
+    note: 'La conversation s’ouvre, le vendeur dit avec qui la vente avance et chaque étape est datée.',
     mockups: [
-      { id: 'messages', title: 'Messagerie', subtitle: 'La conversation et la visite', screen: <MessagesScreen />, notes: ['Cliquable : Confirmer'] },
+      { id: 'messages', title: 'Messagerie', subtitle: 'La conversation et la visite', screen: <MessagesScreen />, notes: ['Cliquable : Vente en cours'] },
+      { id: 'sale-pick', title: 'Vente en cours', subtitle: 'Le vendeur choisit avec qui', screen: <SalePickScreen />, notes: ['Aussi dans les paramètres'] },
       { id: 'transaction', title: 'Suivi de transaction', subtitle: 'Les 9 étapes, datées', screen: <TransactionScreen />, scroll: true, notes: ['Visible par les deux parties'] },
     ],
   },
