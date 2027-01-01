@@ -1,6 +1,14 @@
 {
   "editions": [
     {
+      "fichier": "CGV-02-01-2027.pdf",
+      "edition": "2 janvier 2027",
+      "titre": "CGV — 2 janvier 2027",
+      "source": "cgv-2027-01-02.md",
+      "octets": 101732,
+      "publieLe": "2027-01-01"
+    },
+    {
       "fichier": "CGV-27-12-2026.pdf",
       "edition": "27 décembre 2026",
       "titre": "CGV — 27 décembre 2026",
